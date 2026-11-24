@@ -8,7 +8,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <>
       <Nav email={email} />
-      <main className="mx-auto max-w-[1500px] px-3 py-3">{children}</main>
+      <main className="mx-auto max-w-[1560px] px-4 py-4">{children}</main>
     </>
   );
 }
