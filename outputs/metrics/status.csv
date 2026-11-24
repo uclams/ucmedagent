@@ -1,0 +1,4 @@
+model_key,agent_invalid_action,completed,task_limit_reached
+gemma-4-26b,172,996,5
+haiku-5.5,0,1152,21
+llama-3.3-70b,113,1050,10

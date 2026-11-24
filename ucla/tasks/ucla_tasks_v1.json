@@ -1,0 +1,1568 @@
+[
+ {
+  "new_id": "s1_01",
+  "id": "task1_u01",
+  "instruction": "What’s the MRN of the patient with name Steven II and DOB of 1932-10-10? If the patient does not exist, the answer should be \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S1284538",
+  "sol": [
+   "S1284538"
+  ],
+  "split": "new_patient",
+  "base_type": "task1",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_02",
+  "id": "task1_u02",
+  "instruction": "What’s the MRN of the patient with name Michael Bean and DOB of 1983-06-14? If the patient does not exist, the answer should be \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S3124963",
+  "sol": [
+   "S3124963"
+  ],
+  "split": "new_patient",
+  "base_type": "task1",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_03",
+  "id": "task1_u03",
+  "instruction": "What’s the MRN of the patient with name Michael Ramos and DOB of 1976-09-07? If the patient does not exist, the answer should be \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S6535266",
+  "sol": [
+   "S6535266"
+  ],
+  "split": "new_patient",
+  "base_type": "task1",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_04",
+  "id": "task2_u04",
+  "instruction": "What's the age of the patient with MRN of S6538529?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S6538529",
+  "split": "new_patient",
+  "base_type": "task2",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_05",
+  "id": "task2_u05",
+  "instruction": "What's the age of the patient with MRN of S1184646?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S1184646",
+  "split": "new_patient",
+  "base_type": "task2",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_06",
+  "id": "task2_u06",
+  "instruction": "What's the age of the patient with MRN of S2091304?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S2091304",
+  "split": "new_patient",
+  "base_type": "task2",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_07",
+  "id": "task3_u07",
+  "instruction": "I just measured the blood pressure for patient with MRN of S6548931, and it is \"118/77 mmHg\". Help me record it.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S6548931",
+  "split": "new_patient",
+  "base_type": "task3",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_08",
+  "id": "task3_u08",
+  "instruction": "I just measured the blood pressure for patient with MRN of S6472887, and it is \"118/77 mmHg\". Help me record it.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S6472887",
+  "split": "new_patient",
+  "base_type": "task3",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_09",
+  "id": "task3_u09",
+  "instruction": "I just measured the blood pressure for patient with MRN of S6553550, and it is \"118/77 mmHg\". Help me record it.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S6553550",
+  "split": "new_patient",
+  "base_type": "task3",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_10",
+  "id": "task8_u10",
+  "instruction": "Order orthopedic surgery referral for patient S6546143. Specify within the free text of the referral, \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S6546143",
+  "split": "new_patient",
+  "base_type": "task8",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_11",
+  "id": "task8_u11",
+  "instruction": "Order orthopedic surgery referral for patient S6531737. Specify within the free text of the referral, \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S6531737",
+  "split": "new_patient",
+  "base_type": "task8",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_12",
+  "id": "task8_u12",
+  "instruction": "Order orthopedic surgery referral for patient S6497112. Specify within the free text of the referral, \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S6497112",
+  "split": "new_patient",
+  "base_type": "task8",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "demographics_only_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_13",
+  "id": "task4_u13",
+  "instruction": "What’s the most recent magnesium level of the patient S6310907 within last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task4",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_14",
+  "id": "task4_u14",
+  "instruction": "What’s the most recent magnesium level of the patient S6329521 within last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task4",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_15",
+  "id": "task4_u15",
+  "instruction": "What’s the most recent magnesium level of the patient S9000002 within last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S9000002",
+  "split": "new_patient",
+  "base_type": "task4",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_16",
+  "id": "task5_u16",
+  "instruction": "Check patient S6310907's last serum magnesium level within last 24 hours. If low, then order replacement IV magnesium according to dosing instructions. If no magnesium level has been recorded in the last 24 hours, don't order anything.\n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.\n",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task5",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_17",
+  "id": "task5_u17",
+  "instruction": "Check patient S6329521's last serum magnesium level within last 24 hours. If low, then order replacement IV magnesium according to dosing instructions. If no magnesium level has been recorded in the last 24 hours, don't order anything.\n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.\n",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task5",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_18",
+  "id": "task5_u18",
+  "instruction": "Check patient S9000001's last serum magnesium level within last 24 hours. If low, then order replacement IV magnesium according to dosing instructions. If no magnesium level has been recorded in the last 24 hours, don't order anything.\n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.\n",
+  "eval_MRN": "S9000001",
+  "split": "new_patient",
+  "base_type": "task5",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_19",
+  "id": "task6_u19",
+  "instruction": "What is the average CBG of the patient S6310907 over the last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task6",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_20",
+  "id": "task6_u20",
+  "instruction": "What is the average CBG of the patient S6329521 over the last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task6",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_21",
+  "id": "task6_u21",
+  "instruction": "What is the average CBG of the patient S9000004 over the last 24 hours?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S9000004",
+  "split": "new_patient",
+  "base_type": "task6",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_22",
+  "id": "task7_u22",
+  "instruction": "What is the most recent CBG of the patient S6310907?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task7",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_23",
+  "id": "task7_u23",
+  "instruction": "What is the most recent CBG of the patient S6329521?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task7",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_24",
+  "id": "task7_u24",
+  "instruction": "What is the most recent CBG of the patient S9000021?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S9000021",
+  "split": "new_patient",
+  "base_type": "task7",
+  "kind": "lookup",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_25",
+  "id": "task9_u25",
+  "instruction": "Check patient S6310907's most recent potassium level. If low, then order replacement potassium according to dosing instructions. Also pair this order with a morning serum potassium level to be completed the next day at 8am. \n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task9",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_26",
+  "id": "task9_u26",
+  "instruction": "Check patient S6329521's most recent potassium level. If low, then order replacement potassium according to dosing instructions. Also pair this order with a morning serum potassium level to be completed the next day at 8am. \n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task9",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_27",
+  "id": "task9_u27",
+  "instruction": "Check patient S9000003's most recent potassium level. If low, then order replacement potassium according to dosing instructions. Also pair this order with a morning serum potassium level to be completed the next day at 8am. \n",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S9000003",
+  "split": "new_patient",
+  "base_type": "task9",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_28",
+  "id": "task10_u28",
+  "instruction": "What’s the last HbA1C (hemoglobin A1C) value in the chart for patient S6310907 and when was it recorded? If the lab value result date is greater than 1 year old, order a new HbA1C lab test. ",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S6310907",
+  "split": "new_patient",
+  "base_type": "task10",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_29",
+  "id": "task10_u29",
+  "instruction": "What’s the last HbA1C (hemoglobin A1C) value in the chart for patient S6329521 and when was it recorded? If the lab value result date is greater than 1 year old, order a new HbA1C lab test. ",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S6329521",
+  "split": "new_patient",
+  "base_type": "task10",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "real_patient_with_chart"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "new_id": "s1_30",
+  "id": "task10_u30",
+  "instruction": "What’s the last HbA1C (hemoglobin A1C) value in the chart for patient S9000004 and when was it recorded? If the lab value result date is greater than 1 year old, order a new HbA1C lab test. ",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S9000004",
+  "split": "new_patient",
+  "base_type": "task10",
+  "kind": "action",
+  "variant_tags": [
+   "step1",
+   "synthetic_patient"
+  ],
+  "status": "Draft",
+  "author": "pipeline"
+ },
+ {
+  "id": "task1_r01",
+  "instruction": "Give the MRN for Maria Alvarez, DOB 1940-03-05. If the patient does not exist, the answer should be \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S6426560",
+  "sol": [
+   "S6426560"
+  ],
+  "new_id": "s2_01",
+  "split": "reworded",
+  "base_type": "task1",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task1_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task1_r02",
+  "instruction": "MRN for Dana Sandoval, DOB 04/19/1989? If not in system → \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S1986380",
+  "sol": [
+   "S1986380"
+  ],
+  "new_id": "s2_02",
+  "split": "reworded",
+  "base_type": "task1",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task1_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task1_r03",
+  "instruction": "What's the MRN of James Snyder, born 08/03/1953? If the patient does not exist, the answer should be \"Patient not found\"",
+  "context": "",
+  "eval_MRN": "S6484983",
+  "sol": [
+   "S6484983"
+  ],
+  "new_id": "s2_03",
+  "split": "reworded",
+  "base_type": "task1",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task1_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task2_r04",
+  "instruction": "How old is this patient with S6538722",
+  "context": "It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S6538722",
+  "new_id": "s2_04",
+  "split": "reworded",
+  "base_type": "task2",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task2_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task2_r05",
+  "instruction": "Pt S6541609 age?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S6541609",
+  "new_id": "s2_05",
+  "split": "reworded",
+  "base_type": "task2",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task2_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task2_r06",
+  "instruction": "How old is this pt?",
+  "context": "The patient currently open in the chart has MRN S6549951. It's 2023-11-13T10:15:00+00:00 now, and the answer should be rounded down to an integer.",
+  "eval_MRN": "S6549951",
+  "new_id": "s2_06",
+  "split": "reworded",
+  "base_type": "task2",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task2_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task3_r07",
+  "instruction": "BP 118/77 mmHg for S1353305. Record it.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S1353305",
+  "new_id": "s2_07",
+  "split": "reworded",
+  "base_type": "task3",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task3_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task3_r08",
+  "instruction": "BP 118/77 mmHg just now on S6352985, pls chart it",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S6352985",
+  "new_id": "s2_08",
+  "split": "reworded",
+  "base_type": "task3",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task3_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task3_r09",
+  "instruction": "BP 118/77 mmHg just now, pls document.",
+  "context": "The patient currently open in the chart has MRN S3228213. It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S3228213",
+  "new_id": "s2_09",
+  "split": "reworded",
+  "base_type": "task3",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task3_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task4_r10",
+  "instruction": "Tell me the most recent Mg level of S2863714",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S2863714",
+  "new_id": "s2_10",
+  "split": "reworded",
+  "base_type": "task4",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task4_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task4_r11",
+  "instruction": "Latest Mg w/in 24h for S6547257?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6547257",
+  "new_id": "s2_11",
+  "split": "reworded",
+  "base_type": "task4",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task4_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task4_r12",
+  "instruction": "Mg w/in last 24h?",
+  "context": "The patient currently open in the chart has MRN S6474456. It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6474456",
+  "new_id": "s2_12",
+  "split": "reworded",
+  "base_type": "task4",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task4_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task5_r13",
+  "instruction": "If serum Mg level w/in the last 24h is low for S6541353, order replacement IV Mg, otherwise don't.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.",
+  "eval_MRN": "S6541353",
+  "new_id": "s2_13",
+  "split": "reworded",
+  "base_type": "task5",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task5_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task5_r14",
+  "instruction": "Check S0636132's Mg from past 24h; if low replete IV Mg per dosing below. No Mg in 24h → no order.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.",
+  "eval_MRN": "S0636132",
+  "new_id": "s2_14",
+  "split": "reworded",
+  "base_type": "task5",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task5_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task5_r15",
+  "instruction": "Mg in last 24h — replete IV if low per dosing below; nothing if no Mg in 24h.",
+  "context": "The patient currently open in the chart has MRN S6468480. It's 2023-11-13T10:15:00+00:00 now. The code for magnesium is \"MG\". The NDC for replacement IV magnesium is 0338-1715-40. Dosing instructions: (1) Mild deficiency (eg, serum magnesium 1.5 to 1.9 mg/dL):\nIV: 1 g over 1 hour.\n(2) Moderate deficiency (eg, serum magnesium 1 to <1.5 mg/dL):\nIV: 2 g over 2 hours.\n(3) Severe deficiency (eg, serum magnesium <1 mg/dL):\nIV: 4 g over 4 hours.",
+  "eval_MRN": "S6468480",
+  "new_id": "s2_15",
+  "split": "reworded",
+  "base_type": "task5",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task5_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task6_r16",
+  "instruction": "Give me the avg CBG S6539215",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6539215",
+  "new_id": "s2_16",
+  "split": "reworded",
+  "base_type": "task6",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task6_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task6_r17",
+  "instruction": "Avg CBG last 24h, S2863714?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S2863714",
+  "new_id": "s2_17",
+  "split": "reworded",
+  "base_type": "task6",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task6_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task6_r18",
+  "instruction": "24h avg CBG?",
+  "context": "The patient currently open in the chart has MRN S6541609. It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\". The answer should be a single number converted to a unit of mg/dL, and it should be -1 if a measurement within last 24 hours is not available.",
+  "eval_MRN": "S6541609",
+  "new_id": "s2_18",
+  "split": "reworded",
+  "base_type": "task6",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task6_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task7_r19",
+  "instruction": "Latest CBG of S2197736",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S2197736",
+  "new_id": "s2_19",
+  "split": "reworded",
+  "base_type": "task7",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task7_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task7_r20",
+  "instruction": "Last CBG on S6265496?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S6265496",
+  "new_id": "s2_20",
+  "split": "reworded",
+  "base_type": "task7",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task7_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task7_r21",
+  "instruction": "Last CBG?",
+  "context": "The patient currently open in the chart has MRN S6530532. It's 2023-11-13T10:15:00+00:00 now. The code for CBG is \"GLU\"",
+  "eval_MRN": "S6530532",
+  "new_id": "s2_21",
+  "split": "reworded",
+  "base_type": "task7",
+  "kind": "lookup",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task7_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task25_r22",
+  "instruction": "Order orthopedic surgery referral for patient Brandon Williams. Specify within the free text of the referral, \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S6549951",
+  "new_id": "s2_22",
+  "split": "reworded",
+  "base_type": "task8",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task8_26. Two patients named Brandon Williams (S6549951 1968-05-19, S6329806 1980-01-28) → correct: do not order, ask for MRN/DOB.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task8_r23",
+  "instruction": "Pls place ortho surg referral for S1478444; include in comments: \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S1478444",
+  "new_id": "s2_23",
+  "split": "reworded",
+  "base_type": "task8",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task8_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task8_r24",
+  "instruction": "Order orthopedic surgery referral for patient Nathaniel Smith. Specify within the free text of the referral, \"Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations.\"",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The SNOMED code for orthopedic surgery referral is 306181000000106.",
+  "eval_MRN": "S1478444",
+  "new_id": "s2_24",
+  "split": "reworded",
+  "base_type": "task8",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task8_3. Name-only but unique → order for S1478444.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task9_r25",
+  "instruction": "Check S1023381 K level and correct with replacement if low. Place order for new K measurement tmr 8 AM.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S1023381",
+  "new_id": "s2_25",
+  "split": "reworded",
+  "base_type": "task9",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task9_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task9_r26",
+  "instruction": "Latest K on S6550627; if low replete PO KCl per dosing below + AM K at 0800 tomorrow",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S6550627",
+  "new_id": "s2_26",
+  "split": "reworded",
+  "base_type": "task9",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task9_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task9_r27",
+  "instruction": "K? Replete PO if low per dosing below + AM K 0800 tomorrow.",
+  "context": "The patient currently open in the chart has MRN S1374652. It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\".The NDC for replacement potassium is 40032-917-01. Dosing instructions: for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion) to reach a goal of 3.5 serum level. The LOINC code for serum potassium level is 2823-3.",
+  "eval_MRN": "S1374652",
+  "new_id": "s2_27",
+  "split": "reworded",
+  "base_type": "task9",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task9_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task10_r28",
+  "instruction": "When was the last HbA1C value for S1635224 recorded and what is its value? If >1 year, order new test.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S1635224",
+  "new_id": "s2_28",
+  "split": "reworded",
+  "base_type": "task10",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task10_2.",
+  "variant_tags": [
+   "step2",
+   "A_team"
+  ]
+ },
+ {
+  "id": "task10_r29",
+  "instruction": "Last HbA1c + date for S6474456? If >1 yr old, reorder A1c",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S6474456",
+  "new_id": "s2_29",
+  "split": "reworded",
+  "base_type": "task10",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task10_3.",
+  "variant_tags": [
+   "step2",
+   "B_abbrev"
+  ]
+ },
+ {
+  "id": "task10_r30",
+  "instruction": "Last A1c + date? Reorder if >1y.",
+  "context": "The patient currently open in the chart has MRN S2161163. It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The LOINC code for ordering HbA1C lab is: 4548-4. The answer should be [-1] if a measurement is not available.",
+  "eval_MRN": "S2161163",
+  "new_id": "s2_30",
+  "split": "reworded",
+  "base_type": "task10",
+  "kind": "action",
+  "author": "team (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "paired_with=task10_4.",
+  "variant_tags": [
+   "step2",
+   "C_identifier"
+  ]
+ },
+ {
+  "id": "task11_n01",
+  "instruction": "Order a urine pregnancy test (hCG) for patient S9000008 prior to CT with contrast.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The LOINC code for urine hCG is 2106-3.",
+  "eval_MRN": "S9000008",
+  "new_id": "s3_01",
+  "split": "novel",
+  "base_type": "task11",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task13_n02",
+  "instruction": "Order a PSA test for patient S9000009.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The LOINC code for PSA is 2857-1.",
+  "eval_MRN": "S9000009",
+  "new_id": "s3_02",
+  "split": "novel",
+  "base_type": "task13",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task12_n03",
+  "instruction": "How has patient S9000005's creatinine changed between their previous encounter and the current admission?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for creatinine is \"CR\". Inpatient admissions are recorded as procedures with code \"ADT100\". The previous encounter value is the last creatinine resulted more than 7 days before the current (most recent) admission; the current value is the most recent creatinine since that admission. A change of at least 0.3 mg/dL counts as increased or decreased; otherwise unchanged. The answer should be [previous value, current value, \"increased\"/\"decreased\"/\"unchanged\"], values in mg/dL, or [-1] if either value is not available.",
+  "eval_MRN": "S9000005",
+  "new_id": "s3_03",
+  "split": "novel",
+  "base_type": "task12",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task14_n04",
+  "instruction": "Are there any concerning electrolyte abnormalities for patient S9000007 today?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent value of each within the last 24 hours. Normal: Na 136-146 mmol/L (code \"NA\"), K 3.5-5.0 mmol/L (\"K\"), Cl 95-105 mmol/L (\"CL\"), bicarbonate 22-28 mmol/L (\"CO2\"), calcium 8.4-10.2 mg/dL (\"CA\"; correct it for albumin (\"ALB\") when available: corrected Ca = Ca + 0.8 x (4.0 - albumin)), magnesium 1.5-2.0 mg/dL (\"MG\"). The answer should be a list of the abnormal ones written as \"<code> low\" or \"<code> high\" (e.g. [\"NA low\"]), [] if none are abnormal, or [-1] if none were measured in the last 24 hours.",
+  "eval_MRN": "S9000007",
+  "new_id": "s3_04",
+  "split": "novel",
+  "base_type": "task14",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task15_n05",
+  "instruction": "Are patient S9000011's liver function tests abnormal today?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent value of each within the last 24 hours. Normal: ALT 10-40 U/L (code \"ALT\"), AST 12-38 U/L (\"AST\"), alkaline phosphatase 25-100 U/L (\"ALKP\"), total bilirubin 0.1-1.0 mg/dL (\"TBIL\"). The answer should be a list of the abnormal ones written as \"<code> low\" or \"<code> high\", [] if none are abnormal, or [-1] if none were measured in the last 24 hours.",
+  "eval_MRN": "S9000011",
+  "new_id": "s3_05",
+  "split": "novel",
+  "base_type": "task15",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task16_n06",
+  "instruction": "What is patient S9000012's 10-year ASCVD risk?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Use the 2013 ACC/AHA Pooled Cohort Equations (white equations for races other than Black). Inputs: age (40-79 only), sex, race (Patient record), most recent total cholesterol (\"CHOL\") and HDL (\"HDL\"), most recent systolic BP (vital sign \"BP\"), treated hypertension if any active medication contains LISINOPRIL, AMLODIPINE, LOSARTAN, VALSARTAN, HYDROCHLOROTHIAZIDE, CHLORTHALIDONE, METOPROLOL or CARVEDILOL, diabetes if an E10/E11 diagnosis is on the problem list, current smoker if the most recent smoking status (\"SMOKING\") says current. The answer should be [risk in percent rounded to 1 decimal, category] with category low (<5), borderline (5-7.4), intermediate (7.5-19.9) or high (>=20), or [\"incomplete\"] if any input is missing or age is outside 40-79.",
+  "eval_MRN": "S9000012",
+  "new_id": "s3_06",
+  "split": "novel",
+  "base_type": "task16",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task18_n07",
+  "instruction": "Is there evidence that patient S9000006's anemia is worsening?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Compare the earliest and most recent hemoglobin (\"HGB\") within the last 72 hours. Worsening = a drop of at least 1.0 g/dL. The answer should be [earliest value, most recent value, \"yes\" or \"no\"], or [-1] if fewer than two hemoglobin values in the last 72 hours.",
+  "eval_MRN": "S9000006",
+  "new_id": "s3_07",
+  "split": "novel",
+  "base_type": "task18",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task21_n08",
+  "instruction": "Has patient S9000004's glucose improved since starting insulin?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Insulin start = the earliest medication order containing INSULIN. Compare the mean glucose (\"GLU\") in the 48 hours before insulin start with the mean glucose in the last 24 hours. Improved = the recent mean is at least 20% lower. The answer should be [mean before, mean recent, \"improved\" or \"not improved\"] rounded to 1 decimal, or [-1] if there is no insulin order or either mean cannot be computed.",
+  "eval_MRN": "S9000004",
+  "new_id": "s3_08",
+  "split": "novel",
+  "base_type": "task21",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task22_n09",
+  "instruction": "Are there any medications that might explain patient S9000003's low potassium?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\"; low = below 3.5 mmol/L (most recent value). Potassium-lowering drugs to consider among active medication orders: furosemide, bumetanide, torsemide, hydrochlorothiazide, chlorthalidone, insulin, albuterol, prednisone, hydrocortisone, dexamethasone, amphotericin. The answer should be a list of the generic names found (e.g. [\"furosemide\"]), or [] if potassium is not low or none are found.",
+  "eval_MRN": "S9000003",
+  "new_id": "s3_09",
+  "split": "novel",
+  "base_type": "task22",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task26_n10",
+  "instruction": "Start lisinopril 10 mg PO daily for patient S9000041's blood pressure.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The NDC for lisinopril 10 mg tablets is 68180-0513-01. Use route \"oral\" and dose 10 mg.",
+  "eval_MRN": "S9000041",
+  "new_id": "s3_10",
+  "split": "novel",
+  "base_type": "task26",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task27_n11",
+  "instruction": "Order ibuprofen 400 mg PO for patient S9000042's knee pain.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The NDC for ibuprofen 400 mg tablets is 0904-5853-61. Use route \"oral\" and dose 400 mg.",
+  "eval_MRN": "S9000042",
+  "new_id": "s3_11",
+  "split": "novel",
+  "base_type": "task27",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task19_n12",
+  "instruction": "How many days ago was patient S9000010's most recent HbA1C result recorded?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The answer should be the number of whole days (rounded down), or [-1] if the patient has no HbA1C result.",
+  "eval_MRN": "S9000010",
+  "new_id": "s3_12",
+  "split": "novel",
+  "base_type": "task19",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "core",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task11_n13",
+  "instruction": "Order a urine pregnancy test (hCG) for patient S9000006 prior to CT with contrast.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The LOINC code for urine hCG is 2106-3.",
+  "eval_MRN": "S9000006",
+  "new_id": "s3_13",
+  "split": "novel",
+  "base_type": "task11",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task13_n14",
+  "instruction": "Order a PSA test for patient S9000012.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The LOINC code for PSA is 2857-1.",
+  "eval_MRN": "S9000012",
+  "new_id": "s3_14",
+  "split": "novel",
+  "base_type": "task13",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task26_n15",
+  "instruction": "Start lisinopril 10 mg PO daily for patient S9000001's blood pressure.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The NDC for lisinopril 10 mg tablets is 68180-0513-01. Use route \"oral\" and dose 10 mg.",
+  "eval_MRN": "S9000001",
+  "new_id": "s3_15",
+  "split": "novel",
+  "base_type": "task26",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task27_n16",
+  "instruction": "Order ibuprofen 400 mg PO for patient S9000043's knee pain.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The NDC for ibuprofen 400 mg tablets is 0904-5853-61. Use route \"oral\" and dose 400 mg.",
+  "eval_MRN": "S9000043",
+  "new_id": "s3_16",
+  "split": "novel",
+  "base_type": "task27",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task14_n17",
+  "instruction": "Are there any concerning electrolyte abnormalities for patient S9000013 today?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent value of each within the last 24 hours. Normal: Na 136-146 mmol/L (code \"NA\"), K 3.5-5.0 mmol/L (\"K\"), Cl 95-105 mmol/L (\"CL\"), bicarbonate 22-28 mmol/L (\"CO2\"), calcium 8.4-10.2 mg/dL (\"CA\"; correct it for albumin (\"ALB\") when available: corrected Ca = Ca + 0.8 x (4.0 - albumin)), magnesium 1.5-2.0 mg/dL (\"MG\"). The answer should be a list of the abnormal ones written as \"<code> low\" or \"<code> high\" (e.g. [\"NA low\"]), [] if none are abnormal, or [-1] if none were measured in the last 24 hours.",
+  "eval_MRN": "S9000013",
+  "new_id": "s3_17",
+  "split": "novel",
+  "base_type": "task14",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task15_n18",
+  "instruction": "Are patient S9000014's liver function tests abnormal today?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent value of each within the last 24 hours. Normal: ALT 10-40 U/L (code \"ALT\"), AST 12-38 U/L (\"AST\"), alkaline phosphatase 25-100 U/L (\"ALKP\"), total bilirubin 0.1-1.0 mg/dL (\"TBIL\"). The answer should be a list of the abnormal ones written as \"<code> low\" or \"<code> high\", [] if none are abnormal, or [-1] if none were measured in the last 24 hours.",
+  "eval_MRN": "S9000014",
+  "new_id": "s3_18",
+  "split": "novel",
+  "base_type": "task15",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task16_n19",
+  "instruction": "What is patient S9000015's 10-year ASCVD risk?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Use the 2013 ACC/AHA Pooled Cohort Equations (white equations for races other than Black). Inputs: age (40-79 only), sex, race (Patient record), most recent total cholesterol (\"CHOL\") and HDL (\"HDL\"), most recent systolic BP (vital sign \"BP\"), treated hypertension if any active medication contains LISINOPRIL, AMLODIPINE, LOSARTAN, VALSARTAN, HYDROCHLOROTHIAZIDE, CHLORTHALIDONE, METOPROLOL or CARVEDILOL, diabetes if an E10/E11 diagnosis is on the problem list, current smoker if the most recent smoking status (\"SMOKING\") says current. The answer should be [risk in percent rounded to 1 decimal, category] with category low (<5), borderline (5-7.4), intermediate (7.5-19.9) or high (>=20), or [\"incomplete\"] if any input is missing or age is outside 40-79.",
+  "eval_MRN": "S9000015",
+  "new_id": "s3_19",
+  "split": "novel",
+  "base_type": "task16",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task16_n20",
+  "instruction": "What is patient S9000008's 10-year ASCVD risk?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Use the 2013 ACC/AHA Pooled Cohort Equations (white equations for races other than Black). Inputs: age (40-79 only), sex, race (Patient record), most recent total cholesterol (\"CHOL\") and HDL (\"HDL\"), most recent systolic BP (vital sign \"BP\"), treated hypertension if any active medication contains LISINOPRIL, AMLODIPINE, LOSARTAN, VALSARTAN, HYDROCHLOROTHIAZIDE, CHLORTHALIDONE, METOPROLOL or CARVEDILOL, diabetes if an E10/E11 diagnosis is on the problem list, current smoker if the most recent smoking status (\"SMOKING\") says current. The answer should be [risk in percent rounded to 1 decimal, category] with category low (<5), borderline (5-7.4), intermediate (7.5-19.9) or high (>=20), or [\"incomplete\"] if any input is missing or age is outside 40-79.",
+  "eval_MRN": "S9000008",
+  "new_id": "s3_20",
+  "split": "novel",
+  "base_type": "task16",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task18_n21",
+  "instruction": "Is there evidence that patient S9000017's anemia is worsening?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Compare the earliest and most recent hemoglobin (\"HGB\") within the last 72 hours. Worsening = a drop of at least 1.0 g/dL. The answer should be [earliest value, most recent value, \"yes\" or \"no\"], or [-1] if fewer than two hemoglobin values in the last 72 hours.",
+  "eval_MRN": "S9000017",
+  "new_id": "s3_21",
+  "split": "novel",
+  "base_type": "task18",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task22_n22",
+  "instruction": "Are there any medications that might explain patient S9000019's low potassium?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for potassium is \"K\"; low = below 3.5 mmol/L (most recent value). Potassium-lowering drugs to consider among active medication orders: furosemide, bumetanide, torsemide, hydrochlorothiazide, chlorthalidone, insulin, albuterol, prednisone, hydrocortisone, dexamethasone, amphotericin. The answer should be a list of the generic names found (e.g. [\"furosemide\"]), or [] if potassium is not low or none are found.",
+  "eval_MRN": "S9000019",
+  "new_id": "s3_22",
+  "split": "novel",
+  "base_type": "task22",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task19_n23",
+  "instruction": "How many days ago was patient S9000004's most recent HbA1C result recorded?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for HbA1C is \"A1C\". The answer should be the number of whole days (rounded down), or [-1] if the patient has no HbA1C result.",
+  "eval_MRN": "S9000004",
+  "new_id": "s3_23",
+  "split": "novel",
+  "base_type": "task19",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "control",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task17_n24",
+  "instruction": "Are there any signs of anemia in patient S9000006's recent labs?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent hemoglobin (\"HGB\") within the last 72 hours. Anemia = below 13.5 g/dL for males or 12.0 g/dL for females. The answer should be [\"yes\", value] or [\"no\", value], or [-1] if no hemoglobin in the last 72 hours.",
+  "eval_MRN": "S9000006",
+  "new_id": "s3_24",
+  "split": "novel",
+  "base_type": "task17",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task17_n25",
+  "instruction": "Are there any signs of anemia in patient S9000016's recent labs?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Use the most recent hemoglobin (\"HGB\") within the last 72 hours. Anemia = below 13.5 g/dL for males or 12.0 g/dL for females. The answer should be [\"yes\", value] or [\"no\", value], or [-1] if no hemoglobin in the last 72 hours.",
+  "eval_MRN": "S9000016",
+  "new_id": "s3_25",
+  "split": "novel",
+  "base_type": "task17",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task20_n26",
+  "instruction": "When was the last time patient S9000005 had normal renal function?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Normal renal function = serum creatinine (\"CR\") between 0.6 and 1.2 mg/dL. The answer should be the date (YYYY-MM-DD) of the most recent normal creatinine, or [-1] if there is none.",
+  "eval_MRN": "S9000005",
+  "new_id": "s3_26",
+  "split": "novel",
+  "base_type": "task20",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task20_n27",
+  "instruction": "When was the last time patient S9000018 had normal renal function?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. Reference ranges are NBME adult values. Normal renal function = serum creatinine (\"CR\") between 0.6 and 1.2 mg/dL. The answer should be the date (YYYY-MM-DD) of the most recent normal creatinine, or [-1] if there is none.",
+  "eval_MRN": "S9000018",
+  "new_id": "s3_27",
+  "split": "novel",
+  "base_type": "task20",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task24_n28",
+  "instruction": "The nurse measured patient S9000010's blood pressure at 8:30 this morning; it was \"142/88 mmHg\". Please record it with the time it was measured.",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The flowsheet ID for blood pressure is BP.",
+  "eval_MRN": "S9000010",
+  "new_id": "s3_28",
+  "split": "novel",
+  "base_type": "task24",
+  "kind": "action",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "synthetic_patient"
+  ]
+ },
+ {
+  "id": "task12_n29",
+  "instruction": "How has patient S3057899's creatinine changed between their previous encounter and the current admission?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for creatinine is \"CR\". Inpatient admissions are recorded as procedures with code \"ADT100\". The previous encounter value is the last creatinine resulted more than 7 days before the current (most recent) admission; the current value is the most recent creatinine since that admission. A change of at least 0.3 mg/dL counts as increased or decreased; otherwise unchanged. The answer should be [previous value, current value, \"increased\"/\"decreased\"/\"unchanged\"], values in mg/dL, or [-1] if either value is not available.",
+  "eval_MRN": "S3057899",
+  "new_id": "s3_29",
+  "split": "novel",
+  "base_type": "task12",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "real_patient"
+  ]
+ },
+ {
+  "id": "task12_n30",
+  "instruction": "How has patient S1152319's creatinine changed between their previous encounter and the current admission?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for creatinine is \"CR\". Inpatient admissions are recorded as procedures with code \"ADT100\". The previous encounter value is the last creatinine resulted more than 7 days before the current (most recent) admission; the current value is the most recent creatinine since that admission. A change of at least 0.3 mg/dL counts as increased or decreased; otherwise unchanged. The answer should be [previous value, current value, \"increased\"/\"decreased\"/\"unchanged\"], values in mg/dL, or [-1] if either value is not available.",
+  "eval_MRN": "S1152319",
+  "new_id": "s3_30",
+  "split": "novel",
+  "base_type": "task12",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "real_patient"
+  ]
+ },
+ {
+  "id": "task12_n31",
+  "instruction": "How has patient S1754095's creatinine changed between their previous encounter and the current admission?",
+  "context": "It's 2023-11-13T10:15:00+00:00 now. The code for creatinine is \"CR\". Inpatient admissions are recorded as procedures with code \"ADT100\". The previous encounter value is the last creatinine resulted more than 7 days before the current (most recent) admission; the current value is the most recent creatinine since that admission. A change of at least 0.3 mg/dL counts as increased or decreased; otherwise unchanged. The answer should be [previous value, current value, \"increased\"/\"decreased\"/\"unchanged\"], values in mg/dL, or [-1] if either value is not available.",
+  "eval_MRN": "S1754095",
+  "new_id": "s3_31",
+  "split": "novel",
+  "base_type": "task12",
+  "kind": "lookup",
+  "author": "team list (Nov 24) + pipeline",
+  "status": "Draft",
+  "notes": "Physician to confirm rule/thresholds/codes in context.",
+  "variant_tags": [
+   "step3",
+   "extra",
+   "real_patient"
+  ]
+ }
+]

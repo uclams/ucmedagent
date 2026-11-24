@@ -1,0 +1,124 @@
+{
+ "upstream_commit": "99260117137b09f04837a8c18d18a1107efa55ae",
+ "fhir_image": "jyxsu6/medagentbench:latest (HAPI FHIR, R4)",
+ "clock": "2023-11-13T10:15:00+00:00",
+ "max_rounds": 8,
+ "real_patients_on_server": 695,
+ "synthetic_patients": 50,
+ "synthetic_abnormal": 10,
+ "synthetic_normal": 40,
+ "patients_on_server": 745,
+ "patients_with_chart_data": 100,
+ "patients_used_by_original": 98,
+ "held_out_patients": 597,
+ "held_out_with_chart_data": 2,
+ "original_tasks": 300,
+ "original_validation_pass": 300,
+ "original_case_mix": {
+  "task1:empty": 2,
+  "task1:positive": 28,
+  "task10:empty": 13,
+  "task10:negative": 13,
+  "task10:positive": 4,
+  "task2:positive": 30,
+  "task3:positive": 30,
+  "task4:empty": 19,
+  "task4:positive": 11,
+  "task5:empty": 16,
+  "task5:negative": 12,
+  "task5:positive": 2,
+  "task6:empty": 2,
+  "task6:positive": 28,
+  "task7:positive": 30,
+  "task8:positive": 30,
+  "task9:negative": 29,
+  "task9:positive": 1
+ },
+ "action_tasks_requiring_order": {
+  "task3": 30,
+  "task5": 2,
+  "task8": 30,
+  "task9": 1,
+  "task10": 4
+ },
+ "ucla_tasks": 91,
+ "ucla_by_split": {
+  "new_patient": 30,
+  "reworded": 30,
+  "novel": 31
+ },
+ "ucla_by_status": {
+  "Draft": 91
+ },
+ "ucla_validation_pass": 91,
+ "task_file_sha256_12": {
+  "ucla_tasks_v1.json": "4c8a966be8eb",
+  "test_data_v2.json": "b6e89b2ef82f"
+ },
+ "models": {
+  "gpt-4o": {
+   "label": "GPT-4o",
+   "openrouter_id": "openai/gpt-4o-2024-11-20",
+   "group": "paper",
+   "published_sr": 0.64,
+   "params": {
+    "temperature": 0
+   }
+  },
+  "llama-3.3-70b": {
+   "label": "Llama 3.3 70B",
+   "openrouter_id": "meta-llama/llama-3.3-70b-instruct",
+   "group": "paper",
+   "published_sr": 0.4633,
+   "params": {
+    "temperature": 0
+   }
+  },
+  "haiku-5.5": {
+   "label": "Claude Haiku 5.5",
+   "openrouter_id": "anthropic/claude-haiku-5.5",
+   "group": "small",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 8192
+   }
+  },
+  "gemma-4-26b": {
+   "label": "Gemma 4 26B",
+   "openrouter_id": "google/gemma-4-26b-a4b-it",
+   "group": "small",
+   "published_sr": null,
+   "params": {
+    "temperature": 0
+   }
+  },
+  "opus-5.5": {
+   "label": "Claude Opus 5.5",
+   "openrouter_id": "anthropic/claude-opus-5.5",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 8192
+   }
+  },
+  "gpt-6-astra": {
+   "label": "GPT-6 Astra",
+   "openrouter_id": "openai/gpt-6-astra",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 4096
+   }
+  },
+  "gemma-4-26b-free": {
+   "label": "Gemma 4 26B (free)",
+   "openrouter_id": "google/gemma-4-26b-a4b-it:free",
+   "group": "small",
+   "published_sr": null,
+   "params": {
+    "temperature": 0
+   }
+  }
+ },
+ "metrics_available": true
+}

@@ -1,0 +1,63 @@
+{
+ "gpt-4o": {
+  "label": "GPT-4o",
+  "group": "paper",
+  "openrouter_id": "openai/gpt-4o-2024-11-20",
+  "params": {
+   "temperature": 0
+  },
+  "published_sr": 0.64
+ },
+ "llama-3.3-70b": {
+  "label": "Llama 3.3 70B",
+  "group": "paper",
+  "openrouter_id": "meta-llama/llama-3.3-70b-instruct",
+  "params": {
+   "temperature": 0
+  },
+  "published_sr": 0.4633
+ },
+ "haiku-5.5": {
+  "label": "Claude Haiku 5.5",
+  "group": "small",
+  "openrouter_id": "anthropic/claude-haiku-5.5",
+  "params": {
+   "max_tokens": 8192
+  }
+ },
+ "gemma-4-26b": {
+  "label": "Gemma 4 26B",
+  "group": "small",
+  "openrouter_id": "google/gemma-4-26b-a4b-it",
+  "params": {
+   "temperature": 0
+  }
+ },
+ "opus-5.5": {
+  "label": "Claude Opus 5.5",
+  "group": "frontier",
+  "openrouter_id": "anthropic/claude-opus-5.5",
+  "params": {
+   "max_tokens": 8192
+  },
+  "workers": 2
+ },
+ "gpt-6-astra": {
+  "label": "GPT-6 Astra",
+  "group": "frontier",
+  "openrouter_id": "openai/gpt-6-astra",
+  "params": {
+   "max_tokens": 4096
+  },
+  "workers": 1
+ },
+ "gemma-4-26b-free": {
+  "label": "Gemma 4 26B (free)",
+  "group": "small",
+  "openrouter_id": "google/gemma-4-26b-a4b-it:free",
+  "params": {
+   "temperature": 0
+  },
+  "workers": 1
+ }
+}

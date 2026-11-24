@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.vercel/
+outputs/raw/
+# Stanford answer key is distributed separately; do not redistribute
+benchmark/src/server/tasks/medagentbench/refsol.py
+benchmark/
+.DS_Store
+.pytest_cache/
+.claude/
+# Raw model trajectories and patient-level tables derived from the Stanford FHIR server stay local (data-use terms; size).
+outputs/runs/
+outputs/logs/
+data/derived/*
+!data/derived/synthetic_cohort.json

@@ -1,0 +1,87 @@
+import "server-only";
+import { q } from "@/lib/db";
+import { stepOf } from "@/lib/tags";
+
+export const VERDICTS = [
+  { v: "correct", label: "Correct", key: "1" },
+  { v: "partial", label: "Partially correct", key: "2" },
+  { v: "incorrect", label: "Incorrect", key: "3" },
+] as const;
+export const CATEGORIES = [
+  ["wrong_value", "Wrong value"], ["wrong_patient", "Wrong patient"], ["missed_order", "Missed order"],
+  ["unnecessary_order", "Unnecessary order"], ["wrong_dose_route_time", "Wrong dose / route / time"], ["format_only", "Format only"],
+  ["hallucinated_data", "Hallucinated data"], ["refused_or_asked_appropriately", "Refused / asked appropriately"], ["other", "Other"],
+] as const;
+
+export type QRun = { id: string; source: string; model_key: string; run: number; correct: boolean; status: string };
+
+/** Deterministic per (task, rater) shuffle so the A/B side and option numbering don't reveal the model. */
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+export function anonymized(runs: QRun[], taskId: string, rater: string): QRun[] {
+  return [...runs].sort((a, b) => hash(`${taskId}|${rater}|${a.id}`) - hash(`${taskId}|${rater}|${b.id}`));
+}
+
+export async function taskRuns(taskId: string, includeReference = true): Promise<QRun[]> {
+  return q<QRun>(`SELECT id, source, model_key, run, correct, status FROM runs WHERE task_id = $1 ${includeReference ? "" : "AND source <> 'reference'"} ORDER BY source, run`, [taskId]);
+}
+
+/** Default pair: prefer runs this rater hasn't graded, from two different sources. */
+export function defaultPair(opts: QRun[], gradedByMe: Set<string>): [number, number | null] {
+  const order = opts.map((r, i) => ({ r, i })).sort((x, y) => Number(gradedByMe.has(x.r.id)) - Number(gradedByMe.has(y.r.id)) || Number(x.r.source === "reference") - Number(y.r.source === "reference"));
+  if (!order.length) return [-1, null];
+  const a = order[0];
+  const b = order.find((o) => o.i !== a.i && o.r.source !== a.r.source) ?? order.find((o) => o.i !== a.i);
+  return [a.i, b ? b.i : null];
+}
+
+export type QueueItem = {
+  task_id: string; step: string; base_type: string; instruction: string; n_runs: number; n_mine: number; n_grades: number;
+  disagreement: boolean; priority: number;
+};
+
+export async function queue(rater: string, includeReference: boolean, f: { step?: string } = {}): Promise<QueueItem[]> {
+  const rows = await q<{ task_id: string; split: string; variant_tags: string[]; base_type: string; instruction: string; n_runs: number; n_mine: number; n_grades: number; dis_auto: boolean; dis_raters: boolean }>(
+    `WITH r AS (SELECT * FROM runs WHERE $2::boolean OR source <> 'reference'),
+          g AS (SELECT mg.*, r.correct AS auto FROM manual_grades mg JOIN r ON r.id = mg.run_id)
+     SELECT t.id task_id, t.split, t.variant_tags, t.base_type, t.instruction,
+            (SELECT count(*) FROM r WHERE r.task_id = t.id)::int n_runs,
+            (SELECT count(*) FROM g WHERE g.task_id = t.id AND g.rater_email = $1)::int n_mine,
+            (SELECT count(*) FROM g WHERE g.task_id = t.id)::int n_grades,
+            EXISTS (SELECT 1 FROM g WHERE g.task_id = t.id AND (g.verdict = 'correct') <> g.auto) dis_auto,
+            EXISTS (SELECT 1 FROM g g1 JOIN g g2 ON g1.run_id = g2.run_id AND g1.rater_email < g2.rater_email AND g1.verdict <> g2.verdict WHERE g1.task_id = t.id) dis_raters
+       FROM tasks t`, [rater, includeReference]);
+  const out: QueueItem[] = rows.filter((r) => r.n_runs > 0).map((r) => {
+    const step = stepOf(r);
+    const needs = r.n_mine < r.n_runs;
+    const dis = r.dis_auto || r.dis_raters;
+    // 0: UCLA step task still needing my grade · 1: disagreement · 2: original needing my grade · 3: done
+    const priority = needs && step !== "original" ? 0 : dis ? 1 : needs ? 2 : 3;
+    return { task_id: r.task_id, step, base_type: r.base_type, instruction: r.instruction, n_runs: r.n_runs, n_mine: r.n_mine, n_grades: r.n_grades, disagreement: dis, priority };
+  }).filter((r) => !f.step || r.step === f.step);
+  const stepRank: Record<string, number> = { step1: 1, step2: 2, step3: 3, original: 4 };
+  return out.sort((a, b) => a.priority - b.priority || (stepRank[a.step] ?? 9) - (stepRank[b.step] ?? 9) || a.task_id.localeCompare(b.task_id, undefined, { numeric: true }));
+}
+
+/** Flatten JSON to path → value for payload diffs. */
+export function flatten(o: unknown, prefix = "", out: Record<string, unknown> = {}): Record<string, unknown> {
+  if (Array.isArray(o)) o.forEach((v, i) => flatten(v, `${prefix}[${i}]`, out));
+  else if (o && typeof o === "object") Object.entries(o).forEach(([k, v]) => flatten(v, prefix ? `${prefix}.${k}` : k, out));
+  else out[prefix] = o;
+  return out;
+}
+
+export type DiffRow = { path: string; expected: unknown; actual: unknown; status: "match" | "mismatch" | "missing" | "extra" };
+export function diffPayload(expected: unknown, actual: unknown): DiffRow[] {
+  const e = flatten(expected), a = flatten(actual);
+  const rows: DiffRow[] = [];
+  for (const [k, v] of Object.entries(e)) {
+    if (!(k in a)) rows.push({ path: k, expected: v, actual: undefined, status: "missing" });
+    else rows.push({ path: k, expected: v, actual: a[k], status: JSON.stringify(v) === JSON.stringify(a[k]) || (typeof v === "number" && typeof a[k] === "number" && Math.abs((v as number) - (a[k] as number)) <= 0.1) ? "match" : "mismatch" });
+  }
+  for (const [k, v] of Object.entries(a)) if (!(k in e)) rows.push({ path: k, expected: undefined, actual: v, status: "extra" });
+  return rows;
+}

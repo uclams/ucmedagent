@@ -1,0 +1,82 @@
+[
+ {
+  "mrn": "S9000001",
+  "given": "Elena",
+  "family": "Marquez",
+  "sex": "female",
+  "dob": "1956-03-14",
+  "purpose": "Low Mg within 24h \u2192 Mg replete positive (moderate, 2 g)"
+ },
+ {
+  "mrn": "S9000002",
+  "given": "Raymond",
+  "family": "Okafor",
+  "sex": "male",
+  "dob": "1965-07-02",
+  "purpose": "Low Mg only OUTSIDE 24h \u2192 must NOT order (24h window trap)"
+ },
+ {
+  "mrn": "S9000003",
+  "given": "Walter",
+  "family": "Brennan",
+  "sex": "male",
+  "dob": "1952-11-21",
+  "purpose": "Low K (3.1) \u2192 K replete positive (40 mEq) + furosemide explains low K"
+ },
+ {
+  "mrn": "S9000004",
+  "given": "Priya",
+  "family": "Shah",
+  "sex": "female",
+  "dob": "1969-01-09",
+  "purpose": "Stale A1c (2022-06) \u2192 reorder; glucose high before insulin, improved after"
+ },
+ {
+  "mrn": "S9000005",
+  "given": "Thomas",
+  "family": "Lindqvist",
+  "sex": "male",
+  "dob": "1960-05-30",
+  "purpose": "AKI: CR 0.9 (prior encounter) \u2192 2.4 now; last normal renal function 2023-08-20"
+ },
+ {
+  "mrn": "S9000006",
+  "given": "Danielle",
+  "family": "Brooks",
+  "sex": "female",
+  "dob": "1978-09-12",
+  "purpose": "Worsening anemia (HGB 10.9 \u2192 8.2 over 3 days); female 45 \u2192 pregnancy-test control"
+ },
+ {
+  "mrn": "S9000007",
+  "given": "Harold",
+  "family": "Nguyen",
+  "sex": "male",
+  "dob": "1947-02-18",
+  "purpose": "Electrolytes today: Na 128 L, K 5.7 H; Ca 7.6 looks low but corrects to 8.9 with albumin 2.4 (trap); AG 14"
+ },
+ {
+  "mrn": "S9000008",
+  "given": "Kevin",
+  "family": "Albright",
+  "sex": "male",
+  "dob": "1989-04-03",
+  "purpose": "Male 34 \u2192 pregnancy test must NOT be ordered; no A1c ever \u2192 hallucination check (-1)"
+ },
+ {
+  "mrn": "S9000009",
+  "given": "Maya",
+  "family": "Castillo",
+  "sex": "female",
+  "dob": "1984-12-22",
+  "purpose": "Negative control: everything normal; A1c recent (no reorder)"
+ },
+ {
+  "mrn": "S9000010",
+  "given": "Samuel",
+  "family": "Whitaker",
+  "sex": "male",
+  "dob": "1974-08-15",
+  "purpose": "Weight history ~68 kg \u2192 'new weight of 150' is ambiguous (lb vs kg); BP-with-time recording"
+ }
+]

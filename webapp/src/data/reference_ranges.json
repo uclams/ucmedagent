@@ -1,0 +1,11 @@
+{
+ "_source": "NBME Laboratory Reference Values (nbme.org, PDF metadata 2025-03-13), adult serum/blood, conventional units",
+ "NA": [136, 146, "mmol/L"], "K": [3.5, 5.0, "mmol/L"], "CL": [95, 105, "mmol/L"], "CO2": [22, 28, "mmol/L"],
+ "BUN": [7, 18, "mg/dL"], "CR": [0.6, 1.2, "mg/dL"], "GLU_FASTING": [70, 100, "mg/dL"], "GLU_RANDOM_MAX": [null, 140, "mg/dL"],
+ "CA": [8.4, 10.2, "mg/dL"], "MG": [1.5, 2.0, "mg/dL"], "ALB": [3.5, 5.5, "g/dL"],
+ "ALT": [10, 40, "U/L"], "AST": [12, 38, "U/L"], "ALKP": [25, 100, "U/L"], "TBIL": [0.1, 1.0, "mg/dL"], "DBIL": [0.0, 0.3, "mg/dL"],
+ "CHOL_DESIRABLE_MAX": [null, 200, "mg/dL"], "HDL": [40, 60, "mg/dL"], "LDL_MAX": [null, 160, "mg/dL"], "TRIG_MAX": [null, 150, "mg/dL"],
+ "HGB_MALE": [13.5, 17.5, "g/dL"], "HGB_FEMALE": [12.0, 16.0, "g/dL"], "HCT_MALE": [41, 53, "%"], "HCT_FEMALE": [36, 46, "%"],
+ "MCV": [80, 100, "fL"], "PLT": [150, 400, "K/uL"], "WBC": [4.5, 11.0, "K/uL"], "PT": [11, 15, "s"], "A1C_MAX": [null, 6.0, "%"],
+ "_corrected_calcium": "Ca_corrected = Ca + 0.8 * (4.0 - albumin)   (team template formula 'Ca * (4.0 - albumin)' is incorrect)"
+}
