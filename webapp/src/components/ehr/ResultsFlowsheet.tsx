@@ -11,6 +11,7 @@ type Props = {
   rows: ChartRow[];
   readIds: string[];
   empty: string;
+  initialQuery?: string;
 };
 
 function TrendChart({
@@ -52,10 +53,12 @@ function TrendChart({
   const bandBot = ref?.lo != null ? sy(ref.lo) : H - padB;
 
   return (
-    <div className="bg-panel-2 border border-border rounded-sm p-2.5 my-1">
+    <div className="rounded-md border border-border bg-panel p-3 my-1">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-[11px]">
         <span className="font-semibold text-fg">
-          {labName(code)} ({code}){unit ? ` · ${unit}` : ""} — {points.length} result{points.length > 1 ? "s" : ""} in range
+          {labName(code)} <span className="mono font-normal text-muted">{code}</span>
+          {unit ? <span className="font-normal text-muted"> · {unit}</span> : null}
+          <span className="font-normal text-muted"> · {points.length} result{points.length > 1 ? "s" : ""}</span>
         </span>
         <span className="text-muted">
           Reference: {rangeText(code, sex) || "none"} · Latest:{" "}
@@ -92,16 +95,16 @@ function TrendChart({
         <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="var(--border)" strokeWidth="1" />
         <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="var(--border)" strokeWidth="1" />
         {/* Data line */}
-        {points.length > 1 && <path d={path} fill="none" stroke="var(--accent)" strokeWidth="2" />}
+        {points.length > 1 && <path d={path} fill="none" stroke="var(--accent)" strokeWidth="1.75" strokeLinejoin="round" />}
         {/* Points */}
         {points.map((p, idx) => {
           const f = criticalFlag(code, p.v, sex);
-          const fill = f === "HH" || f === "H" ? "#c00000" : f === "LL" || f === "L" ? "#0047b3" : "var(--accent)";
+          const fill = f === "HH" || f === "H" ? "var(--flag-h)" : f === "LL" || f === "L" ? "var(--flag-l)" : "var(--accent)";
           return (
             <g key={idx}>
               <title>{`${p.v} ${unit ?? ""} at ${fmtTime(p.iso)}${f ? ` (${f})` : ""}${p.read ? " [Read by agent]" : ""}`}</title>
-              {p.read && <circle cx={sx(p.t)} cy={sy(p.v)} r="7" fill="var(--hl)" stroke="#b45309" strokeWidth="1" />}
-              <circle cx={sx(p.t)} cy={sy(p.v)} r="3.5" fill={fill} stroke="#fff" strokeWidth="1" />
+              {p.read && <circle cx={sx(p.t)} cy={sy(p.v)} r="7" fill="var(--hl)" stroke="var(--warn)" strokeWidth="1" />}
+              <circle cx={sx(p.t)} cy={sy(p.v)} r="3.5" fill={fill} stroke="var(--panel)" strokeWidth="1.5" />
               {points.length <= 10 && (
                 <text x={sx(p.t)} y={sy(p.v) - 7} textAnchor="middle" className="fill-[var(--fg)] text-[9px] font-semibold">
                   {p.v}
@@ -122,8 +125,8 @@ function TrendChart({
   );
 }
 
-export function ResultsFlowsheet({ sex, mode, rows, readIds, empty }: Props) {
-  const [query, setQuery] = useState("");
+export function ResultsFlowsheet({ sex, mode, rows, readIds, empty, initialQuery }: Props) {
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [abnormalOnly, setAbnormalOnly] = useState(false);
   const [readOnly, setReadOnly] = useState(false);
   const [expandedCode, setExpandedCode] = useState<string | null>(null);
@@ -185,45 +188,47 @@ export function ResultsFlowsheet({ sex, mode, rows, readIds, empty }: Props) {
   return (
     <div>
       {/* Clinical Flowsheet Filter Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 mb-2 p-2 bg-panel-2 border border-border rounded-sm text-[12px]">
+      <div className="flex flex-wrap items-center gap-2 mb-3 text-[12px]">
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={mode === "lab" ? "Filter component (e.g. Potassium, CR, HGB)…" : "Filter vital sign…"}
-          className="input w-64"
+          placeholder={mode === "lab" ? "Filter results (potassium, CR, HGB…)" : "Filter vital signs"}
+          className="input w-72"
           aria-label="Filter components"
         />
-        <label className="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded-sm bg-panel border border-border text-[11px] font-medium">
-          <input type="checkbox" checked={abnormalOnly} onChange={(e) => setAbnormalOnly(e.target.checked)} />
+        <label className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer select-none">
+          <input type="checkbox" className="accent-[var(--accent)]" checked={abnormalOnly} onChange={(e) => setAbnormalOnly(e.target.checked)} />
           Abnormal only
         </label>
         {readIds.length > 0 && (
-          <label className="inline-flex items-center gap-1.5 cursor-pointer select-none px-2 py-0.5 rounded-sm bg-hl border border-amber-500 text-[11px] font-medium text-fg">
-            <input type="checkbox" checked={readOnly} onChange={(e) => setReadOnly(e.target.checked)} />
-            Agent-read only ({readIds.length})
+          <label className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer select-none">
+            <input type="checkbox" className="accent-[var(--accent)]" checked={readOnly} onChange={(e) => setReadOnly(e.target.checked)} />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-hl border border-[var(--warn)]/50" aria-hidden />
+            Read by agent ({readIds.length})
           </label>
         )}
-        <span className="ml-auto text-[11px] text-muted">
-          Click any component row to graph trend · {times.length} collection time{times.length !== 1 ? "s" : ""} shown
+        <span className="ml-auto text-[11.5px] text-muted">
+          {times.length} collection time{times.length !== 1 ? "s" : ""}, newest first · select a row to graph it
         </span>
       </div>
 
       {grouped.length === 0 ? (
-        <p className="text-[12px] text-muted p-4 border border-border rounded-sm">No components match current filters.</p>
+        <p className="text-[12.5px] text-muted p-4 card">No results match these filters.</p>
       ) : (
-        <div className="overflow-x-auto border border-border rounded-sm">
-          <table className="tbl">
+        <div className="overflow-x-auto card">
+          <table className="tbl tbl-grid tbl-dense">
             <thead>
               <tr>
-                <th className="sticky left-0 z-20 min-w-[200px]">Component</th>
-                <th className="whitespace-nowrap">Ref Range</th>
+                <th className="sticky left-0 z-20 min-w-[240px]">Component</th>
+                <th className="whitespace-nowrap min-w-[96px]">Reference</th>
                 {times.map((t) => (
-                  <th key={t} className="num whitespace-nowrap">
-                    <div>{fmtTime(t).slice(5, 10)}</div>
-                    <div className="text-[10px] font-normal text-muted">{fmtTime(t).slice(11, 16)}</div>
+                  <th key={t} className="num whitespace-nowrap min-w-[84px]">
+                    <div className="text-fg">{fmtTime(t).slice(5, 10)}</div>
+                    <div className="text-[10.5px] font-normal text-subtle">{fmtTime(t).slice(11, 16)}</div>
                   </th>
                 ))}
+                <th className="w-full" aria-hidden />
               </tr>
             </thead>
             <tbody>
@@ -250,11 +255,10 @@ export function ResultsFlowsheet({ sex, mode, rows, readIds, empty }: Props) {
           </table>
         </div>
       )}
-      <p className="text-[11px] text-muted mt-1.5">
-        Newest {times.length} collection times shown (newest on left).{" "}
-        <span className="inline-block px-1 bg-hl rounded-xs text-fg">Yellow cells</span> = returned to agent in replay.{" "}
-        <span className="flag-h">H / HH</span> high / critical high · <span className="flag-l">L / LL</span> low / critical low ·{" "}
-        {mode === "vital" ? VITAL_SOURCE : LAB_SOURCE}.
+      <p className="text-[11.5px] text-muted mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span><span className="flag-h">H</span> high · <span className="flag-l">L</span> low · <span className="flag-crit">!!</span> critical</span>
+        <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-hl border border-[var(--warn)]/50" aria-hidden /> returned to the agent in the replayed run</span>
+        <span>Ranges: {mode === "vital" ? VITAL_SOURCE : LAB_SOURCE}.</span>
       </p>
     </div>
   );
@@ -288,15 +292,18 @@ function PanelSection({
   return (
     <>
       <tr>
-        <td colSpan={times.length + 2} className="!p-0 !bg-panel-2">
+        <td colSpan={times.length + 3} className="!p-0 !bg-panel-2">
           <button
             type="button"
             onClick={onToggle}
-            className="w-full text-left px-2.5 py-1.5 font-bold text-[11px] uppercase tracking-wider text-fg flex items-center gap-1.5 hover:bg-th cursor-pointer"
+            aria-expanded={!isCollapsed}
+            className="w-full text-left px-2 h-7 font-semibold text-[12px] text-fg flex items-center gap-1.5 cursor-pointer"
           >
-            <span className="text-[10px] w-3 inline-block">{isCollapsed ? "▸" : "▾"}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`text-muted transition-transform ${isCollapsed ? "-rotate-90" : ""}`} aria-hidden>
+              <path d="M6 9l6 6 6-6" />
+            </svg>
             {panel}
-            <span className="font-normal text-muted">({items.length})</span>
+            <span className="font-normal text-subtle">{items.length}</span>
           </button>
         </td>
       </tr>
@@ -356,55 +363,42 @@ function ComponentRow({
   return (
     <>
       <tr className={numericPts.length > 0 ? "cursor-pointer" : ""} onClick={onToggle}>
-        <th scope="row" className="sticky left-0 z-10 !font-medium !bg-panel">
+        <th scope="row" className="sticky left-0 z-10 !font-normal !text-[12.5px] !bg-panel">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <span className="font-semibold text-fg">{fullName}</span>
-              {fullName !== code && <span className="ml-1.5 text-[10px] font-mono text-muted">{code}</span>}
-              {unit && <span className="ml-1 text-[10px] text-muted">({unit})</span>}
+              <span className="font-medium text-fg">{fullName}</span>
+              {fullName !== code && <span className="ml-1.5 text-[10.5px] mono text-subtle">{code}</span>}
+              {unit && <span className="ml-1 text-[11px] text-subtle">{unit}</span>}
             </div>
             {numericPts.length > 0 && (
-              <span className="text-[10px] text-muted shrink-0" title="Click to toggle trend graph">
-                {isExpanded ? "▲" : "📈"}
-              </span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${isExpanded ? "text-accent" : "text-subtle"}`} aria-label={isExpanded ? "Hide trend" : "Show trend"}>
+                <path d="M3 17l6-6 4 4 8-8" />
+              </svg>
             )}
           </div>
         </th>
-        <td className="text-muted whitespace-nowrap text-[11px]">{rangeText(code, sex) || "—"}</td>
+        <td className="text-muted whitespace-nowrap text-[11.5px]">{rangeText(code, sex) || "—"}</td>
         {times.map((t) => {
           const r = cellMap.get(`${code}|${t}`);
-          if (!r) return <td key={t} className="num text-muted/40">·</td>;
+          if (!r) return <td key={t} className="num text-subtle/60"></td>;
           const f = code === "BP" ? bpFlag(r.value_text) : criticalFlag(code, r.value_num, sex);
           const read = isRead(r);
-          const cellBg = read
-            ? "bg-hl"
-            : f === "HH" || f === "H"
-              ? "!bg-bad-soft/75"
-              : f === "LL" || f === "L"
-                ? "!bg-accent-soft/70"
-                : "";
+          const cellBg = read ? "bg-hl" : "";
           const shown = r.value_num ?? r.value_text ?? "";
           return (
             <td key={t} className={`num whitespace-nowrap ${cellBg}`}>
               <span className={f === "HH" || f === "H" ? "flag-h" : f === "LL" || f === "L" ? "flag-l" : ""}>
                 {shown}
-                {f && (
-                  <span
-                    className={`ml-1 text-[10px] px-1 rounded-xs ${
-                      f === "HH" || f === "LL" ? "bg-[#b91c1c] text-white" : ""
-                    }`}
-                  >
-                    {f === "HH" || f === "LL" ? `!!${f}` : f}
-                  </span>
-                )}
+                {f && (f === "HH" || f === "LL" ? <span className="flag-crit ml-1">!!{f[0]}</span> : <span className="ml-0.5 text-[10.5px]">{f}</span>)}
               </span>
             </td>
           );
         })}
+        <td aria-hidden />
       </tr>
       {isExpanded && (
         <tr>
-          <td colSpan={times.length + 2} className="!bg-panel">
+          <td colSpan={times.length + 3} className="!bg-panel">
             <TrendChart code={code} unit={unit} sex={sex} points={numericPts} />
           </td>
         </tr>

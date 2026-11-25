@@ -210,7 +210,9 @@ export function computeClinicalInsights(
 
   // Corrected calcium (Payne formula)
   let correctedCa: ClinicalInsights["correctedCa"] = null;
-  if (latestLabs.CA && latestLabs.ALB) {
+  // Pair calcium with an albumin drawn within 24 h of it (same rule as the task14 grader).
+  const caAlbHours = latestLabs.CA && latestLabs.ALB ? Math.abs(new Date(latestLabs.CA.time).getTime() - new Date(latestLabs.ALB.time).getTime()) / 3600000 : Infinity;
+  if (latestLabs.CA && latestLabs.ALB && caAlbHours <= 24) {
     const rawCa = latestLabs.CA.v;
     const alb = latestLabs.ALB.v;
     const corrected = Math.round((rawCa + 0.8 * (4.0 - alb)) * 100) / 100;

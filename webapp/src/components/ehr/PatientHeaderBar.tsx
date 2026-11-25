@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 type QuickPt = { mrn: string; label: string; synthetic: boolean; abnormal: boolean };
 type RunOpt = { id: string; label: string; correct: boolean; task_id: string };
 
+/** Patient workspace bar: the open chart as a tab, a patient switcher, and the agent-replay picker. */
 export function PatientHeaderBar({
   currentMrn,
   currentName,
@@ -43,53 +44,58 @@ export function PatientHeaderBar({
     router.push(`/ehr/${currentMrn}?${u.toString()}`);
   }
 
+  const others = quickPatients.filter((p) => p.mrn !== currentMrn);
+
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-2 bg-tabbar border border-border rounded-sm px-2 py-1 text-[12px]">
-      {/* Open-chart workspace tab (Hyperspace-inspired) */}
-      <div className="flex items-center gap-1.5 bg-panel border border-border rounded-sm px-2.5 py-1 shadow-2xs">
-        <span className="h-2 w-2 rounded-full" style={{ background: synthetic ? "#7a3fd1" : "#0f3b75" }} aria-hidden />
-        <span className="font-bold text-fg">{currentName}</span>
-        <span className="font-mono text-[11px] text-muted">{currentMrn}</span>
-        <button
-          type="button"
-          onClick={copyMrn}
-          className="ml-0.5 px-1.5 py-px rounded-xs bg-panel-2 border border-border text-[10px] font-medium text-fg hover:border-[#0f3b75] cursor-pointer"
-          title="Copy MRN"
-        >
-          {copied ? "Copied" : "Copy"}
+    <div className="mb-3 flex flex-wrap items-center gap-2">
+      <Link href="/ehr" className="btn btn-ghost btn-sm text-muted" title="Back to Patient Lists">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Patient Lists
+      </Link>
+
+      <div className="flex items-center gap-2 h-8 pl-3 pr-1 rounded-md border border-border bg-panel" style={{ boxShadow: "var(--shadow-sm)" }}>
+        <span className="dot" style={{ background: synthetic ? "var(--synthetic)" : "var(--accent)" }} aria-hidden />
+        <span className="font-semibold text-[12.5px] text-fg">{currentName}</span>
+        <span className="mono text-[11.5px] text-muted">{currentMrn}</span>
+        <button type="button" onClick={copyMrn} className="btn btn-ghost btn-sm !h-6 !px-1.5 text-muted" title="Copy MRN" aria-label="Copy MRN">
+          {copied ? (
+            <span className="text-[11px] text-ok">Copied</span>
+          ) : (
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+            </svg>
+          )}
         </button>
-        <Link
-          href="/ehr"
-          className="ml-1 text-muted hover:text-fg font-bold px-1 rounded-xs hover:bg-panel-2"
-          title="Close chart and return to Patient Lists"
-          aria-label="Close patient chart"
-        >
-          ✕
+        <Link href="/ehr" className="btn btn-ghost btn-sm !h-6 !px-1.5 text-muted" title="Close chart" aria-label="Close patient chart">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </Link>
       </div>
 
-      {/* Quick Patient Switcher */}
-      <label className="flex items-center gap-1.5 text-[11px] text-muted whitespace-nowrap">
-        <span className="hidden sm:inline font-medium">Switch chart:</span>
+      {others.length > 0 && (
         <select
-          className="input max-w-[240px]"
-          value={currentMrn}
-          aria-label="Switch to another patient chart"
+          className="input max-w-[260px] text-muted"
+          value=""
+          aria-label="Open another patient chart"
           onChange={(e) => e.target.value && router.push(`/ehr/${e.target.value}`)}
         >
-          <option value={currentMrn}>Current: {currentMrn} ({currentName})</option>
-          <optgroup label="Featured Synthetic Cases (Abnormal)">
-            {quickPatients
-              .filter((p) => p.synthetic && p.abnormal && p.mrn !== currentMrn)
+          <option value="">Switch patient…</option>
+          <optgroup label="Synthetic: abnormal cases">
+            {others
+              .filter((p) => p.synthetic && p.abnormal)
               .map((p) => (
                 <option key={p.mrn} value={p.mrn}>
                   {p.mrn} · {p.label}
                 </option>
               ))}
           </optgroup>
-          <optgroup label="Synthetic Controls (Normal)">
-            {quickPatients
-              .filter((p) => p.synthetic && !p.abnormal && p.mrn !== currentMrn)
+          <optgroup label="Synthetic: normal controls">
+            {others
+              .filter((p) => p.synthetic && !p.abnormal)
               .map((p) => (
                 <option key={p.mrn} value={p.mrn}>
                   {p.mrn} · {p.label}
@@ -97,19 +103,18 @@ export function PatientHeaderBar({
               ))}
           </optgroup>
         </select>
-      </label>
+      )}
 
-      {/* In-Chart Agent Replay Selector */}
       {patientRuns.length > 0 && (
-        <label className="ml-auto flex items-center gap-1.5 text-[11px] text-muted">
-          <span className="font-semibold text-fg">Replay Agent Run:</span>
+        <label className="ml-auto flex items-center gap-2 text-[12px] text-muted">
+          <span className="font-medium">Agent replay</span>
           <select
-            className="input max-w-[290px]"
+            className={`input max-w-[320px] ${activeRunId ? "!border-accent text-fg" : ""}`}
             value={activeRunId ?? ""}
             aria-label="Replay an agent run on this chart"
             onChange={(e) => onRunChange(e.target.value)}
           >
-            <option value="">— Normal Chart View —</option>
+            <option value="">Off: chart only</option>
             {patientRuns.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.correct ? "✓" : "✗"} {r.label}

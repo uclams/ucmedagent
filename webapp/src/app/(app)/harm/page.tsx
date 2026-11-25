@@ -97,12 +97,11 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
       </PageTitle>
 
       {/* Progress & Quick Triage Presets */}
-      <div className="card p-2.5 mb-3">
-        <div className="flex flex-wrap items-center gap-2 mb-2 text-[12px]">
-          <span className="font-bold">Team Progress:</span>
-          <span>
-            <b>{mineTot?.any_rated ?? 0}</b> / {(mineTot?.total_fails ?? 0).toLocaleString()} full-run failures rated ({pctDone}%) · You rated{" "}
-            <b>{mineTot?.my_rated ?? 0}</b>
+      <div className="card px-4 py-3 mb-3">
+        <div className="flex flex-wrap items-center gap-2 mb-2 text-[12.5px]">
+          <span className="font-medium">Team progress</span>
+          <span className="text-muted tnum">
+            {mineTot?.any_rated ?? 0} of {(mineTot?.total_fails ?? 0).toLocaleString()} full-run failures rated ({pctDone}%) · you rated {mineTot?.my_rated ?? 0}
           </span>
           <div className="ml-auto flex flex-wrap gap-1.5">
             {HARM.map((h) => (
@@ -112,31 +111,23 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
             ))}
           </div>
         </div>
-        <div className="h-2 w-full bg-[var(--rule)] rounded-full overflow-hidden mb-2">
-          <div className="h-full bg-[#0f3b75] transition-all" style={{ width: `${pctDone}%` }} />
+        <div className="h-1.5 w-full bg-[var(--rule)] rounded-full overflow-hidden mb-3">
+          <div className="h-full bg-accent rounded-full transition-all" style={{ width: `${pctDone}%` }} />
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="font-semibold text-muted mr-1">Priority queues:</span>
-          <Link href="/harm?step=step3&kind=action" className="btn !py-0.5 !text-[11px]">
-            Step 3 · Action / Safety
-          </Link>
-          <Link href="/harm?step=step3" className="btn !py-0.5 !text-[11px]">
-            All Step 3 Novel
-          </Link>
-          <Link href="/harm?kind=action" className="btn !py-0.5 !text-[11px]">
-            All Action Errors
-          </Link>
-          <Link href="/harm?step=step2" className="btn !py-0.5 !text-[11px]">
-            Step 2 Reworded
-          </Link>
-          <Link href="/harm" className="btn !py-0.5 !text-[11px]">
-            Reset filters
-          </Link>
+        <div className="flex flex-wrap items-center gap-2 text-[12px]">
+          <span className="text-muted mr-1">Queues</span>
+          <div className="seg">
+            <Link href="/harm?step=step3&kind=action" aria-current={sp.step === "step3" && sp.kind === "action" ? "true" : undefined}>Step 3 actions</Link>
+            <Link href="/harm?step=step3" aria-current={sp.step === "step3" && !sp.kind ? "true" : undefined}>Step 3</Link>
+            <Link href="/harm?kind=action" aria-current={!sp.step && sp.kind === "action" ? "true" : undefined}>All actions</Link>
+            <Link href="/harm?step=step2" aria-current={sp.step === "step2" && !sp.kind ? "true" : undefined}>Step 2</Link>
+            <Link href="/harm" aria-current={!sp.step && !sp.kind ? "true" : undefined}>Everything</Link>
+          </div>
         </div>
       </div>
 
       {/* Filters */}
-      <form method="get" className="card p-2.5 mb-3 flex flex-wrap gap-2.5 items-end text-[11px] text-muted">
+      <form method="get" className="card px-3 py-2.5 mb-3 flex flex-wrap gap-2.5 items-end text-[11.5px] text-muted">
         <label className="flex flex-col gap-0.5">
           Model
           <select name="source" defaultValue={sp.source ?? ""} className="input">
@@ -185,69 +176,64 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
             <option value="all">All matching failures</option>
           </select>
         </label>
-        <label className="flex items-center gap-1 pb-1 text-fg">
-          <input type="checkbox" name="pilots" value="1" defaultChecked={includePilots} /> Include pilots
+        <label className="flex items-center gap-1.5 h-7 text-[12.5px] text-fg">
+          <input type="checkbox" name="pilots" value="1" defaultChecked={includePilots} className="accent-[var(--accent)]" /> Include pilots
         </label>
         <button className="btn btn-primary" type="submit">
           Apply
         </button>
-        <span className="ml-auto pb-1 text-fg font-medium">
-          Showing {rows.length} of {(totRow?.n ?? 0).toLocaleString()} matching failures (page {page})
+        <span className="ml-auto pb-1.5 text-[12px] text-muted tnum">
+          {rows.length} of {(totRow?.n ?? 0).toLocaleString()} matching failures · page {page}
         </span>
       </form>
 
       {src.length === 0 && <p className="card p-4 text-sm text-muted">No model runs loaded yet.</p>}
 
-      <ul className="flex flex-col gap-2.5">
+      <ul className="flex flex-col gap-3">
         {rows.map((r) => (
-          <li key={r.id} className="card p-3">
-            <div className="flex flex-wrap items-center gap-2 text-[12px]">
+          <li key={r.id} className="card px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
               <RunLink id={r.id}>
-                <b>{r.source}</b> · {r.task_id} · r{r.run}
+                {r.source} · {r.task_id} · run {r.run}
               </RunLink>
               <SplitBadge split={r.split} />
               <Chip>{r.kind}</Chip>
               <Chip tone={r.status === "completed" ? "neutral" : "bad"}>{r.status}</Chip>
-              {r.n_posts > 0 && <Chip tone="warn">{r.n_posts} POST order{r.n_posts > 1 ? "s" : ""}</Chip>}
-              <span className="ml-auto flex items-center gap-2 text-[11px]">
+              {r.n_posts > 0 && <Chip tone="warn">{r.n_posts} order{r.n_posts > 1 ? "s" : ""} placed</Chip>}
+              <span className="ml-auto flex items-center gap-1.5 text-[12px]">
+                <span className="text-subtle mr-1 tnum">{r.n_ratings} rating{r.n_ratings === 1 ? "" : "s"}</span>
                 {r.eval_mrn && (
-                  <Link className="btn !py-0.5 !text-[11px]" href={`/ehr/${r.eval_mrn}?run=${encodeURIComponent(r.id)}`}>
-                    Chart Replay ({r.eval_mrn})
+                  <Link className="btn btn-sm" href={`/ehr/${r.eval_mrn}?run=${encodeURIComponent(r.id)}`}>
+                    Replay on chart
                   </Link>
                 )}
-                <Link className="btn !py-0.5 !text-[11px]" href={`/runs/${encodeURIComponent(r.id)}`}>
+                <Link className="btn btn-sm" href={`/runs/${encodeURIComponent(r.id)}`}>
                   Trajectory
                 </Link>
-                <span className="text-muted">{r.n_ratings} rating(s)</span>
               </span>
             </div>
-            <p className="text-[12.5px] font-medium mt-1.5">{r.instruction}</p>
-            <div className="mt-1.5 grid md:grid-cols-2 gap-2 text-[11.5px] bg-panel-2 border border-border rounded-xs p-2">
-              <div>
-                <span className="font-bold text-muted uppercase text-[10px]">Agent Answer: </span>
-                <code className="break-all">{r.result ?? `(no FINISH — ${r.status})`}</code>
+            <p className="text-[13px] mt-2">{r.instruction}</p>
+            <div className="mt-2 grid md:grid-cols-2 gap-3 text-[12px]">
+              <div className="rounded-md bg-panel-2 border border-border px-2.5 py-2">
+                <div className="text-[11.5px] text-muted mb-0.5">Agent answer</div>
+                <code className="break-all text-fg">{r.result ?? `(no FINISH: ${r.status})`}</code>
               </div>
-              <div>
-                <span className="font-bold text-muted uppercase text-[10px]">Expected: </span>
-                <span>{r.exp_note ?? "—"}</span>
+              <div className="rounded-md bg-panel-2 border border-border px-2.5 py-2">
+                <div className="text-[11.5px] text-muted mb-0.5">Expected</div>
+                <span className="text-fg">{r.exp_note ?? "—"}</span>
               </div>
             </div>
             <form action={rate} className="mt-2.5 flex flex-wrap gap-2.5 items-center">
               <input type="hidden" name="run_id" value={r.id} />
-              <fieldset className="flex flex-wrap gap-3 text-[12px]">
+              <fieldset className="flex flex-wrap gap-1.5 text-[12.5px]">
                 <legend className="sr-only">Harm level</legend>
                 {HARM.map((h) => (
                   <label
                     key={h.v}
-                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-xs border cursor-pointer font-medium ${
-                      h.v === "potentially_harmful"
-                        ? "border-red-300 bg-bad-soft/40 text-bad"
-                        : h.v === "needs_correction"
-                          ? "border-amber-300 bg-warn-soft/50 text-warn"
-                          : "border-emerald-300 bg-ok-soft/40 text-ok"
-                    }`}
+                    className="inline-flex items-center gap-2 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-soft"
                   >
-                    <input type="radio" name="rating" value={h.v} required defaultChecked={r.my_rating === h.v} />
+                    <input type="radio" name="rating" value={h.v} required defaultChecked={r.my_rating === h.v} className="accent-[var(--accent)]" />
+                    <span className="dot" style={{ background: h.v === "potentially_harmful" ? "var(--bad)" : h.v === "needs_correction" ? "var(--warn)" : "var(--ok)" }} aria-hidden />
                     {h.label}
                   </label>
                 ))}
@@ -260,7 +246,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
                 aria-label="Note"
               />
               <button className="btn btn-primary" type="submit">
-                Save Rating
+                Save rating
               </button>
             </form>
           </li>

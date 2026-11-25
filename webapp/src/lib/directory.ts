@@ -18,6 +18,11 @@ export type DirRow = {
 export type DirFilters = { qs?: string; kind?: string; use?: string; sex?: string; abnormal?: string; code?: string; split?: string; data?: string; sort?: string; dir?: string };
 
 export async function directory(f: DirFilters): Promise<DirRow[]> {
+  return filterDirectory(await directoryRows(), f);
+}
+
+/** Every patient with derived fields (age, abnormal status); filter with filterDirectory. */
+export async function directoryRows(): Promise<DirRow[]> {
   const rows = await q<DirRow>(
     `SELECT p.mrn, p.given, p.family, p.birth_date::text, p.gender, p.race, p.synthetic, p.used, p.has_data,
             COALESCE(s.n_labs,0) n_labs, COALESCE(s.n_vitals,0) n_vitals, COALESCE(s.n_problems,0) n_problems,
@@ -39,6 +44,10 @@ export async function directory(f: DirFilters): Promise<DirRow[]> {
       r.abnormal_basis = "latest lab in last 24h outside NBME range";
     }
   }
+  return rows;
+}
+
+export function filterDirectory(rows: DirRow[], f: DirFilters): DirRow[] {
   const qs = f.qs?.trim().toLowerCase();
   const code = f.code?.trim().toLowerCase();
   let out = rows.filter((r) =>

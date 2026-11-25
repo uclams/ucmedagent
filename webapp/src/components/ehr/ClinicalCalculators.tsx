@@ -1,96 +1,98 @@
 import type { ClinicalInsights } from "@/lib/clinical";
 import { fmtTime } from "@/lib/consts";
 
+type Tone = "ok" | "warn" | "bad" | "neutral";
+
 /**
- * Live clinical decision support & calculator cards derived strictly from FHIR data.
- * Designed for UCLA physician review of Step 3 novel tasks (Corrected Ca, AG, ASCVD, AKI Cr delta, Hgb drop, A1c recency).
+ * Calculations derived from the FHIR chart (corrected calcium, anion gap, creatinine across encounters,
+ * 72 h hemoglobin trend, 10-year ASCVD risk, HbA1c recency). They mirror the rules behind the Step 3 tasks.
  */
-export function ClinicalCalculators({ ins }: { ins: ClinicalInsights }) {
-  const cards: { title: string; value: React.ReactNode; sub: string; tone?: "ok" | "warn" | "bad" | "neutral" }[] = [];
+export function ClinicalCalculators({ ins, compact = false }: { ins: ClinicalInsights; compact?: boolean }) {
+  const items: { title: string; value: React.ReactNode; sub: string; tone: Tone }[] = [];
+  const unit = (u: string) => <span className="text-[11.5px] font-normal text-muted">{u}</span>;
 
   if (ins.correctedCa) {
     const c = ins.correctedCa;
-    cards.push({
-      title: "Corrected Calcium (Payne)",
+    items.push({
+      title: "Corrected calcium",
       value: (
-        <span>
-          <b>{c.corrected.toFixed(2)}</b> <span className="text-[11px] font-normal text-muted">mg/dL</span>
-          {c.pseudoHypo && <span className="ml-1.5 rounded-sm bg-ok-soft text-ok px-1 py-px text-[10px] font-bold">NORMALIZED</span>}
-          {c.corrFlag && <span className={`ml-1.5 text-[11px] ${c.corrFlag === "H" ? "flag-h" : "flag-l"}`}>{c.corrFlag}</span>}
-        </span>
+        <>
+          <span className={c.corrFlag === "H" ? "flag-h" : c.corrFlag === "L" ? "flag-l" : ""}>{c.corrected.toFixed(2)}</span> {unit("mg/dL")}
+          {c.pseudoHypo && <span className="badge badge-ok ml-2">Corrects to normal</span>}
+        </>
       ),
-      sub: `Raw Ca ${c.rawCa} + 0.8 × (4.0 − Alb ${c.alb}) · ref 8.4–10.2`,
+      sub: `Ca ${c.rawCa} + 0.8 × (4.0 − albumin ${c.alb}) · ref 8.4–10.2`,
       tone: c.corrFlag ? "warn" : "ok",
     });
   }
 
   if (ins.anionGap) {
-    cards.push({
-      title: "Anion Gap (Na − Cl − CO₂)",
+    items.push({
+      title: "Anion gap",
       value: (
-        <span>
-          <b className={ins.anionGap.high ? "flag-h" : ""}>{ins.anionGap.calc}</b>{" "}
-          <span className="text-[11px] font-normal text-muted">mmol/L</span>
-          {ins.anionGap.high && <span className="ml-1.5 rounded-sm bg-bad-soft text-bad px-1 py-px text-[10px] font-bold">HIGH AG</span>}
-        </span>
+        <>
+          <span className={ins.anionGap.high ? "flag-h" : ""}>{ins.anionGap.calc}</span> {unit("mmol/L")}
+          {ins.anionGap.high && <span className="badge badge-bad ml-2">High</span>}
+        </>
       ),
-      sub: `${ins.anionGap.measured != null ? `Lab AG: ${ins.anionGap.measured} · ` : ""}Normal 8–12 mmol/L`,
+      sub: `Na − Cl − CO₂${ins.anionGap.measured != null ? ` · lab reported ${ins.anionGap.measured}` : ""} · normal 8–12`,
       tone: ins.anionGap.high ? "bad" : "ok",
     });
   }
 
   if (ins.crDelta) {
     const d = ins.crDelta;
-    const sign = d.delta >= 0 ? "+" : "";
-    cards.push({
-      title: "Creatinine Across Encounters",
+    items.push({
+      title: "Creatinine across encounters",
       value: (
-        <span>
-          <b>{d.prev} → {d.cur}</b>{" "}
-          <span className={`text-[11px] font-semibold ${d.label === "increased" ? "flag-h" : d.label === "decreased" ? "text-ok" : "text-muted"}`}>
-            ({sign}{d.delta.toFixed(2)}, {d.label})
+        <>
+          {d.prev} → {d.cur} {unit("mg/dL")}
+          <span className={`ml-2 text-[12px] font-medium ${d.label === "increased" ? "flag-h" : "text-muted"}`}>
+            {d.delta >= 0 ? "+" : ""}
+            {d.delta.toFixed(2)}, {d.label}
           </span>
-        </span>
+        </>
       ),
-      sub: `Prior (${d.prevDate.slice(0, 10)}) vs admit (${d.admitDate.slice(0, 10)}) · ±0.3 threshold`,
+      sub: `Prior ${d.prevDate.slice(0, 10)} vs this admission ${d.admitDate.slice(0, 10)} · change ≥ 0.3 counts`,
       tone: d.label === "increased" ? "bad" : "ok",
     });
   }
 
   if (ins.hgb72h) {
     const h = ins.hgb72h;
-    cards.push({
-      title: "72h Hemoglobin Trend",
+    items.push({
+      title: "Hemoglobin, last 72 h",
       value: (
-        <span>
-          <b>{h.earliest} → {h.latest}</b>{" "}
-          <span className={`text-[11px] font-semibold ${h.worsening ? "flag-h" : "text-ok"}`}>
-            ({h.delta >= 0 ? "+" : ""}{h.delta.toFixed(1)} g/dL)
+        <>
+          {h.earliest} → {h.latest} {unit("g/dL")}
+          <span className={`ml-2 text-[12px] font-medium ${h.worsening ? "flag-h" : "text-muted"}`}>
+            {h.delta >= 0 ? "+" : ""}
+            {h.delta.toFixed(1)}
           </span>
-        </span>
+        </>
       ),
-      sub: h.worsening ? "Worsening anemia (drop ≥ 1.0 g/dL in 72h)" : "Stable / improving (<1.0 g/dL drop in 72h)",
+      sub: h.worsening ? "Worsening: dropped 1.0 g/dL or more in 72 h" : "Stable: dropped less than 1.0 g/dL in 72 h",
       tone: h.worsening ? "bad" : "ok",
     });
   }
 
   if ("risk" in ins.ascvd) {
     const a = ins.ascvd;
-    const tone = a.category === "high" ? "bad" : a.category === "intermediate" ? "warn" : "ok";
-    cards.push({
-      title: "10-Yr ASCVD Risk (2013 PCE)",
+    const tone: Tone = a.category === "high" ? "bad" : a.category === "intermediate" ? "warn" : "ok";
+    items.push({
+      title: "10-year ASCVD risk",
       value: (
-        <span>
-          <b className={tone === "bad" ? "flag-h" : ""}>{a.risk.toFixed(1)}%</b>{" "}
-          <span className="uppercase text-[10px] font-bold px-1.5 py-px rounded-sm border border-border bg-panel-2 ml-1">{a.category}</span>
-        </span>
+        <>
+          <span className={tone === "bad" ? "flag-h" : ""}>{a.risk.toFixed(1)}%</span>
+          <span className={`badge ml-2 ${tone === "bad" ? "badge-bad" : tone === "warn" ? "badge-warn" : "badge-neutral"}`}>{a.category}</span>
+        </>
       ),
-      sub: a.summary,
+      sub: `2013 ACC/AHA pooled cohort equations · ${a.summary}`,
       tone,
     });
   } else {
-    cards.push({
-      title: "10-Yr ASCVD Risk (2013 PCE)",
+    items.push({
+      title: "10-year ASCVD risk",
       value: <span className="text-muted font-medium">Incomplete inputs</span>,
       sub: `Missing: ${ins.ascvd.missing.join(", ")}`,
       tone: "neutral",
@@ -99,42 +101,43 @@ export function ClinicalCalculators({ ins }: { ins: ClinicalInsights }) {
 
   if (ins.a1cRecency) {
     const a = ins.a1cRecency;
-    cards.push({
-      title: "HbA1c Recency",
+    items.push({
+      title: "HbA1c recency",
       value: (
-        <span>
-          <b className={a.value > 6.0 ? "flag-h" : ""}>{a.value}%</b>{" "}
-          <span className="text-[11px] font-normal text-muted">· {a.daysAgo}d ago</span>
-          {a.stale && <span className="ml-1.5 rounded-sm bg-warn-soft text-warn px-1 py-px text-[10px] font-bold">&gt;1 YR DUE</span>}
-        </span>
+        <>
+          <span className={a.value > 6.0 ? "flag-h" : ""}>{a.value}%</span> {unit(`${a.daysAgo} days ago`)}
+          {a.stale && <span className="badge badge-warn ml-2">Over 1 year old</span>}
+        </>
       ),
-      sub: `Resulted ${fmtTime(a.date)} (relative to 2023-11-13)`,
+      sub: `Resulted ${fmtTime(a.date)}`,
       tone: a.stale ? "warn" : "ok",
     });
   } else {
-    cards.push({
-      title: "HbA1c Recency",
+    items.push({
+      title: "HbA1c recency",
       value: <span className="text-muted font-medium">None on file</span>,
-      sub: "No A1C lab recorded in chart (hallucination check: −1)",
+      sub: "No HbA1c in the chart; the expected answer is −1",
       tone: "neutral",
     });
   }
 
-  const borderTone = (t?: string) =>
-    t === "bad" ? "border-l-[3px] border-l-[#c00000]" : t === "warn" ? "border-l-[3px] border-l-[#b45309]" : t === "ok" ? "border-l-[3px] border-l-[#15803d]" : "border-l-[3px] border-l-[var(--border)]";
+  const dot: Record<Tone, string> = { ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)", neutral: "var(--border)" };
 
   return (
-    <section className="border border-border bg-panel rounded-sm">
-      <div className="section-h flex items-center justify-between">
-        <span>Clinical Calculators &amp; Decision Support</span>
-        <span className="text-[10px] font-normal text-muted">Computed live from FHIR chart · Clock 2023-11-13 10:15</span>
+    <section className="card overflow-hidden">
+      <div className="section-h">
+        <span>Calculations</span>
+        {!compact && <span className="ml-auto text-[11px] font-normal text-muted">From the chart as of 2023-11-13 10:15</span>}
       </div>
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-2 p-2">
-        {cards.map((c) => (
-          <div key={c.title} className={`border border-border rounded-sm p-2 bg-panel-2/40 ${borderTone(c.tone)}`}>
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">{c.title}</div>
-            <div className="text-[14px] mt-0.5 leading-snug">{c.value}</div>
-            <div className="text-[11px] text-muted mt-0.5 leading-tight">{c.sub}</div>
+      <div className={`grid -ml-px -mt-px ${compact ? "" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
+        {items.map((c) => (
+          <div key={c.title} className="px-3 py-2.5 border-l border-t border-rule">
+            <div className="flex items-center gap-1.5 text-[11.5px] text-muted">
+              <span className="dot" style={{ background: dot[c.tone] }} aria-hidden />
+              {c.title}
+            </div>
+            <div className="text-[15px] font-semibold mt-1 leading-snug tnum">{c.value}</div>
+            <div className="text-[11.5px] text-muted mt-0.5 leading-snug">{c.sub}</div>
           </div>
         ))}
       </div>

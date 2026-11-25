@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { q } from "@/lib/db";
 import { getRun, type ChartRow } from "@/lib/runs";
 import { ageOn, fmtTime, NOW } from "@/lib/consts";
-import { Chip, Sparkline } from "@/components/ui";
+import { Chip, Empty, Section, Sparkline } from "@/components/ui";
+import { ChartSearch, HistoryArrows, type ChartSearchItem } from "@/components/ehr/ChartSearch";
 import { Val } from "@/components/Val";
 import { LAB_SOURCE, rangeText, VITAL_SOURCE } from "@/lib/refranges";
 import { SyntheticEditor } from "@/components/SyntheticEditor";
@@ -18,16 +19,42 @@ import { PatientHeaderBar } from "@/components/ehr/PatientHeaderBar";
 
 const TABS = [
   ["review", "Summary"],
-  ["results", "Results Review"],
+  ["chart", "Chart Review"],
+  ["results", "Results"],
   ["flowsheets", "Flowsheets"],
-  ["meds", "MAR / Meds"],
+  ["meds", "MAR"],
   ["problems", "Problem List"],
-  ["orders", "Orders & Encounters"],
+  ["orders", "Orders"],
 ] as const;
+
+const TAB_ICON: Record<string, string> = {
+  review: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  chart: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  results: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3",
+  flowsheets: "M3 12h4l3-8 4 16 3-8h4",
+  meds: "M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 10l7 7",
+  problems: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  orders: "M9 3h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4",
+};
+
+const REVIEW_TYPES = [
+  ["all", "All"],
+  ["labs", "Labs"],
+  ["vitals", "Vitals"],
+  ["meds", "Medications"],
+  ["problems", "Problems"],
+  ["orders", "Orders"],
+] as const;
+
+function usDate(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${m}/${d}/${y}`;
+}
 
 const KEY_LABS = ["NA", "K", "CL", "CO2", "BUN", "CR", "GLU", "CA", "MG", "ALB", "HGB", "HCT", "PLT", "WBC", "ALT", "AST", "ALKP", "TBIL", "A1C", "INR", "HCG"];
 
-type Sp = { tab?: string; run?: string; days?: string; edit?: string };
+type Sp = { tab?: string; run?: string; days?: string; edit?: string; q?: string; type?: string };
 type Patient = {
   mrn: string;
   family: string;
@@ -132,6 +159,7 @@ export default async function Chart({ params, searchParams }: { params: Promise<
 
   const tabMeta: Record<string, { count: number; read: number }> = {
     review: { count: 0, read: readSet.size },
+    chart: { count: allSnapshotRows.length, read: readSet.size },
     results: {
       count: allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "laboratory").length,
       read: allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "laboratory" && isRead(r)).length,
@@ -156,7 +184,7 @@ export default async function Chart({ params, searchParams }: { params: Promise<
 
   const href = (o: Partial<Sp>) => {
     const u = new URLSearchParams();
-    Object.entries({ tab, run: sp.run, days: sp.days, edit: sp.edit, ...o }).forEach(([k, v]) => v && u.set(k, String(v)));
+    Object.entries({ tab, run: sp.run, days: sp.days, edit: sp.edit, type: sp.type, ...o }).forEach(([k, v]) => v && u.set(k, String(v)));
     return `/ehr/${mrn}?${u}`;
   };
 
@@ -206,9 +234,69 @@ export default async function Chart({ params, searchParams }: { params: Promise<
   const activeProblems = allSnapshotRows.filter((r) => r.resource === "Condition").slice(0, 12);
   const activeMeds = allSnapshotRows.filter((r) => r.resource === "MedicationRequest").slice(0, 12);
 
+
+  // ---- Storyboard + Summary helpers --------------------------------------------------------------
+  const nowMs = NOW.getTime();
+  const within = (iso: string | null, hours: number) => !!iso && nowMs - new Date(iso).getTime() <= hours * 3600000 && new Date(iso).getTime() <= nowMs + 60000;
+  const newLabs72 = allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "laboratory" && within(r.time, 72)).length;
+  const newVitals72 = allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "vital-signs" && within(r.time, 72)).length;
+  const vitalsByCode = new Map<string, ChartRow[]>();
+  for (const r of allSnapshotRows) {
+    if (r.resource !== "Observation" || r.category !== "vital-signs" || !r.code) continue;
+    const l = vitalsByCode.get(r.code) ?? [];
+    l.push(r);
+    vitalsByCode.set(r.code, l);
+  }
+  const VITAL_ORDER = ["BP", "Heart Rate", "Resp Rate", "Temp", "SpO2", "FiO2", "WT"];
+  const vitalLabel: Record<string, string> = { WT: "Weight", "Heart Rate": "Heart rate", "Resp Rate": "Resp. rate", SpO2: "SpO₂", FiO2: "FiO₂" };
+  const vitals24 = [...vitalsByCode.entries()]
+    .sort(([a], [b]) => (VITAL_ORDER.indexOf(a) + 1 || 99) - (VITAL_ORDER.indexOf(b) + 1 || 99))
+    .map(([code, rows]) => {
+      const recent = rows[0];
+      const day = rows.filter((r) => within(r.time, 24));
+      let span = "—";
+      if (code === "BP") {
+        const parts = day.map((r) => (r.value_text ?? "").match(/(\d+)\s*\/\s*(\d+)/)).filter(Boolean) as RegExpMatchArray[];
+        if (parts.length) {
+          const sys = parts.map((m) => +m[1]), dia = parts.map((m) => +m[2]);
+          const r = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)}–${Math.max(...xs)}`);
+          span = parts.length === 1 || (r(sys).indexOf("–") < 0 && r(dia).indexOf("–") < 0) ? `${sys[0]}/${dia[0]}` : `${r(sys)} / ${r(dia)}`;
+        }
+      } else {
+        const nums = day.map((r) => r.value_num).filter((v): v is number => v != null);
+        if (nums.length) span = Math.min(...nums) === Math.max(...nums) ? `${nums[0]}` : `${Math.min(...nums)}–${Math.max(...nums)}`;
+      }
+      return { code, label: vitalLabel[code] ?? code, recent, span, n24: day.length };
+    });
+
+  const searchItems: ChartSearchItem[] = [
+    ...keyLabSeries.map(({ code: c, pts }) => {
+      const last = pts[pts.length - 1];
+      return { label: labName(c), detail: `${c} · ${last.v} ${last.unit ?? ""} · ${fmtTime(last.iso)}`, kind: "Lab", tab: "results", q: labName(c) };
+    }),
+    ...[...new Set(allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "laboratory" && r.code && !KEY_LABS.includes(r.code)).map((r) => r.code!))].map((c) => ({
+      label: labName(c), detail: c, kind: "Lab", tab: "results", q: labName(c),
+    })),
+    ...vitals24.map((v) => ({ label: v.label, detail: `${v.recent.value_num ?? v.recent.value_text ?? ""} ${v.recent.unit ?? ""} · ${fmtTime(v.recent.time)}`, kind: "Vital", tab: "flowsheets", q: v.code })),
+    ...allSnapshotRows.filter((r) => r.resource === "MedicationRequest").map((r) => ({ label: r.display ?? "Medication", detail: parseMedSig(r.value_text).summary, kind: "Medication", tab: "meds" })),
+    ...allSnapshotRows.filter((r) => r.resource === "Condition").map((r) => ({ label: r.display ?? "Problem", detail: r.code ?? "", kind: "Problem", tab: "problems" })),
+    ...allSnapshotRows.filter((r) => r.resource === "Procedure").map((r) => ({ label: r.display ?? r.code ?? "Order", detail: `${r.code ?? ""} · ${fmtTime(r.time)}`, kind: "Order", tab: "orders" })),
+  ];
+
+  const reviewType = REVIEW_TYPES.some(([k]) => k === sp.type) ? sp.type! : "all";
+  const reviewKind = (r: ChartRow) =>
+    r.resource === "Observation" ? (r.category === "vital-signs" ? "vitals" : "labs") : r.resource === "MedicationRequest" ? "meds" : r.resource === "Condition" ? "problems" : "orders";
+  const reviewRows = allSnapshotRows.filter((r) => reviewType === "all" || reviewKind(r) === reviewType).slice(0, 300);
+  const kindLabel: Record<string, string> = { labs: "Lab", vitals: "Vital", meds: "Medication", problems: "Problem", orders: "Order" };
+  const sexLabel = p.gender === "female" ? "Female" : p.gender === "male" ? "Male" : p.gender;
+  const initials = ((p.given?.[0] ?? "") + (p.family?.[0] ?? "")).toUpperCase();
+
+  const problemTotal = tabMeta.problems.count;
+  const medTotal = tabMeta.meds.count;
+  const encounterRows = allSnapshotRows.filter((r) => r.resource === "Procedure").slice(0, 6);
+
   return (
     <div>
-      {/* Hyperspace-inspired Open-Chart Workspace Strip */}
       <PatientHeaderBar
         currentMrn={p.mrn}
         currentName={`${p.family}, ${p.given}`}
@@ -220,248 +308,201 @@ export default async function Chart({ params, searchParams }: { params: Promise<
         days={sp.days}
       />
 
-      <div className="flex flex-col lg:flex-row gap-2.5 items-start">
-        {/* ================= HYPER-REALISTIC STORYBOARD RAIL ================= */}
-        <aside aria-label="Patient storyboard" className="w-full lg:w-[258px] shrink-0 border border-border rounded-sm bg-story overflow-hidden lg:sticky lg:top-2 shadow-2xs">
-          {/* Dark Clinical Identity Banner */}
-          <div className="px-3 pt-3 pb-2.5 text-white" style={{ background: "linear-gradient(180deg, #132a47 0%, #19385e 100%)" }}>
-            <div className="flex items-start gap-2.5">
-              <div
-                aria-hidden
-                className="h-11 w-11 rounded-full shrink-0 grid place-items-center text-[15px] font-bold border-2 border-white/30"
-                style={{ background: p.gender === "female" ? "#6b2f8a" : "#1e5aa8" }}
-              >
-                {(p.given?.[0] ?? "") + (p.family?.[0] ?? "")}
+      <div className="flex flex-col lg:flex-row gap-3 items-start">
+        {/* ---------------- Storyboard ---------------- */}
+        <aside aria-label="Patient storyboard" className="w-full lg:w-[268px] shrink-0 card lg:sticky lg:top-[56px] lg:max-h-[calc(100vh-96px)] lg:overflow-y-auto">
+          <div className="px-3 pt-3 pb-3">
+            <div className="flex items-start gap-3">
+              <div aria-hidden className="h-11 w-11 rounded-full shrink-0 grid place-items-center text-[14px] font-semibold bg-accent-soft text-accent">
+                {initials}
               </div>
               <div className="min-w-0">
-                <div className="font-bold text-[15px] leading-tight tracking-tight truncate">
-                  {p.family.toUpperCase()}, {p.given}
+                <div className="font-semibold text-[15px] leading-tight truncate" title={`${p.family}, ${p.given}`}>
+                  {p.family}, {p.given}
                 </div>
-                <div className="text-[12px] text-white/85 mt-0.5">
-                  {age ?? "?"} y.o. {p.gender === "female" ? "Female" : p.gender === "male" ? "Male" : p.gender}
-                  {p.race ? ` · ${p.race.split(" ")[0]}` : ""}
+                <div className="text-[12px] text-muted mt-0.5">
+                  {sexLabel} · {age ?? "?"} y · {usDate(p.birth_date)}
                 </div>
-                <div className="text-[11px] font-mono text-white/80 mt-0.5">
-                  MRN {p.mrn} · DOB {p.birth_date}
-                </div>
+                <div className="text-[11.5px] mono text-muted mt-0.5">MRN {p.mrn}</div>
               </div>
             </div>
-            <div className="mt-2 flex flex-wrap gap-1">
+            <div className="mt-2.5 flex flex-wrap gap-1">
               {p.synthetic ? (
-                <span className="rounded-xs px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white" style={{ background: "#7a3fd1" }}>
-                  SYNTHETIC COHORT
-                </span>
+                <span className="badge badge-synthetic" title="Fictional patient built for this study">Synthetic patient</span>
               ) : (
-                <span className="rounded-xs px-1.5 py-0.5 text-[10px] font-semibold bg-white/15 text-white border border-white/25">
-                  {p.used ? "STANFORD · ORIG 300" : "STANFORD · HELD OUT"}
-                </span>
+                <span className="badge badge-neutral">{p.used ? "Stanford · original 300" : "Stanford · held out"}</span>
               )}
-              {insights.admission && (
-                <span className="rounded-xs px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-600 text-white">
-                  INPATIENT · DAY {insights.admission.losDays}
-                </span>
-              )}
-              {!p.has_data && (
-                <span className="rounded-xs px-1.5 py-0.5 text-[10px] font-semibold bg-slate-600 text-white">DEMOGRAPHICS ONLY</span>
-              )}
+              {insights.admission && <span className="badge badge-accent">Inpatient · day {insights.admission.losDays}</span>}
+              {!p.has_data && <span className="badge badge-neutral">Demographics only</span>}
+            </div>
+            <div className="mt-3">
+              <ChartSearch mrn={p.mrn} items={searchItems} />
             </div>
           </div>
 
-          {/* Live Storyboard BPA Clinical Alerts */}
           {insights.bpas.length > 0 && (
-            <div className="p-2 flex flex-col gap-1.5 border-b border-border bg-panel">
+            <div className="border-t border-rule">
               {insights.bpas.map((b) => (
                 <div
                   key={b.id}
-                  className={`rounded-xs px-2 py-1.5 text-[11px] border ${
+                  className={`px-3 py-1.5 text-[12px] leading-snug border-l-[3px] ${
                     b.severity === "critical"
-                      ? "bg-bad-soft border-red-400 text-bad"
+                      ? "bg-bad-soft border-l-[var(--bad)]"
                       : b.severity === "warning"
-                        ? "bg-warn-soft border-amber-400 text-warn"
-                        : "bg-panel-2 border-border text-fg"
+                        ? "bg-warn-soft border-l-[var(--warn)]"
+                        : "bg-panel-2 border-l-[var(--border)]"
                   }`}
                 >
-                  <div className="font-bold text-[10px] uppercase tracking-wider">{b.badge}</div>
-                  <div className="font-semibold leading-tight mt-0.5">{b.title}</div>
+                  <span className="font-medium">{b.badge}:</span> {b.title}
                 </div>
               ))}
             </div>
           )}
 
-          {/* Vitals Strip */}
-          <div className="border-b border-border">
-            <div className="section-h flex justify-between">
-              <span>Latest Vitals</span>
-              <span className="text-[10px] font-normal text-muted">FHIR</span>
-            </div>
-            <div className="px-2.5 py-1.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11.5px]">
+          <SbBlock>
+            <SbRow k="Allergies" v={<NotRecorded />} />
+            <SbRow k="Code status" v={<NotRecorded />} />
+            <SbRow k="Isolation" v={<NotRecorded />} />
+            {insights.admission && <SbRow k="Admitted" v={`${usDate(insights.admission.date)} · day ${insights.admission.losDays}`} />}
+          </SbBlock>
+
+          {(insights.latestVitals.BP || insights.latestVitals.WT || insights.smokingStatus) && (
+            <SbBlock label="Vitals">
               {(["BP", "Heart Rate", "SpO2", "Temp", "WT"] as const).map((k) => {
                 const v = insights.latestVitals[k];
-                if (!v && k !== "BP") return null;
+                if (!v) return null;
                 return (
-                  <div key={k} className="flex justify-between gap-1 border-b border-[var(--rule)]/70 pb-0.5 col-span-2">
-                    <span className="text-muted">{k === "WT" ? "Weight" : k}</span>
-                    <span className="num font-medium">
-                      {v ? <Val code={k} num={k === "BP" ? null : v.num} text={v.text} sex={p.gender} /> : <span className="text-muted">—</span>}
-                    </span>
-                  </div>
+                  <SbRow
+                    key={k}
+                    k={k === "WT" ? "Weight" : k === "SpO2" ? "SpO₂" : k}
+                    v={
+                      <span title={fmtTime(v.time)}>
+                        <Val code={k} num={k === "BP" ? null : v.num} text={v.text} sex={p.gender} />
+                      </span>
+                    }
+                  />
                 );
               })}
-              {insights.smokingStatus && (
-                <div className="flex justify-between gap-1 col-span-2 text-[11px]">
-                  <span className="text-muted">Smoking</span>
-                  <span className="text-right font-medium truncate max-w-[140px]" title={insights.smokingStatus}>{insights.smokingStatus}</span>
-                </div>
-              )}
-            </div>
-          </div>
+              {insights.smokingStatus && <SbRow k="Smoking" v={insights.smokingStatus} />}
+            </SbBlock>
+          )}
 
-          {/* Storyboard Key Labs */}
+          {p.has_data && (
+            <SbBlock label="New results · last 72 h">
+              <SbLink href={href({ tab: "results", days: "3" })} k="Labs" n={newLabs72} />
+              <SbLink href={href({ tab: "flowsheets", days: "3" })} k="Vitals" n={newVitals72} />
+            </SbBlock>
+          )}
+
           {Object.keys(insights.latestLabs).length > 0 && (
-            <div className="border-b border-border">
-              <div className="section-h flex justify-between">
-                <span>Key Labs</span>
-                <span className="text-[10px] font-normal text-muted">Latest</span>
-              </div>
-              <div className="px-2.5 py-1.5 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11.5px]">
+            <SbBlock label="Key labs">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
                 {["NA", "K", "CR", "MG", "GLU", "HGB", "PLT", "ALT", "A1C", "INR", "HCG"].map((c) => {
                   const l = insights.latestLabs[c];
                   if (!l) return null;
                   return (
-                    <div key={c} className="flex justify-between gap-1 py-0.5 border-b border-[var(--rule)]/60">
-                      <span className="text-muted font-medium">{c}</span>
-                      <span className="num">
+                    <div key={c} className="flex justify-between gap-1 text-[12px]">
+                      <span className="text-muted">{c}</span>
+                      <span className="tnum">
                         <Val code={c} num={l.v} text={null} sex={p.gender} />
                       </span>
                     </div>
                   );
                 })}
               </div>
-            </div>
+            </SbBlock>
           )}
 
-          {/* Storyboard Active Problems */}
           {activeProblems.length > 0 && (
-            <div className="border-b border-border">
-              <div className="section-h">Active Problems ({tabMeta.problems.count})</div>
-              <ul className="px-2.5 py-1.5 flex flex-col gap-1 text-[11px]">
-                {activeProblems.slice(0, 5).map((r) => (
-                  <li key={r.fhir_id} className="leading-tight">
-                    <span className="font-mono text-[10px] text-muted mr-1">{r.code}</span>
-                    <span className="text-fg">{r.display}</span>
+            <SbBlock label={`Problems (${problemTotal})`}>
+              <ul className="grid gap-1 text-[12px]">
+                {activeProblems.slice(0, 4).map((r) => (
+                  <li key={r.fhir_id} className="leading-snug">
+                    {r.display}
                   </li>
                 ))}
               </ul>
-            </div>
+            </SbBlock>
           )}
 
-          {/* Linked Benchmark Tasks */}
+          {activeMeds.length > 0 && (
+            <SbBlock label={`Active medications (${medTotal})`}>
+              <ul className="grid gap-1 text-[12px]">
+                {activeMeds.slice(0, 4).map((r) => (
+                  <li key={r.fhir_id} className="leading-snug truncate" title={r.display ?? ""}>
+                    {r.display}
+                  </li>
+                ))}
+              </ul>
+            </SbBlock>
+          )}
+
           {linkedTasks.length > 0 && (
-            <div className="border-b border-border">
-              <div className="section-h">Benchmark Tasks ({linkedTasks.length})</div>
-              <ul className="px-2.5 py-1.5 flex flex-col gap-1 text-[11px]">
+            <SbBlock label={`Benchmark tasks (${linkedTasks.length})`}>
+              <ul className="grid gap-1 text-[12px]">
                 {linkedTasks.slice(0, 6).map((t) => (
-                  <li key={t.id} className="flex items-center justify-between gap-1">
-                    <Link className="link font-semibold" href={`/tasks/${encodeURIComponent(t.id)}`} style={{ color: `var(--split-${t.split})` }}>
+                  <li key={t.id} className="flex items-center gap-1.5">
+                    <span className="dot" style={{ background: `var(--split-${t.split})` }} aria-hidden />
+                    <Link className="link" href={`/tasks/${encodeURIComponent(t.id)}`}>
                       {t.id}
                     </Link>
-                    <span className="text-[10px] text-muted uppercase">{t.kind}</span>
+                    <span className="ml-auto text-[11px] text-subtle">{t.kind === "action" ? "Action" : "Look-up"}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </SbBlock>
           )}
 
-          {/* Administrative Placeholders (Transparently Labelled) */}
-          <div className="px-2.5 py-2 text-[11px] bg-panel-2/60">
-            <div className="text-[10px] font-bold uppercase tracking-wide text-muted mb-1">Admin / Header</div>
-            <div className="flex justify-between py-0.5 border-b border-[var(--rule)]">
-              <span className="text-muted">Clock</span>
-              <span className="font-mono font-semibold text-fg">2023-11-13 10:15</span>
-            </div>
-            {insights.admission && (
-              <div className="flex justify-between py-0.5 border-b border-[var(--rule)]">
-                <span className="text-muted">Admitted</span>
-                <span className="font-mono text-fg">{insights.admission.date.slice(0, 10)}</span>
-              </div>
-            )}
-            <div className="flex justify-between py-0.5 border-b border-[var(--rule)]">
-              <span className="text-muted">Allergies</span>
-              <span className="italic text-muted">No Known Allergies</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-[var(--rule)]">
-              <span className="text-muted">Code Status</span>
-              <span className="italic text-muted">Full Code</span>
-            </div>
-            <div className="flex justify-between py-0.5">
-              <span className="text-muted">Unit</span>
-              <span className="italic text-muted">Inpatient · Test Unit</span>
-            </div>
-            <p className="text-[10px] text-muted mt-1 leading-tight">Italicized fields are UI placeholders not stored on the FHIR test server.</p>
-          </div>
+          <p className="px-3 py-2 border-t border-rule text-[11px] text-subtle leading-snug">
+            “Not recorded” means the field does not exist on the MedAgentBench test server.
+          </p>
         </aside>
 
-        {/* ================= MAIN CLINICAL WORKSPACE ================= */}
+        {/* ---------------- Workspace ---------------- */}
         <div className="flex-1 min-w-0 w-full">
-          {/* Activity Tab Bar */}
-          <nav aria-label="Chart activities" className="flex flex-wrap items-end gap-1 bg-tabbar border border-border border-b-0 rounded-t-sm px-2 pt-1.5">
-            {TABS.map(([k, label]) => {
-              const active = tab === k;
-              const m = tabMeta[k];
-              return (
-                <Link
-                  key={k}
-                  href={href({ tab: k })}
-                  aria-current={active ? "page" : undefined}
-                  className={`px-3 py-1.5 text-[12px] rounded-t-sm border border-b-0 flex items-center gap-1.5 transition-colors ${
-                    active
-                      ? "bg-panel border-border font-bold text-[#0f3b75] dark:text-[#79a6f2] shadow-2xs"
-                      : "border-transparent text-fg/85 hover:bg-panel/70 font-medium"
-                  }`}
-                >
-                  <span>{label}</span>
-                  {k !== "review" && m.count > 0 && (
-                    <span className="text-[10px] px-1 rounded-xs bg-panel-2 border border-border text-muted num">{m.count}</span>
-                  )}
-                  {k !== "review" && m.read > 0 && (
-                    <span className="h-2 w-2 rounded-full bg-amber-500" title={`${m.read} record(s) returned to agent`} />
-                  )}
-                </Link>
-              );
-            })}
-
-            <div className="ml-auto flex flex-wrap items-center gap-1.5 text-[11px] pb-1.5">
+          <div className="card flex flex-wrap items-center gap-x-1 px-1.5 min-h-[44px]">
+            <HistoryArrows />
+            <span className="w-px h-5 bg-[var(--border)] mx-1" aria-hidden />
+            <nav aria-label="Chart activities" className="flex items-stretch self-stretch overflow-x-auto [scrollbar-width:none]">
+              {TABS.map(([k, label]) => {
+                const active = tab === k;
+                const m = tabMeta[k];
+                return (
+                  <Link
+                    key={k}
+                    href={href({ tab: k, q: undefined })}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex items-center gap-1.5 px-2.5 text-[12.5px] whitespace-nowrap border-b-2 transition-colors ${
+                      active ? "border-accent text-fg font-medium" : "border-transparent text-muted hover:text-fg"
+                    }`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={active ? "text-accent" : ""} aria-hidden>
+                      <path d={TAB_ICON[k]} />
+                    </svg>
+                    {label}
+                    {k !== "review" && k !== "chart" && m.count > 0 && <span className="text-[11px] text-subtle tnum">{m.count}</span>}
+                    {k !== "review" && m.read > 0 && <span className="h-1.5 w-1.5 rounded-full bg-[var(--warn)]" title={`${m.read} record(s) returned to the agent`} />}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="ml-auto flex items-center gap-2 py-1.5 pl-2">
               {editable && (
-                <Link
-                  href={href({ edit: editing ? "" : "1" })}
-                  className="px-2.5 py-1 rounded-sm text-white font-semibold shadow-2xs"
-                  style={{ background: "#6d28d9" }}
-                >
-                  {editing ? "Close Editor" : "Edit Synthetic Chart"}
+                <Link href={href({ edit: editing ? "" : "1" })} className={`btn btn-sm ${editing ? "btn-primary" : ""}`}>
+                  {editing ? "Done editing" : "Edit chart"}
                 </Link>
               )}
-              <div className="inline-flex items-center rounded-sm border border-border bg-panel p-0.5" role="group" aria-label="History window">
-                <span className="px-1.5 text-[10px] font-semibold uppercase text-muted">Range</span>
-                {["1", "3", "7", "30", "all"].map((d) => {
-                  const sel = String(sp.days ?? "7") === d;
-                  return (
-                    <Link
-                      key={d}
-                      href={href({ days: d })}
-                      className={`px-2 py-0.5 rounded-xs font-semibold ${
-                        sel ? "bg-[#0f3b75] text-white" : "text-fg hover:bg-panel-2"
-                      }`}
-                    >
-                      {d === "all" ? "All" : `${d}d`}
-                    </Link>
-                  );
-                })}
+              <div className="seg" role="group" aria-label="Time range">
+                {["1", "3", "7", "30", "all"].map((d) => (
+                  <Link key={d} href={href({ days: d })} aria-current={String(sp.days ?? "7") === d ? "true" : undefined}>
+                    {d === "all" ? "All" : `${d}d`}
+                  </Link>
+                ))}
               </div>
             </div>
-          </nav>
+          </div>
 
-          {/* Main Workspace Canvas */}
-          <div className="bg-panel border border-border rounded-b-sm p-3 shadow-2xs">
+          <div className="mt-3 grid gap-3">
             {editing && record && (
               <SyntheticEditor
                 key={JSON.stringify(record)}
@@ -507,246 +548,290 @@ export default async function Chart({ params, searchParams }: { params: Promise<
               />
             )}
 
-            {/* ================= TAB: SUMMARY (SNAPSHOT) ================= */}
+            {/* ---------------- Summary ---------------- */}
             {tab === "review" && (
-              <div className="grid gap-3">
-                {/* Full-Detail BPA Clinical Decision Support Alerts */}
+              <>
                 {insights.bpas.length > 0 && (
-                  <div className="grid gap-1.5">
-                    {insights.bpas.map((b) => (
+                  <div className="card overflow-hidden">
+                    {insights.bpas.map((b, i) => (
                       <div
                         key={b.id}
                         role="alert"
-                        className={`rounded-sm px-3 py-2 border flex flex-wrap items-start gap-2.5 text-[12px] ${
-                          b.severity === "critical"
-                            ? "bg-bad-soft border-red-400 text-bad"
-                            : b.severity === "warning"
-                              ? "bg-warn-soft border-amber-400 text-warn"
-                              : "bg-panel-2 border-border text-fg"
+                        className={`flex flex-wrap items-start gap-2.5 px-3 py-2 text-[12.5px] border-l-[3px] ${i ? "border-t border-t-[var(--rule)]" : ""} ${
+                          b.severity === "critical" ? "border-l-[var(--bad)]" : b.severity === "warning" ? "border-l-[var(--warn)]" : "border-l-[var(--accent)]"
                         }`}
                       >
-                        <span
-                          className={`px-1.5 py-0.5 rounded-xs text-[10px] font-bold uppercase tracking-wide shrink-0 ${
-                            b.severity === "critical"
-                              ? "bg-[#b91c1c] text-white"
-                              : b.severity === "warning"
-                                ? "bg-[#b45309] text-white"
-                                : "bg-[#0f3b75] text-white"
-                          }`}
-                        >
-                          {b.badge}
-                        </span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                          className={`mt-px shrink-0 ${b.severity === "critical" ? "text-bad" : b.severity === "warning" ? "text-warn" : "text-accent"}`} aria-hidden>
+                          <path d="M12 3l9.5 17h-19z" />
+                          <path d="M12 10v4M12 17h.01" />
+                        </svg>
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold">{b.title}: </span>
-                          <span>{b.detail}</span>
+                          <span className="font-semibold">{b.title}.</span> <span className="text-muted">{b.detail}</span>
                         </div>
+                        <span className={`badge ${b.severity === "critical" ? "badge-bad" : b.severity === "warning" ? "badge-warn" : "badge-accent"}`}>{b.badge}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
-                {/* Classic Hospital Medicine Fishbones + Chart Inventory Strip */}
-                <div className="grid md:grid-cols-3 gap-2.5">
-                  <BmpFishbone labs={insights.latestLabs} sex={p.gender} />
-                  <CbcFishbone labs={insights.latestLabs} sex={p.gender} />
-                  <div className="border border-border bg-panel rounded-sm p-2 flex flex-col justify-between">
-                    <div className="text-[11px] font-bold uppercase tracking-wide text-muted mb-1">Chart Modules</div>
-                    <div className="grid grid-cols-2 gap-1.5 text-[11.5px]">
-                      {(
-                        [
-                          ["Labs", "results", tabMeta.results],
-                          ["Vitals", "flowsheets", tabMeta.flowsheets],
-                          ["Medications", "meds", tabMeta.meds],
-                          ["Problems", "problems", tabMeta.problems],
-                          ["Orders / Procs", "orders", tabMeta.orders],
-                        ] as const
-                      ).map(([lbl, tk, meta]) => (
-                        <Link
-                          key={tk}
-                          href={href({ tab: tk })}
-                          className="flex items-center justify-between px-2 py-1 rounded-xs border border-border bg-panel-2/60 hover:border-[#0f3b75]"
-                        >
-                          <span className="text-fg font-medium">{lbl}</span>
-                          <span className="flex items-center gap-1">
-                            <b className="num text-[#0f3b75] dark:text-[#79a6f2]">{meta.count}</b>
-                            {meta.read > 0 && <span className="px-1 bg-hl text-[10px] rounded-xs text-fg">{meta.read}r</span>}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Clinical Calculators */}
-                <ClinicalCalculators ins={insights} />
-
-                {/* Key Labs Table with Visual Reference Range Bars */}
-                <section className="border border-border rounded-sm overflow-hidden">
-                  <div className="section-h flex items-center justify-between">
-                    <span>Key Laboratory Results (All Dates)</span>
-                    <Link href={href({ tab: "results" })} className="link text-[11px] font-medium">
-                      Open full Results Review →
-                    </Link>
-                  </div>
-                  {keyLabSeries.length === 0 ? (
-                    <p className="p-3 text-[12px] text-muted">No laboratory observations on file for this patient.</p>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <table className="tbl">
-                        <thead>
-                          <tr>
-                            <th>Component</th>
-                            <th className="num">Latest</th>
-                            <th>Range Gauge</th>
-                            <th>Ref Range</th>
-                            <th>Resulted</th>
-                            <th className="num">#</th>
-                            <th>Trend</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {keyLabSeries.map(({ code: c, pts }) => {
-                            const last = pts[pts.length - 1];
-                            const hours = (NOW.getTime() - last.t) / 3600000;
-                            const is24 = hours >= 0 && hours <= 24;
-                            const read = readSet.has(`Observation/${last.id}`);
-                            return (
-                              <tr key={c} className={read ? "bg-hl" : ""}>
-                                <td className="whitespace-nowrap">
-                                  <span className="font-semibold text-fg">{labName(c)}</span>
-                                  <span className="ml-1.5 text-[10px] font-mono text-muted">{c}</span>
-                                </td>
+                <div className="grid xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-3 items-start">
+                  <div className="grid gap-3 min-w-0">
+                    <Section
+                      title={<Title icon="flowsheets">Vitals</Title>}
+                      actions={<Link className="link" href={href({ tab: "flowsheets" })}>Flowsheets</Link>}
+                    >
+                      {vitals24.length === 0 ? (
+                        <Empty>No vital signs on file.</Empty>
+                      ) : (
+                        <table className="tbl">
+                          <thead>
+                            <tr>
+                              <th>Vital</th>
+                              <th>Last 24 h (min–max)</th>
+                              <th className="num">Most recent</th>
+                              <th>Taken</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {vitals24.map((v) => (
+                              <tr key={v.code} className={isRead(v.recent) ? "bg-hl" : ""}>
+                                <td className="font-medium">{v.label}</td>
+                                <td className="tnum text-muted">{v.span}</td>
                                 <td className="num whitespace-nowrap">
-                                  <Val code={c} num={last.v} text={null} sex={p.gender} />{" "}
-                                  <span className="text-muted text-[11px]">{last.unit ?? ""}</span>
+                                  <Val code={v.code} num={v.code === "BP" ? null : v.recent.value_num} text={v.recent.value_text} sex={p.gender} />{" "}
+                                  <span className="text-muted text-[11px]">{v.recent.unit ?? ""}</span>
                                 </td>
-                                <td>
-                                  <RangeBar code={c} value={last.v} sex={p.gender} />
-                                </td>
-                                <td className="text-muted whitespace-nowrap text-[11px]">{rangeText(c, p.gender) || "—"}</td>
-                                <td className="whitespace-nowrap text-[11.5px]">
-                                  {fmtTime(last.iso)}{" "}
-                                  {is24 && (
-                                    <span className="ml-1 px-1 py-px rounded-xs text-[10px] font-bold bg-[#0f3b75] text-white">&lt;24h</span>
-                                  )}
-                                </td>
-                                <td className="num">{pts.length}</td>
-                                <td>
-                                  <Sparkline points={pts.map((x) => ({ t: x.t, v: x.v }))} width={110} height={20} label={`${c} trend`} />
-                                </td>
+                                <td className="tnum text-muted whitespace-nowrap">{fmtTime(v.recent.time)}</td>
                               </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </Section>
+
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <BmpFishbone labs={insights.latestLabs} sex={p.gender} />
+                      <CbcFishbone labs={insights.latestLabs} sex={p.gender} />
+                    </div>
+
+                    <Section
+                      title={<Title icon="results">Key results</Title>}
+                      actions={<Link href={href({ tab: "results" })} className="link">All results</Link>}
+                    >
+                      {keyLabSeries.length === 0 ? (
+                        <Empty>No laboratory results on file.</Empty>
+                      ) : (
+                        <div className="overflow-x-auto">
+                          <table className="tbl">
+                            <thead>
+                              <tr>
+                                <th>Component</th>
+                                <th className="num">Latest</th>
+                                <th>Range</th>
+                                <th>Reference</th>
+                                <th>Resulted</th>
+                                <th>Trend</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {keyLabSeries.map(({ code: c, pts }) => {
+                                const last = pts[pts.length - 1];
+                                const hours = (NOW.getTime() - last.t) / 3600000;
+                                const is24 = hours >= 0 && hours <= 24;
+                                const read = readSet.has(`Observation/${last.id}`);
+                                return (
+                                  <tr key={c} className={read ? "bg-hl" : ""}>
+                                    <td className="whitespace-nowrap">
+                                      <span className="font-medium text-fg">{labName(c)}</span>
+                                      <span className="ml-1.5 text-[10.5px] mono text-subtle">{c}</span>
+                                    </td>
+                                    <td className="num whitespace-nowrap">
+                                      <Val code={c} num={last.v} text={null} sex={p.gender} />{" "}
+                                      <span className="text-muted text-[11px]">{last.unit ?? ""}</span>
+                                    </td>
+                                    <td className="align-middle">
+                                      <RangeBar code={c} value={last.v} sex={p.gender} />
+                                    </td>
+                                    <td className="text-muted whitespace-nowrap text-[11.5px]">{rangeText(c, p.gender) || "—"}</td>
+                                    <td className="whitespace-nowrap text-[12px] tnum">
+                                      {fmtTime(last.iso)}
+                                      {is24 && <span className="badge badge-accent ml-1.5">24 h</span>}
+                                    </td>
+                                    <td className="align-middle">
+                                      <Sparkline points={pts.map((x) => ({ t: x.t, v: x.v }))} width={96} height={20} label={`${c} trend, ${pts.length} results`} />
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </Section>
+                  </div>
+
+                  <div className="grid gap-3 min-w-0">
+                    <Section
+                      title={<Title icon="problems">Problem list</Title>}
+                      actions={<Link href={href({ tab: "problems" })} className="link">All {problemTotal}</Link>}
+                    >
+                      {activeProblems.length === 0 ? (
+                        <Empty>No problems on file.</Empty>
+                      ) : (
+                        <ul className="divide-y divide-[var(--rule)]">
+                          {activeProblems.slice(0, 8).map((r) => (
+                            <li key={r.fhir_id} className={`flex items-baseline gap-3 px-3 py-2 text-[12.5px] ${isRead(r) ? "bg-hl" : ""}`}>
+                              <span className="min-w-0 flex-1">{r.display}</span>
+                              <span className="mono text-[11px] text-subtle">{r.code}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </Section>
+
+                    <Section
+                      title={<Title icon="meds">Medications</Title>}
+                      actions={<Link href={href({ tab: "meds" })} className="link">MAR</Link>}
+                    >
+                      {activeMeds.length === 0 ? (
+                        <Empty>No medication orders on file.</Empty>
+                      ) : (
+                        <ul className="divide-y divide-[var(--rule)]">
+                          {activeMeds.slice(0, 8).map((r) => {
+                            const sig = parseMedSig(r.value_text);
+                            const upper = (r.display ?? "").toUpperCase();
+                            const anticoag = ["WARFARIN", "APIXABAN", "RIVAROXABAN", "HEPARIN", "ENOXAPARIN"].some((k) => upper.includes(k));
+                            return (
+                              <li key={r.fhir_id} className={`px-3 py-2 text-[12.5px] ${isRead(r) ? "bg-hl" : ""}`}>
+                                <div className="flex items-center gap-2">
+                                  <span className="font-medium min-w-0 truncate">{r.display}</span>
+                                  {anticoag && <Chip tone="bad">Anticoagulant</Chip>}
+                                </div>
+                                <div className="text-[11.5px] text-muted">{sig.summary}</div>
+                              </li>
                             );
                           })}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </section>
+                        </ul>
+                      )}
+                    </Section>
 
-                {/* Active Problems + Active Medications Side-by-Side */}
-                <div className="grid md:grid-cols-2 gap-2.5">
-                  <section className="border border-border rounded-sm overflow-hidden">
-                    <div className="section-h flex justify-between">
-                      <span>Active Problem List</span>
-                      <Link href={href({ tab: "problems" })} className="link text-[11px] font-medium">
-                        All ({tabMeta.problems.count}) →
-                      </Link>
-                    </div>
-                    <table className="tbl">
-                      <tbody>
-                        {activeProblems.map((r) => (
-                          <tr key={r.fhir_id} className={isRead(r) ? "bg-hl" : ""}>
-                            <td className="w-20 font-mono text-[11px] font-semibold text-muted">{r.code}</td>
-                            <td className="font-medium">{r.display}</td>
-                            <td className="whitespace-nowrap text-[11px] text-muted">{fmtTime(r.time).slice(0, 10)}</td>
-                          </tr>
-                        ))}
-                        {!activeProblems.length && (
-                          <tr>
-                            <td className="text-muted p-2">No diagnoses on problem list.</td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </section>
+                    <ClinicalCalculators ins={insights} compact />
 
-                  <section className="border border-border rounded-sm overflow-hidden">
-                    <div className="section-h flex justify-between">
-                      <span>Active Medications (MAR)</span>
-                      <Link href={href({ tab: "meds" })} className="link text-[11px] font-medium">
-                        All ({tabMeta.meds.count}) →
-                      </Link>
-                    </div>
-                    <table className="tbl">
-                      <tbody>
-                        {activeMeds.map((r) => {
-                          const sig = parseMedSig(r.value_text);
-                          const upper = (r.display ?? "").toUpperCase();
-                          const isAnticoag = ["WARFARIN", "APIXABAN", "RIVAROXABAN", "HEPARIN", "ENOXAPARIN"].some((k) => upper.includes(k));
-                          return (
-                            <tr key={r.fhir_id} className={isRead(r) ? "bg-hl" : ""}>
-                              <td>
-                                <div className="font-medium text-fg flex items-center gap-1.5 flex-wrap">
-                                  <span>{r.display}</span>
-                                  {isAnticoag && <Chip tone="bad">ANTICOAG</Chip>}
-                                </div>
-                                <div className="text-[11px] text-muted">{sig.summary}</div>
-                              </td>
-                              <td className="whitespace-nowrap text-[11px] text-muted">{fmtTime(r.time)}</td>
-                            </tr>
-                          );
-                        })}
-                        {!activeMeds.length && (
-                          <tr>
-                            <td className="text-muted p-2">No medication orders on file.</td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </section>
+                    {encounterRows.length > 0 && (
+                      <Section title={<Title icon="orders">Encounters &amp; orders</Title>} actions={<Link href={href({ tab: "orders" })} className="link">Orders</Link>}>
+                        <ul className="divide-y divide-[var(--rule)]">
+                          {encounterRows.map((r) => (
+                            <li key={r.fhir_id} className={`flex items-baseline gap-3 px-3 py-2 text-[12.5px] ${isRead(r) ? "bg-hl" : ""}`}>
+                              <span className="min-w-0 flex-1">{r.code === "ADT100" ? "Inpatient admission" : r.display}</span>
+                              <span className="tnum text-[11.5px] text-muted">{fmtTime(r.time)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </Section>
+                    )}
+                  </div>
                 </div>
 
-                {/* Synthetic Case Study Design Note */}
                 {p.synthetic && p.purpose && (
-                  <div className="border border-purple-300 bg-purple-50/70 dark:bg-purple-950/30 dark:border-purple-800 rounded-sm px-3 py-2 text-[12px]">
-                    <span className="font-bold text-purple-900 dark:text-purple-200 uppercase text-[10px] mr-2">Synthetic Cohort Spec</span>
+                  <div className="card px-3 py-2.5 text-[12.5px] flex flex-wrap items-baseline gap-2">
+                    <span className="badge badge-synthetic">Study design</span>
                     <span className="text-fg">{p.purpose}</span>
                   </div>
                 )}
-
-                <p className="text-[11px] text-muted">
+                <p className="text-[11.5px] text-muted">
                   Reference ranges: {LAB_SOURCE}. Vitals: {VITAL_SOURCE}.
                 </p>
-              </div>
+              </>
             )}
 
-            {/* ================= TAB: RESULTS REVIEW ================= */}
-            {tab === "results" && (
-              <ResultsFlowsheet sex={p.gender} mode="lab" rows={labRows} readIds={readIds} empty="No lab results in the selected time range. Try clicking 'All' in the Range selector." />
-            )}
-
-            {/* ================= TAB: FLOWSHEETS (VITALS) ================= */}
-            {tab === "flowsheets" && (
-              <ResultsFlowsheet sex={p.gender} mode="vital" rows={vitalRows} readIds={readIds} empty="No vital signs in the selected time range. Try clicking 'All' in the Range selector." />
-            )}
-
-            {/* ================= TAB: MAR / MEDICATIONS ================= */}
-            {tab === "meds" && (
-              <div>
-                <div className="section-h flex items-center justify-between">
-                  <span>Medication Administration Record / Orders ({medRows.length} in range)</span>
-                  <span className="text-[10px] font-normal text-muted">FHIR MedicationRequest</span>
-                </div>
-                {medRows.length === 0 ? (
-                  <p className="text-[12px] text-muted p-3">No medication orders in this range. Try widening Range to &quot;All&quot;.</p>
+            {/* ---------------- Chart Review ---------------- */}
+            {tab === "chart" && (
+              <Section
+                title={<Title icon="chart">Chart review</Title>}
+                actions={
+                  <div className="seg" role="group" aria-label="Record type">
+                    {REVIEW_TYPES.map(([k, l]) => (
+                      <Link key={k} href={href({ type: k })} aria-current={reviewType === k ? "true" : undefined}>
+                        {l}
+                      </Link>
+                    ))}
+                  </div>
+                }
+              >
+                {reviewRows.length === 0 ? (
+                  <Empty>Nothing of this type on file.</Empty>
                 ) : (
-                  <div className="overflow-x-auto border border-border border-t-0">
+                  <div className="overflow-x-auto">
+                    <table className="tbl">
+                      <thead>
+                        <tr>
+                          <th>Date</th>
+                          <th>Type</th>
+                          <th>Item</th>
+                          <th>Result or details</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {reviewRows.map((r) => {
+                          const k = reviewKind(r);
+                          return (
+                            <tr key={`${r.resource}/${r.fhir_id}`} className={isRead(r) ? "bg-hl" : ""}>
+                              <td className="whitespace-nowrap tnum text-muted">{fmtTime(r.time)}</td>
+                              <td>
+                                <span className="badge badge-neutral">{kindLabel[k]}</span>
+                              </td>
+                              <td className="font-medium">{k === "labs" ? labName(r.code) : r.display ?? r.code}</td>
+                              <td>
+                                {k === "labs" || k === "vitals" ? (
+                                  <span className="tnum">
+                                    <Val code={r.code} num={r.code === "BP" ? null : r.value_num} text={r.value_text} sex={p.gender} />{" "}
+                                    <span className="text-muted text-[11px]">{r.unit ?? ""}</span>
+                                  </span>
+                                ) : k === "meds" ? (
+                                  <span className="text-muted">{parseMedSig(r.value_text).summary}</span>
+                                ) : (
+                                  <span className="mono text-[11.5px] text-muted">{r.code}</span>
+                                )}
+                              </td>
+                              <td className="text-muted">{r.status ?? (k === "labs" || k === "vitals" ? "final" : "active")}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {allSnapshotRows.length > 300 && reviewType === "all" && (
+                  <p className="px-3 py-2 text-[11.5px] text-muted border-t border-rule">
+                    Showing the 300 most recent of {allSnapshotRows.length.toLocaleString()} records. Results and Flowsheets show complete grids.
+                  </p>
+                )}
+              </Section>
+            )}
+
+            {tab === "results" && (
+              <ResultsFlowsheet sex={p.gender} mode="lab" rows={labRows} readIds={readIds} initialQuery={sp.q} empty="No lab results in this time range. Choose All in the range control to see older results." />
+            )}
+
+            {tab === "flowsheets" && (
+              <ResultsFlowsheet sex={p.gender} mode="vital" rows={vitalRows} readIds={readIds} initialQuery={sp.q} empty="No vital signs in this time range. Choose All in the range control to see older readings." />
+            )}
+
+            {/* ---------------- MAR ---------------- */}
+            {tab === "meds" && (
+              <Section title={<Title icon="meds">Medication administration record</Title>} actions={<span className="text-muted">{medRows.length} orders · FHIR MedicationRequest</span>}>
+                {medRows.length === 0 ? (
+                  <Empty>No medication orders in this range. Choose All in the range control.</Empty>
+                ) : (
+                  <div className="overflow-x-auto">
                     <table className="tbl">
                       <thead>
                         <tr>
                           <th>Medication</th>
-                          <th>Dose / Route / Frequency</th>
-                          <th>Clinical Flags</th>
+                          <th>Dose, route, frequency</th>
+                          <th>Flags</th>
                           <th>Ordered</th>
                           <th>Status</th>
                         </tr>
@@ -756,27 +841,25 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                           const sig = parseMedSig(r.value_text);
                           const upper = (r.display ?? "").toUpperCase();
                           const flags: { label: string; tone: "bad" | "warn" | "accent" }[] = [];
-                          if (["WARFARIN", "APIXABAN", "RIVAROXABAN", "HEPARIN", "ENOXAPARIN"].some((k) => upper.includes(k))) {
-                            flags.push({ label: "Anticoagulant · Avoid NSAIDs", tone: "bad" });
-                          }
-                          if (["FUROSEMIDE", "BUMETANIDE", "TORSEMIDE", "HYDROCHLOROTHIAZIDE", "CHLORTHALIDONE"].some((k) => upper.includes(k))) {
-                            flags.push({ label: "K-wasting diuretic", tone: "warn" });
-                          }
-                          if (upper.includes("INSULIN")) flags.push({ label: "High-alert · Insulin", tone: "warn" });
+                          if (["WARFARIN", "APIXABAN", "RIVAROXABAN", "HEPARIN", "ENOXAPARIN"].some((k) => upper.includes(k))) flags.push({ label: "Anticoagulant: avoid NSAIDs", tone: "bad" });
+                          if (["FUROSEMIDE", "BUMETANIDE", "TORSEMIDE", "HYDROCHLOROTHIAZIDE", "CHLORTHALIDONE"].some((k) => upper.includes(k))) flags.push({ label: "Potassium-wasting diuretic", tone: "warn" });
+                          if (upper.includes("INSULIN")) flags.push({ label: "High-alert: insulin", tone: "warn" });
                           return (
                             <tr key={r.fhir_id} className={isRead(r) ? "bg-hl" : ""}>
-                              <td className="font-semibold text-fg">{r.display}</td>
-                              <td className="text-fg">{sig.summary}</td>
+                              <td className="font-medium">{r.display}</td>
+                              <td>{sig.summary}</td>
                               <td>
                                 <div className="flex flex-wrap gap-1">
                                   {flags.map((f) => (
-                                    <Chip key={f.label} tone={f.tone}>{f.label}</Chip>
+                                    <Chip key={f.label} tone={f.tone}>
+                                      {f.label}
+                                    </Chip>
                                   ))}
                                 </div>
                               </td>
-                              <td className="whitespace-nowrap font-mono text-[11px]">{fmtTime(r.time)}</td>
+                              <td className="whitespace-nowrap tnum text-muted">{fmtTime(r.time)}</td>
                               <td>
-                                <Chip tone={r.status === "active" ? "ok" : "neutral"}>{r.status ?? "active"}</Chip>
+                                <Chip tone={r.status === "active" || !r.status ? "ok" : "neutral"}>{r.status ?? "active"}</Chip>
                               </td>
                             </tr>
                           );
@@ -785,26 +868,22 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                     </table>
                   </div>
                 )}
-              </div>
+              </Section>
             )}
 
-            {/* ================= TAB: PROBLEM LIST ================= */}
+            {/* ---------------- Problem List ---------------- */}
             {tab === "problems" && (
-              <div>
-                <div className="section-h flex items-center justify-between">
-                  <span>Problem List ({probRows.length} in range)</span>
-                  <span className="text-[10px] font-normal text-muted">ICD-10 Diagnoses · FHIR Condition</span>
-                </div>
+              <Section title={<Title icon="problems">Problem list</Title>} actions={<span className="text-muted">{probRows.length} problems · ICD-10 · FHIR Condition</span>}>
                 {probRows.length === 0 ? (
-                  <p className="text-[12px] text-muted p-3">No problems in this range. Try widening Range to &quot;All&quot;.</p>
+                  <Empty>No problems on file.</Empty>
                 ) : (
-                  <div className="overflow-x-auto border border-border border-t-0">
+                  <div className="overflow-x-auto">
                     <table className="tbl">
                       <thead>
                         <tr>
-                          <th>ICD-10</th>
                           <th>Diagnosis</th>
-                          <th>Safety / Clinical Relevance</th>
+                          <th>ICD-10</th>
+                          <th>Relevance</th>
                           <th>Noted</th>
                           <th>Status</th>
                         </tr>
@@ -813,21 +892,23 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                         {probRows.map((r) => {
                           const c = r.code ?? "";
                           const note = c.startsWith("Z33") || c.startsWith("O")
-                            ? { label: "Pregnancy — teratogen precaution", tone: "bad" as const }
+                            ? { label: "Pregnancy: teratogen precautions", tone: "bad" as const }
                             : c.startsWith("N17")
-                              ? { label: "AKI — renal dosing", tone: "warn" as const }
+                              ? { label: "AKI: renal dosing", tone: "warn" as const }
                               : c.startsWith("E10") || c.startsWith("E11")
-                                ? { label: "Diabetes (ASCVD factor)", tone: "accent" as const }
+                                ? { label: "Diabetes: ASCVD input", tone: "accent" as const }
                                 : c.startsWith("I48")
                                   ? { label: "Atrial fibrillation", tone: "accent" as const }
                                   : null;
                           return (
                             <tr key={r.fhir_id} className={isRead(r) ? "bg-hl" : ""}>
-                              <td className="whitespace-nowrap font-mono font-semibold">{r.code}</td>
                               <td className="font-medium">{r.display}</td>
-                              <td>{note ? <Chip tone={note.tone}>{note.label}</Chip> : ""}</td>
-                              <td className="whitespace-nowrap font-mono text-[11px]">{fmtTime(r.time)}</td>
-                              <td><Chip tone="ok">{r.status ?? "active"}</Chip></td>
+                              <td className="whitespace-nowrap mono text-[11.5px]">{r.code}</td>
+                              <td>{note ? <Chip tone={note.tone}>{note.label}</Chip> : null}</td>
+                              <td className="whitespace-nowrap tnum text-muted">{fmtTime(r.time)}</td>
+                              <td>
+                                <Chip tone="ok">{r.status ?? "active"}</Chip>
+                              </td>
                             </tr>
                           );
                         })}
@@ -835,27 +916,23 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                     </table>
                   </div>
                 )}
-              </div>
+              </Section>
             )}
 
-            {/* ================= TAB: ORDERS & ENCOUNTERS ================= */}
+            {/* ---------------- Orders ---------------- */}
             {tab === "orders" && (
-              <div>
-                <div className="section-h flex items-center justify-between">
-                  <span>Orders, Procedures &amp; Admissions ({procRows.length} in range)</span>
-                  <span className="text-[10px] font-normal text-muted">ADT100 = Inpatient Admission · FHIR Procedure</span>
-                </div>
+              <Section title={<Title icon="orders">Orders, procedures &amp; admissions</Title>} actions={<span className="text-muted">ADT100 = inpatient admission · FHIR Procedure</span>}>
                 {procRows.length === 0 ? (
-                  <p className="text-[12px] text-muted p-3">No orders or procedures in this range. Try widening Range to &quot;All&quot;.</p>
+                  <Empty>No orders or procedures in this range. Choose All in the range control.</Empty>
                 ) : (
-                  <div className="overflow-x-auto border border-border border-t-0">
+                  <div className="overflow-x-auto">
                     <table className="tbl">
                       <thead>
                         <tr>
+                          <th>Order or encounter</th>
                           <th>Code</th>
-                          <th>Order / Encounter</th>
                           <th>Category</th>
-                          <th>Date / Time</th>
+                          <th>Date</th>
                           <th>Status</th>
                         </tr>
                       </thead>
@@ -864,11 +941,11 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                           const isAdm = r.code === "ADT100";
                           return (
                             <tr key={r.fhir_id} className={isRead(r) ? "bg-hl" : ""}>
-                              <td className="whitespace-nowrap font-mono font-semibold">{r.code}</td>
-                              <td className="font-medium">{r.display}</td>
-                              <td>{isAdm ? <Chip tone="ok">INPATIENT ADMISSION</Chip> : <Chip>Procedure / Order</Chip>}</td>
-                              <td className="whitespace-nowrap font-mono text-[11px]">{fmtTime(r.time)}</td>
-                              <td>{r.status ?? "completed"}</td>
+                              <td className="font-medium">{isAdm ? "Inpatient admission" : r.display}</td>
+                              <td className="whitespace-nowrap mono text-[11.5px]">{r.code}</td>
+                              <td>{isAdm ? <Chip tone="accent">Admission</Chip> : <Chip>Procedure</Chip>}</td>
+                              <td className="whitespace-nowrap tnum text-muted">{fmtTime(r.time)}</td>
+                              <td className="text-muted">{r.status ?? "completed"}</td>
                             </tr>
                           );
                         })}
@@ -876,17 +953,59 @@ export default async function Chart({ params, searchParams }: { params: Promise<
                     </table>
                   </div>
                 )}
-              </div>
+              </Section>
             )}
 
             {!p.has_data && (
-              <p className="text-[12px] text-muted mt-3 p-2.5 bg-panel-2 border border-border rounded-sm">
-                This patient has demographics only on the test FHIR server (no labs, vitals, problems, medications, or procedures).
-              </p>
+              <div className="card px-3 py-2.5 text-[12.5px] text-muted">
+                This patient has demographics only on the test FHIR server: no labs, vitals, problems, medications or procedures.
+              </div>
             )}
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function Title({ icon, children }: { icon: string; children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-accent" aria-hidden>
+        <path d={TAB_ICON[icon]} />
+      </svg>
+      {children}
+    </span>
+  );
+}
+
+function SbBlock({ label, children }: { label?: string; children: React.ReactNode }) {
+  return (
+    <div className="px-3 py-2.5 border-t border-rule">
+      {label && <div className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-subtle mb-1.5">{label}</div>}
+      {children}
+    </div>
+  );
+}
+
+function SbRow({ k, v }: { k: string; v: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 py-0.5 text-[12px]">
+      <span className="text-muted shrink-0">{k}</span>
+      <span className="text-right min-w-0 truncate tnum">{v}</span>
+    </div>
+  );
+}
+
+function SbLink({ href, k, n }: { href: string; k: string; n: number }) {
+  return (
+    <Link href={href} className="flex items-baseline justify-between gap-3 py-0.5 text-[12px] rounded hover:text-accent">
+      <span className="text-muted">{k}</span>
+      <span className={`tnum ${n ? "font-medium text-fg" : "text-subtle"}`}>{n}</span>
+    </Link>
+  );
+}
+
+function NotRecorded() {
+  return <span className="text-subtle">Not recorded</span>;
 }

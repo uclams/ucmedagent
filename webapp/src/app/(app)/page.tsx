@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { overall, sources, sourceLabel } from "@/lib/queries";
 import { pct, usd, wilson } from "@/lib/stats";
-import { Chip } from "@/components/ui";
+import { Chip, PageTitle } from "@/components/ui";
 import { q } from "@/lib/db";
 import { roleOf, stepOf, variantOf, STEP_SHORT, VARIANT_LABEL } from "@/lib/tags";
 
@@ -15,16 +15,15 @@ function Rate({ k, n, bar }: { k: number; n: number; bar?: boolean }) {
   if (!n) return <span className="text-muted">—</span>;
   const p = k / n;
   const [lo, hi] = wilson(k, n);
-  const barColor = p >= 0.7 ? "#15803d" : p >= 0.45 ? "#0f3b75" : "#b91c1c";
   return (
     <div className="num" title={`${k}/${n} runs correct · 95% Wilson CI ${pct(lo)}–${pct(hi)}`}>
-      <div className="font-semibold text-fg">{pct(p)}</div>
+      <div className="font-medium text-fg">{pct(p)}</div>
       {bar && (
-        <div className="h-1 w-full bg-[var(--rule)] rounded-full overflow-hidden my-0.5">
-          <div className="h-full rounded-full" style={{ width: `${Math.round(p * 100)}%`, background: barColor }} />
+        <div className="h-1 w-full bg-[var(--rule)] rounded-full overflow-hidden my-1">
+          <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round(p * 100)}%` }} />
         </div>
       )}
-      <div className="text-[10px] text-muted">{pct(lo, 0)}–{pct(hi, 0)} · {n}</div>
+      <div className="text-[10.5px] text-subtle">{pct(lo, 0)}–{pct(hi, 0)} · {n}</div>
     </div>
   );
 }
@@ -97,12 +96,12 @@ export default async function Overview() {
 
   const ModelCell = ({ s }: { s: (typeof src)[number] }) => (
     <td className="whitespace-nowrap">
-      <Link className="link font-semibold" href={`/tasks?source=${encodeURIComponent(s.source)}`}>
+      <Link className="font-medium text-fg hover:text-accent" href={`/tasks?source=${encodeURIComponent(s.source)}`}>
         {sourceLabel(s)}
       </Link>
       <div className="mt-0.5 flex flex-wrap gap-1">
-        {s.is_reference ? <Chip tone="warn">reference · not a model</Chip> : s.grp ? <Chip>{s.grp}</Chip> : null}
-        {s.published_sr != null && <Chip tone="accent">paper {pct(s.published_sr)}</Chip>}
+        {s.is_reference ? <Chip tone="warn">Reference, not a model</Chip> : s.grp ? <Chip>{s.grp}</Chip> : null}
+        {s.published_sr != null && <Chip tone="accent">Published {pct(s.published_sr)}</Chip>}
       </div>
     </td>
   );
@@ -121,8 +120,8 @@ export default async function Overview() {
           <td className="num">
             {o && o.tasks_multi ? (
               <>
-                <span className="font-semibold">{pct(o.tasks_all_ok / o.tasks_multi)}</span>
-                <div className="text-[10px] text-muted">of {o.tasks_multi}</div>
+                <span className="font-medium">{pct(o.tasks_all_ok / o.tasks_multi)}</span>
+                <div className="text-[10.5px] text-subtle">of {o.tasks_multi}</div>
               </>
             ) : (
               <span className="text-muted" title="needs ≥3 runs per task">—</span>
@@ -136,73 +135,70 @@ export default async function Overview() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end gap-2 mb-3">
-        <div>
-          <h1 className="text-[17px] font-bold tracking-tight">MedAgentBench-UCLA Evaluation Overview</h1>
-          <p className="text-[12px] text-muted">
-            {syntheticOnly
-              ? "Study workspace with synthetic patient cases and their benchmark runs. Success rates use Wilson 95% confidence intervals."
-              : "300 original Stanford tasks + 91 UCLA extension tasks (3 runs each, unchanged 8-step FHIR loop). Success rates shown with Wilson 95% CIs."}
-          </p>
-        </div>
-        <div className="ml-auto flex flex-wrap gap-2">
-          <Link href="/ehr?kind=synthetic" className="btn btn-primary">
-            Open Clinical EHR →
-          </Link>
-          <Link href="/harm?step=step3&kind=action" className="btn">
-            Harm Review ({reviewCounts?.n_harm ?? 0}/{reviewCounts?.n_fail ?? 0})
-          </Link>
-          <Link href="/grade" className="btn">
-            Blind Grading ({reviewCounts?.n_grades ?? 0})
-          </Link>
-        </div>
-      </div>
+      <PageTitle
+        title="Overview"
+        sub={
+          syntheticOnly
+            ? "Benchmark runs on the synthetic patient cases. Success rates use 95% Wilson confidence intervals."
+            : "300 original Stanford tasks and 91 UCLA tasks, 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use 95% Wilson confidence intervals."
+        }
+      >
+        <Link href="/grade" className="btn">
+          Grade runs
+        </Link>
+        <Link href="/harm?step=step3&kind=action" className="btn">
+          Review harm
+        </Link>
+        <Link href="/ehr?kind=synthetic" className="btn btn-primary">
+          Open patient lists
+        </Link>
+      </PageTitle>
 
       {/* Executive KPI Summary Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
-        <div className="card p-2.5">
-          <div className="text-[10.5px] font-bold uppercase tracking-wide text-muted">Benchmark Scope</div>
-          <div className="text-[20px] font-bold text-fg mt-0.5">{tasks.length} tasks</div>
-          <div className="text-[11px] text-muted mt-0.5 flex flex-wrap gap-1.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <div className="card px-4 py-3">
+          <div className="text-[12px] text-muted">Benchmark scope</div>
+          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">{tasks.length} tasks</div>
+          <div className="text-[12px] text-muted mt-0.5 flex flex-wrap gap-1.5">
             <Link href="/tasks?step=original" className="link">{count({ step: "original" })} orig</Link>·
             <Link href="/tasks?step=step1" className="link">{count({ step: "step1" })} S1</Link>·
             <Link href="/tasks?step=step2" className="link">{count({ step: "step2" })} S2</Link>·
             <Link href="/tasks?step=step3" className="link">{count({ step: "step3" })} S3</Link>
           </div>
         </div>
-        <div className="card p-2.5">
-          <div className="text-[10.5px] font-bold uppercase tracking-wide text-muted">{syntheticOnly ? "Leading Model on These Cases" : "Leading Full Model"}</div>
-          <div className="text-[20px] font-bold text-ok mt-0.5">
+        <div className="card px-4 py-3">
+          <div className="text-[12px] text-muted">{syntheticOnly ? "Leading model on these cases" : "Leading model"}</div>
+          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">
             {leader && leaderOv ? `${pct(leaderOv.k / Math.max(1, leaderOv.n))}` : "—"}
           </div>
-          <div className="text-[11px] text-muted mt-0.5">
+          <div className="text-[12px] text-muted mt-0.5">
             {leader ? `${sourceLabel(leader)} (${leaderOv?.k}/${leaderOv?.n} runs)` : "No full model runs yet"}
           </div>
         </div>
-        <div className="card p-2.5">
-          <div className="text-[10.5px] font-bold uppercase tracking-wide text-muted">{syntheticOnly ? "Model Runs Available" : "Full Runs Completed"}</div>
-          <div className="text-[20px] font-bold text-fg mt-0.5">{totalFullRuns.toLocaleString()}</div>
-          <div className="text-[11px] text-muted mt-0.5">
+        <div className="card px-4 py-3">
+          <div className="text-[12px] text-muted">{syntheticOnly ? "Model runs available" : "Full runs completed"}</div>
+          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">{totalFullRuns.toLocaleString()}</div>
+          <div className="text-[12px] text-muted mt-0.5">
             {fullSrc.length} models · ${totalFullCost.toFixed(2)} total API spend
           </div>
         </div>
-        <div className="card p-2.5">
-          <div className="text-[10.5px] font-bold uppercase tracking-wide text-muted">Physician Review</div>
-          <div className="text-[20px] font-bold text-warn mt-0.5">
+        <div className="card px-4 py-3">
+          <div className="text-[12px] text-muted">Physician review</div>
+          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">
             {reviewCounts?.n_harm ?? 0} <span className="text-[12px] font-normal text-muted">/ {reviewCounts?.n_fail ?? 0} failures</span>
           </div>
-          <div className="text-[11px] text-muted mt-0.5">
+          <div className="text-[12px] text-muted mt-0.5">
             {reviewCounts?.n_grades ?? 0} blind grades ·{" "}
-            <Link href="/agreement" className="link">Agreement κ →</Link>
+            <Link href="/agreement" className="link">Agreement (κ)</Link>
           </div>
         </div>
       </div>
 
       {/* Primary Leaderboard: Full 391-task Evaluation Models */}
-      <div className="card overflow-x-auto mb-3">
-        <div className="section-h flex items-center justify-between">
-          <span>{syntheticOnly ? `Synthetic Case Leaderboard (${tasks.length} tasks)` : "Full Evaluation Leaderboard (391 tasks × 3 runs = 1,173 runs / model)"}</span>
-          <span className="text-[10px] font-normal text-muted">Sorted by overall accuracy</span>
+      <div className="card overflow-x-auto mb-4">
+        <div className="section-h">
+          <span>{syntheticOnly ? `Leaderboard · ${tasks.length} synthetic-case tasks` : "Leaderboard · 391 tasks × 3 runs"}</span>
+          <span className="ml-auto text-[11.5px] font-normal text-muted">Sorted by overall success rate</span>
         </div>
         {fullSrc.length === 0 ? (
           <div className="p-3 bg-warn-soft text-warn text-[12px]">
@@ -220,7 +216,7 @@ export default async function Overview() {
                     {c.sub && <div className="text-[10px] font-normal text-muted">{c.sub}</div>}
                   </th>
                 ))}
-                <th className="num">3/3 Consist.</th>
+                <th className="num">3/3 runs</th>
                 <th className="num">$/task</th>
                 <th className="num">s/task</th>
               </tr>
@@ -232,8 +228,8 @@ export default async function Overview() {
 
       {/* Look-ups vs Actions Breakdown */}
       {fullSrc.length > 0 && (
-        <div className="card overflow-x-auto mb-3">
-          <div className="section-h">Look-ups vs Clinical Actions (Orders){syntheticOnly ? "" : " — Full Models"}</div>
+        <div className="card overflow-x-auto mb-4">
+          <div className="section-h">Look-ups vs actions (orders)</div>
           <table className="tbl">
             <thead>
               <tr>
@@ -271,8 +267,8 @@ export default async function Overview() {
       {auxSrc.length > 0 && (
         <details className="card overflow-x-auto mb-2">
           <summary className="section-h cursor-pointer select-none flex items-center justify-between">
-            <span>Pilot Runs (10-task checks) &amp; Grader Reference ({auxSrc.length} sources)</span>
-            <span className="text-[10px] font-normal text-muted">Show / hide</span>
+            <span>Pilot runs and grader reference ({auxSrc.length} sources)</span>
+            <span className="ml-auto text-[11.5px] font-normal text-muted">Show or hide</span>
           </summary>
           <table className="tbl">
             <thead>
@@ -283,7 +279,7 @@ export default async function Overview() {
                     {c.label}
                   </th>
                 ))}
-                <th className="num">3/3 Consist.</th>
+                <th className="num">3/3 runs</th>
                 <th className="num">$/task</th>
                 <th className="num">s/task</th>
               </tr>
@@ -294,8 +290,8 @@ export default async function Overview() {
       )}
 
       {!syntheticOnly && (
-        <p className="text-[11px] text-muted mt-1">
-          With 30–31 tasks per UCLA split, read 95% Wilson CIs carefully; Step 2 B (abbreviations) drops every model by 13–20 pts. Variant key:{" "}
+        <p className="text-[11.5px] text-muted mt-1">
+          Each UCLA split has 30–31 tasks, so compare the 95% Wilson intervals, not just the point estimates. Step 2 variants:{" "}
           {Object.values(VARIANT_LABEL).join(" · ")}.
         </p>
       )}

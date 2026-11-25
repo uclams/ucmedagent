@@ -12,9 +12,7 @@ export function Val({ code, num, text, sex }: { code: string | null; num: number
   return (
     <span className={isHigh ? "flag-h" : "flag-l"} title={tip}>
       {shown}
-      <span className={`ml-0.5 text-[10px] ${isCrit ? "px-1 rounded-xs bg-[#b91c1c] text-white" : ""}`}>
-        {isCrit ? `!!${f}` : f}
-      </span>
+      {isCrit ? <span className="flag-crit ml-1">!!{f[0]}</span> : <span className="ml-0.5 text-[10.5px]">{f}</span>}
       <span className="sr-only">{isHigh ? " high" : " low"}</span>
     </span>
   );

@@ -42,8 +42,12 @@ export function SyntheticEditor({ initial, mode, edits }: { initial: Rec; mode: 
   }
 
   return (
-    <section className="border-2 p-2 mb-2" style={{ borderColor: "#7a3fd1" }} aria-label="Edit synthetic chart">
-      <div className="rounded-sm p-2 mb-2 text-[12px] bg-warn-soft text-warn">
+    <section className="card overflow-hidden border-l-[3px] border-l-[var(--synthetic)] p-3" aria-label="Edit synthetic chart">
+      <div className="flex items-center gap-2 mb-2">
+        <span className="badge badge-synthetic">Synthetic patient</span>
+        <h2 className="text-[13.5px] font-semibold">Edit chart</h2>
+      </div>
+      <div className="rounded-md px-3 py-2 mb-3 text-[12px] bg-warn-soft text-warn">
         <b>Editing changes task answers.</b> Graders compute expected answers from this chart, so after saving re-validate the tasks that use this
         patient: <code>.venv/bin/python scripts/validate_tasks.py ucla/tasks/ucla_tasks_v1.json --new</code> (and rerun model runs if tasks are frozen).
         {mode === "local"
@@ -67,10 +71,10 @@ export function SyntheticEditor({ initial, mode, edits }: { initial: Rec; mode: 
       </div>
       {SECTIONS.map((s) => (
         <div key={s.key} className="mb-2">
-          <div className="section-h flex items-center">{s.title} <span className="font-normal text-muted ml-1">({(rec[s.key] as unknown[]).length})</span>
-            <button type="button" className="btn ml-auto !py-0" onClick={() => addRow(s)}>+ Add</button></div>
+          <div className="section-h rounded-t-md border border-border">{s.title} <span className="font-normal text-subtle">{(rec[s.key] as unknown[]).length}</span>
+            <button type="button" className="btn btn-sm ml-auto" onClick={() => addRow(s)}>Add row</button></div>
           {(rec[s.key] as (string | number)[][]).length > 0 && (
-            <table className="tbl table-fixed"><thead><tr>{s.cols.map((c) => <th key={c.label} className={c.w ?? (c.time ? "w-[230px]" : "")}>{c.label}</th>)}<th className="w-10" /></tr></thead>
+            <table className="tbl table-fixed"><thead><tr>{s.cols.map((c) => <th key={c.label} className={c.w ?? (c.time ? "w-[230px]" : "")}>{c.label}</th>)}<th className="w-20" /></tr></thead>
               <tbody>{(rec[s.key] as (string | number)[][]).map((row, i) => (
                 <tr key={i}>
                   {s.cols.map((c, j) => (
@@ -79,14 +83,14 @@ export function SyntheticEditor({ initial, mode, edits }: { initial: Rec; mode: 
                         value={row[j] as string | number} onChange={(e) => setRow(s.key, i, j, e.target.value, c.num)} />
                     </td>
                   ))}
-                  <td><button type="button" className="btn !py-0 text-bad" aria-label={`Delete ${s.title} row ${i + 1}`} onClick={() => delRow(s.key, i)}>✕</button></td>
+                  <td><button type="button" className="btn btn-sm btn-ghost text-bad" aria-label={`Delete ${s.title} row ${i + 1}`} onClick={() => delRow(s.key, i)}>Remove</button></td>
                 </tr>))}
               </tbody></table>
           )}
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="btn btn-primary" disabled={!dirty || busy} onClick={save}>{busy ? "Saving…" : "Save synthetic chart"}</button>
+        <button type="button" className="btn btn-primary" disabled={!dirty || busy} onClick={save}>{busy ? "Saving…" : "Save chart"}</button>
         <button type="button" className="btn" disabled={!dirty || busy} onClick={() => setRec(initial)}>Discard changes</button>
         <a className="btn" href="/api/export/cohort.json">Download cohort.json</a>
         {msg && <span role="status" className={msg.ok ? "text-ok" : "text-bad"}>{msg.text}</span>}
