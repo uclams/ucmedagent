@@ -1,10 +1,11 @@
 # MedAgentBench Research Chart: team guide
 
-This guide is for teammates and reviewing physicians. The app is a research prototype for MedAgentBench evaluation.
-It is not affiliated with UCLA Health or Epic Systems, and it holds de-identified data covered by the study DUA.
-All screenshots below show **synthetic (fictional) patients only**.
+This guide is for teammates and reviewing physicians. The [hosted workspace](https://ucmedagent.com) is a research prototype
+for MedAgentBench evaluation. It is not affiliated with UCLA Health or Epic Systems. The hosted workspace and the screenshots
+below use **synthetic (fictional) patients only**. The full test server and its Stanford-derived records stay local.
 
-**Signing in.** The first time, open the setup link the study lead sends you, press **Continue**, choose a password
+**Signing in.** Cloudflare Access currently sends an email PIN before you reach the app. For your first app sign-in,
+open the setup link the study lead sends you, press **Continue**, choose a password
 (at least 12 characters, letters and a number), then scan the QR code with an authenticator app on your phone (Google
 Authenticator, Microsoft Authenticator, 1Password, Authy or Apple Passwords) and type the 6-digit code it shows.
 After that, sign in at `https://ucmedagent.com` with your email and password, then the current code from the app. The app
@@ -12,13 +13,17 @@ asks for a new code every 12 hours. Only the emails on the study list can get in
 Ask the study lead for a new setup link. To change your password or move to a new phone, open your initials in the top
 right and choose **Account & security**.
 
+Use **?** on each page for help with that view. The in-app **Docs** library covers tasks, chart replay, and review workflows.
+The hosted Step 3 revision includes all 65 cases and one scored attempt per case for each of four models. If an EHR read
+could not be verified as synthetic, the site shows the run's score and leaves out its replay details.
+
 ---
 
 ## 1. Find a patient: **Patient Lists**
 
 ![Patient directory filtered to synthetic patients](img/01_patient_lists.png)
 
-**Patient Lists** in the top bar has one row per patient on the test server: 695 real de-identified patients plus 98 synthetic ones: the first 50 (40 normal, 10 abnormal) and 48 Step 3 case patients, one per test case in the team's task list. Quick-list buttons at the top jump straight to Synthetic Cohort, Abnormal Synthetic Cases, Step 3 Novel Task Patients, or Held-Out Real Patients with Charts.
+**Patient Lists** has 98 charts in the hosted workspace. It includes the original 50 synthetic patients and 48 patients added for the revised Step 3 cases. The local test server also includes 695 de-identified Stanford-derived patients. Quick lists in the sidebar open the synthetic cohort, abnormal synthetic cases, and Step 3 task patients.
 **Click any row to open that patient's chart.**
 
 | Column | Meaning |

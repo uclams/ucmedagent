@@ -72,10 +72,11 @@ server (it creates and deletes two throwaway `@example.com` accounts, which must
 ## Hosted study workspace
 
 `https://ucmedagent.com` is the `ucmedagent` Vercel project behind Cloudflare DNS, with Postgres and Auth in the
-`ucmedagent` Supabase project. Sign-in is the app's own login (password + authenticator code); Cloudflare Access is no
-longer needed in front of it.
+`ucmedagent` Supabase project. The Cloudflare Access email PIN currently precedes the app's own password and authenticator login.
 
-The launch snapshot (Nov 24) predates the Step 3 revision: it holds 50 synthetic charts, 34 associated benchmark tasks, and 245 runs with verified synthetic reads.
+The hosted Step 3 revision contains 98 synthetic charts, 71 benchmark tasks (all 65 Step 3 cases and six Step 1 cases), and
+385 scored runs. Of those runs, 313 have complete synthetic replays and 72 have score summaries because their EHR reads
+could not all be verified as synthetic. The 425-task benchmark continues to be available on the local test server.
 Set `MAB_DATASET=synthetic` on Vercel to label this benchmark subset in the overview. The application uses a dedicated
 Postgres role in the private `medagentbench` schema. Vercel `DATABASE_URL` is the role's transaction-pooler URL without
 SSL query parameters. `DATABASE_CA_CERT` contains the Supabase CA PEM used to verify that TLS connection.
