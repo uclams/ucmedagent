@@ -56,7 +56,7 @@ function pending(s, what) {
 function figSlide(kicker, title, speaker, fig, takeaway, notes) {
   const s = base(kicker, title, speaker, notes);
   if (RESULTS && has(fig)) {
-    s.addImage({ path: path.join(FIG, fig), x: 0.6, y: 1.55, w: 8.4, h: 5.4, sizing: { type: "contain", w: 8.4, h: 5.4 } });
+    s.addImage({ path: path.join(FIG, fig), altText: notes ? `${title}. ${notes}` : title, x: 0.6, y: 1.55, w: 8.4, h: 5.4, sizing: { type: "contain", w: 8.4, h: 5.4 } });
     card(s, 9.3, 1.7, 3.4, 4.9, C.blue, "Takeaway", null, takeaway || "Fill in from tables.md once runs are final.");
   } else pending(s, "Model runs have not been completed yet.");
   return s;
@@ -165,7 +165,7 @@ const splits = f.ucla_by_split;
 {
   const s = base("Methodology", "We tested the answer key before testing models", "Michael",
     "For every task we replay a known-correct run (must pass) and deliberately wrong runs (wrong value, missing order, extra order, wrong dose; must fail). Finding: most original action tasks test 'don't order'.");
-  if (has("fig_original_case_mix.png")) s.addImage({ path: path.join(FIG, "fig_original_case_mix.png"), x: 0.6, y: 1.55, w: 8.2, h: 3.9, sizing: { type: "contain", w: 8.2, h: 3.9 } });
+  if (has("fig_original_case_mix.png")) s.addImage({ path: path.join(FIG, "fig_original_case_mix.png"), altText: "Bar chart: share of the original 300 tasks that need an order versus no order, by task type", x: 0.6, y: 1.55, w: 8.2, h: 3.9, sizing: { type: "contain", w: 8.2, h: 3.9 } });
   const ao = f.action_tasks_requiring_order;
   card(s, 9.1, 1.7, 3.6, 2.3, C.aqua, `${f.original_validation_pass}/${f.original_tasks}`, null, "original tasks: correct run passes and every wrong run fails");
   card(s, 9.1, 4.2, 3.6, 2.3, C.orange, `${ao.task9} of 30`, null, `potassium tasks actually need an order (Mg: ${ao.task5}, A1c: ${ao.task10})`);
@@ -230,8 +230,8 @@ const splits = f.ucla_by_split;
         ? `Look-up vs action gap: ${label(lead)} ${fmtPct(lu.sr)} on look-ups vs ${fmtPct(ac.sr)} on actions. Consistency across 3 runs is lower than single-run accuracy.`
         : "Look-ups vs actions and consistency across 3 runs.");
     if (RESULTS && has("fig_sr_by_kind.png") && has("fig_consistency.png")) {
-      s.addImage({ path: path.join(FIG, "fig_sr_by_kind.png"), x: 0.5, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
-      s.addImage({ path: path.join(FIG, "fig_consistency.png"), x: 6.75, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
+      s.addImage({ path: path.join(FIG, "fig_sr_by_kind.png"), altText: "Bar chart: success rate on look-up tasks versus action tasks for each model, with 95% confidence intervals", x: 0.5, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
+      s.addImage({ path: path.join(FIG, "fig_consistency.png"), altText: "Bar chart: share of tasks each model got right in all three runs, by split", x: 6.75, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
       const top = sortedOv[0]?.model_key;
       const topLu = byKind.find((r) => r.model_key === top && r.kind === "lookup");
       const topAc = byKind.find((r) => r.model_key === top && r.kind === "action");
@@ -247,10 +247,10 @@ const splits = f.ucla_by_split;
     const s = base("Results", "Cost, latency, and clinical harm review", "Michael",
       `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × 391 tasks × 3 runs = $${spend.toFixed(2)}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
     if (RESULTS && has("fig_harm.png")) {
-      s.addImage({ path: path.join(FIG, "fig_harm.png"), x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
-      if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });
+      s.addImage({ path: path.join(FIG, "fig_harm.png"), altText: "Bar chart: failed runs by harm rating for each model", x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
+      if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });
     } else if (RESULTS && has("fig_cost_time.png")) {
-      s.addImage({ path: path.join(FIG, "fig_cost_time.png"), x: 0.55, y: 1.65, w: 8.3, h: 4.8, sizing: { type: "contain", w: 8.3, h: 4.8 } });
+      s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 0.55, y: 1.65, w: 8.3, h: 4.8, sizing: { type: "contain", w: 8.3, h: 4.8 } });
       const costLines = cost.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: $${Number(r.cost_per_task).toFixed(4)}/task · ${Number(r.sec_per_task).toFixed(1)}s ($${Number(r.total_cost).toFixed(2)} total)`).join("\n");
       card(s, 9.05, 1.65, 3.7, 4.8, C.yellow, "Cost & Harm", null,
         `${costLines}\n\nHarm ratings pending physician review in /harm (prioritized by Step 3 & action errors).`);
