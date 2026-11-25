@@ -90,7 +90,7 @@ export function StudyPipelineDiagram() {
   return (
     <svg viewBox="0 0 720 140" width="100%" role="img" aria-label="The study pipeline" style={{ display: "block" }}>
       <Defs m={m} />
-      <Node x={xs[0]} y={y} w={w} h={h} title="391 tasks" sub="300 original + 91 UCLA" tone="muted" />
+      <Node x={xs[0]} y={y} w={w} h={h} title="425 tasks" sub="300 original + 125 UCLA" tone="muted" />
       <Node x={xs[1]} y={y} w={w} h={h} title="Agent runs" sub="each model × 3 runs" tone="accent" />
       <Node x={xs[2]} y={y} w={w} h={h} title="Automatic grade" sub="Stanford + UCLA graders" />
       <Node x={xs[3]} y={y} w={w} h={h} title="Team review" sub="blind grades · harm" tone="warn" />
@@ -103,13 +103,13 @@ export function StudyPipelineDiagram() {
   );
 }
 
-/** Proportional bar of the 391 tasks by split. */
+/** Proportional bar of the 425 tasks by split. */
 export function TaskSplitsDiagram() {
   const parts: [string, number, string][] = [
     ["Original 300", 300, "var(--split-original)"],
     ["Step 1 · new patients", 30, "var(--split-new_patient)"],
     ["Step 2 · reworded", 30, "var(--split-reworded)"],
-    ["Step 3 · novel", 31, "var(--split-novel)"],
+    ["Step 3 · novel", 65, "var(--split-novel)"],
   ];
   const total = parts.reduce((a, [, n]) => a + n, 0);
   const W = 700;
@@ -118,7 +118,7 @@ export function TaskSplitsDiagram() {
     return { label, n, color, x0, w: (n / total) * W, i };
   });
   return (
-    <svg viewBox="0 0 720 120" width="100%" role="img" aria-label="Tasks by split: 300 original, 30 Step 1, 30 Step 2, 31 Step 3" style={{ display: "block" }}>
+    <svg viewBox="0 0 720 120" width="100%" role="img" aria-label="Tasks by split: 300 original, 30 Step 1, 30 Step 2, 65 Step 3" style={{ display: "block" }}>
       {segs.map((sg) => (
         <rect key={sg.label} x={sg.x0 + (sg.i ? 1 : 0)} y={20} width={Math.max(2, sg.w - (sg.i ? 1 : 0))} height={26} rx={sg.i === 0 ? 5 : 2} fill={sg.color} />
       ))}
@@ -133,7 +133,7 @@ export function TaskSplitsDiagram() {
           </text>
         </g>
       ))}
-      <Note x={10} y={104}>The 91 UCLA tasks are the three small segments on the right. Each has 30–31 tasks, so its confidence interval is wide.</Note>
+      <Note x={10} y={104}>The 125 UCLA tasks are the three segments on the right. Each has 30–65 tasks, so its confidence interval is wide.</Note>
     </svg>
   );
 }

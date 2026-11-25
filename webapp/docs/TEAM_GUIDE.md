@@ -18,7 +18,7 @@ right and choose **Account & security**.
 
 ![Patient directory filtered to synthetic patients](img/01_patient_lists.png)
 
-**Patient Lists** in the top bar has one row per patient on the test server: 695 real de-identified patients plus 50 synthetic ones (40 normal, 10 abnormal). Quick-list buttons at the top jump straight to Synthetic Cohort, Abnormal Synthetic Cases, Step 3 Novel Task Patients, or Held-Out Real Patients with Charts.
+**Patient Lists** in the top bar has one row per patient on the test server: 695 real de-identified patients plus 98 synthetic ones: the first 50 (40 normal, 10 abnormal) and 48 Step 3 case patients, one per test case in the team's task list. Quick-list buttons at the top jump straight to Synthetic Cohort, Abnormal Synthetic Cases, Step 3 Novel Task Patients, or Held-Out Real Patients with Charts.
 **Click any row to open that patient's chart.**
 
 | Column | Meaning |
@@ -208,5 +208,5 @@ preference`, plus `source, run_id, side, blind, created_at`), or run
 ## Task filters (everywhere)
 
 Overview, Tasks, Trajectories, Grade and Agreement can all be filtered by **Step** (Original / 1 new patients / 2 reworded / 3 novel),
-**Step 2 variant** (A team wording, B abbreviations, C identifier change), **Step 3 role** (core / control / extra) and **patient type**
+**Step 2 variant** (A team wording, B abbreviations, C identifier change), **Step 3 role** (core / control / case / extra) and **patient type**
 (synthetic / real). The Overview table shows each step next to the original 300, with Step 2 split by variant and Step 3 by role.

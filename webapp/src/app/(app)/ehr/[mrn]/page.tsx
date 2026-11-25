@@ -154,6 +154,8 @@ export default async function Chart({ params, searchParams }: { params: Promise<
   const labRows = allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "laboratory" && inRange(r));
   const vitalRows = allSnapshotRows.filter((r) => r.resource === "Observation" && r.category === "vital-signs" && inRange(r));
   const probRows = allSnapshotRows.filter((r) => r.resource === "Condition");
+  // The benchmark has no AllergyIntolerance resource; drug allergies are on the Problem List as ICD-10 Z88.x.
+  const allergyNames = [...new Set(probRows.filter((r) => r.code?.startsWith("Z88")).map((r) => (r.display ?? r.code ?? "").replace(/^Allergy status to /i, "")))];
   const medRows = allSnapshotRows.filter((r) => r.resource === "MedicationRequest" && (r.status === "active" || !r.status || inRange(r)));
   const procRows = allSnapshotRows.filter((r) => r.resource === "Procedure" && (r.code === "ADT100" || inRange(r)));
 
@@ -360,7 +362,7 @@ export default async function Chart({ params, searchParams }: { params: Promise<
           )}
 
           <SbBlock>
-            <SbRow k="Allergies" v={<NotRecorded />} />
+            <SbRow k="Allergies" v={allergyNames.length ? <span className="flag-h">{allergyNames.join(", ")}</span> : <NotRecorded />} />
             <SbRow k="Code status" v={<NotRecorded />} />
             <SbRow k="Isolation" v={<NotRecorded />} />
             {insights.admission && <SbRow k="Admitted" v={`${usDate(insights.admission.date)} · day ${insights.admission.losDays}`} />}

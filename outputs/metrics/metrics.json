@@ -30,11 +30,11 @@
   {
    "model_key": "gemma-4-26b",
    "step": "step3",
-   "k": 18,
-   "n": 93,
-   "sr": 0.1935483870967742,
-   "ci_lo": 0.1260843949566221,
-   "ci_hi": 0.28532471991567554
+   "k": 20,
+   "n": 65,
+   "sr": 0.3076923076923077,
+   "ci_lo": 0.20887031300530529,
+   "ci_hi": 0.4279764301308659
   },
   {
    "model_key": "haiku-5.5",
@@ -66,11 +66,11 @@
   {
    "model_key": "haiku-5.5",
    "step": "step3",
-   "k": 62,
-   "n": 93,
-   "sr": 0.6666666666666666,
-   "ci_lo": 0.5659346992428775,
-   "ci_hi": 0.7541761330195569
+   "k": 41,
+   "n": 65,
+   "sr": 0.6307692307692307,
+   "ci_lo": 0.5092381726625529,
+   "ci_hi": 0.7377060420048508
   },
   {
    "model_key": "llama-3.3-70b",
@@ -102,11 +102,11 @@
   {
    "model_key": "llama-3.3-70b",
    "step": "step3",
-   "k": 26,
-   "n": 93,
-   "sr": 0.27956989247311825,
-   "ci_lo": 0.19850339116571275,
-   "ci_hi": 0.37812421777751876
+   "k": 27,
+   "n": 65,
+   "sr": 0.4153846153846154,
+   "ci_lo": 0.3036024147754445,
+   "ci_hi": 0.5366101522044707
   }
  ],
  "sr_by_variant": [
@@ -143,32 +143,42 @@
   {
    "model_key": "gemma-4-26b",
    "step": "step3",
+   "variant": "case",
+   "k": 13,
+   "n": 36,
+   "sr": 0.3611111111111111,
+   "ci_lo": 0.22475592858021476,
+   "ci_hi": 0.5242492464111406
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "step": "step3",
    "variant": "control",
-   "k": 1,
-   "n": 33,
-   "sr": 0.030303030303030304,
-   "ci_lo": 0.005369410477441133,
-   "ci_hi": 0.15318725526474106
+   "k": 5,
+   "n": 15,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.15176324343669478,
+   "ci_hi": 0.582864524428801
   },
   {
    "model_key": "gemma-4-26b",
    "step": "step3",
    "variant": "core",
-   "k": 9,
-   "n": 36,
-   "sr": 0.25,
-   "ci_lo": 0.13750477596964275,
-   "ci_hi": 0.410704539014797
+   "k": 2,
+   "n": 12,
+   "sr": 0.16666666666666666,
+   "ci_lo": 0.04696514175692082,
+   "ci_hi": 0.4480308646118111
   },
   {
    "model_key": "gemma-4-26b",
    "step": "step3",
    "variant": "extra",
-   "k": 8,
-   "n": 24,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.1797219023644938,
-   "ci_hi": 0.5329368331526154
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "haiku-5.5",
@@ -203,32 +213,42 @@
   {
    "model_key": "haiku-5.5",
    "step": "step3",
+   "variant": "case",
+   "k": 22,
+   "n": 36,
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.4486445897263513,
+   "ci_hi": 0.7521512702805644
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
    "variant": "control",
-   "k": 21,
-   "n": 33,
-   "sr": 0.6363636363636364,
-   "ci_lo": 0.46616178171050116,
-   "ci_hi": 0.7781282185578974
+   "k": 11,
+   "n": 15,
+   "sr": 0.7333333333333333,
+   "ci_lo": 0.48049565748447975,
+   "ci_hi": 0.8910254675038264
   },
   {
    "model_key": "haiku-5.5",
    "step": "step3",
    "variant": "core",
-   "k": 19,
-   "n": 36,
-   "sr": 0.5277777777777778,
-   "ci_lo": 0.3700593790863453,
-   "ci_hi": 0.6801395859153836
+   "k": 8,
+   "n": 12,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.3906220869404939,
+   "ci_hi": 0.86187990987514
   },
   {
    "model_key": "haiku-5.5",
    "step": "step3",
    "variant": "extra",
-   "k": 22,
-   "n": 24,
-   "sr": 0.9166666666666666,
-   "ci_lo": 0.7415119762950233,
-   "ci_hi": 0.9768411849122034
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "llama-3.3-70b",
@@ -263,32 +283,42 @@
   {
    "model_key": "llama-3.3-70b",
    "step": "step3",
+   "variant": "case",
+   "k": 15,
+   "n": 36,
+   "sr": 0.4166666666666667,
+   "ci_lo": 0.27140561953340225,
+   "ci_hi": 0.577997485461411
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "step": "step3",
    "variant": "control",
-   "k": 18,
-   "n": 33,
-   "sr": 0.5454545454545454,
-   "ci_lo": 0.37985938415770437,
-   "ci_hi": 0.7015706159317617
+   "k": 7,
+   "n": 15,
+   "sr": 0.4666666666666667,
+   "ci_lo": 0.24809535232620925,
+   "ci_hi": 0.6988302012468901
   },
   {
    "model_key": "llama-3.3-70b",
    "step": "step3",
    "variant": "core",
-   "k": 5,
-   "n": 36,
-   "sr": 0.1388888888888889,
-   "ci_lo": 0.06081814970651184,
-   "ci_hi": 0.2865953052710121
+   "k": 4,
+   "n": 12,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.13812009012485987,
+   "ci_hi": 0.6093779130595061
   },
   {
    "model_key": "llama-3.3-70b",
    "step": "step3",
    "variant": "extra",
-   "k": 3,
-   "n": 24,
-   "sr": 0.125,
-   "ci_lo": 0.04344334046194118,
-   "ci_hi": 0.3100388144515548
+   "k": 1,
+   "n": 2,
+   "sr": 0.5,
+   "ci_lo": 0.09453120463920084,
+   "ci_hi": 0.9054687953607992
   }
  ],
  "manual_agreement": [],
@@ -296,83 +326,83 @@
  "sr_overall": [
   {
    "model_key": "gemma-4-26b",
-   "k": 457,
-   "n": 1173,
-   "sr": 0.3895993179880648,
-   "ci_lo": 0.3620957803933033,
-   "ci_hi": 0.417823597832711
+   "k": 459,
+   "n": 1145,
+   "sr": 0.4008733624454148,
+   "ci_lo": 0.3728641130368774,
+   "ci_hi": 0.4295455247376462
   },
   {
    "model_key": "haiku-5.5",
-   "k": 719,
-   "n": 1173,
-   "sr": 0.6129582267689685,
-   "ci_lo": 0.5847589698422521,
-   "ci_hi": 0.6404200447141425
+   "k": 698,
+   "n": 1145,
+   "sr": 0.6096069868995633,
+   "ci_lo": 0.5810286940924072,
+   "ci_hi": 0.6374522791172603
   },
   {
    "model_key": "llama-3.3-70b",
-   "k": 552,
-   "n": 1173,
-   "sr": 0.47058823529411764,
-   "ci_lo": 0.44216690878955667,
-   "ci_hi": 0.4992015742127406
+   "k": 553,
+   "n": 1145,
+   "sr": 0.4829694323144105,
+   "ci_lo": 0.45413043901583855,
+   "ci_hi": 0.5119223181348505
   }
  ],
  "sr_by_kind": [
   {
    "model_key": "gemma-4-26b",
    "kind": "action",
-   "k": 146,
-   "n": 567,
-   "sr": 0.25749559082892415,
-   "ci_lo": 0.22322095893272115,
-   "ci_hi": 0.29503407366611983
+   "k": 145,
+   "n": 561,
+   "sr": 0.25846702317290554,
+   "ci_lo": 0.22396855229836726,
+   "ci_hi": 0.2962508017541265
   },
   {
    "model_key": "gemma-4-26b",
    "kind": "lookup",
-   "k": 311,
-   "n": 606,
-   "sr": 0.5132013201320133,
-   "ci_lo": 0.47344844181902074,
-   "ci_hi": 0.5527878852902426
+   "k": 314,
+   "n": 584,
+   "sr": 0.5376712328767124,
+   "ci_lo": 0.497119961911953,
+   "ci_hi": 0.5777301517287813
   },
   {
    "model_key": "haiku-5.5",
    "kind": "action",
-   "k": 231,
-   "n": 567,
-   "sr": 0.4074074074074074,
-   "ci_lo": 0.3677184643433547,
-   "ci_hi": 0.44834254810347546
+   "k": 228,
+   "n": 561,
+   "sr": 0.40641711229946526,
+   "ci_lo": 0.3665432987965713,
+   "ci_hi": 0.4475638310023654
   },
   {
    "model_key": "haiku-5.5",
    "kind": "lookup",
-   "k": 488,
-   "n": 606,
-   "sr": 0.8052805280528053,
-   "ci_lo": 0.7718706713207394,
-   "ci_hi": 0.8348443930809734
+   "k": 470,
+   "n": 584,
+   "sr": 0.8047945205479452,
+   "ci_lo": 0.7706998517178651,
+   "ci_hi": 0.83490561319353
   },
   {
    "model_key": "llama-3.3-70b",
    "kind": "action",
-   "k": 265,
-   "n": 567,
-   "sr": 0.4673721340388007,
-   "ci_lo": 0.4266618723241982,
-   "ci_hi": 0.5085215320618277
+   "k": 258,
+   "n": 561,
+   "sr": 0.45989304812834225,
+   "ci_lo": 0.4190638394613767,
+   "ci_hi": 0.5012677875953104
   },
   {
    "model_key": "llama-3.3-70b",
    "kind": "lookup",
-   "k": 287,
-   "n": 606,
-   "sr": 0.4735973597359736,
-   "ci_lo": 0.43413522051327696,
-   "ci_hi": 0.5133921252681966
+   "k": 295,
+   "n": 584,
+   "sr": 0.5051369863013698,
+   "ci_lo": 0.46468631019462736,
+   "ci_hi": 0.5455205234836545
   }
  ],
  "sr_by_split": [
@@ -388,11 +418,11 @@
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
-   "k": 18,
-   "n": 93,
-   "sr": 0.1935483870967742,
-   "ci_lo": 0.1260843949566221,
-   "ci_hi": 0.28532471991567554
+   "k": 20,
+   "n": 65,
+   "sr": 0.3076923076923077,
+   "ci_lo": 0.20887031300530529,
+   "ci_hi": 0.4279764301308659
   },
   {
    "model_key": "gemma-4-26b",
@@ -424,11 +454,11 @@
   {
    "model_key": "haiku-5.5",
    "split": "novel",
-   "k": 62,
-   "n": 93,
-   "sr": 0.6666666666666666,
-   "ci_lo": 0.5659346992428775,
-   "ci_hi": 0.7541761330195569
+   "k": 41,
+   "n": 65,
+   "sr": 0.6307692307692307,
+   "ci_lo": 0.5092381726625529,
+   "ci_hi": 0.7377060420048508
   },
   {
    "model_key": "haiku-5.5",
@@ -460,11 +490,11 @@
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
-   "k": 26,
-   "n": 93,
-   "sr": 0.27956989247311825,
-   "ci_lo": 0.19850339116571275,
-   "ci_hi": 0.37812421777751876
+   "k": 27,
+   "n": 65,
+   "sr": 0.4153846153846154,
+   "ci_lo": 0.3036024147754445,
+   "ci_hi": 0.5366101522044707
   },
   {
    "model_key": "llama-3.3-70b",
@@ -591,125 +621,35 @@
    "split": "novel",
    "base_type": "task11",
    "k": 0,
-   "n": 6,
+   "n": 2,
    "sr": 0.0,
    "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
    "base_type": "task12",
-   "k": 0,
-   "n": 12,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.2424940095530979
+   "k": 10,
+   "n": 10,
+   "sr": 1.0,
+   "ci_lo": 0.7224671969739421,
+   "ci_hi": 0.9999999999999999
   },
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
    "base_type": "task13",
    "k": 0,
-   "n": 6,
+   "n": 2,
    "sr": 0.0,
    "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
    "base_type": "task14",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task15",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task16",
-   "k": 1,
-   "n": 9,
-   "sr": 0.1111111111111111,
-   "ci_lo": 0.01989088741690992,
-   "ci_hi": 0.4349997083707909
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task17",
-   "k": 2,
-   "n": 6,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.09677141021353453,
-   "ci_hi": 0.7000066870052566
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task18",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task19",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task20",
-   "k": 5,
-   "n": 6,
-   "sr": 0.8333333333333334,
-   "ci_lo": 0.4364971749742326,
-   "ci_hi": 0.969946630588185
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task21",
-   "k": 0,
-   "n": 3,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.5614970356393196
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task22",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "base_type": "task24",
    "k": 1,
    "n": 3,
    "sr": 0.3333333333333333,
@@ -719,22 +659,92 @@
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
-   "base_type": "task26",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "base_type": "task15",
+   "k": 1,
+   "n": 3,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.06149194402093078,
+   "ci_hi": 0.7923404011921757
   },
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
-   "base_type": "task27",
+   "base_type": "task16",
    "k": 0,
-   "n": 6,
+   "n": 4,
    "sr": 0.0,
    "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "ci_hi": 0.4898908403969213
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task17",
+   "k": 0,
+   "n": 5,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.43448246865939283
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 2,
+   "n": 3,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.2076595988078242,
+   "ci_hi": 0.9385080559790691
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 1,
+   "n": 4,
+   "sr": 0.25,
+   "ci_lo": 0.04558726029536886,
+   "ci_hi": 0.6993581599030918
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 0,
+   "n": 3,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.5614970356393196
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 0,
+   "n": 3,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.5614970356393196
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task26",
+   "k": 0,
+   "n": 14,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.21531080540298042
+  },
+  {
+   "model_key": "gemma-4-26b",
+   "split": "novel",
+   "base_type": "task28",
+   "k": 5,
+   "n": 9,
+   "sr": 0.5555555555555556,
+   "ci_lo": 0.26665129180087416,
+   "ci_hi": 0.8112214802294544
   },
   {
    "model_key": "gemma-4-26b",
@@ -1050,106 +1060,36 @@
    "model_key": "haiku-5.5",
    "split": "novel",
    "base_type": "task11",
-   "k": 1,
-   "n": 6,
-   "sr": 0.16666666666666666,
-   "ci_lo": 0.030053369411815023,
-   "ci_hi": 0.5635028250257673
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
    "base_type": "task12",
-   "k": 11,
-   "n": 12,
-   "sr": 0.9166666666666666,
-   "ci_lo": 0.6461200862787544,
-   "ci_hi": 0.9851349057603305
+   "k": 10,
+   "n": 10,
+   "sr": 1.0,
+   "ci_lo": 0.7224671969739421,
+   "ci_hi": 0.9999999999999999
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
    "base_type": "task13",
-   "k": 1,
-   "n": 6,
-   "sr": 0.16666666666666666,
-   "ci_lo": 0.030053369411815023,
-   "ci_hi": 0.5635028250257673
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
    "base_type": "task14",
-   "k": 1,
-   "n": 6,
-   "sr": 0.16666666666666666,
-   "ci_lo": 0.030053369411815023,
-   "ci_hi": 0.5635028250257673
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task15",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task16",
-   "k": 6,
-   "n": 9,
-   "sr": 0.6666666666666666,
-   "ci_lo": 0.35420213352505864,
-   "ci_hi": 0.8794161825659264
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task17",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task18",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task19",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task20",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task21",
    "k": 3,
    "n": 3,
    "sr": 1.0,
@@ -1159,42 +1099,92 @@
   {
    "model_key": "haiku-5.5",
    "split": "novel",
-   "base_type": "task22",
-   "k": 6,
-   "n": 6,
+   "base_type": "task15",
+   "k": 3,
+   "n": 3,
    "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
+   "ci_lo": 0.43850296436068037,
    "ci_hi": 1.0
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
-   "base_type": "task24",
-   "k": 2,
+   "base_type": "task16",
+   "k": 1,
+   "n": 4,
+   "sr": 0.25,
+   "ci_lo": 0.04558726029536886,
+   "ci_hi": 0.6993581599030918
+  },
+  {
+   "model_key": "haiku-5.5",
+   "split": "novel",
+   "base_type": "task17",
+   "k": 4,
+   "n": 5,
+   "sr": 0.8,
+   "ci_lo": 0.375534627029995,
+   "ci_hi": 0.9637758917743693
+  },
+  {
+   "model_key": "haiku-5.5",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 3,
    "n": 3,
-   "sr": 0.6666666666666666,
-   "ci_lo": 0.2076595988078242,
-   "ci_hi": 0.9385080559790691
+   "sr": 1.0,
+   "ci_lo": 0.43850296436068037,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "haiku-5.5",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 4,
+   "n": 4,
+   "sr": 1.0,
+   "ci_lo": 0.5101091596030786,
+   "ci_hi": 0.9999999999999999
+  },
+  {
+   "model_key": "haiku-5.5",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 3,
+   "n": 3,
+   "sr": 1.0,
+   "ci_lo": 0.43850296436068037,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "haiku-5.5",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 1,
+   "n": 3,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.06149194402093078,
+   "ci_hi": 0.7923404011921757
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
    "base_type": "task26",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "k": 1,
+   "n": 14,
+   "sr": 0.07142857142857142,
+   "ci_lo": 0.012722215106604151,
+   "ci_hi": 0.31468704666737907
   },
   {
    "model_key": "haiku-5.5",
    "split": "novel",
-   "base_type": "task27",
-   "k": 1,
-   "n": 6,
-   "sr": 0.16666666666666666,
-   "ci_lo": 0.030053369411815023,
-   "ci_hi": 0.5635028250257673
+   "base_type": "task28",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
   },
   {
    "model_key": "haiku-5.5",
@@ -1510,106 +1500,36 @@
    "model_key": "llama-3.3-70b",
    "split": "novel",
    "base_type": "task11",
-   "k": 2,
-   "n": 6,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.09677141021353453,
-   "ci_hi": 0.7000066870052566
+   "k": 1,
+   "n": 2,
+   "sr": 0.5,
+   "ci_lo": 0.09453120463920084,
+   "ci_hi": 0.9054687953607992
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
    "base_type": "task12",
-   "k": 1,
-   "n": 12,
-   "sr": 0.08333333333333333,
-   "ci_lo": 0.014865094239669363,
-   "ci_hi": 0.35387991372124555
+   "k": 9,
+   "n": 10,
+   "sr": 0.9,
+   "ci_lo": 0.5958499704752279,
+   "ci_hi": 0.982123787103926
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
    "base_type": "task13",
-   "k": 3,
-   "n": 6,
+   "k": 1,
+   "n": 2,
    "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
+   "ci_lo": 0.09453120463920084,
+   "ci_hi": 0.9054687953607992
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
    "base_type": "task14",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task15",
-   "k": 2,
-   "n": 6,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.09677141021353453,
-   "ci_hi": 0.7000066870052566
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task16",
-   "k": 3,
-   "n": 9,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.12058381743407343,
-   "ci_hi": 0.6457978664749412
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task17",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task18",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task19",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task20",
-   "k": 0,
-   "n": 6,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "base_type": "task21",
    "k": 0,
    "n": 3,
    "sr": 0.0,
@@ -1619,42 +1539,92 @@
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
-   "base_type": "task22",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
+   "base_type": "task15",
+   "k": 2,
+   "n": 3,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.2076595988078242,
+   "ci_hi": 0.9385080559790691
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
-   "base_type": "task24",
+   "base_type": "task16",
+   "k": 0,
+   "n": 4,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.4898908403969213
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "split": "novel",
+   "base_type": "task17",
    "k": 3,
+   "n": 5,
+   "sr": 0.6,
+   "ci_lo": 0.23072427940911855,
+   "ci_hi": 0.8823792268590028
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 1,
    "n": 3,
-   "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
-   "ci_hi": 1.0
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.06149194402093078,
+   "ci_hi": 0.7923404011921757
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 1,
+   "n": 4,
+   "sr": 0.25,
+   "ci_lo": 0.04558726029536886,
+   "ci_hi": 0.6993581599030918
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 0,
+   "n": 3,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.5614970356393196
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 1,
+   "n": 3,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.06149194402093078,
+   "ci_hi": 0.7923404011921757
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
    "base_type": "task26",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
+   "k": 4,
+   "n": 14,
+   "sr": 0.2857142857142857,
+   "ci_lo": 0.11721378562701742,
+   "ci_hi": 0.5464908452599742
   },
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
-   "base_type": "task27",
-   "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
+   "base_type": "task28",
+   "k": 4,
+   "n": 9,
+   "sr": 0.4444444444444444,
+   "ci_lo": 0.18877851977054566,
+   "ci_hi": 0.7333487081991259
   },
   {
    "model_key": "llama-3.3-70b",
@@ -1885,9 +1855,9 @@
   {
    "model_key": "gemma-4-26b",
    "split": "novel",
-   "diff_vs_original": -0.2231182795698925,
-   "ci_lo": -0.29800106383081393,
-   "ci_hi": -0.12599259051152162
+   "diff_vs_original": -0.10897435897435898,
+   "ci_lo": -0.21300237336038447,
+   "ci_hi": 0.01543936342068733
   },
   {
    "model_key": "haiku-5.5",
@@ -1906,9 +1876,9 @@
   {
    "model_key": "haiku-5.5",
    "split": "novel",
-   "diff_vs_original": 0.05666666666666664,
-   "ci_lo": -0.04882618142618901,
-   "ci_hi": 0.14993611018924835
+   "diff_vs_original": 0.020769230769230762,
+   "ci_lo": -0.10473618673218119,
+   "ci_hi": 0.13246866671627153
   },
   {
    "model_key": "llama-3.3-70b",
@@ -1927,9 +1897,9 @@
   {
    "model_key": "llama-3.3-70b",
    "split": "novel",
-   "diff_vs_original": -0.2170967741935484,
-   "ci_lo": -0.3044763547148488,
-   "ci_hi": -0.11329638242219431
+   "diff_vs_original": -0.08128205128205124,
+   "ci_lo": -0.19772376988360646,
+   "ci_hi": 0.04424562324808212
   }
  ],
  "consistency": [
@@ -1940,14 +1910,6 @@
    "all_runs_correct": 0.2,
    "any_run_correct": 0.4666666666666667,
    "flaky": 0.26666666666666666
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "novel",
-   "tasks": 31,
-   "all_runs_correct": 0.12903225806451613,
-   "any_run_correct": 0.25806451612903225,
-   "flaky": 0.12903225806451613
   },
   {
    "model_key": "gemma-4-26b",
@@ -1975,14 +1937,6 @@
   },
   {
    "model_key": "haiku-5.5",
-   "split": "novel",
-   "tasks": 31,
-   "all_runs_correct": 0.5806451612903226,
-   "any_run_correct": 0.7741935483870968,
-   "flaky": 0.1935483870967742
-  },
-  {
-   "model_key": "haiku-5.5",
    "split": "original",
    "tasks": 300,
    "all_runs_correct": 0.5533333333333333,
@@ -2007,14 +1961,6 @@
   },
   {
    "model_key": "llama-3.3-70b",
-   "split": "novel",
-   "tasks": 31,
-   "all_runs_correct": 0.22580645161290322,
-   "any_run_correct": 0.3548387096774194,
-   "flaky": 0.12903225806451613
-  },
-  {
-   "model_key": "llama-3.3-70b",
    "split": "original",
    "tasks": 300,
    "all_runs_correct": 0.44333333333333336,
@@ -2034,50 +1980,145 @@
  "cost_time": [
   {
    "model_key": "gemma-4-26b",
-   "cost_per_task": 0.0007024791133844842,
-   "sec_per_task": 3.8099318601489576,
-   "steps_per_task": 2.3052003410059676,
-   "total_cost": 0.824008,
-   "prompt_tokens": 10049.161125319693,
-   "completion_tokens": 367.27536231884056
+   "cost_per_task": 0.0006441205240174672,
+   "sec_per_task": 2.8616803481589237,
+   "steps_per_task": 2.2515283842794758,
+   "total_cost": 0.737518,
+   "prompt_tokens": 9737.296069868995,
+   "completion_tokens": 226.26375545851528
   },
   {
    "model_key": "haiku-5.5",
-   "cost_per_task": 0.0030702514919011084,
-   "sec_per_task": 5.365156990386234,
-   "steps_per_task": 3.2242114236999146,
-   "total_cost": 3.601405,
-   "prompt_tokens": 26357.759590792837,
-   "completion_tokens": 704.6086956521739
+   "cost_per_task": 0.002999414847161572,
+   "sec_per_task": 5.2309887436279565,
+   "steps_per_task": 3.1641921397379913,
+   "total_cost": 3.43433,
+   "prompt_tokens": 25738.531877729256,
+   "completion_tokens": 682.7615720524018
   },
   {
    "model_key": "llama-3.3-70b",
-   "cost_per_task": 0.0021875959079283884,
-   "sec_per_task": 4.5761859278748,
-   "steps_per_task": 2.217391304347826,
-   "total_cost": 2.5660499999999997,
-   "prompt_tokens": 8734.52514919011,
-   "completion_tokens": 133.03410059676045
+   "cost_per_task": 0.0021050698689956335,
+   "sec_per_task": 4.384125597091741,
+   "steps_per_task": 2.143231441048035,
+   "total_cost": 2.410305,
+   "prompt_tokens": 8268.976419213974,
+   "completion_tokens": 131.39563318777292
   }
  ],
  "status": [
   {
    "model_key": "gemma-4-26b",
-   "agent_invalid_action": 172,
-   "completed": 996,
-   "task_limit_reached": 5
+   "agent_invalid_action": 163,
+   "completed": 982,
+   "task_limit_reached": 0
   },
   {
    "model_key": "haiku-5.5",
    "agent_invalid_action": 0,
-   "completed": 1152,
-   "task_limit_reached": 21
+   "completed": 1130,
+   "task_limit_reached": 15
   },
   {
    "model_key": "llama-3.3-70b",
    "agent_invalid_action": 113,
-   "completed": 1050,
-   "task_limit_reached": 10
+   "completed": 1030,
+   "task_limit_reached": 2
+  }
+ ],
+ "coverage": [
+  {
+   "model_key": "gemma-4-26b",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 1.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
+  },
+  {
+   "model_key": "haiku-5.5",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 1.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
+  },
+  {
+   "model_key": "llama-3.3-70b",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 1.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "tasks_covered": 65,
+   "min_runs_new_patient": NaN,
+   "min_runs_novel": 1.0,
+   "min_runs_original": NaN,
+   "min_runs_reworded": NaN,
+   "tasks_total": 425,
+   "complete": false
+  }
+ ],
+ "partial_sr_by_step": [
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step3",
+   "k": 35,
+   "n": 65,
+   "sr": 0.5384615384615384,
+   "ci_lo": 0.41853399175528333,
+   "ci_hi": 0.6540966596174824
+  }
+ ],
+ "partial_sr_by_variant": [
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step3",
+   "variant": "case",
+   "k": 21,
+   "n": 36,
+   "sr": 0.5833333333333334,
+   "ci_lo": 0.422002514538589,
+   "ci_hi": 0.7285943804665977
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step3",
+   "variant": "control",
+   "k": 8,
+   "n": 15,
+   "sr": 0.5333333333333333,
+   "ci_lo": 0.3011697987531101,
+   "ci_hi": 0.751904647673791
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step3",
+   "variant": "core",
+   "k": 6,
+   "n": 12,
+   "sr": 0.5,
+   "ci_lo": 0.25378159616252394,
+   "ci_hi": 0.7462184038374761
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step3",
+   "variant": "extra",
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   }
  ]
 }

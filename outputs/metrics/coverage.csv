@@ -1,0 +1,5 @@
+model_key,tasks_covered,min_runs_new_patient,min_runs_novel,min_runs_original,min_runs_reworded,tasks_total,complete
+gemma-4-26b,425,3.0,1.0,3.0,3.0,425,True
+haiku-5.5,425,3.0,1.0,3.0,3.0,425,True
+llama-3.3-70b,425,3.0,1.0,3.0,3.0,425,True
+nemotron-3-super,65,,1.0,,,425,False

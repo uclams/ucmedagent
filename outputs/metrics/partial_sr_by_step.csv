@@ -1,0 +1,2 @@
+model_key,step,k,n,sr,ci_lo,ci_hi
+nemotron-3-super,step3,35,65,0.5384615384615384,0.41853399175528333,0.6540966596174824

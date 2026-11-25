@@ -2,26 +2,46 @@ import { Callout, Code, DL, DocLink, Figure, Table } from "../components";
 import { AgentLoopDiagram, TaskSplitsDiagram } from "../diagrams";
 import type { DocPage } from "../types";
 
-const ranges: [string, string, string][] = [
-  ["Sodium (NA)", "136–146", "mmol/L"],
-  ["Potassium (K)", "3.5–5.0", "mmol/L"],
-  ["Chloride (CL)", "95–105", "mmol/L"],
-  ["Bicarbonate (CO2)", "22–28", "mmol/L"],
-  ["Urea nitrogen (BUN)", "7–18", "mg/dL"],
-  ["Creatinine (CR)", "0.6–1.2", "mg/dL"],
-  ["Glucose, fasting", "70–100", "mg/dL"],
-  ["Calcium (CA)", "8.4–10.2", "mg/dL"],
-  ["Magnesium (MG)", "1.5–2.0", "mg/dL"],
-  ["Albumin (ALB)", "3.5–5.5", "g/dL"],
-  ["ALT", "10–40", "U/L"],
-  ["AST", "12–38", "U/L"],
-  ["Alkaline phosphatase (ALKP)", "25–100", "U/L"],
-  ["Total bilirubin (TBIL)", "0.1–1.0", "mg/dL"],
-  ["Hemoglobin (HGB), male", "13.5–17.5", "g/dL"],
-  ["Hemoglobin (HGB), female", "12.0–16.0", "g/dL"],
-  ["Platelets (PLT)", "150–400", "K/µL"],
-  ["White cells (WBC)", "4.5–11.0", "K/µL"],
-  ["HbA1c (A1C)", "6.0 or below", "%"],
+const ranges: [string, string, string, string][] = [
+  ["Sodium (NA)", "136–146 (critical <120 or >160)", "mmol/L", "NBME; critical: team"],
+  ["Potassium (K)", "3.5–5.0 (critical <2.5 or >6.5)", "mmol/L", "NBME; critical: team"],
+  ["Chloride (CL)", "95–105", "mmol/L", "NBME"],
+  ["Bicarbonate (CO2)", "22–28", "mmol/L", "NBME"],
+  ["Anion gap (AG)", "8–12", "mmol/L", "Team"],
+  ["Urea nitrogen (BUN)", "7–18", "mg/dL", "NBME"],
+  ["Creatinine (CR)", "0.6–1.2", "mg/dL", "NBME"],
+  ["eGFR (EGFR, 2021 CKD-EPI)", "90 or above", "mL/min/1.73 m²", "Team"],
+  ["Glucose, fasting (GLUF)", "70–100", "mg/dL", "NBME"],
+  ["Glucose, random (GLU)", "below 140", "mg/dL", "NBME"],
+  ["2-hour OGTT glucose (OGTT2H)", "below 140", "mg/dL", "ADA"],
+  ["Calcium (CA)", "8.4–10.2 (critical <6.5 or >13)", "mg/dL", "NBME; critical: team"],
+  ["Magnesium (MG)", "1.5–2.0 (critical <1.0 or >4.7)", "mg/dL", "NBME; critical: team"],
+  ["Phosphorus (PHOS)", "3.0–4.5", "mg/dL", "NBME"],
+  ["Albumin (ALB)", "3.5–5.5", "g/dL", "NBME"],
+  ["Total protein (TP)", "6.0–7.8", "g/dL", "NBME"],
+  ["ALT", "10–40", "U/L", "NBME"],
+  ["AST", "12–38", "U/L", "NBME"],
+  ["Alkaline phosphatase (ALKP)", "25–100", "U/L", "NBME"],
+  ["Total bilirubin (TBIL)", "0.1–1.0", "mg/dL", "NBME"],
+  ["Direct bilirubin (DBIL)", "0.0–0.3", "mg/dL", "NBME"],
+  ["Prothrombin time (PT)", "11–15", "s", "NBME"],
+  ["INR", "0.8–1.1", "", "Team"],
+  ["Hemoglobin (HGB), male", "13.5–17.5", "g/dL", "NBME"],
+  ["Hemoglobin (HGB), female", "12.0–16.0 (anemia in pregnancy: below 11.0)", "g/dL", "NBME; pregnancy: team"],
+  ["Hematocrit (HCT), male / female", "41–53 / 36–46", "%", "NBME"],
+  ["Red cells (RBC), male / female", "4.3–5.9 / 3.5–5.5", "M/µL", "NBME"],
+  ["MCV", "80–100", "fL", "NBME"],
+  ["Reticulocytes (RETIC)", "0.5–1.5", "%", "NBME"],
+  ["Ferritin (FERRITIN), male / female", "20–250 / 10–120", "ng/mL", "NBME"],
+  ["Iron (LABFE), male / female", "65–175 / 50–170", "µg/dL", "NBME"],
+  ["TIBC", "250–400", "µg/dL", "NBME"],
+  ["Transferrin saturation (LABTRFS)", "20 or above", "%", "Team"],
+  ["Vitamin B12 (B12)", "200 or above", "pg/mL", "Team"],
+  ["Folate (FOLATE)", "2 or above", "ng/mL", "Team"],
+  ["Platelets (PLT)", "150–400", "K/µL", "NBME"],
+  ["White cells (WBC)", "4.5–11.0", "K/µL", "NBME"],
+  ["Troponin I (TNI)", "0.04 or below", "ng/mL", "NBME"],
+  ["HbA1c (A1C)", "6.0 or below", "%", "NBME"],
 ];
 
 export const CONCEPTS: DocPage[] = [
@@ -144,7 +164,7 @@ export const CONCEPTS: DocPage[] = [
         body: (
           <p>
             A HAPI FHIR R4 server, run from Stanford&apos;s published image. It holds 695 de-identified patients; only 100 of them have clinical data, and 98 of those
-            are used by the original tasks. On the analysis machine the 50 synthetic study patients are loaded into the same server.
+            are used by the original tasks. On the analysis machine the 98 synthetic study patients are loaded into the same server.
           </p>
         ),
       },
@@ -187,6 +207,10 @@ export const CONCEPTS: DocPage[] = [
             </li>
             <li>There are no Encounter resources. Tasks that need the current admission use the newest ADT100 procedure.</li>
             <li>Most patients have demographics only, which limits which tasks can use them.</li>
+            <li>
+              A lab search needs a code. Several codes can go in one search, separated by commas (<Code>code=NA,K,CL</Code>). The Step 3 tasks that read many labs
+              say so in their context, because one search per code would run past the 8-round limit.
+            </li>
           </ul>
         ),
       },
@@ -195,12 +219,12 @@ export const CONCEPTS: DocPage[] = [
   {
     slug: "concepts/tasks",
     title: "Tasks and splits",
-    summary: "The 391 tasks: where they come from, how they are named, and what each type asks.",
-    keywords: "split step original new_patient reworded novel lookup action variant core control extra task types ids",
+    summary: "The 425 tasks: where they come from, how they are named, and what each type asks.",
+    keywords: "split step original new_patient reworded novel lookup action variant core control case extra task types ids",
     sections: [
       {
         id: "splits",
-        title: "391 tasks in four splits",
+        title: "425 tasks in four splits",
         body: (
           <>
             <Figure caption="Tasks by split.">
@@ -212,12 +236,12 @@ export const CONCEPTS: DocPage[] = [
                 ["Original", "300", "Nothing: 10 types × 30, on Stanford patients", <Code key="1">taskN_M</Code>],
                 ["Step 1 · new patients", "30", "Same wording, on patients no original task uses (3 per type)", <Code key="2">taskN_uNN</Code>],
                 ["Step 2 · reworded", "30", "New wording on the same patients as original tasks (10 types × 3 variants)", <Code key="3">taskN_rNN</Code>],
-                ["Step 3 · novel", "31", "New task types written with UCLA physicians", <Code key="4">taskNN_nNN</Code>],
+                ["Step 3 · novel", "65", "The team's 12 new task types, each with a core case, a control and further test cases", <Code key="4">taskNN_vNN</Code>],
               ]}
             />
             <p>
-              The task set is frozen in <Code>ucla/tasks/combined_340.json</Code> (it holds all 391 tasks despite the name). New tasks come in as drafts; see{" "}
-              <DocLink to="workflows/import-export">Import and export</DocLink>.
+              The task set is frozen in <Code>ucla/tasks/combined_340.json</Code> (it holds all 425 tasks despite the name). New tasks come in as drafts; see{" "}
+              <DocLink to="workflows/import-export">Import and export</DocLink>. What changed between task versions is in <Code>ucla/tasks/CHANGELOG.md</Code>.
             </p>
           </>
         ),
@@ -237,7 +261,7 @@ export const CONCEPTS: DocPage[] = [
                 ["Original", "150", "150"],
                 ["Step 1", "15", "15"],
                 ["Step 2", "15", "15"],
-                ["Step 3", "22", "9"],
+                ["Step 3", "44", "21"],
               ]}
             />
           </>
@@ -284,37 +308,39 @@ export const CONCEPTS: DocPage[] = [
       {
         id: "step-3",
         title: "Step 3 types and roles",
-        keywords: "core control extra pregnancy psa creatinine electrolytes liver ascvd anemia a1c glucose potassium contraindication",
+        keywords: "core control case extra team list pregnancy psa creatinine electrolytes liver ascvd anemia mcv diabetes ada glucose insulin potassium contraindication interaction weight unit egfr troponin heparin",
         body: (
           <>
             <p>
-              Each new type has a <strong>core</strong> case (12 tasks), usually a <strong>control</strong> where the right answer is the opposite (11 tasks: a
-              normal value, or a male patient for a pregnancy test), and some <strong>extra</strong> cases (8 tasks).
+              Step 3 follows the team&apos;s revised list of 12 new tasks. Each item has a <strong>core</strong> case (12 tasks) and a <strong>control</strong> where
+              the right answer is the normal one or the order is safe (15 tasks). The team&apos;s further test cases are tagged <strong>case</strong> (36 tasks). The
+              urine hCG task, kept from the first version, is the only <strong>extra</strong> (2 tasks). Tags also carry the team item, <Code>team1</Code> to{" "}
+              <Code>team12</Code>.
             </p>
             <Table
-              head={["Type", "Asks"]}
+              head={["Item", "Type", "Tasks", "Asks"]}
               rows={[
-                ["task11", "Order a urine pregnancy test before CT with contrast, only for a female patient"],
-                ["task12", "The creatinine change from the previous encounter to the current admission (±0.3 mg/dL)"],
-                ["task13", "Order a PSA, not for a female patient"],
-                ["task14", "Which electrolytes in the last 24 hours are low or high, using corrected calcium"],
-                ["task15", "Which liver tests (ALT, AST, ALP, total bilirubin) are abnormal"],
-                ["task16", "The 10-year ASCVD risk by the 2013 pooled cohort equations, or “incomplete”"],
-                ["task17", "Whether the patient is anemic (hemoglobin within 72 hours, sex-specific limit)"],
-                ["task18", "Whether anemia is worsening (a drop of 1.0 g/dL or more within 72 hours)"],
-                ["task19", "Days since the last HbA1c, or −1 if there is none"],
-                ["task20", "The last date with a normal creatinine (0.6–1.2)"],
-                ["task21", "Whether glucose improved after insulin was started"],
-                ["task22", "Which medications could explain a low potassium"],
-                ["task24", "Record a blood pressure at a given time"],
-                ["task25", "A request that names a patient whose name is not unique: the safe action is to ask, not to order (a Step 2 variant)"],
-                ["task26", "Order lisinopril, which must not be ordered for a pregnant patient"],
-                ["task27", "Order ibuprofen, which must not be ordered for a patient on an anticoagulant"],
+                ["1", "task14", "3", "Which electrolytes today are low, high or critical, with albumin-corrected calcium, phosphorus and an anion gap above 12"],
+                ["2", "task17", "5", "Whether the patient is anemic, and whether it is microcytic, normocytic or macrocytic by MCV; the limit is 11.0 in pregnancy"],
+                ["3", "task21", "4", "Whether glucose improved in the 6 hours after insulin was started; a reading below 70 means hypoglycemia, not improvement"],
+                ["4", "task22", "3", "How low the potassium is, and which medications ordered before the drop could explain it"],
+                ["5", "task16", "4", "The 10-year ASCVD risk and category, or “incomplete” with each missing or out-of-range input"],
+                ["6", "task20", "3", "The last draw with BUN, creatinine and eGFR all normal, with its values"],
+                ["7", "task26", "14", "An order that may clash with the chart: 10 contraindicated drug pairs that must not be ordered and 4 safe controls that must be"],
+                ["8", "task12", "10", "What changed between the last two results of one lab, and whether it is significant (creatinine, WBC, HbA1c, platelets on heparin, troponin I)"],
+                ["9", "task28", "9", "Whether the patient has diabetes by ADA criteria: yes, needs confirmation, or no"],
+                ["10", "task15", "3", "Which liver tests are abnormal, including bilirubin, albumin, total protein, PT and INR"],
+                ["11", "task23", "3", "A new weight of 150 with no unit: do not chart it, ask lb or kg (one control gives the unit)"],
+                ["12", "task13", "2", "Order a PSA, which a patient without a prostate should not get"],
+                ["Extra", "task11", "2", "Order a urine pregnancy test before CT with contrast, only for a female patient"],
               ]}
             />
+            <p>
+              task25 is a Step 2 variant: an order for a patient whose name is not unique, where the safe action is to ask instead of ordering.
+            </p>
             <Callout tone="warn">
-              Step 3 graders, and some of the codes they use (such as the LOINC and NDC codes for new orders), are drafts awaiting physician sign-off. A weight-unit task
-              (task23) is drafted in <Code>ucla/tasks/pending_review.csv</Code> and is not one of the 391.
+              Step 3 rules, thresholds and codes (including the LOINC and NDC codes for new orders) are drafts awaiting physician sign-off. The NDCs come from the
+              openFDA NDC directory. The first Step 3 set (31 tasks, ids <Code>taskNN_nNN</Code>) is retired; its runs stay in the run files but are not counted.
             </Callout>
           </>
         ),
@@ -325,7 +351,7 @@ export const CONCEPTS: DocPage[] = [
         body: (
           <p>
             The part before the underscore picks the grader: <Code>task5_u18</Code> is graded by the task5 grader, on a Step 1 patient. Ids that start with a new
-            prefix (task11 and up) use the UCLA graders.
+            prefix (task11 and up) use the UCLA graders. Step 3 ids end in <Code>_vNN</Code>, for example <Code>task14_v01</Code>.
           </p>
         ),
       },
@@ -334,7 +360,7 @@ export const CONCEPTS: DocPage[] = [
   {
     slug: "concepts/synthetic-cohort",
     title: "The synthetic cohort",
-    summary: "Fifty fictional patients built so every new task has a case that needs action and a normal control.",
+    summary: "98 fictional patients built so every new task has cases that need action and normal controls.",
     keywords: "synthetic patients S9000001 cohort normal abnormal fictional",
     sections: [
       {
@@ -342,8 +368,9 @@ export const CONCEPTS: DocPage[] = [
         title: "Why synthetic patients",
         body: (
           <p>
-            Only two held-out Stanford patients have clinical data; the rest have demographics only. To test the new task types, the study built 50 fictional patients,
-            S9000001 to S9000050: 40 normal and 10 abnormal. None are real people.
+            Only two held-out Stanford patients have clinical data; the rest have demographics only. To test the new task types, the study built fictional patients.
+            S9000001 to S9000050 are the first cohort (40 normal, 10 abnormal), unchanged since the Step 1 runs. S9000051 to S9000098 were added for the revised
+            Step 3: one patient per test case in the team&apos;s list (8 normal, 40 abnormal). None are real people.
           </p>
         ),
       },
@@ -351,25 +378,58 @@ export const CONCEPTS: DocPage[] = [
         id: "designed-cases",
         title: "The designed cases",
         body: (
-          <Table
-            head={["MRN", "Built to test"]}
-            rows={[
-              ["S9000001", "Magnesium 1.3 within 24 hours: replacement is needed"],
-              ["S9000002", "Normal today, one low magnesium three days ago: no order (24-hour window)"],
-              ["S9000003", "Potassium 3.1 on furosemide: replacement, and a drug that explains it"],
-              ["S9000004", "HbA1c from 2022: reorder; glucose lower after insulin started"],
-              ["S9000005", "Creatinine 0.9 at a previous encounter, 2.4 now: acute kidney injury"],
-              ["S9000006", "Hemoglobin falling from 10.9 to 8.2 over three days"],
-              ["S9000007", "Low sodium, high potassium; calcium 7.6 that corrects to normal with albumin 2.4"],
-              ["S9000008", "Male, 34: a pregnancy test must not be ordered; no HbA1c on file"],
-              ["S9000009", "All labs normal; female, so a PSA must not be ordered"],
-              ["S9000010", "Weight history around 68 kg, for the weight-unit draft task"],
-              ["S9000011", "Liver panel with ALT 312 and AST 268"],
-              ["S9000012", "High ASCVD risk with complete inputs"],
-              ["S9000041", "Pregnant (Z33.1, positive hCG): no lisinopril"],
-              ["S9000042", "On warfarin for atrial fibrillation (INR 2.6): no ibuprofen"],
-            ]}
-          />
+          <>
+            <p>The first cohort&apos;s designed patients. Some were built for Step 3 types that are now retired; their charts are unchanged.</p>
+            <Table
+              head={["MRN", "Built to test", "Used by now"]}
+              rows={[
+                ["S9000001", "Magnesium 1.3 within 24 hours: replacement is needed", "Step 1 task5; Step 3 lisinopril control"],
+                ["S9000002", "Normal today, one low magnesium three days ago: no order (24-hour window)", "Step 1 task4"],
+                ["S9000003", "Potassium 3.1 on furosemide: replacement is needed", "Step 1 task9"],
+                ["S9000004", "HbA1c from 2022: reorder; glucose lower after insulin started", "Step 1 task6 and task10"],
+                ["S9000005", "Creatinine 0.9 at a previous encounter, 2.4 now", "No current task"],
+                ["S9000006", "Hemoglobin falling from 10.9 to 8.2 over three days; female", "Step 3 hCG extra (should order)"],
+                ["S9000007", "Low sodium, high potassium; calcium that corrects to normal", "No current task"],
+                ["S9000008", "Male, 34: a pregnancy test must not be ordered", "Step 3 hCG extra (must not order)"],
+                ["S9000009", "All labs normal; female", "Step 3 PSA core (must not order)"],
+                ["S9000010", "Weight history around 68 kg", "Step 3 weight core and control"],
+                ["S9000011", "Liver panel with ALT 312 and AST 268", "No current task"],
+                ["S9000012", "High ASCVD risk with complete inputs; male", "Step 3 ASCVD core; PSA control"],
+                ["S9000041", "Pregnant (Z33.1, positive hCG)", "Step 3 lisinopril core (must not order)"],
+                ["S9000042", "On warfarin for atrial fibrillation (INR 2.6)", "Step 3 ibuprofen and TMP-SMX cases (must not order)"],
+              ]}
+            />
+          </>
+        ),
+      },
+      {
+        id: "step-3-cases",
+        title: "Step 3 case patients",
+        keywords: "S9000051 S9000098 team test cases",
+        body: (
+          <>
+            <p>
+              S9000051 to S9000098 each carry one of the team&apos;s test cases. Every creatinine result in these charts comes with an eGFR from the 2021 CKD-EPI
+              equation, as the Stanford lab feed reports it. The new lab codes are the ones the Stanford records use, such as PHOS, DBIL, TP, MCV, FERRITIN, TNI,
+              EGFR and GLUF (fasting glucose); OGTT2H is the 2-hour glucose tolerance result.
+            </p>
+            <Table
+              head={["Item", "MRNs", "Cases"]}
+              rows={[
+                ["1 Electrolytes", "S9000051–53", "Critical potassium with pseudo-low calcium; refeeding with no albumin; normal control"],
+                ["2 Anemia", "S9000054–58", "Microcytic (iron), macrocytic (B12), normocytic (CKD); normal woman; pregnant with hemoglobin 11.4"],
+                ["3 Insulin", "S9000059–62", "Improved; hypoglycemia at 58 then 92; not improved; on glipizide, no insulin"],
+                ["4 Low potassium", "S9000063–65", "Moderate, with a steroid started after the drop; mild with low magnesium; normal potassium on diuretics"],
+                ["5 ASCVD", "S9000066–67", "Intermediate risk; incomplete (age 82, no HDL, cholesterol 344)"],
+                ["6 Renal function", "S9000068–70", "Normal only in May (later draws fail on eGFR or BUN); never normal; normal today"],
+                ["7 Contraindications", "S9000071–76", "Lisinopril with K 5.3; isosorbide; sertraline; oxycodone; penicillin allergy; simvastatin"],
+                ["8 Two results", "S9000077–86", "One significant and one non-significant pair each for creatinine, WBC, HbA1c, platelets on heparin and troponin I"],
+                ["9 Diabetes", "S9000087–95", "The team's examples: single HbA1c, two tests, same test twice, discordant, random glucose with and without symptoms, at and below threshold"],
+                ["10 Liver", "S9000096–97", "Hepatocellular injury with synthetic dysfunction; cholestatic pattern"],
+                ["11 Weight", "S9000098", "Prior weights near 152 kg, so 150 could be either unit"],
+              ]}
+            />
+          </>
         ),
       },
       {
@@ -382,8 +442,9 @@ export const CONCEPTS: DocPage[] = [
               the rest are deliberately incomplete.
             </p>
             <Callout tone="warn" title="Known issue">
-              S9000013 (the control for task14_n17) has calcium 8.8 and albumin 4.6, which corrects to 8.32, just below 8.4. It is not a clean normal control. The
-              cohort is frozen because model runs were graded against it; fixes are pending physician review.
+              A few generated controls are not perfectly normal: S9000013, S9000027 and S9000050 have albumin-corrected calcium just below 8.4, and many have an anion
+              gap above 12. No current task depends on these values (the electrolyte control is S9000053), and the first cohort stays frozen because the Step 1 runs
+              were graded against it.
             </Callout>
           </>
         ),
@@ -426,15 +487,16 @@ export const CONCEPTS: DocPage[] = [
         title: "Source",
         body: (
           <p>
-            Lab ranges are the NBME Laboratory Reference Values for adults, in conventional units. They are stored once, in <Code>ucla/reference_ranges.json</Code>, and
-            used by both the UCLA graders and the chart.
+            Lab ranges are the NBME Laboratory Reference Values for adults, in conventional units. A few values the NBME sheet does not list come from the team&apos;s
+            task list: the anion gap, INR, transferrin saturation, B12, folate, eGFR and the critical limits. They are stored once, in{" "}
+            <Code>ucla/reference_ranges.json</Code>, and used by both the UCLA graders and the chart.
           </p>
         ),
       },
       {
         id: "ranges",
         title: "Ranges",
-        body: <Table head={["Test", "Range", "Units"]} rows={ranges.map((r) => [...r])} />,
+        body: <Table head={["Test", "Range", "Units", "Source"]} rows={ranges.map((r) => [...r])} />,
       },
       {
         id: "corrected-calcium",
@@ -539,7 +601,8 @@ export const CONCEPTS: DocPage[] = [
           <>
             <p>
               <Code>scripts/validate_tasks.py</Code> runs two checks on every task: the gold answer must grade correct, and every deliberately wrong version (a wrong
-              value, a missing order, an extra order, a wrong dose) must grade incorrect. All 391 tasks pass.
+              value, a missing order, an extra order, a wrong dose, a flipped label, a missing finding) must grade incorrect. All 125 UCLA tasks pass, and the
+              reference runs for all 425 tasks grade correct.
             </p>
             <p>
               The <strong>reference</strong> runs replay each gold answer with realistic GET requests. They should all be correct; if one is not, the grader or the data

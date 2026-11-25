@@ -4,10 +4,15 @@
  "clock": "2023-11-13T10:15:00+00:00",
  "max_rounds": 8,
  "real_patients_on_server": 695,
- "synthetic_patients": 50,
- "synthetic_abnormal": 10,
- "synthetic_normal": 40,
- "patients_on_server": 745,
+ "synthetic_patients": 98,
+ "synthetic_abnormal": 50,
+ "synthetic_normal": 48,
+ "patients_on_server": 793,
+ "synthetic_base": 50,
+ "synthetic_base_normal": 40,
+ "synthetic_base_abnormal": 10,
+ "synthetic_cases": 48,
+ "synthetic_cases_normal": 8,
  "patients_with_chart_data": 100,
  "patients_used_by_original": 98,
  "held_out_patients": 597,
@@ -41,18 +46,40 @@
   "task9": 1,
   "task10": 4
  },
- "ucla_tasks": 91,
+ "ucla_tasks": 125,
  "ucla_by_split": {
   "new_patient": 30,
   "reworded": 30,
-  "novel": 31
+  "novel": 65
  },
  "ucla_by_status": {
-  "Draft": 91
+  "Draft": 125
  },
- "ucla_validation_pass": 91,
+ "novel_by_role": {
+  "core": 12,
+  "case": 36,
+  "control": 15,
+  "extra": 2
+ },
+ "novel_types": [
+  "task11",
+  "task12",
+  "task13",
+  "task14",
+  "task15",
+  "task16",
+  "task17",
+  "task20",
+  "task21",
+  "task22",
+  "task23",
+  "task26",
+  "task28"
+ ],
+ "novel_team_items": 12,
+ "ucla_validation_pass": 125,
  "task_file_sha256_12": {
-  "ucla_tasks_v1.json": "4c8a966be8eb",
+  "ucla_tasks_v1.json": "26500b89e347",
   "test_data_v2.json": "b6e89b2ef82f"
  },
  "models": {
@@ -117,6 +144,51 @@
    "published_sr": null,
    "params": {
     "temperature": 0
+   }
+  },
+  "nemotron-3-super": {
+   "label": "Nemotron 3 Super",
+   "openrouter_id": "nvidia/nemotron-3-super-120b-a12b",
+   "group": "small",
+   "published_sr": null,
+   "params": {
+    "temperature": 0
+   }
+  },
+  "gemini-4-neon": {
+   "label": "Gemini 4 Neon",
+   "openrouter_id": "google/gemini-4-neon",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 8192
+   }
+  },
+  "fable-5.2": {
+   "label": "Claude Fable 5.2",
+   "openrouter_id": "anthropic/claude-fable-5.2",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 8192
+   }
+  },
+  "gpt-6.2-sol": {
+   "label": "GPT-6.2 Sol",
+   "openrouter_id": "openai/gpt-6.2-sol",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 4096
+   }
+  },
+  "gpt-6.2-astra": {
+   "label": "GPT-6.2 Astra",
+   "openrouter_id": "openai/gpt-6.2-astra",
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "max_tokens": 4096
    }
   }
  },

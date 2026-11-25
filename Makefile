@@ -19,10 +19,10 @@ status: ## Print plain-English executive summary of benchmark results, safety fi
 test: ## Run free offline + local-FHIR pytest test suite ($0 API cost)
 	$(PY) -m pytest -v
 
-validate: ## Validate all 91 UCLA tasks (gold passes, perturbations fail) against local FHIR
+validate: ## Validate all 125 UCLA tasks (gold passes, perturbations fail) against local FHIR
 	$(PY) scripts/validate_tasks.py ucla/tasks/ucla_tasks_v1.json --new
 
-validate-all: ## Validate all 391 tasks (300 original + 91 UCLA) against local FHIR
+validate-all: ## Validate all 425 tasks (300 original + 125 UCLA) against local FHIR
 	$(PY) scripts/validate_tasks.py ucla/tasks/combined_340.json
 
 reference-runs: ## Rebuild grader-expected reference trajectories (outputs/runs/reference.jsonl)
@@ -48,7 +48,7 @@ dump-grades: ## Export manual grades + harm ratings from Postgres to data/ and r
 	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --dump-harm-ratings data/harm_ratings.csv
 	$(MAKE) analyze
 
-inspect: ## Inspect one task and all model runs (usage: make inspect ID=task14_n04)
+inspect: ## Inspect one task and all model runs (usage: make inspect ID=task14_v01)
 	$(PY) scripts/mab.py inspect "$(ID)" --fhir "$(FHIR)"
 
 dev: ## Start the clinical workstation webapp on http://localhost:3000

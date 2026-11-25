@@ -4,7 +4,7 @@
 Examples:
   .venv/bin/python scripts/mab.py doctor
   .venv/bin/python scripts/mab.py status
-  .venv/bin/python scripts/mab.py inspect task14_n04
+  .venv/bin/python scripts/mab.py inspect task14_v01
   .venv/bin/python scripts/mab.py audit-cohort
 """
 from __future__ import annotations
@@ -49,6 +49,8 @@ def cmd_doctor(args):
     # 3. FHIR server
     fhir_ok = False
     n_synth = 0
+    cohort_path = ROOT / "data/synthetic/cohort.json"
+    n_cohort = len(json.loads(cohort_path.read_text())["patients"]) if cohort_path.exists() else 0
     try:
         r = requests.get(f"{args.fhir}metadata", timeout=5)
         fhir_ok = r.status_code == 200
@@ -59,8 +61,8 @@ def cmd_doctor(args):
         print(f"[WARN] FHIR server ({args.fhir}): unreachable ({e})")
     else:
         print(f"{_ok(fhir_ok)} FHIR server ({args.fhir}): HTTP {r.status_code}")
-        print(f"{_ok(n_synth == 50)} Synthetic cohort in FHIR: {n_synth}/50 patients loaded"
-              + ("" if n_synth == 50 else " — run `.venv/bin/python scripts/synth_patients.py`"))
+        print(f"{_ok(n_synth == n_cohort)} Synthetic cohort in FHIR: {n_synth}/{n_cohort} patients loaded"
+              + ("" if n_synth == n_cohort else " — run `.venv/bin/python scripts/synth_patients.py`"))
 
     # 4. Postgres
     try:
@@ -76,9 +78,11 @@ def cmd_doctor(args):
     # 5. Task & run artifacts
     comb = ROOT / "ucla/tasks/combined_340.json"
     n_tasks = len(json.loads(comb.read_text())) if comb.exists() else 0
+    ucla = ROOT / "ucla/tasks/ucla_tasks_v1.json"
+    n_expected = 300 + (len(json.loads(ucla.read_text())) if ucla.exists() else 0)  # 425 with the Step 3 v2 tasks
     run_files = sorted(p.name for p in (ROOT / "outputs/runs").glob("*.jsonl")
                        if not any(s in p.name for s in (".pilot", ".smoke", ".dbg", ".test", "reference")))
-    print(f"{_ok(n_tasks == 391)} Combined tasks file: {n_tasks} tasks")
+    print(f"{_ok(n_tasks == n_expected)} Combined tasks file: {n_tasks} tasks (expected {n_expected}: 300 original + UCLA)")
     print(f"{_ok(len(run_files) > 0)} Completed full run files: {', '.join(run_files) or 'none'}")
 
 

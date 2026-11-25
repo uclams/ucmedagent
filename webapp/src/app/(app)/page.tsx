@@ -77,12 +77,18 @@ export default async function Overview() {
     { label: "Step 3", sub: "novel", g: { step: "step3" }, group: true, bar: true },
     { label: "3 core", g: { step: "step3", role: "core" } },
     { label: "3 ctrl", g: { step: "step3", role: "control" } },
+    { label: "3 case", g: { step: "step3", role: "case" } },
     { label: "3 extra", g: { step: "step3", role: "extra" } },
   ];
 
   const ovBy = Object.fromEntries(ov.map((o) => [o.source, o]));
+  // A model counts as complete only if it has runs for every task in view; partial runs (e.g. Step 3 only) are listed after.
+  const covered = new Map<string, number>();
+  for (const r of tr) if (meta.has(r.task_id)) covered.set(r.source, (covered.get(r.source) ?? 0) + 1);
+  const isPartial = (source: string) => (covered.get(source) ?? 0) < tasks.length;
+  const partialSrc = src.filter((s) => !isAuxSource(s.source, s.is_reference) && isPartial(s.source));
   const fullSrc = src
-    .filter((s) => !isAuxSource(s.source, s.is_reference))
+    .filter((s) => !isAuxSource(s.source, s.is_reference) && !isPartial(s.source))
     .sort((a, b) => {
       const oa = ovBy[a.source], ob = ovBy[b.source];
       return ((ob ? ob.k / Math.max(1, ob.n) : 0) - (oa ? oa.k / Math.max(1, oa.n) : 0));
@@ -101,6 +107,9 @@ export default async function Overview() {
       </Link>
       <div className="mt-0.5 flex flex-wrap gap-1">
         {s.is_reference ? <Chip tone="warn">Reference, not a model</Chip> : s.grp ? <Chip>{s.grp}</Chip> : null}
+        {!s.is_reference && !isAuxSource(s.source, s.is_reference) && isPartial(s.source) && (
+          <Chip tone="warn" title="Not run on every task yet; not ranked">{`Partial · ${covered.get(s.source) ?? 0} of ${tasks.length} tasks`}</Chip>
+        )}
         {s.published_sr != null && <Chip tone="accent">Published {pct(s.published_sr)}</Chip>}
       </div>
     </td>
@@ -140,7 +149,7 @@ export default async function Overview() {
         sub={
           syntheticOnly
             ? "Benchmark runs on the synthetic patient cases. Success rates use 95% Wilson confidence intervals."
-            : "300 original Stanford tasks and 91 UCLA tasks, 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use 95% Wilson confidence intervals."
+            : `${count({ step: "original" })} original Stanford tasks and ${count({ ucla: true })} UCLA tasks, up to 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use 95% Wilson confidence intervals.`
         }
       >
         <Link href="/grade" className="btn">
@@ -194,10 +203,10 @@ export default async function Overview() {
         </div>
       </div>
 
-      {/* Primary Leaderboard: Full 391-task Evaluation Models */}
+      {/* Primary Leaderboard: models run on the full task set */}
       <div className="card overflow-x-auto mb-4">
         <div className="section-h">
-          <span>{syntheticOnly ? `Leaderboard · ${tasks.length} synthetic-case tasks` : "Leaderboard · 391 tasks × 3 runs"}</span>
+          <span>{syntheticOnly ? `Leaderboard · ${tasks.length} synthetic-case tasks` : `Leaderboard · ${tasks.length} tasks`}</span>
           <span className="ml-auto text-[11.5px] font-normal text-muted">Sorted by overall success rate</span>
         </div>
         {fullSrc.length === 0 ? (
@@ -221,7 +230,10 @@ export default async function Overview() {
                 <th className="num">s/task</th>
               </tr>
             </thead>
-            <tbody>{renderRows(fullSrc)}</tbody>
+            <tbody>
+              {renderRows(fullSrc)}
+              {renderRows(partialSrc)}
+            </tbody>
           </table>
         )}
       </div>
@@ -291,7 +303,8 @@ export default async function Overview() {
 
       {!syntheticOnly && (
         <p className="text-[11.5px] text-muted mt-1">
-          Each UCLA split has 30–31 tasks, so compare the 95% Wilson intervals, not just the point estimates. Step 2 variants:{" "}
+          Step 1 and Step 2 have {count({ step: "step1" })} and {count({ step: "step2" })} tasks and Step 3 has {count({ step: "step3" })}, so compare the 95% Wilson
+          intervals, not just the point estimates. Step 2 variants:{" "}
           {Object.values(VARIANT_LABEL).join(" · ")}.
         </p>
       )}

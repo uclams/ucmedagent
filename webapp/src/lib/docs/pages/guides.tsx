@@ -71,10 +71,10 @@ export const GUIDES: DocPage[] = [
             rows={[
               ["Overall", "All runs of every task"],
               ["Original 300", "The original Stanford tasks"],
-              ["All UCLA", "The 91 new tasks together"],
+              ["All UCLA", "The 125 new tasks together"],
               ["Step 1", "New patients"],
               ["Step 2, then 2A · 2B · 2C", "Reworded tasks, then each variant: team wording, abbreviations, identifier change"],
-              ["Step 3, then core · ctrl · extra", "Novel tasks, then each role"],
+              ["Step 3, then core · ctrl · case · extra", "Novel tasks, then each role: headline case, control, further team test cases, extra"],
               ["3/3 Consist.", "Share of tasks correct in all three runs"],
               ["$/task, s/task", "Mean cost and mean time per run"],
             ]}

@@ -35,7 +35,7 @@ const TERMS: [string, ReactNode][] = [
   ["refsol.py", "Stanford's grader file. Obtained from the benchmark authors and not redistributed."],
   ["Split", "A group of tasks: original, new patients (Step 1), reworded (Step 2) or novel (Step 3)."],
   ["Storyboard", "The summary column on the left of the chart."],
-  ["Synthetic patient", "One of the 50 fictional study patients, S9000001–S9000050."],
+  ["Synthetic patient", "One of the 98 fictional study patients, S9000001–S9000098."],
   ["Trajectory", "The full record of one run, step by step."],
   ["Variant (A, B, C)", "The three ways Step 2 rewords a task: team wording, abbreviations, identifier change."],
   ["Wilson interval", "The confidence interval used for every success rate."],
@@ -88,14 +88,14 @@ export const REFERENCE: DocPage[] = [
       {
         id: "cannot-edit",
         title: "Why can I not edit this chart?",
-        body: <p>Only the 50 synthetic patients can be edited. Stanford charts are read-only.</p>,
+        body: <p>Only synthetic patients can be edited. Stanford charts are read-only.</p>,
       },
       {
         id: "fewer-tasks",
-        title: "Why do I see fewer than 391 tasks?",
+        title: "Why do I see fewer than 425 tasks?",
         body: (
           <p>
-            The hosted workspace holds only the tasks that use synthetic patients. All 391 tasks, and the de-identified Stanford charts, are on the analysis machine.
+            The hosted workspace holds only the tasks that use synthetic patients. All 425 tasks, and the de-identified Stanford charts, are on the analysis machine.
           </p>
         ),
       },

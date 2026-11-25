@@ -157,7 +157,7 @@ export const ADMIN: DocPage[] = [
         title: "The hosted database",
         body: (
           <Callout tone="warn" title="Synthetic data only">
-            The hosted database holds a synthetic-only snapshot: the 50 synthetic charts, the tasks that use them and those tasks&apos; runs. Do not point{" "}
+            The hosted database holds a synthetic-only snapshot: the synthetic charts, the tasks that use them and those tasks&apos; runs. Do not point{" "}
             <Code>export_web.py</Code> at it: the script loads every patient, including the de-identified Stanford charts.
           </Callout>
         ),
@@ -179,7 +179,7 @@ export const ADMIN: DocPage[] = [
               Models are called through OpenRouter. Put the key in the repository&apos;s <Code>.env.local</Code> (<Code>OPENROUTER_API_KEY=…</Code>). Model names and
               settings are in <Code>ucla/models.json</Code>.
             </p>
-            <CodeBlock>{"# 10-task pilot for one model, 1 run each\n.venv/bin/python scripts/run.py --models haiku-5.5 --pilot\n\n# the 91 UCLA tasks, 3 runs, stop at $5\n.venv/bin/python scripts/run.py --models haiku-5.5 --tasks ucla --runs 3 --budget 5\n\n# the original 300\n.venv/bin/python scripts/run.py --models haiku-5.5 --tasks original --runs 3 --budget 5"}</CodeBlock>
+            <CodeBlock>{"# 10-task pilot for one model, 1 run each\n.venv/bin/python scripts/run.py --models haiku-5.5 --pilot\n\n# the 125 UCLA tasks, 3 runs, stop at $5\n.venv/bin/python scripts/run.py --models haiku-5.5 --tasks ucla --runs 3 --budget 5\n\n# the original 300\n.venv/bin/python scripts/run.py --models haiku-5.5 --tasks original --runs 3 --budget 5"}</CodeBlock>
           </>
         ),
       },
@@ -191,7 +191,7 @@ export const ADMIN: DocPage[] = [
             head={["Option", "Does"]}
             rows={[
               [<Code key="1">--models</Code>, "Model keys from ucla/models.json"],
-              [<Code key="2">--tasks</Code>, "original, ucla or combined (all 391)"],
+              [<Code key="2">--tasks</Code>, "original, ucla or combined (all 425)"],
               [<Code key="3">--ids</Code>, "Only these task ids"],
               [<Code key="4">--runs</Code>, "Runs per task (the study uses 3)"],
               [<Code key="5">--budget</Code>, "Stops when the money spent in that model's output file reaches this many US dollars"],
@@ -218,8 +218,8 @@ export const ADMIN: DocPage[] = [
         body: (
           <>
             <p>
-              The study&apos;s full runs (391 tasks × 3) cost about $0.82 for Gemma 4 26B, $2.57 for Llama 3.3 70B and $3.60 for Claude Haiku 5.5. Frontier models cost
-              far more.
+              The first full runs, on the earlier 391-task set with 3 runs each, cost about $0.82 for Gemma 4 26B, $2.57 for Llama 3.3 70B and $3.60 for Claude
+              Haiku 5.5. The current set has 425 tasks, so expect a little more. Frontier models cost far more.
             </p>
             <Callout tone="warn">Agree a budget with the team before starting a full run of a frontier model.</Callout>
           </>
@@ -252,14 +252,14 @@ export const ADMIN: DocPage[] = [
                 [<Code key="1">make doctor</Code>, "Checks the FHIR server, Postgres, the answer key, the synthetic cohort and env files"],
                 [<Code key="2">make status</Code>, "Prints a plain summary of results, safety findings and grading progress"],
                 [<Code key="3">make test</Code>, "Runs the offline test suite (no API cost)"],
-                [<Code key="4">make validate</Code>, "Checks the 91 UCLA tasks: gold answers pass, wrong answers fail"],
-                [<Code key="5">make validate-all</Code>, "The same check for all 391 tasks"],
+                [<Code key="4">make validate</Code>, "Checks the 125 UCLA tasks: gold answers pass, wrong answers fail"],
+                [<Code key="5">make validate-all</Code>, "The same check for all 425 tasks"],
                 [<Code key="6">make reference-runs</Code>, "Rebuilds the reference trajectories"],
                 [<Code key="7">make analyze</Code>, "Recomputes metrics, figures, facts and the deck"],
                 [<Code key="8">make web-sync</Code>, "Loads tasks, cohort and runs into the local workspace database"],
                 [<Code key="9">make web-sync-full</Code>, "Same, plus every chart snapshot"],
                 [<Code key="10">make dump-grades</Code>, "Exports manual grades and harm ratings, then runs analyze"],
-                [<Code key="11">make inspect ID=task14_n04</Code>, "Shows one task and all its runs"],
+                [<Code key="11">make inspect ID=task14_v01</Code>, "Shows one task and all its runs"],
                 [<Code key="12">make dev</Code>, "Starts the workspace locally"],
                 [<Code key="13">make build</Code>, "Lints and builds the workspace"],
               ]}

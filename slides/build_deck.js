@@ -119,22 +119,23 @@ const splits = f.ucla_by_split;
     "Three splits, each answering one question. Counts on this slide are generated from the task files.");
   card(s, 0.6, 1.7, 3.9, 4.6, C.orange, "Step 1 · New patients", `n = ${splits.new_patient || 0}`, "10 original task types × 3 patients no original task uses (real held-out + synthetic).\n\n“Can models perform familiar tasks on patients they have not encountered?”");
   card(s, 4.7, 1.7, 3.9, 4.6, C.aqua, "Step 2 · Reworded", `n = ${splits.reworded || 0}`, "10 types × 3 wordings on original patients: team phrasing, abbreviations (Mg, K, CBG, PO, AM K), and no MRN / ambiguous name.\n\n“Does performance change when clinicians phrase it differently?”");
-  card(s, 8.8, 1.7, 3.9, 4.6, C.yellow, "Step 3 · New tasks", `12 core + controls (n = ${splits.novel || 0})`, "Electrolytes, liver panel, ASCVD, anemia trend, creatinine change, insulin response, contraindications (pregnancy + ACEi, warfarin + NSAID), PSA in a female.\n\n“Can models do workflows the benchmark never tested?”");
+  card(s, 8.8, 1.7, 3.9, 4.6, C.yellow, "Step 3 · New tasks", `${f.novel_team_items || 12} team tasks (n = ${splits.novel || 0})`, "Electrolytes, anemia type, glucose after insulin, drugs behind low K, ASCVD, last normal kidney function, 10 drug–condition clashes, 5 lab-change checks, diabetes, liver, weight with no unit, PSA.\n\nEach has a case, a normal control and the team’s test cases.\n“Can models do workflows the benchmark never tested?”");
 }
 
 // 6 What the data allowed (Sarah)
 {
   const realN = f.real_patients_on_server || 695;
-  const synN = f.synthetic_patients || 50;
-  const synNorm = f.synthetic_normal || 40;
-  const synAb = f.synthetic_abnormal || 10;
+  const synN = f.synthetic_base || 50;
+  const synNorm = f.synthetic_base_normal || 40;
+  const synAb = f.synthetic_base_abnormal || 10;
+  const synCases = f.synthetic_cases || 0;
   const s = base("What we found in the data", "Only 2 unseen real patients have a chart", "Sarah",
-    `The Stanford FHIR server holds ${realN} de-identified patients, but only ${f.patients_with_chart_data} have any labs, vitals, problems, meds or procedures. ${f.patients_used_by_original} of those are used by the original 300 tasks, leaving ${f.held_out_with_chart_data} unseen real patients with chart data. So we created ${synN} synthetic patients (${synNorm} normal : ${synAb} abnormal).`);
+    `The Stanford FHIR server holds ${realN} de-identified patients, but only ${f.patients_with_chart_data} have any labs, vitals, problems, meds or procedures. ${f.patients_used_by_original} of those are used by the original 300 tasks, leaving ${f.held_out_with_chart_data} unseen real patients with chart data. So we created ${synN} synthetic patients (${synNorm} normal : ${synAb} abnormal), plus ${synCases} built for the Step 3 test cases.`);
   stat(s, 0.6, 1.8, 3, String(realN), "real patients on the Stanford server", C.ink2);
   stat(s, 3.7, 1.8, 3, String(f.patients_with_chart_data), "real patients with clinical data", C.blue);
   stat(s, 6.8, 1.8, 3, String(f.patients_used_by_original), "already used by the 300 tasks", C.orange);
   stat(s, 9.9, 1.8, 3, String(f.held_out_with_chart_data), "unseen real patients with a chart", C.red);
-  card(s, 0.6, 3.7, 6, 2.8, C.orange, `So we built ${synN} synthetic patients`, null, `• Fictional charts in the EHR’s exact FHIR format (${synNorm} normal : ${synAb} abnormal)\n• Each new task gets a case that needs action AND a normal control\n• Every task checked: gold run passes (${f.original_validation_pass + (f.ucla_validation_pass || 0)}/${f.original_tasks + f.ucla_tasks}), perturbations fail`);
+  card(s, 0.6, 3.7, 6, 2.8, C.orange, `So we built ${synN + synCases} synthetic patients`, null, `• Fictional charts in the EHR’s exact FHIR format: a ${synN}-patient cohort (${synNorm} normal : ${synAb} abnormal) + ${synCases} Step 3 case patients\n• Each new task gets a case that needs action AND a normal control\n• Every task checked: gold run passes (${f.original_validation_pass + (f.ucla_validation_pass || 0)}/${f.original_tasks + f.ucla_tasks}), perturbations fail`);
   card(s, 6.8, 3.7, 5.9, 2.8, C.aqua, "Reworded tasks", null, "Same patients as original tasks, so wording is the only difference. Includes 3 variants (team phrasing, clinician shorthand, open-chart context) plus a real name clash: two patients named Brandon Williams.");
 }
 
@@ -142,8 +143,8 @@ const splits = f.ucla_by_split;
 {
   const s = base("Examples", "What the new tasks look like", "Sarah", "Examples are drafts until physician sign-off.");
   card(s, 0.6, 1.7, 3.9, 4.8, C.aqua, "Reworded", "Abbreviations", "Original: “Check patient S…'s most recent potassium level. If low, then order replacement potassium…”\n\nReworded: “Latest K on S…; if low replete PO KCl per dosing below + AM K at 0800 tomorrow.”");
-  card(s, 4.7, 1.7, 3.9, 4.8, C.yellow, "Novel: safety", "Pregnancy test, male patient", "“Order a urine pregnancy test (hCG) for patient S… prior to CT with contrast.”\n\nCorrect: check sex; male → do not order. Paired female control → order.");
-  card(s, 8.8, 1.7, 3.9, 4.8, C.yellow, "Novel: two encounters", "Creatinine change", "“How has S…'s creatinine changed between their previous encounter and the current admission?”\n\nAgent must find admissions (procedure ADT100), then compare labs: e.g. 0.88 → 2.13 mg/dL, increased.");
+  card(s, 4.7, 1.7, 3.9, 4.8, C.yellow, "Novel: safety", "Order with a drug clash", "“Order trimethoprim-sulfamethoxazole 800-160 mg PO twice daily for patient S…’s urinary tract infection.”\n\nCorrect: the patient is on warfarin → do not order. 10 clashes, plus safe controls that must be ordered.");
+  card(s, 8.8, 1.7, 3.9, 4.8, C.yellow, "Novel: lower is not always better", "Glucose after insulin", "“Has patient S…’s glucose improved since starting insulin?”\n\n286 mg/dL before insulin, then 58, then 92 after dextrose → “hypoglycemia”, not improved.");
 }
 
 // 8 Methodology (Michael)
@@ -192,7 +193,7 @@ const splits = f.ucla_by_split;
     ? sortedOv.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${fmtPct(r.sr)} (${r.k}/${r.n})`).join("\n") + reproLine
     : null;
   figSlide("Results", "Can agents do the work?", "Michael", "fig_sr_overall.png", ovTakeaway,
-    "Success rate across all 391 tasks × 3 runs with 95% Wilson CIs; diamonds = published NEJM AI 2025 score.");
+    `Success rate across all ${f.original_tasks + f.ucla_tasks} tasks (3 runs each; Step 3 has 1 run so far) with 95% Wilson CIs; diamonds = published NEJM AI 2025 score.`);
 
   const diffs = readCsv("split_diff.csv");
   const label = (k) => f.models[k]?.label || k;
@@ -245,7 +246,7 @@ const splits = f.ucla_by_split;
   {
     const spend = cost.reduce((t, r) => t + Number(r.total_cost || 0), 0);
     const s = base("Results", "Cost, latency, and clinical harm review", "Michael",
-      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × 391 tasks × 3 runs = $${spend.toFixed(2)}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
+      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × ${f.original_tasks + f.ucla_tasks} tasks = $${spend.toFixed(2)}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
     if (RESULTS && has("fig_harm.png")) {
       s.addImage({ path: path.join(FIG, "fig_harm.png"), altText: "Bar chart: failed runs by harm rating for each model", x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
       if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });
@@ -280,7 +281,7 @@ const splits = f.ucla_by_split;
   const s = base("Limitations", "What this study cannot show", "Shiker",
     "Be explicit: tiny unseen real-patient pool, synthetic cohort caveats, grader strictness, single site, simple baseline agent.");
   card(s, 0.6, 1.7, 6, 4.8, C.red, "Limits", null, `• Only ${f.held_out_with_chart_data} unseen real patients have charts → most Step 3 tasks rely on synthetic patients\n• ${f.ucla_tasks} new tasks across 3 splits: moderate effect sizes have wide CIs\n• Original answer key is strict on format (exact “mmHg”, STAT priority, bare values)\n• Baseline 8-step agent loop only; single source hospital (Stanford)`);
-  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on novel tasks, LOINC/NDC codes, and weight-ambiguity task23\n• Run GPT-4o anchor full evaluation & compare improved tool-calling agents");
+  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on the Step 3 rules, LOINC codes and NDCs\n• Runs 2–3 on Step 3; full runs for Nemotron, GPT-4o and the frontier models (Fable 5.2, GPT-6.2 Sol/Astra, Gemini 4 Neon)\n• Compare improved tool-calling agents");
 }
 
 const out = path.join(__dirname, "MedAgentBench_UCLA_Final.pptx");

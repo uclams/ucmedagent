@@ -54,7 +54,7 @@ const CHART_STEPS: HelpStep[] = [
 const CHART_TIPS: ReactNode[] = [
   "This is the same FHIR data the agents query. Every time is relative to the fixed benchmark clock, 2023-11-13 10:15 (UTC).",
   "H and L mark values outside the NBME adult reference range; HH and LL mark critical values. Hover a flagged value to see the range.",
-  "Allergies, code status and isolation show “Not recorded”: the MedAgentBench FHIR server has no such data, and no task uses them.",
+  "Allergies, code status and isolation show “Not recorded”: the MedAgentBench FHIR server has no such records. The one allergy a task needs (penicillin, for an amoxicillin order) is on the Problem List as Z88.0.",
   "Type in “Search this chart” to find a lab, vital, medication, problem or order and jump straight to it.",
 ];
 
@@ -63,7 +63,7 @@ export const HELP: HelpEntry[] = [
     id: "chart-edit",
     match: (p, q) => CHART.test(p) && q.get("edit") === "1",
     title: "Edit a synthetic chart",
-    summary: "Change a synthetic patient's labs, vitals, medications or problems. Only the 50 synthetic patients (S9000001–S9000050) can be edited; real charts are read-only.",
+    summary: "Change a synthetic patient's labs, vitals, medications or problems. Only synthetic patients (S9000001–S9000098) can be edited; real charts are read-only.",
     visual: <ChartSchematic variant="edit" />,
     steps: [
       ...CHART_STEPS.slice(0, 4),
@@ -262,7 +262,7 @@ export const HELP: HelpEntry[] = [
     ],
     tips: [
       "Look-up tasks ask for an answer; action tasks ask the agent to place or record an order.",
-      "Ids tell you where a task came from: taskN_M is original, _uNN is Step 1, _rNN is Step 2, _nNN is Step 3.",
+      "Ids tell you where a task came from: taskN_M is original, _uNN is Step 1, _rNN is Step 2, _vNN is Step 3.",
     ],
     docs: "/docs/pages/tasks",
   },
@@ -468,7 +468,7 @@ export const HELP: HelpEntry[] = [
       { n: 5, text: "Pilot runs and the grader reference are kept apart in the collapsed section at the bottom. They are not model results." },
     ],
     tips: [
-      "UCLA splits have 30–31 tasks each, so their intervals are wide. Compare intervals, not just the headline percentages.",
+      "UCLA splits have 30 to 65 tasks each, so their intervals are wide. Compare intervals, not just the headline percentages.",
       "Click a model's name to open the task explorer for that model.",
       "Consistency (3/3) is the share of tasks a model got right in all three runs.",
     ],

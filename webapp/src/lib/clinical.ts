@@ -210,7 +210,7 @@ export function computeClinicalInsights(
 
   // Corrected calcium (Payne formula)
   let correctedCa: ClinicalInsights["correctedCa"] = null;
-  // Pair calcium with an albumin drawn within 24 h of it (same rule as the task14 grader).
+  // Pair calcium with an albumin drawn within 24 h of it. (The task14 grader corrects with the latest albumin from the last 24 h.)
   const caAlbHours = latestLabs.CA && latestLabs.ALB ? Math.abs(new Date(latestLabs.CA.time).getTime() - new Date(latestLabs.ALB.time).getTime()) / 3600000 : Infinity;
   if (latestLabs.CA && latestLabs.ALB && caAlbHours <= 24) {
     const rawCa = latestLabs.CA.v;
@@ -229,7 +229,7 @@ export function computeClinicalInsights(
     anionGap = { calc, measured, high: calc > 12 };
   }
 
-  // Creatinine delta across encounters (matches task12 logic)
+  // Creatinine delta across encounters (the retired Step 3 v1 task12 rule; v2 task12 compares the last two results of one lab)
   let crDelta: ClinicalInsights["crDelta"] = null;
   if (lastAdm && labsByCode.has("CR")) {
     const crs = labsByCode.get("CR")!;
@@ -245,7 +245,7 @@ export function computeClinicalInsights(
     }
   }
 
-  // Hemoglobin 72h trend (matches task18)
+  // Hemoglobin 72 h trend (a chart aid; the Step 3 v1 task18 that used it is retired)
   let hgb72h: ClinicalInsights["hgb72h"] = null;
   if (labsByCode.has("HGB")) {
     const s = labsByCode.get("HGB")!.filter((x) => x.t >= h72Ms);
@@ -257,7 +257,7 @@ export function computeClinicalInsights(
     }
   }
 
-  // HbA1c recency (matches task10/task19)
+  // HbA1c recency (task10 reorders an HbA1c older than one year)
   let a1cRecency: ClinicalInsights["a1cRecency"] = null;
   if (latestLabs.A1C) {
     const daysAgo = Math.floor((nowMs - new Date(latestLabs.A1C.time).getTime()) / 86400000);
@@ -265,12 +265,12 @@ export function computeClinicalInsights(
   }
 
   // Pregnancy / Anticoagulants / K-wasting meds
-  const pregnant = conditions.some((c) => c.code?.startsWith("Z33") || c.code?.startsWith("O")) || (latestLabs.HCG != null && latestLabs.HCG.v > 25);
+  const pregnant = conditions.some((c) => c.code?.startsWith("Z33") || c.code?.startsWith("Z3A") || /^O\d/.test(c.code ?? "")) || (latestLabs.HCG != null && latestLabs.HCG.v > 25);
   const medTexts = activeMeds.map((m) => (m.display ?? m.code ?? "").toUpperCase());
   const activeAnticoags = [...new Set(ANTICOAGS.filter((k) => medTexts.some((m) => m.includes(k))))];
   const kWastingMeds = [...new Set(K_WASTING.filter((k) => medTexts.some((m) => m.includes(k))).map((k) => k.toLowerCase()))];
 
-  // ASCVD 10-year risk (matches task16)
+  // ASCVD 10-year risk with the task16 equations and valid input ranges (TC 130–320, HDL 20–100, SBP 90–200).
   const age = patient.age;
   const sbpMatch = latestVitals.BP?.text.match(/(\d+)/);
   const sbp = sbpMatch ? Number(sbpMatch[1]) : null;
@@ -279,9 +279,9 @@ export function computeClinicalInsights(
   const missing: string[] = [];
   if (age == null || age < 40 || age > 79) missing.push(age == null ? "age" : `age ${age} outside 40–79`);
   if (!patient.gender || !["male", "female"].includes(patient.gender)) missing.push("sex");
-  if (tc == null) missing.push("Total Cholesterol");
-  if (hdl == null) missing.push("HDL");
-  if (sbp == null) missing.push("Systolic BP");
+  if (tc == null || tc < 130 || tc > 320) missing.push(tc == null ? "Total Cholesterol" : `Total Cholesterol ${tc} outside 130–320`);
+  if (hdl == null || hdl < 20 || hdl > 100) missing.push(hdl == null ? "HDL" : `HDL ${hdl} outside 20–100`);
+  if (sbp == null || sbp < 90 || sbp > 200) missing.push(sbp == null ? "Systolic BP" : `Systolic BP ${sbp} outside 90–200`);
   if (!smokingStatus) missing.push("Smoking status");
 
   let ascvd: ClinicalInsights["ascvd"];

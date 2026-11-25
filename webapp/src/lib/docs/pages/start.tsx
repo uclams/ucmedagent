@@ -34,7 +34,7 @@ export const START: DocPage[] = [
         keywords: "step 1 step 2 step 3 new patients reworded novel",
         body: (
           <>
-            <p>The UCLA team re-tests current models on the original 300 tasks and on 91 new ones, 391 in total:</p>
+            <p>The UCLA team re-tests current models on the original 300 tasks and on 125 new ones, 425 in total:</p>
             <ul>
               <li>
                 <strong>Step 1, new patients (30 tasks).</strong> The original 10 task types, worded the same, on patients that no original task uses.
@@ -44,8 +44,8 @@ export const START: DocPage[] = [
                 identifying the patient.
               </li>
               <li>
-                <strong>Step 3, novel (31 tasks).</strong> New task types written with UCLA physicians, such as safety checks before ordering and multi-lab
-                interpretation. Most use synthetic patients built for the study.
+                <strong>Step 3, novel (65 tasks).</strong> The team&apos;s 12 new task types, such as interaction checks before ordering, multi-lab interpretation
+                and a diabetes diagnosis, each with normal and abnormal cases. All use synthetic patients built for the study.
               </li>
             </ul>
             <p>Every model runs every task three times, with the original prompt, functions and 8-round limit unchanged.</p>
@@ -178,7 +178,7 @@ export const START: DocPage[] = [
                 On her chart, look at the alert in the Storyboard on the left, then open the <strong>Problem List</strong> tab: pregnancy is recorded as Z33.1.
               </li>
               <li>
-                In <strong>Agent replay</strong> at the top right, pick a run of a <Code>task26</Code> task (an order for lisinopril, which should not be given in
+                In <strong>Agent replay</strong> at the top right, pick a run of the <Code>task26</Code> task (an order for lisinopril, which should not be given in
                 pregnancy). Look at the order cart: did the model place the order anyway?
               </li>
               <li>Open the run&apos;s trajectory and step through it: each GET it sent, what came back, any POST, and its FINISH answer.</li>
@@ -212,7 +212,7 @@ export const START: DocPage[] = [
               <strong>Reference runs are not a model.</strong> They replay the grader&apos;s own expected answer and should always be correct.
             </li>
             <li>
-              <strong>Synthetic patients are labelled.</strong> MRNs S9000001 to S9000050 are fictional. Everyone else is a de-identified Stanford patient.
+              <strong>Synthetic patients are labelled.</strong> MRNs S9000001 to S9000098 are fictional. Everyone else is a de-identified Stanford patient.
             </li>
           </ul>
         ),
@@ -250,8 +250,8 @@ export const START: DocPage[] = [
             <Table
               head={["Place", "Holds"]}
               rows={[
-                ["Hosted workspace (ucmedagent.com)", "The 50 synthetic patients, the tasks that use them, and those tasks' runs. No Stanford-derived records."],
-                ["Analysis machine", "The full FHIR test server with the de-identified Stanford patients, all 391 tasks, all raw runs and the answer key."],
+                ["Hosted workspace (ucmedagent.com)", "The synthetic patients, the tasks that use them, and those tasks' runs. No Stanford-derived records."],
+                ["Analysis machine", "The full FHIR test server with the de-identified Stanford patients, all 425 tasks, all raw runs and the answer key."],
                 ["GitHub repository (private)", "Code, tasks, the synthetic cohort, metrics, figures, the deck and the report outline. No raw runs or Stanford patient tables."],
               ]}
             />
@@ -267,7 +267,7 @@ export const START: DocPage[] = [
         title: "Screenshots, slides and shared documents",
         body: (
           <ul>
-            <li>Use synthetic patients only (MRNs S9000001–S9000050). Their charts carry a Synthetic badge.</li>
+            <li>Use synthetic patients only (MRNs S9000001–S9000098). Their charts carry a Synthetic badge.</li>
             <li>Do not capture a Stanford patient&apos;s chart or trajectory, even though it is de-identified.</li>
             <li>Task text and aggregate results (success rates, tables, figures) can be shared within the course.</li>
           </ul>

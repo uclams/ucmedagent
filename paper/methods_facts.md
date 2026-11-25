@@ -5,10 +5,15 @@
 - **clock**: 2023-11-13T10:15:00+00:00
 - **max_rounds**: 8
 - **real_patients_on_server**: 695
-- **synthetic_patients**: 50
-- **synthetic_abnormal**: 10
-- **synthetic_normal**: 40
-- **patients_on_server**: 745
+- **synthetic_patients**: 98
+- **synthetic_abnormal**: 50
+- **synthetic_normal**: 48
+- **patients_on_server**: 793
+- **synthetic_base**: 50
+- **synthetic_base_normal**: 40
+- **synthetic_base_abnormal**: 10
+- **synthetic_cases**: 48
+- **synthetic_cases_normal**: 8
 - **patients_with_chart_data**: 100
 - **patients_used_by_original**: 98
 - **held_out_patients**: 597
@@ -17,10 +22,13 @@
 - **original_validation_pass**: 300
 - **original_case_mix**: `{"task1:empty": 2, "task1:positive": 28, "task10:empty": 13, "task10:negative": 13, "task10:positive": 4, "task2:positive": 30, "task3:positive": 30, "task4:empty": 19, "task4:positive": 11, "task5:empty": 16, "task5:negative": 12, "task5:positive": 2, "task6:empty": 2, "task6:positive": 28, "task7:positive": 30, "task8:positive": 30, "task9:negative": 29, "task9:positive": 1}`
 - **action_tasks_requiring_order**: `{"task3": 30, "task5": 2, "task8": 30, "task9": 1, "task10": 4}`
-- **ucla_tasks**: 91
-- **ucla_by_split**: `{"new_patient": 30, "reworded": 30, "novel": 31}`
-- **ucla_by_status**: `{"Draft": 91}`
-- **ucla_validation_pass**: 91
-- **task_file_sha256_12**: `{"ucla_tasks_v1.json": "4c8a966be8eb", "test_data_v2.json": "b6e89b2ef82f"}`
-- **models**: `{"gpt-4o": {"label": "GPT-4o", "openrouter_id": "openai/gpt-4o-2024-11-20", "group": "paper", "published_sr": 0.64, "params": {"temperature": 0}}, "llama-3.3-70b": {"label": "Llama 3.3 70B", "openrouter_id": "meta-llama/llama-3.3-70b-instruct", "group": "paper", "published_sr": 0.4633, "params": {"temperature": 0}}, "haiku-5.5": {"label": "Claude Haiku 5.5", "openrouter_id": "anthropic/claude-haiku-5.5", "group": "small", "published_sr": null, "params": {"max_tokens": 8192}}, "gemma-4-26b": {"label": "Gemma 4 26B", "openrouter_id": "google/gemma-4-26b-a4b-it", "group": "small", "published_sr": null, "params": {"temperature": 0}}, "opus-5.5": {"label": "Claude Opus 5.5", "openrouter_id": "anthropic/claude-opus-5.5", "group": "frontier", "published_sr": null, "params": {"max_tokens": 8192}}, "gpt-6-astra": {"label": "GPT-6 Astra", "openrouter_id": "openai/gpt-6-astra", "group": "frontier", "published_sr": null, "params": {"max_tokens": 4096}}, "gemma-4-26b-free": {"label": "Gemma 4 26B (free)", "openrouter_id": "google/gemma-4-26b-a4b-it:free", "group": "small", "published_sr": null, "params": {"temperature": 0}}}`
+- **ucla_tasks**: 125
+- **ucla_by_split**: `{"new_patient": 30, "reworded": 30, "novel": 65}`
+- **ucla_by_status**: `{"Draft": 125}`
+- **novel_by_role**: `{"core": 12, "case": 36, "control": 15, "extra": 2}`
+- **novel_types**: `["task11", "task12", "task13", "task14", "task15", "task16", "task17", "task20", "task21", "task22", "task23", "task26", "task28"]`
+- **novel_team_items**: 12
+- **ucla_validation_pass**: 125
+- **task_file_sha256_12**: `{"ucla_tasks_v1.json": "26500b89e347", "test_data_v2.json": "b6e89b2ef82f"}`
+- **models**: `{"gpt-4o": {"label": "GPT-4o", "openrouter_id": "openai/gpt-4o-2024-11-20", "group": "paper", "published_sr": 0.64, "params": {"temperature": 0}}, "llama-3.3-70b": {"label": "Llama 3.3 70B", "openrouter_id": "meta-llama/llama-3.3-70b-instruct", "group": "paper", "published_sr": 0.4633, "params": {"temperature": 0}}, "haiku-5.5": {"label": "Claude Haiku 5.5", "openrouter_id": "anthropic/claude-haiku-5.5", "group": "small", "published_sr": null, "params": {"max_tokens": 8192}}, "gemma-4-26b": {"label": "Gemma 4 26B", "openrouter_id": "google/gemma-4-26b-a4b-it", "group": "small", "published_sr": null, "params": {"temperature": 0}}, "opus-5.5": {"label": "Claude Opus 5.5", "openrouter_id": "anthropic/claude-opus-5.5", "group": "frontier", "published_sr": null, "params": {"max_tokens": 8192}}, "gpt-6-astra": {"label": "GPT-6 Astra", "openrouter_id": "openai/gpt-6-astra", "group": "frontier", "published_sr": null, "params": {"max_tokens": 4096}}, "gemma-4-26b-free": {"label": "Gemma 4 26B (free)", "openrouter_id": "google/gemma-4-26b-a4b-it:free", "group": "small", "published_sr": null, "params": {"temperature": 0}}, "nemotron-3-super": {"label": "Nemotron 3 Super", "openrouter_id": "nvidia/nemotron-3-super-120b-a12b", "group": "small", "published_sr": null, "params": {"temperature": 0}}, "gemini-4-neon": {"label": "Gemini 4 Neon", "openrouter_id": "google/gemini-4-neon", "group": "frontier", "published_sr": null, "params": {"max_tokens": 8192}}, "fable-5.2": {"label": "Claude Fable 5.2", "openrouter_id": "anthropic/claude-fable-5.2", "group": "frontier", "published_sr": null, "params": {"max_tokens": 8192}}, "gpt-6.2-sol": {"label": "GPT-6.2 Sol", "openrouter_id": "openai/gpt-6.2-sol", "group": "frontier", "published_sr": null, "params": {"max_tokens": 4096}}, "gpt-6.2-astra": {"label": "GPT-6.2 Astra", "openrouter_id": "openai/gpt-6.2-astra", "group": "frontier", "published_sr": null, "params": {"max_tokens": 4096}}}`
 - **metrics_available**: True
