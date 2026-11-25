@@ -57,21 +57,21 @@ export function AgentLoopDiagram() {
   return (
     <svg viewBox="0 0 720 300" width="100%" role="img" aria-label="How an agent run works" style={{ display: "block" }}>
       <Defs m={m} />
-      <Node x={10} y={20} w={150} h={58} title="Task prompt" sub="instruction + context + 9 functions" tone="muted" />
-      <Node x={250} y={20} w={170} h={58} title="Model" sub="replies with one action per round" tone="accent" />
+      <Node x={10} y={20} w={176} h={58} title="Task prompt" sub="instruction, context, functions" tone="muted" />
+      <Node x={250} y={20} w={170} h={58} title="Model" sub="one action per round" tone="accent" />
       <Node x={540} y={20} w={170} h={58} title="FHIR test server" sub="real data, fixed clock" />
       <Node x={250} y={150} w={170} h={50} title="POST" sub="recorded, never executed" tone="warn" />
       <Node x={540} y={150} w={170} h={50} title="Grader" sub="expected answer from FHIR" />
       <Node x={250} y={238} w={170} h={50} title="FINISH([answer])" sub="ends the run" tone="ok" />
       <Node x={540} y={238} w={170} h={50} title="Verdict" sub="correct or incorrect" tone="ok" />
-      <Arrow m={m} d="M160 49 H246" />
+      <Arrow m={m} d="M186 49 H246" />
       <Arrow m={m} d="M420 40 H536" label="GET request" lx={478} ly={34} />
       <Arrow m={m} d="M536 62 H424" label="JSON response" lx={478} ly={76} />
       <Arrow m={m} d="M300 78 V146" />
       <Note x={292} y={118} anchor="end">order</Note>
       <Arrow m={m} d="M372 146 V82" />
       <Note x={380} y={118}>“accepted”</Note>
-      <Arrow m={m} d="M226 49 C190 140 190 220 246 260" label="answer" lx={190} ly={170} />
+      <Arrow m={m} d="M262 78 C214 125 214 225 246 258" label="answer" lx={206} ly={176} />
       <Arrow m={m} d="M420 175 H536" label="orders from history" lx={478} ly={168} dashed />
       <Arrow m={m} d="M420 263 H536" label="answer" lx={478} ly={256} />
       <Arrow m={m} d="M625 200 V234" />

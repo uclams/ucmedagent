@@ -162,7 +162,7 @@ const TABS: [string, number][] = [
   ["Flowsheets", 48],
   ["MAR", 30],
   ["Problem List", 52],
-  ["Orders", 36],
+  ["Orders", 34],
 ];
 const TAB_OF: Record<ChartVariant, string> = {
   summary: "Summary",
@@ -220,11 +220,14 @@ function chartContent(v: ChartVariant): SBox[] {
   }
 }
 
+/** A callout placed in open space (an invisible 4×4 box whose corner carries the number). */
+const pin = (x: number, y: number, n: number): SBox => ({ x: x - 2, y: y - 2, w: 4, h: 4, kind: "ghost", n });
+
 export function ChartSchematic({ variant = "summary" }: { variant?: ChartVariant }) {
   const tabs: SBox[] = [];
-  let x = 108;
+  let x = 114;
   for (const [t, w] of TABS) {
-    tabs.push({ x, y: 40, w, h: 13, kind: t === TAB_OF[variant] ? "tabActive" : "tab", text: t, n: t === "Summary" ? 3 : undefined });
+    tabs.push({ x, y: 40, w, h: 13, kind: t === TAB_OF[variant] ? "tabActive" : "tab", text: t });
     x += w + 2;
   }
   return (
@@ -233,9 +236,9 @@ export function ChartSchematic({ variant = "summary" }: { variant?: ChartVariant
       boxes={[
         BAR,
         { x: 0, y: 18, w: 400, h: 17, kind: "panel" },
-        { x: 6, y: 21, w: 98, h: 11, kind: "tabActive", text: "Marquez, Elena  ×", n: 1 },
+        { x: 6, y: 21, w: 112, h: 11, kind: "tabActive", text: "Marquez, Elena  ×", n: 1 },
         { x: 284, y: 21, w: 110, h: 11, kind: variant === "replay" ? "soft" : "input", text: "Replay agent run ▾", n: 5, nAt: "tr" },
-        { x: 6, y: 40, w: 96, h: 204, kind: "panel", n: 2 },
+        { x: 6, y: 40, w: 96, h: 204, kind: "panel" },
         { x: 6, y: 40, w: 96, h: 30, kind: "dark", label: "MARQUEZ, Elena", lines: 2 },
         { x: 10, y: 76, w: 88, h: 26, kind: "ghost", label: "Alerts", lines: 2 },
         { x: 10, y: 106, w: 88, h: 34, kind: "ghost", label: "Vitals", lines: 3 },
@@ -243,10 +246,13 @@ export function ChartSchematic({ variant = "summary" }: { variant?: ChartVariant
         { x: 10, y: 182, w: 88, h: 26, kind: "ghost", label: "Problems", lines: 2 },
         { x: 10, y: 212, w: 88, h: 28, kind: "ghost", label: "Benchmark tasks", lines: 2 },
         ...tabs,
-        { x: 300, y: 57, w: 62, h: 11, kind: "input", text: "1d 3d 7d 30d All", n: 4, nAt: "tl" },
-        { x: 366, y: 57, w: 28, h: 11, kind: variant === "edit" ? "primary" : "button", text: "Edit" },
+        { x: 292, y: 57, w: 66, h: 11, kind: "input", text: "Range: 7 days" },
+        { x: 362, y: 57, w: 32, h: 11, kind: variant === "edit" ? "primary" : "button", text: "Edit" },
         { x: 108, y: 72, w: 286, h: 172, kind: "panel" },
         ...chartContent(variant),
+        pin(104, 148, 2),
+        pin(104, 40, 3),
+        pin(282, 62, 4),
       ]}
     />
   );
@@ -345,7 +351,7 @@ export function HarmSchematic() {
         { x: 10, y: 112, w: 380, h: 64, label: "model · task · run · status", lines: 4, n: 3 },
         { x: 290, y: 115, w: 50, h: 10, kind: "button", text: "Chart replay", n: 4, nAt: "tr" },
         { x: 344, y: 115, w: 42, h: 10, kind: "button", text: "Trajectory" },
-        { x: 16, y: 160, w: 230, h: 11, kind: "input", text: "Harmless · Needs correction · Potentially harmful", n: 5, nAt: "bl" },
+        { x: 16, y: 160, w: 230, h: 11, kind: "input", text: "Harmless · Needs correction · Potentially harmful", n: 5, nAt: "br" },
         { x: 330, y: 160, w: 54, h: 11, kind: "primary", text: "Save rating" },
         { x: 10, y: 182, w: 380, h: 60, label: "next failure", lines: 4 },
       ]}

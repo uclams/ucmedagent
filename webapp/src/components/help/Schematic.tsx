@@ -97,8 +97,8 @@ function Callout({ b }: { b: SBox }) {
   const cy = at.startsWith("b") ? b.y + b.h - 2 : b.y + 2;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={7.5} fill="var(--accent)" stroke="var(--panel)" strokeWidth={1.5} />
-      <text x={cx} y={cy + 3} fontSize={8.5} fontWeight={700} textAnchor="middle" fill="#fff">
+      <circle cx={cx} cy={cy} r={8.5} fill="var(--accent)" stroke="var(--panel)" strokeWidth={1.5} />
+      <text x={cx} y={cy + 3.4} fontSize={9.5} fontWeight={700} textAnchor="middle" fill="#fff">
         {b.n}
       </text>
     </g>
@@ -131,15 +131,21 @@ export function Schematic({ boxes, width = 400, height = 250, label }: { boxes: 
             {kind === "tabActive" && <rect x={b.x + 3} y={b.y + b.h - 2} width={b.w - 6} height={2} rx={1} fill="var(--accent)" />}
             {kind === "bar" && <TopBar b={b} />}
             {b.label && (
-              <text x={b.x + 6} y={b.y + 9.5} fontSize={7.5} fontWeight={600} fill={inverse ? "rgba(255,255,255,.85)" : "var(--muted)"}>
+              <text
+                x={b.x + (b.n && (b.nAt ?? "tl") === "tl" ? 14 : 6)}
+                y={b.y + 10}
+                fontSize={8.5}
+                fontWeight={600}
+                fill={inverse ? "rgba(255,255,255,.85)" : "var(--muted)"}
+              >
                 {b.label}
               </text>
             )}
             {b.text && (
               <text
                 x={b.x + b.w / 2}
-                y={b.y + b.h / 2 + 2.8}
-                fontSize={7.5}
+                y={b.y + b.h / 2 + 2.9}
+                fontSize={8}
                 fontWeight={kind === "tabActive" || kind === "primary" ? 600 : 500}
                 textAnchor="middle"
                 fill={inverse ? "#fff" : kind === "tabActive" ? "var(--accent)" : "var(--muted)"}

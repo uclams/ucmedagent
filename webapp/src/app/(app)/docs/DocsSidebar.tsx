@@ -66,16 +66,20 @@ export function DocsSidebar({ index }: { index: DocIndexEntry[] }) {
           }}
           placeholder="Search docs"
           aria-label="Search documentation"
-          className="input input-lg w-full pr-9"
+          className="input input-lg w-full"
+          style={{ paddingRight: 32 }}
         />
         <span className="kbd absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden>
           /
         </span>
       </div>
 
-      <button type="button" className="btn btn-sm mt-2 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {open ? "Hide pages" : "Browse pages"}
-      </button>
+      {/* .btn is unlayered CSS, so it would beat a utility like lg:hidden on the same element: hide the wrapper instead. */}
+      <div className="mt-2 lg:hidden">
+        <button type="button" className="btn btn-sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          {open ? "Hide pages" : "Browse pages"}
+        </button>
+      </div>
 
       <div className={`${open || q ? "block" : "hidden"} lg:block mt-3`}>
         {q ? (

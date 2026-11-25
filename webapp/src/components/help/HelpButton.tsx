@@ -109,7 +109,7 @@ export default function HelpButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="help-title"
-            className="absolute right-0 top-0 h-full w-full max-w-[460px] bg-panel text-fg border-l border-border flex flex-col outline-none"
+            className="absolute right-0 top-0 h-full w-full max-w-[500px] bg-panel text-fg border-l border-border flex flex-col outline-none"
             style={{ boxShadow: "var(--shadow-lg)" }}
           >
             <div className="flex items-center gap-2 px-4 h-12 border-b border-border shrink-0">
