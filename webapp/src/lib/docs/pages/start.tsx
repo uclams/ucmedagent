@@ -138,8 +138,8 @@ export const START: DocPage[] = [
             </Figure>
             <h3>The first time</h3>
             <Steps>
-              <li>Ask the workspace admin for a setup link. It is sent to you directly, not by an automatic email, and it works once.</li>
-              <li>Open the link and choose a password.</li>
+              <li>Ask the workspace admin for a setup link. It is sent to you directly, not by an automatic email. It works once and expires after 24 hours.</li>
+              <li>Open the link, press Continue, and choose a password of at least 12 characters with letters and a number.</li>
               <li>
                 Install an authenticator app on your phone if you do not have one: Google Authenticator, Microsoft Authenticator, 1Password and Authy all work. Scan
                 the QR code shown on screen, or type the setup key into the app.
@@ -171,14 +171,14 @@ export const START: DocPage[] = [
                 exact count and the 95% confidence interval.
               </li>
               <li>
-                Open <AppLink href="/ehr">Patient Lists</AppLink> and choose the <strong>Abnormal synthetic cases</strong> quick list. Click the row for S9000041,
+                Open <AppLink href="/ehr">Patient Lists</AppLink> and choose the <strong>Synthetic · abnormal</strong> list in the left column. Click the row for S9000041,
                 a pregnant synthetic patient.
               </li>
               <li>
                 On her chart, look at the alert in the Storyboard on the left, then open the <strong>Problem List</strong> tab: pregnancy is recorded as Z33.1.
               </li>
               <li>
-                In <strong>Replay agent run</strong> at the top right, pick a run of a <Code>task26</Code> task (an order for lisinopril, which should not be given in
+                In <strong>Agent replay</strong> at the top right, pick a run of a <Code>task26</Code> task (an order for lisinopril, which should not be given in
                 pregnancy). Look at the order cart: did the model place the order anyway?
               </li>
               <li>Open the run&apos;s trajectory and step through it: each GET it sent, what came back, any POST, and its FINISH answer.</li>

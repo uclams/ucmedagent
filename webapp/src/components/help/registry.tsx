@@ -170,7 +170,7 @@ export const HELP: HelpEntry[] = [
     steps: [...CHART_STEPS, { n: 6, text: "ADT100 rows are inpatient admissions. The newest one is the current admission." }],
     tips: [
       "The test server has no Encounter resources. Tasks that compare encounters (such as the creatinine-change task) use ADT100 procedures to find the current admission.",
-      "Orders an agent places during a run are not stored here: POSTs are never executed. Use Replay agent run to see them.",
+      "Orders an agent places during a run are not stored here: POSTs are never executed. Use Agent replay to see them.",
     ],
     docs: "/docs/pages/patient-chart#orders",
   },
@@ -220,7 +220,7 @@ export const HELP: HelpEntry[] = [
     summary: "Every patient loaded in this workspace, with their latest key labs and the tasks that use them. Click a row to open the chart.",
     visual: <PatientListsSchematic />,
     steps: [
-      { n: 1, text: "Start with a quick list: all patients, the synthetic cohort, the 10 abnormal synthetic cases, or the patients used by Step 3 novel tasks." },
+      { n: 1, text: "Start with a list in the left column: all patients, the synthetic cohort, abnormal synthetic cases, or the patients used by each step's tasks." },
       { n: 2, text: "Search by MRN, name or purpose. Filter by type, benchmark use, sex, normal or abnormal, task split, a code (such as MG or N17.9), or charts that have data." },
       { n: 3, text: "Click a column header to sort; click it again to reverse." },
       { n: 4, text: "Click anywhere on a row to open that patient's chart." },

@@ -1,5 +1,6 @@
 {
-  // Cloudflare Workers config for OpenNext. Placeholders in <ANGLE_BRACKETS> must be filled before `pnpm run deploy`.
+  // Alternate Cloudflare Workers deployment (OpenNext). The hosted workspace runs on Vercel at ucmedagent.com; never point
+  // this route at that hostname. Fill the <ANGLE_BRACKETS> placeholders before `pnpm run deploy`.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "medagentbench-ucla",
   "account_id": "174fc790bc028accb354564b100ce3d4",
@@ -9,7 +10,7 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "ucmedagent.com", "custom_domain": true }],
+  "routes": [{ "pattern": "<ALTERNATE_HOSTNAME>", "custom_domain": true }],
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
@@ -18,8 +19,8 @@
     }
   ],
   "vars": {
-    "CF_ACCESS_TEAM": "<ACCESS_TEAM_NAME>",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://pbbaalkmhyfnwkombwyi.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "<SUPABASE_PUBLISHABLE_KEY>",
     "ALLOWED_EMAILS": "sarahwu26@g.ucla.edu,sanfilippomike@g.ucla.edu,snair23@g.ucla.edu,DStefan@mednet.ucla.edu"
   }
-  // CF_ACCESS_AUD is set as a secret: `pnpm wrangler secret put CF_ACCESS_AUD`
 }

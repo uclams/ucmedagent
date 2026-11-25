@@ -200,7 +200,7 @@ export const WORKFLOWS: DocPage[] = [
             <li>From a trajectory: click the patient link “open chart replay”.</li>
             <li>From Harm Review: press Chart replay on a card.</li>
             <li>From a task: Open chart replays the reference run.</li>
-            <li>From any chart: pick a run in Replay agent run.</li>
+            <li>From any chart: pick a run in Agent replay, at the top right.</li>
           </ul>
         ),
       },
@@ -226,7 +226,7 @@ export const WORKFLOWS: DocPage[] = [
       {
         id: "leave",
         title: "Leave replay mode",
-        body: <p>Choose “Normal chart view” in the replay selector.</p>,
+        body: <p>Choose “Off: chart only” in the Agent replay selector, or click Exit replay.</p>,
       },
     ],
   },
