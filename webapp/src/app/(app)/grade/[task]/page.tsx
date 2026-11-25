@@ -29,7 +29,8 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   if (bi === ai) bi = null;
   const A = opts[ai], B = bi !== null && bi >= 0 ? opts[bi] : null;
   const shown = [A, B].filter(Boolean) as typeof opts;
-  const revealed = sp.reveal === "1" || (shown.length > 0 && shown.every((r) => mineBy.has(r.id)));
+  const allGraded = shown.length > 0 && shown.every((r) => mineBy.has(r.id));
+  const revealed = sp.reveal === "1" || allGraded;
   const blind = !revealed;
   const exp = A ? (await getRun(A.id))?.expected : null;
 
@@ -39,7 +40,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   const hrefFor = (t: string | undefined) => (t ? `/grade/${encodeURIComponent(t)}${keep ? `?${keep}` : ""}` : null);
   const prevHref = qi > 0 ? hrefFor(qItems[qi - 1].task_id) : null;
   const nextHref = qi >= 0 ? hrefFor(qItems[qi + 1]?.task_id) : hrefFor(qItems[0]?.task_id);
-  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, a: String(ai + 1), b: bi !== null ? String(bi + 1) : "", reveal: sp.reveal, ...o }).filter(([, v]) => v !== undefined && v !== "") as [string, string][]).toString();
+  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, a: String(ai + 1), b: bi !== null ? String(bi + 1) : "", reveal: sp.reveal, ...o }).filter(([, v]) => v !== undefined) as [string, string][]).toString();
   const optLabel = (i: number) => (blind ? `Option ${i + 1}` : `${opts[i].source} · run ${opts[i].run}`);
   const step = stepOf(task), variant = variantOf(task.variant_tags), role = roleOf(task.variant_tags);
 
@@ -56,7 +57,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
         {sp.saved && <Chip tone="ok">saved</Chip>}
         <span className="ml-auto text-[12px] text-muted">{blind
           ? <>Blind: model names and automatic grades stay hidden until you submit. <Link className="link" href={`?${pairQs({ reveal: "1" })}`}>Reveal now</Link></>
-          : <span className="text-muted">Models revealed{mine.length ? " (you graded this pair)" : ""}.</span>}</span>
+          : <span className="text-muted">Models revealed{allGraded ? " (your grades are saved)" : ""}.</span>}</span>
       </div>
 
       <section className="card px-4 py-3 mb-3">
@@ -89,8 +90,8 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
             <span className="text-muted">{opts.length} run{opts.length === 1 ? "" : "s"} available{blind ? ", shown in random order" : ""}.</span>
           </form>
           <div className={`grid gap-3 ${B ? "lg:grid-cols-2" : ""}`}>
-            {A && <CompactRun runId={A.id} label="Model A" blind={blind} />}
-            {B && <CompactRun runId={B.id} label="Model B" blind={blind} />}
+            {A && <CompactRun runId={A.id} label="Model A" blind={blind} savedVerdict={mineBy.get(A.id)?.verdict} />}
+            {B && <CompactRun runId={B.id} label="Model B" blind={blind} savedVerdict={mineBy.get(B.id)?.verdict} />}
           </div>
           <GradeForm key={`${ai}|${bi}|${mine.length}`} taskId={task.id} blind={blind} prevHref={prevHref} nextHref={nextHref}
             back={`/grade/${encodeURIComponent(task.id)}?${pairQs({})}`}
