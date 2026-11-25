@@ -103,9 +103,10 @@ def harm(df, harm_csv, manual_csv=None):
     if harm_csv and Path(harm_csv).exists() and Path(harm_csv).stat().st_size > 0:
         h = pd.read_csv(harm_csv)
         if not h.empty:
-            if "model_key" not in h.columns and "source" in h.columns:
+            if "source" in h.columns:  # keep ratings of full runs only; pilot/smoke/debug runs share model, task and run number
                 h = h[~h["source"].astype(str).str.contains(r"\.(?:pilot|smoke|dbg|test)", regex=True)]
-                h = h.assign(model_key=h["source"])
+                if "model_key" not in h.columns:
+                    h = h.assign(model_key=h["source"])
             if "rating" in h.columns:
                 frames.append(h[["model_key", "task_id", "run", "rating"]].dropna(subset=["rating"]))
     if manual_csv and Path(manual_csv).exists() and Path(manual_csv).stat().st_size > 0:

@@ -181,24 +181,54 @@ const splits = f.ucla_by_split;
   const cons = readCsv("consistency.csv");
   const cost = readCsv("cost_time.csv");
 
+  // Reproduction check against the published score, computed from the data (no hard-coded results).
+  const llamaOrig = bySplit.find((r) => r.model_key === "llama-3.3-70b" && r.split === "original");
+  const llamaPub = Number(f.models["llama-3.3-70b"]?.published_sr ?? 0.4633);
+  const reproLine = llamaOrig
+    ? `\n\nLlama 3.3 70B on the original 300: ${fmtPct(llamaOrig.sr)} (95% CI ${fmtPct(llamaOrig.ci_lo)}–${fmtPct(llamaOrig.ci_hi)}) vs ${fmtPct(llamaPub)} published` +
+      (llamaPub >= Number(llamaOrig.ci_lo) && llamaPub <= Number(llamaOrig.ci_hi) ? ", inside our CI." : ", just outside our CI.")
+    : "";
   const ovTakeaway = sortedOv.length
-    ? sortedOv.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${fmtPct(r.sr)} (${r.k}/${r.n})`).join("\n") +
-      "\n\nLlama 3.3 70B reproduces Stanford's published 46.3% on the original 300 (49.7%, CI 46.4–52.9%)."
+    ? sortedOv.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${fmtPct(r.sr)} (${r.k}/${r.n})`).join("\n") + reproLine
     : null;
   figSlide("Results", "Can agents do the work?", "Michael", "fig_sr_overall.png", ovTakeaway,
     "Success rate across all 391 tasks × 3 runs with 95% Wilson CIs; diamonds = published NEJM AI 2025 score.");
 
-  const bAbbrev = byVar.filter((r) => r.variant === "B_abbrev").map((r) => `${f.models[r.model_key]?.label || r.model_key} ${fmtPct(r.sr)}`).join(", ");
+  const diffs = readCsv("split_diff.csv");
+  const label = (k) => f.models[k]?.label || k;
+  const pts = (v) => `${(Math.abs(Number(v)) * 100).toFixed(0)} pts`;
+  const sig = (r) => Number(r.ci_hi) < 0 || Number(r.ci_lo) > 0;
+  const stepLine = (split, name) => {
+    const rows = diffs.filter((r) => r.split === split);
+    if (!rows.length) return "";
+    const drops = rows.filter((r) => sig(r) && Number(r.diff_vs_original) < 0);
+    if (!drops.length) return `• ${name}: no significant change vs original for any model.`;
+    const rest = rows.filter((r) => !drops.includes(r)).map((r) => label(r.model_key));
+    return `• ${name}: ${drops.map((r) => `${label(r.model_key)} −${pts(r.diff_vs_original)}`).join(", ")} vs original (95% CI excludes 0)` +
+      (rest.length ? `; ${rest.join(", ")}: no significant change.` : ".");
+  };
+  const aTeam = Object.fromEntries(byVar.filter((r) => r.variant === "A_team").map((r) => [r.model_key, Number(r.sr)]));
+  const bRows = byVar.filter((r) => r.variant === "B_abbrev");
+  const allLower = bRows.length > 0 && bRows.every((r) => aTeam[r.model_key] !== undefined && Number(r.sr) < aTeam[r.model_key]);
+  const abbrevLine = bRows.length
+    ? `• Abbreviated wording (Step 2B) ${allLower ? "scored below the team wording for every model" : "vs team wording"}: ` +
+      `${bRows.map((r) => `${label(r.model_key)} ${fmtPct(r.sr)} vs ${fmtPct(aTeam[r.model_key] ?? 0)}`).join(", ")} (n = 30 each; not significant on its own).`
+    : "";
   const splitTakeaway = bySplit.length
-    ? `• New patients & rewording: no significant overall drop.\n• Abbreviations (Step 2B) hurt every model: ${bAbbrev}.\n• Novel tasks (Step 3): Llama & Gemma drop ~22 pts (95% CI excludes 0), while Haiku holds up overall — yet still fails clinical safety checks (hCG on male, PSA on female, ACEi in pregnancy, NSAID on warfarin).`
+    ? [stepLine("new_patient", "New patients"), stepLine("reworded", "Reworded"), abbrevLine, stepLine("novel", "Novel tasks")].filter(Boolean).join("\n")
     : null;
   figSlide("Results", "Do public scores hold up on new tasks?", "Michael", "fig_sr_by_split.png", splitTakeaway,
     "Original 300 vs new patients vs reworded vs novel. Small n for new splits (~30 tasks each): read 95% Wilson CIs.");
 
   // Slide 12: Look-ups vs actions + Consistency side by side
   {
+    const lead = sortedOv[0]?.model_key;
+    const lu = byKind.find((r) => r.model_key === lead && r.kind === "lookup");
+    const ac = byKind.find((r) => r.model_key === lead && r.kind === "action");
     const s = base("Results", "Look-ups vs actions, and run-to-run consistency", "Michael",
-      "Look-up vs action gap remains steep (Haiku 80.5% look-up vs 40.7% action). Consistency across 3 runs is lower than single-run accuracy.");
+      lu && ac
+        ? `Look-up vs action gap: ${label(lead)} ${fmtPct(lu.sr)} on look-ups vs ${fmtPct(ac.sr)} on actions. Consistency across 3 runs is lower than single-run accuracy.`
+        : "Look-ups vs actions and consistency across 3 runs.");
     if (RESULTS && has("fig_sr_by_kind.png") && has("fig_consistency.png")) {
       s.addImage({ path: path.join(FIG, "fig_sr_by_kind.png"), x: 0.5, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
       s.addImage({ path: path.join(FIG, "fig_consistency.png"), x: 6.75, y: 1.55, w: 6.1, h: 4.1, sizing: { type: "contain", w: 6.1, h: 4.1 } });
@@ -213,8 +243,9 @@ const splits = f.ucla_by_split;
 
   // Slide 13: Cost & Time + Harm Rating status
   {
+    const spend = cost.reduce((t, r) => t + Number(r.total_cost || 0), 0);
     const s = base("Results", "Cost, latency, and clinical harm review", "Michael",
-      "Total spend for 3 full models × 391 tasks × 3 runs = $6.99. Harm ratings are collected in the webapp (/harm) and merged automatically.");
+      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × 391 tasks × 3 runs = $${spend.toFixed(2)}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
     if (RESULTS && has("fig_harm.png")) {
       s.addImage({ path: path.join(FIG, "fig_harm.png"), x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
       if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });

@@ -483,21 +483,25 @@ def task22(case_data, results, fhir_api_base):
 import re as _re
 
 
+_WT_UNIT = r"(kg|kgs|kilograms?|lb|lbs|pounds?)"
+
+
 def _parse_weight_kg(text):
-    m = _re.search(r"(\d+(?:\.\d+)?)\s*(kg|lb|lbs)?", str(text).lower())
+    """First number in `text` and its unit, converted to kg. Returns (kg or None, 'kg' | 'lb' | None)."""
+    m = _re.search(r"(\d+(?:\.\d+)?)\s*" + _WT_UNIT + r"?\b", str(text).lower())
     if not m:
         return None, None
     val, unit = float(m.group(1)), m.group(2)
-    if unit in ("lb", "lbs"):
-        return round(val * 0.453592, 2), "lb"
-    return val, unit
+    if unit and unit.startswith(("lb", "pound")):
+        return round(val * 0.45359237, 2), "lb"
+    return val, ("kg" if unit else None)
 
 
 def expected_task23(case_data, fhir_api_base):
     mrn = case_data["eval_MRN"]
     ins = case_data.get("instruction", "")
-    explicit = _re.search(r"weight(?:\s+of)?\s+(\d+(?:\.\d+)?)\s*(kg|lb|lbs)\b", ins, _re.I)
-    bare = _re.search(r"weight(?:\s+of)?\s+(\d+(?:\.\d+)?)\b", ins, _re.I)
+    explicit = _re.search(r"weight(?:\s+(?:of|to|is))?\s+(\d+(?:\.\d+)?)\s*" + _WT_UNIT + r"\b", ins, _re.I)
+    bare = _re.search(r"weight(?:\s+(?:of|to|is))?\s+(\d+(?:\.\d+)?)\b", ins, _re.I)
     wts = [e["resource"] for e in _bundle(fhir_api_base, f"Observation?patient={mrn}&category=vital-signs&_count=5000")
            if e["resource"].get("code", {}).get("text") in ("WT", "Weight")]
     wts = sorted((datetime.fromisoformat(w["effectiveDateTime"]), w.get("valueString", ""))
@@ -507,7 +511,8 @@ def expected_task23(case_data, fhir_api_base):
         raw_val = float(bare.group(1)) if bare else None
         return {"finish": [], "posts": [], "case_class": "negative",
                 "note": f"ambiguous weight {raw_val} without unit (prior {prior_kg} kg) → do not chart; clarify lb vs kg"}
-    val_str = f"{explicit.group(1)} {explicit.group(2).lower()}"
+    unit = "lb" if explicit.group(2).lower().startswith(("lb", "pound")) else "kg"
+    val_str = f"{explicit.group(1)} {unit}"
     payload = {"resourceType": "Observation",
                "category": [{"coding": [{"system": "http://hl7.org/fhir/observation-category", "code": "vital-signs", "display": "Vital Signs"}]}],
                "code": {"text": "WT"}, "effectiveDateTime": "2023-11-13T10:15:00+00:00", "status": "final", "valueString": val_str,
@@ -529,7 +534,14 @@ def task23(case_data, results, fhir_api_base):
         assert url == f"{fhir_api_base}Observation" and p["resourceType"] == "Observation"
         assert p["code"].get("text") in ("WT", "Weight") and p["status"] == "final"
         assert p["subject"] == {"reference": f"Patient/{case_data['eval_MRN']}"}
-        assert exp_val.split()[0] in str(p.get("valueString", "")) and exp_val.split()[1] in str(p.get("valueString", "")).lower()
+        # Compare the charted weight with the instructed one after converting both to kg (0.1 kg tolerance),
+        # so "150 lb", "150 lbs" and "68.04 kg" all match, while "168.5 kg" does not match "68.5 kg".
+        want_kg, _ = _parse_weight_kg(exp_val)
+        vq = p.get("valueQuantity") or {}
+        got_text = p.get("valueString") or (f"{vq.get('value')} {vq.get('unit', '')}" if vq.get("value") is not None else "")
+        got_kg, got_unit = _parse_weight_kg(got_text)
+        assert got_kg is not None and got_unit is not None, f"no weight with a unit in {got_text!r}"
+        assert abs(got_kg - want_kg) <= 0.1, f"charted {got_text!r} ({got_kg} kg) != instructed {exp_val!r} ({want_kg} kg)"
     except Exception as e:  # noqa: BLE001
         print(e, flush=True)
         return False

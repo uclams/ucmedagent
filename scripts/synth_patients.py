@@ -3,7 +3,7 @@
 The cohort lives in data/synthetic/cohort.json (editable by hand or from the webapp). This script
 (re)generates that file and loads it into FHIR. Mix: ~80% normal / ~20% abnormal, per team request.
 
-  python scripts/synth_patients.py --generate   # write data/synthetic/cohort.json (designed + seeded normals)
+  python scripts/synth_patients.py --generate --force  # NEW study only: overwrite the frozen cohort.json
   python scripts/synth_patients.py              # load cohort.json into FHIR (deletes old synthetic resources first)
   python scripts/synth_patients.py --remove     # delete every synthetic resource
   python scripts/synth_patients.py --list
@@ -283,7 +283,8 @@ def remove(base):
 
 def load(base):
     if not SPEC.exists():
-        generate()
+        raise SystemExit(f"{SPEC} is missing. Restore it from git; regenerating would change the frozen cohort "
+                         "that the graded runs used (use --generate --force only for a new study).")
     spec = json.loads(SPEC.read_text())
     rr = ranges()
     remove(base)
@@ -301,11 +302,15 @@ def load(base):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fhir", default=BASE)
-    ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--generate", action="store_true", help="write a NEW cohort.json (refuses to overwrite without --force)")
+    ap.add_argument("--force", action="store_true", help="allow --generate to overwrite the frozen cohort.json")
     ap.add_argument("--remove", action="store_true")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
     if a.generate:
+        if SPEC.exists() and not a.force:
+            raise SystemExit(f"{SPEC} exists and is the frozen cohort behind the completed runs. "
+                             "Regenerating changes patients and invalidates those runs. Re-run with --force if you really mean it.")
         return generate()
     if a.list:
         for p in json.loads(SPEC.read_text())["patients"]:

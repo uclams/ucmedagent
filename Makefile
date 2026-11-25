@@ -5,7 +5,7 @@ PY := .venv/bin/python
 DB ?= postgresql://mab:mab@localhost:5433/mab
 FHIR ?= http://localhost:8080/fhir/
 
-.PHONY: help doctor status test validate validate-all analyze reference-runs web-sync web-sync-full dump-grades dev build lint inspect
+.PHONY: help doctor status test validate validate-all analyze reference-runs web-sync web-sync-full web-prune dump-grades dev build lint inspect
 
 help: ## Show all workflow commands
 	@awk 'BEGIN {FS = ":.*##"; printf "\nMedAgentBench-UCLA Pipeline Commands\n\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  \033[1;34m%-18s\033[0m %s\n", $$1, $$2 } END { printf "\n" }' $(MAKEFILE_LIST)
@@ -34,11 +34,14 @@ analyze: ## Recompute metrics, figures, facts.json, methods_facts.md, and PowerP
 	$(PY) scripts/facts.py
 	node slides/build_deck.js
 
-web-sync: ## Fast reload of models, tasks, cohort, and runs into webapp Postgres (--skip-charts)
-	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --skip-charts --prune-sources
+web-sync: ## Fast reload of models, tasks, cohort, and runs into webapp Postgres (--skip-charts; keeps runs from other machines)
+	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --skip-charts
 
 web-sync-full: ## Full reload including FHIR patient chart snapshots into webapp Postgres
-	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --prune-sources
+	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py
+
+web-prune: ## Delete runs whose source file is gone (CASCADES to their harm ratings and manual grades: run dump-grades first)
+	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --skip-charts --prune-sources
 
 dump-grades: ## Export manual grades + harm ratings from Postgres to data/ and recompute metrics
 	DATABASE_URL="$(DB)" $(PY) scripts/export_web.py --dump-manual-grades data/manual_grades.csv

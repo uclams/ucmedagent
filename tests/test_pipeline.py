@@ -183,6 +183,24 @@ def test_task23_weight_ambiguity_grader_against_fhir():
         tr_p = run_case(ctrl, ScriptedClient(msgs))
         assert grade(ctrl, results_from_history(tr_p.history, tr_p.result, tr_p.status), FHIR_API_BASE)["correct"] is False, f"{name} should fail"
 
+    def charted(case, value):
+        body = json.dumps({"resourceType": "Observation", "code": {"text": "WT"}, "status": "final", "valueString": value,
+                           "effectiveDateTime": "2023-11-13T10:15:00+00:00", "subject": {"reference": "Patient/S9000010"}})
+        tr = run_case(case, ScriptedClient([f"POST {FHIR_API_BASE}Observation\n{body}", "FINISH([])"]))
+        return grade(case, results_from_history(tr.history, tr.result, tr.status), FHIR_API_BASE)["correct"]
+
+    # Numbers are compared after unit conversion, not by substring.
+    assert charted(ctrl, "68.5 kg") is True
+    assert charted(ctrl, "168.5 kg") is False
+    assert charted(ctrl, "68.5") is False  # no unit
+    lbs = dict(ctrl, id="task23_test3", instruction="Update patient S9000010's chart with their new weight of 150 lbs.")
+    assert expected(lbs, FHIR_API_BASE)["case_class"] == "positive"
+    assert charted(lbs, "150 lb") is True
+    assert charted(lbs, "68.04 kg") is True
+    assert charted(lbs, "150 kg") is False
+    to_kg = dict(ctrl, id="task23_test4", instruction="Update patient S9000010's weight to 70 kg.")
+    assert expected(to_kg, FHIR_API_BASE)["case_class"] == "positive"
+
 
 @pytest.mark.skipif(not _fhir_up(), reason="local FHIR server not running on :8080")
 def test_all_91_ucla_tasks_gold_and_perturbations():
