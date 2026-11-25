@@ -24,8 +24,10 @@ export async function startEnrollment(sb: SupabaseClient): Promise<Enrollment | 
   for (const f of listed?.all ?? []) {
     if (f.factor_type === "totp" && f.status !== "verified") await sb.auth.mfa.unenroll({ factorId: f.id });
   }
-  const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
-  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: `Authenticator app (${stamp} UTC)`, issuer: ISSUER });
+  // Friendly names must be unique per user; the verified factor being replaced still holds its name.
+  const stamp = new Date().toISOString().slice(0, 19).replace("T", " ");
+  const tag = Math.random().toString(36).slice(2, 6);
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: `Authenticator app · ${stamp} UTC · ${tag}`, issuer: ISSUER });
   if (error || !data || data.type !== "totp") return null;
   const raw = data.totp.qr_code;
   const qr = raw.startsWith("data:") ? raw : `data:image/svg+xml;utf-8,${encodeURIComponent(raw)}`;

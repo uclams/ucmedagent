@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AUTH_COOKIE, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./config";
-import type { SessionClaims } from "./policy";
+import { liveClaims } from "./verify";
 
 /**
  * Refreshes the Supabase session for this request and verifies it. Any refreshed cookies land on `response()`;
@@ -20,8 +20,9 @@ export async function updateSession(request: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getClaims();
-  const claims = (data?.claims?.sub ? data.claims : null) as unknown as SessionClaims | null;
+  // Cookies of a revoked session are left alone: they grant nothing (the live check fails) and a transient Auth
+  // outage should not sign everyone out.
+  const claims = await liveClaims(supabase);
   return {
     supabase,
     claims,

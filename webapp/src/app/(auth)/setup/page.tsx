@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { authState } from "@/lib/session";
 import { startEnrollment, verifiedTotpFactors } from "@/lib/supabase/mfa";
-import { canSetPassword, linkAuthAt } from "@/lib/supabase/policy";
+import { canSetPassword, needsPassword } from "@/lib/supabase/policy";
 import { supabaseServer } from "@/lib/supabase/server";
 import { AuthShell, Alert } from "../_components/AuthShell";
 import { CodeForm, EnrollPanel, PasswordForm } from "../_components/Mfa";
@@ -22,11 +22,7 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
 
   const error = message(ERRORS, sp.error);
   const footer = <SignOutInline email={state.email} />;
-  const link = linkAuthAt(claims);
-  const setMs = Date.parse(String(claims.user_metadata?.password_set_at ?? ""));
-  const passwordPending = link !== null && (!Number.isFinite(setMs) || Math.floor(setMs / 1000) < link);
-
-  if (passwordPending) {
+  if (needsPassword(claims)) {
     if (!canSetPassword(claims)) {
       return (
         <AuthShell title="This setup link has expired" sub="Setup links work for one hour after you open them. Ask the study lead for a new link." footer={footer}>

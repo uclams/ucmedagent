@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { devBypassEmail } from "@/lib/access";
 import { isAllowed } from "@/lib/allow";
@@ -8,15 +9,15 @@ import { supabaseServer, verifiedClaims } from "@/lib/supabase/server";
 
 /**
  * Identity for pages, route handlers and server actions. It is derived from the verified Supabase session on every
- * call (never from a request header), so it holds even if middleware were bypassed.
+ * request (never from a request header), so it holds even if middleware were bypassed. Cached per request.
  */
-export async function authState(): Promise<{ state: AuthState; claims: SessionClaims | null }> {
+export const authState = cache(async (): Promise<{ state: AuthState; claims: SessionClaims | null }> => {
   const dev = devBypassEmail();
   if (dev) return { state: { kind: "ok", email: dev, userId: "dev" }, claims: null };
   if (!supabaseConfigured()) return { state: { kind: "anon" }, claims: null };
   const claims = await verifiedClaims(await supabaseServer());
   return { state: evaluate(claims, isAllowed), claims };
-}
+});
 
 export async function currentUser(): Promise<string | null> {
   const { state } = await authState();

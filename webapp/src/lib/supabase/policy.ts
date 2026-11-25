@@ -48,13 +48,21 @@ export function canSetPassword(c: SessionClaims, now = Math.floor(Date.now() / 1
   return l !== null && now - l <= LINK_AUTH_WINDOW_S;
 }
 
-export function passwordSet(c: SessionClaims): boolean {
-  return typeof c.user_metadata?.password_set_at === "string";
+function passwordSetAt(c: SessionClaims): number | null {
+  const ms = Date.parse(String(c.user_metadata?.password_set_at ?? ""));
+  return Number.isFinite(ms) ? Math.floor(ms / 1000) : null;
 }
 
-/** Signed in from a setup link and has not chosen a password yet. */
+/**
+ * Signed in from a setup link (invite or reset) and has not chosen a password since opening it. Admin resets
+ * scramble the old password, so a reset link always leads through the password step.
+ */
 export function needsPassword(c: SessionClaims): boolean {
-  return !passwordSet(c) && linkAuthAt(c) !== null && latest(c, PASSWORD_METHODS) === null;
+  const link = linkAuthAt(c);
+  if (link === null) return false;
+  const setAt = passwordSetAt(c);
+  const signedInWithPassword = latest(c, PASSWORD_METHODS);
+  return (setAt === null || setAt < link) && (signedInWithPassword === null || signedInWithPassword < link);
 }
 
 export function evaluate(

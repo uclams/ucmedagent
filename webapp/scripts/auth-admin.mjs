@@ -145,13 +145,18 @@ switch (cmd) {
   }
   case "list": {
     const users = await allUsers();
-    const rows = users.map((u) => ({
-      email: u.email ?? "",
-      allowlisted: ALLOWED.has((u.email ?? "").toLowerCase()) ? "yes" : "NO",
-      confirmed: u.email_confirmed_at ? "yes" : "no",
-      authenticators: String((u.factors ?? []).filter((f) => f.status === "verified").length),
-      last_sign_in: u.last_sign_in_at ? u.last_sign_in_at.slice(0, 16).replace("T", " ") : "never",
-    }));
+    const rows = [];
+    for (const u of users) {
+      // listUsers does not include MFA factors; ask for them per user.
+      const { data: fl } = await admin.mfa.listFactors({ userId: u.id });
+      rows.push({
+        email: u.email ?? "",
+        allowlisted: ALLOWED.has((u.email ?? "").toLowerCase()) ? "yes" : "NO",
+        confirmed: u.email_confirmed_at ? "yes" : "no",
+        authenticators: String((fl?.factors ?? []).filter((f) => f.status === "verified").length),
+        last_sign_in: u.last_sign_in_at ? `${u.last_sign_in_at.slice(0, 16).replace("T", " ")} UTC` : "never",
+      });
+    }
     if (!rows.length) console.log("No accounts yet.");
     else console.table(rows);
     const missing = [...ALLOWED].filter((e) => !users.some((u) => (u.email ?? "").toLowerCase() === e));

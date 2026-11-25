@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AUTH_COOKIE, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, supabaseConfigured } from "./config";
+import { liveClaims } from "./verify";
 import type { SessionClaims } from "./policy";
 
 /** Supabase client bound to the request cookies (server components, route handlers, server actions). */
@@ -23,9 +24,7 @@ export async function supabaseServer(): Promise<SupabaseClient> {
   });
 }
 
-/** Verified claims of the current session (signature checked by Supabase), or null. */
+/** Verified, still-live claims of the current session, or null. */
 export async function verifiedClaims(sb: SupabaseClient): Promise<SessionClaims | null> {
-  const { data, error } = await sb.auth.getClaims();
-  if (error || !data?.claims?.sub) return null;
-  return data.claims as unknown as SessionClaims;
+  return liveClaims(sb);
 }

@@ -36,6 +36,15 @@ test("a setup-link session without a password goes to setup first", () => {
   assert.equal(s.kind, "needs_password");
 });
 
+test("a reset link opened after the last password change also goes to setup first", () => {
+  const meta = { password_set_at: new Date((NOW - 86400) * 1000).toISOString() };
+  const s = evaluate({ sub: "u1", email: "a@x.edu", aal: "aal1", amr: [{ method: "otp", timestamp: NOW - 60 }], user_metadata: meta }, allowed, NOW);
+  assert.equal(s.kind, "needs_password");
+  const after = { password_set_at: new Date((NOW - 30) * 1000).toISOString() };
+  const t = evaluate({ sub: "u1", email: "a@x.edu", aal: "aal1", amr: [{ method: "otp", timestamp: NOW - 60 }], user_metadata: after }, allowed, NOW);
+  assert.equal(t.kind, "needs_mfa");
+});
+
 test("setting a password: allowed from a fresh link or fresh code, refused from a password-only session", () => {
   assert.equal(canSetPassword({ sub: "u", amr: [{ method: "otp", timestamp: NOW - 120 }] }, NOW), true);
   assert.equal(canSetPassword({ sub: "u", amr: [{ method: "otp", timestamp: NOW - 7200 }] }, NOW), false);
