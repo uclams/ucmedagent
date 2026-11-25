@@ -1,38 +1,36 @@
-import { createRemoteJWKSet } from "jose/jwks/remote";
-import { jwtVerify } from "jose/jwt/verify";
+/** Request guards shared by middleware and route handlers (edge-safe). */
 import { isAllowed } from "@/lib/allow";
 
+/** Local development only: act as this allowlisted user without signing in. Never active in production builds. */
+export function devBypassEmail(): string | null {
+  if (process.env.NODE_ENV === "production") return null;
+  const email = process.env.DEV_USER_EMAIL?.trim().toLowerCase();
+  return email && isAllowed(email) ? email : null;
+}
+
 /**
- * Cloudflare Access sits in front of the whole app (one-time email PIN). Access forwards a signed JWT in the
- * `Cf-Access-Jwt-Assertion` header (and the CF_Authorization cookie). We verify it here as defence in depth:
- * signature (team JWKS), issuer, audience (the Access application's AUD tag), then the email allowlist.
+ * Mutations must come from a page on this origin.
+ * The app sends `Referrer-Policy: no-referrer`, so browsers submit plain form posts with `Origin: null`; a real Origin
+ * is compared with the host, otherwise the browser's `Sec-Fetch-Site` must say `same-origin`. A bare `null` origin
+ * (also what a hostile page can produce) is never enough on its own.
  */
-let jwks: ReturnType<typeof createRemoteJWKSet> | null = null;
-let jwksTeam = "";
+export function sameOrigin(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  if (origin && origin !== "null") {
+    if (!host) return false;
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
+  }
+  return req.headers.get("sec-fetch-site") === "same-origin";
+}
 
-export type AccessResult = { ok: true; email: string } | { ok: false; reason: string };
-
-export async function verifyAccess(headers: Headers, cookie: string | undefined): Promise<AccessResult> {
-  if (process.env.NODE_ENV !== "production" && process.env.DEV_USER_EMAIL) {
-    const email = process.env.DEV_USER_EMAIL.toLowerCase();
-    return isAllowed(email) ? { ok: true, email } : { ok: false, reason: "DEV_USER_EMAIL not in ALLOWED_EMAILS" };
-  }
-  const team = process.env.CF_ACCESS_TEAM; // e.g. "uclamed" for uclamed.cloudflareaccess.com
-  const aud = process.env.CF_ACCESS_AUD;
-  if (!team || !aud) return { ok: false, reason: "server missing CF_ACCESS_TEAM / CF_ACCESS_AUD" };
-  const token = headers.get("cf-access-jwt-assertion") ?? cookie;
-  if (!token) return { ok: false, reason: "no Cloudflare Access token" };
-  const issuer = `https://${team}.cloudflareaccess.com`;
-  if (!jwks || jwksTeam !== team) {
-    jwks = createRemoteJWKSet(new URL(`${issuer}/cdn-cgi/access/certs`));
-    jwksTeam = team;
-  }
-  try {
-    const { payload } = await jwtVerify(token, jwks, { issuer, audience: aud });
-    const email = typeof payload.email === "string" ? payload.email.toLowerCase() : "";
-    if (!isAllowed(email)) return { ok: false, reason: `email not allowed: ${email || "(none)"}` };
-    return { ok: true, email };
-  } catch (e) {
-    return { ok: false, reason: `invalid Access token: ${(e as Error).message}` };
-  }
+/** Only same-site relative paths survive as redirect targets; anything else falls back to `fallback`. */
+export function safeNext(value: unknown, fallback = "/"): string {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return fallback;
+  if (/^\/(login|auth|setup)(\/|\?|$)/.test(value)) return fallback;
+  return value;
 }

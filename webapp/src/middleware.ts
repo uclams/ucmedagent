@@ -1,27 +1,61 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { verifyAccess } from "@/lib/access";
+import { devBypassEmail, safeNext } from "@/lib/access";
+import { isAllowed } from "@/lib/allow";
+import { supabaseConfigured } from "@/lib/supabase/config";
+import { updateSession } from "@/lib/supabase/middleware";
+import { evaluate } from "@/lib/supabase/policy";
 
-export const USER_HEADER = "x-mab-user";
+/**
+ * Every request outside the sign-in pages needs a verified Supabase session for an allowlisted email with a fresh
+ * authenticator code (see lib/supabase/policy.ts). Middleware only routes people to the right sign-in step; pages,
+ * route handlers and server actions verify the session again themselves (lib/session.ts).
+ */
+const AUTH_PAGES = /^\/(login|setup)(\/|$)/;
+const AUTH_ROUTES = /^\/auth(\/|$)/;
+
+function unauthorized(status = 401) {
+  return NextResponse.json({ error: status === 503 ? "sign-in is not configured" : "unauthorized" }, { status, headers: { "cache-control": "no-store" } });
+}
 
 export async function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
-  if (pathname === "/unauthorized") return NextResponse.next();
-  const r = await verifyAccess(req.headers, req.cookies.get("CF_Authorization")?.value);
-  if (!r.ok) {
-    if (pathname.startsWith("/api/")) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-    return new NextResponse(
-      `<!doctype html><meta charset="utf-8"><title>Unauthorized</title><body style="font:14px system-ui;padding:40px;max-width:560px">
-       <h1 style="font-size:18px">Access restricted</h1><p>This research prototype is limited to approved MedAgentBench study members.
-       Sign in through the study's Cloudflare Access login, or ask the team lead to add your email.</p></body>`,
-      { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
-    );
+  const { pathname, search } = req.nextUrl;
+  const isApi = pathname.startsWith("/api/");
+  const isAuthPage = AUTH_PAGES.test(pathname) || AUTH_ROUTES.test(pathname);
+
+  if (devBypassEmail()) return NextResponse.next();
+  if (!supabaseConfigured()) {
+    if (isAuthPage) return NextResponse.next();
+    return isApi ? unauthorized(503) : new NextResponse("Sign-in is not configured for this deployment.", { status: 503 });
   }
-  // Never trust an incoming copy of the identity header: always overwrite it.
-  const headers = new Headers(req.headers);
-  headers.set(USER_HEADER, r.email);
-  return NextResponse.next({ request: { headers } });
+
+  const s = await updateSession(req);
+  const state = evaluate(s.claims, isAllowed);
+  const to = (path: string) => s.carry(NextResponse.redirect(new URL(path, req.url)));
+  const here = encodeURIComponent(pathname + search);
+
+  if (state.kind === "denied") {
+    await s.supabase.auth.signOut({ scope: "local" });
+    if (isApi) return s.carry(unauthorized());
+    return pathname === "/login" ? s.response() : to("/login?error=denied");
+  }
+
+  if (isAuthPage) {
+    if (state.kind === "ok" && AUTH_PAGES.test(pathname)) return to(safeNext(req.nextUrl.searchParams.get("next")));
+    return s.response();
+  }
+
+  switch (state.kind) {
+    case "ok":
+      return s.response();
+    case "anon":
+      return isApi ? s.carry(unauthorized()) : to(`/login?next=${here}`);
+    case "needs_password":
+      return isApi ? s.carry(unauthorized()) : to("/setup");
+    case "needs_mfa":
+      return isApi ? s.carry(unauthorized()) : to(`/login/verify?next=${here}${state.reason === "stale" ? "&reason=stale" : ""}`);
+  }
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt).*)"],
 };

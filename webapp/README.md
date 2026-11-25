@@ -15,13 +15,16 @@ A login-gated viewer for the UCLA MedAgentBench extension (team how-to: [docs/TE
 ## Stack
 
 - **App:** Next.js 15 (App Router, server components) and Tailwind 4. The hosted workspace runs on Vercel. OpenNext supports an alternate Cloudflare Workers deployment.
-- **Auth:** **Cloudflare Access** (Zero Trust) sits in front of the whole hostname and sends each user a one-time PIN by email. As a second check, `src/middleware.ts` verifies the `Cf-Access-Jwt-Assertion` JWT:
-  - signature, against the team JWKS
-  - issuer
-  - audience, which must equal `CF_ACCESS_AUD`
-  - then the email in the token, against `ALLOWED_EMAILS`
+- **Auth:** **Supabase Auth** with the app's own sign-in pages: email and password, then a 6-digit code from an
+  authenticator app (TOTP). Every page and API route needs a session that is
+  - verified (token signature via `getClaims`, and still live via `getUser`, so sign-outs and resets apply at once),
+  - for an email in `ALLOWED_EMAILS`,
+  - upgraded to AAL2 by an authenticator code entered in the last 12 hours.
 
-  Failures get HTTP 401. The verified email is the identity used for harm ratings and uploads.
+  There is no self sign-up: accounts are created with `pnpm auth:admin`, which prints one-time setup links. The rules
+  live in `src/lib/supabase/policy.ts`; `src/middleware.ts` only routes people to the right sign-in step, and pages,
+  route handlers and server actions check the session again (`src/lib/session.ts`). Signed-out API calls get HTTP 401.
+  The verified email is the identity used for grades, harm ratings and uploads.
 - **Data:** Postgres.
   - The hosted workspace uses the Supabase transaction pooler. The alternate Cloudflare Workers deployment uses Hyperdrive.
   - Local development uses Docker Postgres.
@@ -43,9 +46,10 @@ cd webapp && cp .env.example .env.local   # set DEV_USER_EMAIL to an allowlisted
 pnpm install && pnpm dev                   # http://localhost:3000
 ```
 
-`DEV_USER_EMAIL` stands in for Cloudflare Access during local development. **It is ignored whenever
-`NODE_ENV=production`**, which covers `next start`, `wrangler dev` and deployed Workers. Without a valid Access token every page and
-API route returns 401.
+`DEV_USER_EMAIL` skips sign-in during local development. **It is ignored whenever `NODE_ENV=production`**, which covers
+`next build`, `next start`, Vercel and deployed Workers. To try the real sign-in locally, leave `DEV_USER_EMAIL` empty and set the
+three `NEXT_PUBLIC_SUPABASE_*`/`SUPABASE_SECRET_KEY` values; `pnpm e2e:auth` then exercises the whole flow against a running
+server (it creates and deletes two throwaway `@example.com` accounts, which must be in your local `ALLOWED_EMAILS`).
 
 `pnpm preview` builds the Worker and runs it locally in workerd, using the local Hyperdrive connection string from `wrangler.jsonc`.
 
@@ -53,29 +57,63 @@ API route returns 401.
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `ALLOWED_EMAILS` | Vercel / wrangler `vars` / `.env.local` | Comma-separated, case-insensitive allowlist. Currently sarahwu26@g.ucla.edu, sanfilippomike@g.ucla.edu, snair23@g.ucla.edu, DStefan@mednet.ucla.edu. Keep it in sync with the Access policy. |
-| `CF_ACCESS_TEAM` | Vercel / wrangler `vars` | Zero Trust team name, as in `<team>.cloudflareaccess.com` |
-| `CF_ACCESS_AUD` | Vercel / `wrangler secret put CF_ACCESS_AUD` | The "Application Audience (AUD) Tag" of the Access application |
+| `ALLOWED_EMAILS` | Vercel / wrangler `vars` / `.env.local` | Comma-separated, case-insensitive allowlist. Currently sarahwu26@g.ucla.edu, sanfilippomike@g.ucla.edu, snair23@g.ucla.edu, DStefan@mednet.ucla.edu. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Vercel / `.env.local` | `https://<project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Vercel / `.env.local` | The project's publishable key (`sb_publishable_…`). Public by design; only used server-side here. |
+| `SUPABASE_SECRET_KEY` | `.env.local` of the admin machine only | Secret key (`sb_secret_…`) for `pnpm auth:admin` and `pnpm e2e:auth`. **Never** set it on Vercel. |
+| `APP_URL` | `.env.local` of the admin machine | Base URL printed in setup links (default `https://ucmedagent.com`) |
+| `SUPABASE_ACCESS_TOKEN` | shell, when needed | Personal access token for `pnpm auth:config` (and optional link-lifetime lookup in `auth:admin`) |
 | `HYPERDRIVE` | wrangler `hyperdrive` binding | Postgres connection, pooled by Cloudflare |
 | `DATABASE_URL` | Vercel / `.env.local` | Server-only Postgres URL used when no Hyperdrive binding is present |
 | `DATABASE_CA_CERT` | Vercel | Supabase CA certificate in PEM format for Postgres TLS verification |
-| `DEV_USER_EMAIL` | `.env.local` only | Local stand-in for Access (ignored in production) |
+| `DEV_USER_EMAIL` | `.env.local` only | Skip sign-in locally as this allowlisted user (ignored in production) |
 | `FHIR_API_BASE` | `.env.local` only | Enables **local mode** for synthetic edits: write `data/synthetic/cohort.json` and reload the patient into FHIR. Leave unset on Workers. |
 
 ## Hosted study workspace
 
-`https://ucmedagent.com` uses Cloudflare DNS and Access in front of the `ucmedagent` Vercel project, with Postgres in the
-`ucmedagent` Supabase project. The Cloudflare Access application accepts email PINs for the four study members. Keep the
-application allowlist and the Vercel `ALLOWED_EMAILS` setting in sync.
+`https://ucmedagent.com` is the `ucmedagent` Vercel project behind Cloudflare DNS, with Postgres and Auth in the
+`ucmedagent` Supabase project. Sign-in is the app's own login (password + authenticator code); Cloudflare Access is no
+longer needed in front of it.
 
 The launch snapshot contains 50 synthetic charts, 34 associated benchmark tasks, and 245 runs with verified synthetic reads.
 Set `MAB_DATASET=synthetic` on Vercel to label this benchmark subset in the overview. The application uses a dedicated
 Postgres role in the private `medagentbench` schema. Vercel `DATABASE_URL` is the role's transaction-pooler URL without
 SSL query parameters. `DATABASE_CA_CERT` contains the Supabase CA PEM used to verify that TLS connection.
 
-Deploy from `webapp/` with `vercel deploy --prod`. Keep `CF_ACCESS_TEAM`, `CF_ACCESS_AUD`, and `ALLOWED_EMAILS` in the
-Vercel Production environment. The Cloudflare certificate-validation exception is limited to
-`/.well-known/acme-challenge/*`, which Vercel uses to renew the origin certificate.
+Deploy from `webapp/` with `vercel deploy --prod`. The Vercel Production environment needs `ALLOWED_EMAILS`,
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL`, `DATABASE_CA_CERT` and `MAB_DATASET`.
+
+### Accounts and sign-in
+
+Run these from `webapp/` on the admin machine (its `.env.local` holds `SUPABASE_SECRET_KEY`, `APP_URL` and the same
+`ALLOWED_EMAILS`). No email is ever sent; share each printed link privately.
+
+```bash
+pnpm auth:admin invite someone@g.ucla.edu   # create the account; prints a one-time setup link
+pnpm auth:admin list                        # who has an account, an authenticator, last sign-in
+pnpm auth:admin reset someone@g.ucla.edu    # lost phone or password: removes the authenticator, scrambles the password, new link
+pnpm auth:admin delete someone@g.ucla.edu --yes
+```
+
+The link opens a confirmation page; pressing **Continue** spends the token (so chat link previews cannot use it up), then the
+person chooses a password and scans a QR code with an authenticator app. Links are single use and last 24 hours once
+`pnpm auth:config --apply` has set `mailer_otp_exp`.
+
+**Adding a person:** add the email to `ALLOWED_EMAILS` on Vercel (and redeploy) and in the admin `.env.local`, then `invite`.
+**Removing a person:** take the email out of `ALLOWED_EMAILS` (they are refused at once) and `delete` the account.
+
+`pnpm auth:config` shows the project's Supabase Auth settings against what the app expects (sign-ups off, 12-character
+passwords with letters and digits, 24 h links, authenticator MFA on); `pnpm auth:config --apply` changes them. It needs
+`SUPABASE_ACCESS_TOKEN`.
+
+### Moving from Cloudflare Access
+
+1. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to Vercel Production; remove `CF_ACCESS_TEAM` and `CF_ACCESS_AUD`.
+2. `pnpm auth:config --apply`, then `vercel deploy --prod`.
+3. `pnpm auth:admin invite` each study member and send them their link. Access still gates the site meanwhile, so nothing is exposed.
+4. Once someone has signed in through the new pages, delete the `ucmedagent.com` application in Cloudflare Zero Trust → Access.
+   Keep the `/.well-known/acme-challenge/*` rule only if it is still needed for Vercel's certificate renewals.
+5. Check in a private window: `/` redirects to `/login`; `curl -i https://ucmedagent.com/api/export/tasks.json` returns 401.
 
 ## Alternate Cloudflare Workers deployment
 
@@ -88,21 +126,10 @@ Use a separate hostname in `wrangler.jsonc` for this deployment while Vercel ser
    and the database using `DATABASE_URL='postgresql://…?sslmode=require' .venv/bin/python scripts/export_web.py`.
 3. **Hyperdrive.** Run `pnpm wrangler hyperdrive create mab-db --connection-string='postgresql://…'` and put the returned id into
    `wrangler.jsonc` as `hyperdrive[0].id`.
-4. **Cloudflare Access.** Zero Trust → Access → Applications → *Add* → Self-hosted.
-   - Use the alternate Worker hostname as the application domain. Set the session duration to 24h or shorter.
-   - Identity: **One-time PIN**. Other identity providers can be disabled.
-   - Policy "Study members", action **Allow**, include **Emails**: the same list as `ALLOWED_EMAILS`. No other rules.
-   - Copy the **Application Audience (AUD) Tag**, then run `pnpm wrangler secret put CF_ACCESS_AUD`.
-   - Put the team name into `wrangler.jsonc` → `vars.CF_ACCESS_TEAM`.
-5. **Deploy.** Run `pnpm run deploy`, which does an OpenNext build followed by `wrangler deploy`. `workers_dev` and preview URLs are disabled,
-   so the app is reachable only through the Access-protected hostname.
-6. **Check:**
-   - In a private window, the alternate hostname should show the Access PIN page.
-   - An allowlisted email should get in.
-   - Any other email should be refused by Access.
-   - A request to `/api/export/tasks.json` without a session should be stopped by Access.
-
-**Adding a person** takes two edits: the Access policy email list, and `ALLOWED_EMAILS` in `wrangler.jsonc` followed by a redeploy.
+4. **Sign-in.** Put `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `ALLOWED_EMAILS` in `wrangler.jsonc`
+   → `vars`, and add the Worker hostname to the Supabase redirect allow list (`SITE_URL=… pnpm auth:config --apply`).
+5. **Deploy.** Run `pnpm run deploy`, which does an OpenNext build followed by `wrangler deploy`. `workers_dev` and preview URLs are disabled.
+6. **Check:** in a private window the hostname redirects to `/login`, and `/api/export/tasks.json` without a session returns 401.
 
 ## Pages
 

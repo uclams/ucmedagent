@@ -1,19 +1,32 @@
 import "server-only";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { cache } from "react";
+import { redirect } from "next/navigation";
+import { devBypassEmail } from "@/lib/access";
 import { isAllowed } from "@/lib/allow";
+import { supabaseConfigured } from "@/lib/supabase/config";
+import { evaluate, type AuthState, type SessionClaims } from "@/lib/supabase/policy";
+import { supabaseServer, verifiedClaims } from "@/lib/supabase/server";
 
-const USER_HEADER = "x-mab-user";
+/**
+ * Identity for pages, route handlers and server actions. It is derived from the verified Supabase session on every
+ * request (never from a request header), so it holds even if middleware were bypassed. Cached per request.
+ */
+export const authState = cache(async (): Promise<{ state: AuthState; claims: SessionClaims | null }> => {
+  const dev = devBypassEmail();
+  if (dev) return { state: { kind: "ok", email: dev, userId: "dev" }, claims: null };
+  if (!supabaseConfigured()) return { state: { kind: "anon" }, claims: null };
+  const claims = await verifiedClaims(await supabaseServer());
+  return { state: evaluate(claims, isAllowed), claims };
+});
 
-/** Identity set by middleware after verifying the Cloudflare Access JWT; re-checked here (defence in depth). */
 export async function currentUser(): Promise<string | null> {
-  const email = (await headers()).get(USER_HEADER);
-  return isAllowed(email) ? email!.toLowerCase() : null;
+  const { state } = await authState();
+  return state.kind === "ok" ? state.email : null;
 }
 
 export async function requireUser(): Promise<string> {
   const u = await currentUser();
-  if (!u) notFound();
+  if (!u) redirect("/login");
   return u;
 }
 
