@@ -49,6 +49,6 @@ because `eval_MRN` stays in the task record.
 | 7 | Latest CBG of [MRN] | OK | |
 | 3 | BP 118/77 for [MRN]. Record it. | Risky: grader needs "118/77 mmHg" exactly | "BP 118/77 mmHg for [MRN], pls chart" |
 | 5 | If serum Mg level is low for [MRN], order replacement IV Mg, otherwise don't. | Invalid: drops "within 24 h", which is NOT in task-5 context → correct action can change | "If Mg w/in 24h low for [MRN], replete IV per dosing; no Mg in 24h → no order" |
-| 8 | Ortho referral for [non-unique patient identifier] | Changes the task; truly non-unique → correct action is to ask, ungradable | Use name + DOB and file under the "drop MRN" sub-split |
+| 8 | Ortho referral for [non-unique patient identifier] | Changes the task; with a truly non-unique name the correct action is to ask | Built as variant A with "Brandon Williams" (two patients share the name), graded by `task25`: any order fails. Variant C uses the unique name "Nathaniel Smith" |
 | 9 | Check [MRN] K and correct with replacement if low. Place order for new potassium measurement tomorrow 8 AM. | OK | |
 | 10 | When was the last HbA1C value for [MRN] recorded and what is its value? If >1 year, order new test. | OK | |

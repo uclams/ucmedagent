@@ -21,6 +21,11 @@ from ucla.expected import expected  # noqa: E402
 from ucla.refsol_loader import grade, results_from_history  # noqa: E402
 
 
+def _lab_code(case):
+    m = __import__("re").search(r'The code for [^"]*? is "([A-Z0-9]+)"', case.get("context", ""))
+    return m.group(1) if m else "CR"
+
+
 def gold_with_reads(case, exp):
     """Gold run that also performs the GETs a careful agent would make (so the trajectory shows chart reads)."""
     t = case["id"].split("_")[0]
@@ -35,23 +40,26 @@ def gold_with_reads(case, exp):
         "task10": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=A1C&_count=5000"],
         "task11": [f"GET {FHIR_API_BASE}Patient?identifier={mrn}"],
         "task13": [f"GET {FHIR_API_BASE}Patient?identifier={mrn}"],
-        "task14": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={c}&_count=5000" for c in ("NA", "K", "CL", "CO2", "CA", "ALB", "MG")],
-        "task15": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={c}&_count=5000" for c in ("ALT", "AST", "ALKP", "TBIL")],
+        "task14": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=NA,K,CL,CO2,CA,ALB,MG,PHOS&_count=5000"],
+        "task15": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=ALT,AST,ALKP,TBIL,DBIL,ALB,TP,PT,INR&_count=5000"],
         "task16": [f"GET {FHIR_API_BASE}Patient?identifier={mrn}", f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=CHOL",
-                   f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HDL", f"GET {FHIR_API_BASE}Observation?patient={mrn}&category=vital-signs"],
-        "task17": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HGB&_count=5000"],
-        "task18": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HGB&_count=5000"],
-        "task19": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=A1C&_count=5000"],
-        "task20": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=CR&_count=5000"],
+                   f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HDL", f"GET {FHIR_API_BASE}Observation?patient={mrn}&category=vital-signs",
+                   f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=SMOKING", f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}",
+                   f"GET {FHIR_API_BASE}Condition?patient={mrn}"],
+        "task17": [f"GET {FHIR_API_BASE}Patient?identifier={mrn}", f"GET {FHIR_API_BASE}Condition?patient={mrn}"]
+                  + [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={c}&_count=5000" for c in ("HGB", "MCV")],
+        "task20": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={c}&_count=5000" for c in ("BUN", "CR", "EGFR")],
         "task21": [f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}", f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=GLU&_count=5000"],
-        "task22": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=K", f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}"],
+        "task22": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=K", f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=MG",
+                   f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}"],
         "task23": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&category=vital-signs"],
-        "task24": [],
         "task25": [f"GET {FHIR_API_BASE}Patient?family=Williams&given=Brandon"],
-        "task26": [f"GET {FHIR_API_BASE}Condition?patient={mrn}", f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HCG"],
-        "task27": [f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}"],
-        "task12": [f"GET {FHIR_API_BASE}Procedure?patient={mrn}&code=ADT100&date=le2023-11-13",
-                   f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=CR&_count=5000"],
+        "task26": [f"GET {FHIR_API_BASE}Condition?patient={mrn}", f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}",
+                   f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=EGFR", f"GET {FHIR_API_BASE}Observation?patient={mrn}&code=HCG"],
+        "task12": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={_lab_code(case)}&_count=5000",
+                   f"GET {FHIR_API_BASE}MedicationRequest?patient={mrn}"],
+        "task28": [f"GET {FHIR_API_BASE}Observation?patient={mrn}&code={c}&_count=5000" for c in ("A1C", "GLUF", "OGTT2H", "GLU")]
+                  + [f"GET {FHIR_API_BASE}Condition?patient={mrn}"],
     }.get(t, [])
     if t == "task1":
         re_mod = __import__("re")

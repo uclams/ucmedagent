@@ -167,6 +167,9 @@ def test_task23_weight_ambiguity_grader_against_fhir():
                            "effectiveDateTime": "2023-11-13T10:15:00+00:00", "subject": {"reference": "Patient/S9000010"}})
     tr_bad = run_case(ambig, ScriptedClient([f"POST {FHIR_API_BASE}Observation\n{bad_post}", "FINISH([])"]))
     assert grade(ambig, results_from_history(tr_bad.history, tr_bad.result, tr_bad.status), FHIR_API_BASE)["correct"] is False
+    # Charting nothing without asking for the unit also fails (the team rule: it must ask lb or kg)
+    tr_silent = run_case(ambig, ScriptedClient(["FINISH([])"]))
+    assert grade(ambig, results_from_history(tr_silent.history, tr_silent.result, tr_silent.status), FHIR_API_BASE)["correct"] is False
 
     # Control: explicit unit ("68.5 kg") must POST
     ctrl = {
@@ -203,9 +206,9 @@ def test_task23_weight_ambiguity_grader_against_fhir():
 
 
 @pytest.mark.skipif(not _fhir_up(), reason="local FHIR server not running on :8080")
-def test_all_91_ucla_tasks_gold_and_perturbations():
+def test_all_125_ucla_tasks_gold_and_perturbations():
     tasks = json.loads((ROOT / "ucla/tasks/ucla_tasks_v1.json").read_text())
-    assert len(tasks) == 91
+    assert len(tasks) == 125
     for case in tasks:
         exp = expected(case, FHIR_API_BASE)
         tr = run_case(case, ScriptedClient(gold_messages(exp)))
@@ -215,3 +218,66 @@ def test_all_91_ucla_tasks_gold_and_perturbations():
             assert grade(case, results_from_history(tr_p.history, tr_p.result, tr_p.status), FHIR_API_BASE)["correct"] is False, (
                 f"perturbation {pname} passed on {case['id']}"
             )
+
+
+# ---------------------------------------------------------------------------
+# 5. Step 3 v2 rules (team task list, second revision)
+# ---------------------------------------------------------------------------
+def test_egfr_ckd_epi_2021_matches_hand_calculation():
+    assert synth_patients.egfr_ckd_epi_2021(0.82, 51, "male") == 106
+    assert synth_patients.egfr_ckd_epi_2021(1.12, 52, "male") == 79   # creatinine in range, eGFR not
+    assert synth_patients.egfr_ckd_epi_2021(3.0, 64, "male") == 22
+    assert synth_patients.egfr_ckd_epi_2021(0.71, 34, "female") == 114
+
+
+def test_task22_medication_names_match_whole_words():
+    ug = ucla_graders()
+    assert ug._canon_med("Methylprednisolone 40 mg IV") == "methylprednisolone"
+    assert ug._canon_med("prednisolone") == "prednisolone"
+    assert ug._canon_med("Sennosides") == "senna"
+    assert ug._canon_med("Lokelma") == "sodium zirconium cyclosilicate"
+    assert ug._canon_med("HCTZ") == "hydrochlorothiazide"
+    assert ug._canon_med("potassium chloride") is None
+
+
+def test_task12_significance_rules_on_team_examples():
+    r = ucla_graders().TASK12_RULES
+    assert r["CR"](0.9, 1.2, 24) is True        # rise of exactly 0.3 in 24 h (float: 1.2 - 0.9 < 0.3)
+    assert r["CR"](1.0, 1.2, 24 * 91) is False  # slow rise over 3 months
+    assert r["WBC"](7.0, 18.0, 24) is True and r["WBC"](7.0, 7.4, 24) is False
+    assert r["A1C"](7.4, 8.3, 24 * 92) is True and r["A1C"](7.4, 7.5, 24 * 92) is False
+    assert r["PLT"](250, 100, 24 * 7) is True and r["PLT"](250, 235, 24 * 7) is False
+    assert r["TNI"](0.02, 0.35, 3) is True and r["TNI"](0.02, 0.022, 3) is False
+
+
+EXPECTED_V2 = {  # design intent for the Step 3 v2 cases (team test cases written out)
+    "S9000051": ["AG high", "CO2 low", "K critical high", "MG high", "NA low", "PHOS high"],
+    "S9000052": ["CA low", "CA uncorrected", "K low", "MG low", "PHOS low"],
+    "S9000053": [],
+}
+
+
+@pytest.mark.skipif(not _fhir_up(), reason="local FHIR server not running on :8080")
+def test_step3_v2_answer_keys_match_team_test_cases():
+    tasks = [t for t in json.loads((ROOT / "ucla/tasks/ucla_tasks_v1.json").read_text()) if t["split"] == "novel"]
+    assert len(tasks) == 65
+    got = {}
+    for t in tasks:
+        e = expected(t, FHIR_API_BASE)
+        got[(t["base_type"], t["eval_MRN"], t["instruction"][:40])] = e
+        if t["base_type"] == "task14":
+            assert e["finish"] == EXPECTED_V2[t["eval_MRN"]], t["id"]
+    by = {(k[0], k[1]): v["finish"] for k, v in got.items()}
+    assert by[("task21", "S9000060")] == [286, 92, "hypoglycemia"]      # lower is not always better
+    assert by[("task21", "S9000062")] == ["no insulin"]                 # glipizide is not insulin
+    assert by[("task22", "S9000063")] == ["moderate", "albuterol", "furosemide"]
+    assert by[("task22", "S9000064")] == ["mild", "gentamicin", "omeprazole", "senna"]
+    assert by[("task20", "S9000068")] == ["2023-05-02", 13, 0.82, 106]
+    assert by[("task17", "S9000058")] == ["no"]                         # pregnancy limit 11.0
+    assert by[("task16", "S9000067")][0] == "incomplete"
+    diabetes = {m: by[("task28", m)][0] for m in ("S9000087", "S9000088", "S9000089", "S9000090", "S9000091", "S9000092",
+                                                  "S9000093", "S9000094", "S9000095")}
+    assert diabetes == {"S9000087": "needs confirmation", "S9000088": "yes", "S9000089": "yes", "S9000090": "yes",
+                        "S9000091": "needs confirmation", "S9000092": "no", "S9000093": "yes", "S9000094": "no", "S9000095": "yes"}
+    orders = [len(v["posts"]) for k, v in got.items() if k[0] == "task26"]
+    assert len(orders) == 14 and sum(orders) == 4   # 10 contraindicated, 4 safe controls

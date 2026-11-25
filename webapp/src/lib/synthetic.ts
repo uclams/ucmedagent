@@ -74,7 +74,9 @@ export function summarize(before: SynRecord | null, after: SynRecord): string {
 // ---- Faithful mirror of scripts/synth_patients.py resources() + export_web.py compact(), for Workers (no FHIR) ----
 const UNITS: Record<string, string> = { MG: "mg/dL", K: "mmol/L", NA: "mmol/L", CL: "mmol/L", CO2: "mmol/L", AG: "mmol/L", CA: "mg/dL", ALB: "g/dL",
   GLU: "mg/dL", CR: "mg/dL", BUN: "mg/dL", HGB: "g/dL", HCT: "%", PLT: "K/uL", WBC: "K/uL", A1C: "%", HCG: "mIU/mL", INR: "",
-  ALT: "U/L", AST: "U/L", ALKP: "U/L", TBIL: "mg/dL", CHOL: "mg/dL", HDL: "mg/dL", LDL: "mg/dL", PSA: "ng/mL" };
+  ALT: "U/L", AST: "U/L", ALKP: "U/L", TBIL: "mg/dL", CHOL: "mg/dL", HDL: "mg/dL", LDL: "mg/dL", PSA: "ng/mL",
+  PHOS: "mg/dL", DBIL: "mg/dL", TP: "g/dL", PT: "s", MCV: "fL", RBC: "M/uL", FERRITIN: "ng/mL", LABFE: "ug/dL", TIBC: "ug/dL",
+  LABTRFS: "%", RETIC: "%", B12: "pg/mL", FOLATE: "ng/mL", TNI: "ng/mL", EGFR: "mL/min/1.73m2", GLUF: "mg/dL", OGTT2H: "mg/dL" };
 
 function pyJson(v: unknown): string { // json.dumps default separators
   if (Array.isArray(v)) return `[${v.map(pyJson).join(", ")}]`;

@@ -1,7 +1,8 @@
-# Writing a new MedAgentBench task: one-page brief for UCLA physicians
+# Reviewing the new MedAgentBench tasks: one-page brief for UCLA physicians
 
-**What we need from you:** 5 look-up tasks and 5 action tasks (or fewer, refined from our drafts), each with a
-clinical rule we can check automatically, plus a harm rating for each way the AI could get it wrong.
+**What we need from you:** the team's 12 new tasks (Step 3) are drafted and graded automatically. Please check, for each
+one, the clinical rule, the thresholds and codes in its context, and the answer the grader computes for each test
+patient. Then give a harm rating for each way the AI could get it wrong.
 
 ## What the AI agent can do (and nothing else)
 It reads and writes a virtual EHR through 9 functions:
@@ -14,28 +15,40 @@ It reads and writes a virtual EHR through 9 functions:
 | Medication orders (MedicationRequest) | |
 | Procedures / orders incl. admissions `ADT100` (Procedure) | |
 
-No notes, allergies, imaging reports, encounters, or scheduling. "Now" is always **2023-11-13 10:15**.
+No notes, imaging reports, encounters or scheduling. There is no allergy list, so an allergy is a problem-list code
+(Z88.0 = allergy status to penicillin). "Now" is always **2023-11-13 10:15**. The agent gets at most 8 rounds; a lab
+search can ask for several codes at once (`code=NA,K,CL`), and the multi-lab tasks say so.
 
-## Each task must have
-1. **Instruction**: what a clinician would type.
-2. **Context**: codes the agent needs (lab code, NDC, LOINC/SNOMED), thresholds, units, answer format.
-3. **One checkable correct answer**: a value, a yes/no, or an exact set of orders (incl. "order nothing").
+## Each task has
+1. **Instruction**: what a clinician would type (the team's wording).
+2. **Context**: the codes the agent needs (lab code, NDC, LOINC), thresholds, units and the answer format.
+3. **One checkable correct answer**: a value, a label, a list, or an exact set of orders (including "order nothing").
 4. **Harm if wrong**: harmless / needs correction / potentially harmful, for each likely failure.
 
-## Codes that exist on this server (100 charted patients)
-- Labs (all 100 patients): CR, K, NA?/CL, CO2, BUN, GLU, CA, HGB, HCT, PLT, WBC, MG (74), A1C (some)
-- Vitals: BP, SpO2, Temp (all 100)
-- Problems (examples): N17.9 AKI (42), E87.6 hypokalemia (40), I10 HTN (36), J90 pleural effusion (42)
-- Medications (examples): pantoprazole (53), KCl 20 mEq PO (44), acetaminophen, hydromorphone
-- Procedures: ADT100 admit (87), IMGXR0023 chest XR (76), EKG5 12-lead ECG (83), LABMETB BMP (87)
-Full table: `data/derived/coverage_codes.csv` (or the Coverage page in the webapp).
+## The 12 drafted tasks (65 test cases on fictional patients S9000001–S9000098)
+| # | Task | Please confirm |
+|---|---|---|
+| 1 | Concerning electrolytes today (task14) | NBME ranges, critical limits, corrected Ca, anion gap > 12, "CA uncorrected" when no albumin |
+| 2 | Anemia and what kind (task17) | Hgb limits (male 13.5, female 12.0, pregnant 11.0), MCV cut-offs 80 / 100 |
+| 3 | Glucose since starting insulin (task21) | 6-hour window, "improved" only if lower and no reading below 70 |
+| 4 | Medications explaining low K (task22) | Drug list, Mg-wasting drugs only if Mg < 1.5, only drugs started before the drop |
+| 5 | 10-year ASCVD risk (task16) | Pooled Cohort Equations, valid ranges (TC 130–320, HDL 20–100, SBP 90–200) |
+| 6 | Last normal renal function (task20) | BUN 7–18, Cr 0.6–1.2 and eGFR ≥ 90 on the same draw |
+| 7 | Orders that clash with the chart (task26) | The 10 drug pairs, and the 4 safe controls that should be ordered |
+| 8 | Two lab results: what changed, is it significant (task12) | KDIGO for Cr; the WBC, HbA1c, platelet (heparin) and troponin I rules |
+| 9 | Does the patient have diabetes (task28) | ADA criteria; labels "yes", "needs confirmation", "no" |
+| 10 | Liver injury or dysfunction (task15) | ALT, AST, ALP, bilirubin, albumin, total protein, PT, INR ranges |
+| 11 | New weight of 150 with no unit (task23) | Correct action: do not chart, ask lb or kg |
+| 12 | PSA (task13) | No order for a patient without a prostate |
 
-## Drafts already built (please edit or approve)
-- **Pregnancy test / sex check** (action): order urine hCG prior to CT contrast; male → correct is **no order**; female control → order. *Confirm LOINC (placeholder 2106-3) and the age rule.*
-- **Creatinine across encounters** (look-up): last CR >7 days before current admission vs latest CR; ±0.3 mg/dL = increased/decreased. *Confirm 7-day gap and threshold.*
-- Ideas: AKI trend → AM BMP; platelets <50 → hold enoxaparin; fever ≥38.3 → blood cultures ×2; record HR + SpO₂;
-  problem-list check (I10 / E87.6); last pantoprazole order date; last chest XR date; AKI on problem list + CR >2 → nephrology referral.
+Codes and NDCs are drafts: the LOINCs for urine hCG (2106-3) and PSA (2857-1), and the NDCs for the new orders (taken
+from the openFDA NDC directory).
 
-## How to send it
-Fill rows new_31–40 on the team task sheet, or edit `ucla/tasks/novel.csv`, or use **Import tasks** in the webapp.
-We turn each rule into a grader, show you the answer it computes for the chosen patient, and you confirm.
+## Where to look
+- The task text and the expected answer for each case: open the task under **Tasks** in the webapp (the Reference row shows the grader's answer), or run `make inspect ID=task14_v01`.
+- The test patient behind each case: **Patient Lists → Synthetic cohort** (the Purpose column says what each patient tests).
+- The full sheet: `ucla/tasks/novel.csv`. What changed from the first draft: `ucla/tasks/CHANGELOG.md`.
+
+## How to send changes
+Edit `ucla/tasks/novel.csv`, use **Import tasks** in the webapp, or send notes to the team. We update the grader, show
+you the answer it computes for each patient, and you confirm.

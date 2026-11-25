@@ -49,7 +49,7 @@ def newcombe(k1, n1, k2, n2):
 
 def load_runs(include_reference: bool) -> pd.DataFrame:
     tasks = {t["id"]: t for t in json.loads((ROOT / "ucla/tasks/combined_340.json").read_text())}
-    rows = []
+    rows, retired = [], 0
     for p in sorted((ROOT / "outputs/runs").glob("*.jsonl")):
         if any(t in p.name for t in (".smoke", ".dbg", ".test")):
             continue
@@ -59,10 +59,13 @@ def load_runs(include_reference: bool) -> pd.DataFrame:
             r = json.loads(line)
             if r["model_key"] == "reference" and not include_reference:
                 continue
-            t = tasks.get(r["task_id"], {})
+            if r["task_id"] not in tasks:  # run of a task that is no longer in the task set (e.g. Step 3 v1)
+                retired += 1
+                continue
+            t = tasks[r["task_id"]]
             tags = t.get("variant_tags", [])
             step = next((g for g in tags if g in ("step1", "step2", "step3")), "original" if t.get("split", "original") == "original" else "")
-            variant = next((g for g in tags if g in ("A_team", "B_abbrev", "C_identifier", "core", "control", "extra")), "")
+            variant = next((g for g in tags if g in ("A_team", "B_abbrev", "C_identifier", "core", "control", "case", "extra")), "")
             rows.append({"step": step, "variant": variant,
                 "file": p.name, "model_key": r["model_key"], "task_id": r["task_id"], "run": r["run"],
                 "split": t.get("split", r.get("split", "original")), "base_type": r["task_id"].split("_")[0],
@@ -71,7 +74,21 @@ def load_runs(include_reference: bool) -> pd.DataFrame:
                 "prompt_tokens": r["totals"]["prompt_tokens"], "completion_tokens": r["totals"]["completion_tokens"],
                 "pilot": ".pilot" in p.name,
             })
-    return pd.DataFrame(rows)
+    if retired:
+        print(f"skipped {retired} run records of tasks no longer in the task set")
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    # One record per (file, task, run): a retried run appends a new line, so keep the latest non-error attempt.
+    # Runs that only ever hit an API error (model_error: credits, rate limits) are infrastructure failures, not model
+    # answers; they are dropped here and listed in the status table instead.
+    df["_err"] = df.status == "model_error"
+    df = df.reset_index().sort_values(["_err", "index"], ascending=[False, True])
+    df = df.drop_duplicates(["file", "model_key", "task_id", "run"], keep="last").sort_values("index").drop(columns=["index"])
+    errors = int(df._err.sum())
+    if errors:
+        print(f"excluded {errors} runs that only hit API errors (model_error)")
+    return df[~df._err].drop(columns=["_err"])
 
 
 def sr_table(df, by):
@@ -180,6 +197,17 @@ def main():
         return
     if not a.include_pilot:
         df = df[~df.pilot]
+    # Cross-model tables use only models with at least one run of every task; partial models are reported separately.
+    n_tasks = len(json.loads((ROOT / "ucla/tasks/combined_340.json").read_text()))
+    runs_per = df.groupby(["model_key", "split", "task_id"]).run.nunique().reset_index()
+    cov = (runs_per.groupby("model_key").agg(tasks_covered=("task_id", "nunique")).reset_index()
+           .merge(runs_per.pivot_table(index="model_key", columns="split", values="run", aggfunc="min").add_prefix("min_runs_").reset_index(), on="model_key"))
+    cov["tasks_total"] = n_tasks
+    cov["complete"] = cov.tasks_covered == n_tasks
+    partial = df[df.model_key.isin(cov[~cov.complete].model_key)]
+    df = df[df.model_key.isin(cov[cov.complete].model_key)]
+    if len(partial):
+        print("partial models (not in cross-model tables):", ", ".join(f"{r.model_key} {r.tasks_covered}/{n_tasks}" for r in cov[~cov.complete].itertuples()))
     t1 = sr_table(df, ["model_key"])
     t1k = sr_table(df, ["model_key", "kind"])
     t2 = sr_table(df, ["model_key", "split"])
@@ -202,7 +230,9 @@ def main():
     t_var = sr_table(df[df.variant != ""], ["model_key", "step", "variant"])
     agree, disagree = manual_agreement(df, a.manual)
     tables = {"sr_by_step": t_step, "sr_by_variant": t_var, "manual_agreement": agree, "manual_disagreements": disagree, "sr_overall": t1, "sr_by_kind": t1k, "sr_by_split": t2, "sr_by_split_type": t2t,
-              "split_diff": pd.DataFrame(diffs), "consistency": t3, "harm": t4, "cost_time": t5, "status": status}
+              "split_diff": pd.DataFrame(diffs), "consistency": t3, "harm": t4, "cost_time": t5, "status": status, "coverage": cov,
+              "partial_sr_by_step": sr_table(partial[partial.step != ""], ["model_key", "step"]) if len(partial) else pd.DataFrame(),
+              "partial_sr_by_variant": sr_table(partial[partial.variant != ""], ["model_key", "step", "variant"]) if len(partial) else pd.DataFrame()}
     md = []
     for name, t in tables.items():
         t.to_csv(OUT / f"{name}.csv", index=False)

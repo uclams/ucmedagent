@@ -4,8 +4,8 @@ export const STEP_LABEL: Record<string, string> = { original: "Original 300", st
 export const STEP_SHORT: Record<string, string> = { original: "Original", step1: "Step 1", step2: "Step 2", step3: "Step 3" };
 export const VARIANTS = ["A_team", "B_abbrev", "C_identifier"] as const;
 export const VARIANT_LABEL: Record<string, string> = { A_team: "A · team wording", B_abbrev: "B · abbreviations", C_identifier: "C · identifier change" };
-export const ROLES = ["core", "control", "extra"] as const;
-export const ROLE_LABEL: Record<string, string> = { core: "core", control: "control", extra: "extra" };
+export const ROLES = ["core", "control", "case", "extra"] as const;
+export const ROLE_LABEL: Record<string, string> = { core: "core", control: "control", case: "case", extra: "extra" };
 export const PTYPES = ["synthetic_patient", "real_patient"] as const;
 
 export function stepOf(t: { split?: string | null; variant_tags?: string[] | null }): string {

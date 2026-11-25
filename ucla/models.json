@@ -59,5 +59,49 @@
    "temperature": 0
   },
   "workers": 1
+ },
+ "nemotron-3-super": {
+  "label": "Nemotron 3 Super",
+  "group": "small",
+  "openrouter_id": "nvidia/nemotron-3-super-120b-a12b",
+  "params": {
+   "temperature": 0
+  }
+ },
+ "gemini-4-neon": {
+  "label": "Gemini 4 Neon",
+  "group": "frontier",
+  "openrouter_id": "google/gemini-4-neon",
+  "params": {
+   "max_tokens": 8192
+  },
+  "workers": 2
+ },
+ "fable-5.2": {
+  "label": "Claude Fable 5.2",
+  "group": "frontier",
+  "openrouter_id": "anthropic/claude-fable-5.2",
+  "params": {
+   "max_tokens": 8192
+  },
+  "workers": 2
+ },
+ "gpt-6.2-sol": {
+  "label": "GPT-6.2 Sol",
+  "group": "frontier",
+  "openrouter_id": "openai/gpt-6.2-sol",
+  "params": {
+   "max_tokens": 4096
+  },
+  "workers": 2
+ },
+ "gpt-6.2-astra": {
+  "label": "GPT-6.2 Astra",
+  "group": "frontier",
+  "openrouter_id": "openai/gpt-6.2-astra",
+  "params": {
+   "max_tokens": 4096
+  },
+  "workers": 1
  }
 }

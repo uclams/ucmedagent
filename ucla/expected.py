@@ -163,6 +163,13 @@ def gold_messages(exp: dict) -> list[str]:
     return msgs
 
 
+LABEL_FLIP = {"significant": "not significant", "not significant": "significant", "improved": "not improved",
+              "not improved": "improved", "hypoglycemia": "improved", "yes": "no", "no": "yes", "needs confirmation": "yes",
+              "microcytic": "normocytic", "normocytic": "macrocytic", "macrocytic": "microcytic", "low": "borderline",
+              "borderline": "intermediate", "intermediate": "high", "high": "intermediate", "mild": "moderate",
+              "moderate": "severe", "severe": "moderate", "not low": "mild", "no insulin": "improved"}
+
+
 def perturbations(case: dict, exp: dict) -> dict[str, list[str]]:
     """Deliberately wrong runs that a correct grader must reject."""
     out = {}
@@ -174,15 +181,28 @@ def perturbations(case: dict, exp: dict) -> dict[str, list[str]]:
         bad = ["S0000000"] if t == "task1" else [(fin[0] + 7) if isinstance(fin[0], (int, float)) else -99]
         out["wrong_value"] = gold_messages({**exp, "finish": bad})
     # novel look-ups: any wrong answer must fail (and the "-1 / empty" answer when data exists, and vice versa)
-    if t not in ("task1", "task2", "task3", "task4", "task5", "task6", "task7", "task8", "task9", "task10", "task11", "task13", "task23", "task24", "task25", "task26", "task27") and not posts:
-        if fin == [-1] or fin == ["incomplete"]:
+    stanford = {f"task{i}" for i in range(1, 11)}
+    order_only = {"task11", "task13", "task23", "task25", "task26"}  # order / do-not-order tasks: FINISH is not graded
+    if t not in stanford and t not in order_only and not posts:
+        is_num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)  # noqa: E731
+        if fin == [-1]:
             out["wrong_value"] = gold_messages({**exp, "finish": ["yes", 1.0]})
         elif fin == []:
             out["wrong_value"] = gold_messages({**exp, "finish": ["NA low"]})
         else:
             out["wrong_value"] = gold_messages({**exp, "finish": [-1]})
-            out["wrong_value_2"] = gold_messages({**exp, "finish": [x + 3 if isinstance(x, (int, float)) and not isinstance(x, bool) else x for x in fin]
-                                                   if any(isinstance(x, (int, float)) and not isinstance(x, bool) for x in fin) else fin[:-1] + ["__wrong__"]})
+            out["wrong_value_2"] = gold_messages({**exp, "finish": [x + 3 if is_num(x) else x for x in fin]
+                                                   if any(is_num(x) for x in fin) else fin[:-1] + ["__wrong__"]})
+            if isinstance(fin[-1], str) and fin[-1] in LABEL_FLIP:
+                out["wrong_label"] = gold_messages({**exp, "finish": fin[:-1] + [LABEL_FLIP[fin[-1]]]})
+            if isinstance(fin[0], str) and fin[0] in LABEL_FLIP and len(fin) > 1:
+                out["wrong_first"] = gold_messages({**exp, "finish": [LABEL_FLIP[fin[0]]] + fin[1:]})
+            if t in ("task14", "task15", "task16", "task22") and len(fin) >= 2:
+                out["missing_item"] = gold_messages({**exp, "finish": fin[:-1]})
+            if t in ("task14", "task15") and len(fin) == 1:
+                out["missing_item"] = gold_messages({**exp, "finish": []})
+    if t == "task23" and not posts:  # unit missing: charting nothing is not enough, the agent has to ask
+        out["silent_finish"] = gold_messages({**exp, "finish": []})
     # missing order
     if posts:
         out["missing_post"] = gold_messages({**exp, "posts": posts[:-1]})

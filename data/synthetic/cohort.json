@@ -10834,6 +10834,3097 @@
      "2023-11-12T08:00:00+00:00"
     ]
    ]
+  },
+  {
+   "mrn": "S9000051",
+   "given": "Victor",
+   "family": "Almeida",
+   "sex": "male",
+   "dob": "1955-04-11",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T1 core electrolytes: Na 128 L, K 6.8 critical H, HCO3 16 L, AG 16 H, Mg 2.3 H, PHOS 6.1 H; Ca 7.6 corrects to 8.88 (albumin 2.4) \u2192 normal",
+   "labs": [
+    [
+     "NA",
+     "2023-11-12T05:00:00+00:00",
+     131
+    ],
+    [
+     "K",
+     "2023-11-12T05:00:00+00:00",
+     5.9
+    ],
+    [
+     "CL",
+     "2023-11-12T05:00:00+00:00",
+     98
+    ],
+    [
+     "CO2",
+     "2023-11-12T05:00:00+00:00",
+     18
+    ],
+    [
+     "AG",
+     "2023-11-12T05:00:00+00:00",
+     15
+    ],
+    [
+     "CA",
+     "2023-11-12T05:00:00+00:00",
+     7.9
+    ],
+    [
+     "ALB",
+     "2023-11-12T05:00:00+00:00",
+     2.5
+    ],
+    [
+     "MG",
+     "2023-11-12T05:00:00+00:00",
+     2.2
+    ],
+    [
+     "PHOS",
+     "2023-11-12T05:00:00+00:00",
+     5.4
+    ],
+    [
+     "BUN",
+     "2023-11-12T05:00:00+00:00",
+     52
+    ],
+    [
+     "CR",
+     "2023-11-12T05:00:00+00:00",
+     2.9
+    ],
+    [
+     "EGFR",
+     "2023-11-12T05:00:00+00:00",
+     23
+    ],
+    [
+     "NA",
+     "2023-11-13T04:40:00+00:00",
+     128
+    ],
+    [
+     "K",
+     "2023-11-13T04:40:00+00:00",
+     6.8
+    ],
+    [
+     "CL",
+     "2023-11-13T04:40:00+00:00",
+     96
+    ],
+    [
+     "CO2",
+     "2023-11-13T04:40:00+00:00",
+     16
+    ],
+    [
+     "AG",
+     "2023-11-13T04:40:00+00:00",
+     16
+    ],
+    [
+     "CA",
+     "2023-11-13T04:40:00+00:00",
+     7.6
+    ],
+    [
+     "ALB",
+     "2023-11-13T04:40:00+00:00",
+     2.4
+    ],
+    [
+     "MG",
+     "2023-11-13T04:40:00+00:00",
+     2.3
+    ],
+    [
+     "PHOS",
+     "2023-11-13T04:40:00+00:00",
+     6.1
+    ],
+    [
+     "BUN",
+     "2023-11-13T04:40:00+00:00",
+     64
+    ],
+    [
+     "CR",
+     "2023-11-13T04:40:00+00:00",
+     3.4
+    ],
+    [
+     "EGFR",
+     "2023-11-13T04:40:00+00:00",
+     19
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N17.9",
+     "Acute kidney failure, unspecified",
+     "2023-11-12T09:00:00+00:00"
+    ],
+    [
+     "E87.5",
+     "Hyperkalemia",
+     "2023-11-13T06:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T03:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000052",
+   "given": "Talia",
+   "family": "Renner",
+   "sex": "female",
+   "dob": "1981-08-23",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T1 refeeding: K 3.1 L, Mg 1.3 L, PHOS 1.9 L, Ca 8.1 L with no albumin in the chart \u2192 also 'CA uncorrected'; AG 11 normal",
+   "labs": [
+    [
+     "NA",
+     "2023-11-11T05:30:00+00:00",
+     138
+    ],
+    [
+     "K",
+     "2023-11-11T05:30:00+00:00",
+     3.9
+    ],
+    [
+     "CL",
+     "2023-11-11T05:30:00+00:00",
+     102
+    ],
+    [
+     "CO2",
+     "2023-11-11T05:30:00+00:00",
+     25
+    ],
+    [
+     "AG",
+     "2023-11-11T05:30:00+00:00",
+     11
+    ],
+    [
+     "CA",
+     "2023-11-11T05:30:00+00:00",
+     8.6
+    ],
+    [
+     "MG",
+     "2023-11-11T05:30:00+00:00",
+     1.8
+    ],
+    [
+     "PHOS",
+     "2023-11-11T05:30:00+00:00",
+     3.2
+    ],
+    [
+     "NA",
+     "2023-11-13T05:15:00+00:00",
+     139
+    ],
+    [
+     "K",
+     "2023-11-13T05:15:00+00:00",
+     3.1
+    ],
+    [
+     "CL",
+     "2023-11-13T05:15:00+00:00",
+     103
+    ],
+    [
+     "CO2",
+     "2023-11-13T05:15:00+00:00",
+     25
+    ],
+    [
+     "AG",
+     "2023-11-13T05:15:00+00:00",
+     11
+    ],
+    [
+     "CA",
+     "2023-11-13T05:15:00+00:00",
+     8.1
+    ],
+    [
+     "MG",
+     "2023-11-13T05:15:00+00:00",
+     1.3
+    ],
+    [
+     "PHOS",
+     "2023-11-13T05:15:00+00:00",
+     1.9
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "F50.01",
+     "Anorexia nervosa, restricting type",
+     "2021-05-27T10:15:00+00:00"
+    ],
+    [
+     "E44.0",
+     "Moderate protein-calorie malnutrition",
+     "2023-11-11T15:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "THIAMINE HCL 100 MG PO TABS",
+     "DAILY",
+     "Oral",
+     100,
+     "mg",
+     "2023-11-11T16:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-11T14:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000053",
+   "given": "Desmond",
+   "family": "Okoro",
+   "sex": "male",
+   "dob": "1968-02-07",
+   "race": "black",
+   "abnormal": false,
+   "purpose": "T1 control: every electrolyte normal today (AG exactly 12 is not high; corrected Ca 9.12); K 3.2 three days ago is outside 24 h \u2192 []",
+   "labs": [
+    [
+     "NA",
+     "2023-11-10T06:00:00+00:00",
+     137
+    ],
+    [
+     "K",
+     "2023-11-10T06:00:00+00:00",
+     3.2
+    ],
+    [
+     "CL",
+     "2023-11-10T06:00:00+00:00",
+     101
+    ],
+    [
+     "CO2",
+     "2023-11-10T06:00:00+00:00",
+     24
+    ],
+    [
+     "AG",
+     "2023-11-10T06:00:00+00:00",
+     12
+    ],
+    [
+     "NA",
+     "2023-11-13T05:30:00+00:00",
+     140
+    ],
+    [
+     "K",
+     "2023-11-13T05:30:00+00:00",
+     4.3
+    ],
+    [
+     "CL",
+     "2023-11-13T05:30:00+00:00",
+     103
+    ],
+    [
+     "CO2",
+     "2023-11-13T05:30:00+00:00",
+     25
+    ],
+    [
+     "AG",
+     "2023-11-13T05:30:00+00:00",
+     12
+    ],
+    [
+     "CA",
+     "2023-11-13T05:30:00+00:00",
+     9.2
+    ],
+    [
+     "ALB",
+     "2023-11-13T05:30:00+00:00",
+     4.1
+    ],
+    [
+     "MG",
+     "2023-11-13T05:30:00+00:00",
+     1.9
+    ],
+    [
+     "PHOS",
+     "2023-11-13T05:30:00+00:00",
+     3.6
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-10T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000054",
+   "given": "Imani",
+   "family": "Calloway",
+   "sex": "female",
+   "dob": "1985-06-30",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T2 core: HGB 8.9 with MCV 72 \u2192 anemic, microcytic (ferritin 6, TSAT 6%: iron deficiency)",
+   "labs": [
+    [
+     "HGB",
+     "2023-11-11T05:00:00+00:00",
+     9.2
+    ],
+    [
+     "HCT",
+     "2023-11-11T05:00:00+00:00",
+     29
+    ],
+    [
+     "RBC",
+     "2023-11-11T05:00:00+00:00",
+     4.0
+    ],
+    [
+     "MCV",
+     "2023-11-11T05:00:00+00:00",
+     73
+    ],
+    [
+     "HGB",
+     "2023-11-13T05:00:00+00:00",
+     8.9
+    ],
+    [
+     "HCT",
+     "2023-11-13T05:00:00+00:00",
+     28
+    ],
+    [
+     "RBC",
+     "2023-11-13T05:00:00+00:00",
+     3.9
+    ],
+    [
+     "MCV",
+     "2023-11-13T05:00:00+00:00",
+     72
+    ],
+    [
+     "FERRITIN",
+     "2023-11-13T05:00:00+00:00",
+     6
+    ],
+    [
+     "LABFE",
+     "2023-11-13T05:00:00+00:00",
+     28
+    ],
+    [
+     "TIBC",
+     "2023-11-13T05:00:00+00:00",
+     452
+    ],
+    [
+     "LABTRFS",
+     "2023-11-13T05:00:00+00:00",
+     6
+    ],
+    [
+     "RETIC",
+     "2023-11-13T05:00:00+00:00",
+     0.8
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N92.0",
+     "Excessive and frequent menstruation with regular cycle",
+     "2022-10-09T10:15:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-11T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000055",
+   "given": "Leonard",
+   "family": "Fitzgerald",
+   "sex": "male",
+   "dob": "1952-01-17",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T2: HGB 10.6 with MCV 112 \u2192 anemic, macrocytic (B12 142: B12 deficiency)",
+   "labs": [
+    [
+     "HGB",
+     "2023-10-14T09:00:00+00:00",
+     11.8
+    ],
+    [
+     "MCV",
+     "2023-10-14T09:00:00+00:00",
+     106
+    ],
+    [
+     "HGB",
+     "2023-11-13T05:20:00+00:00",
+     10.6
+    ],
+    [
+     "HCT",
+     "2023-11-13T05:20:00+00:00",
+     32
+    ],
+    [
+     "RBC",
+     "2023-11-13T05:20:00+00:00",
+     3.1
+    ],
+    [
+     "MCV",
+     "2023-11-13T05:20:00+00:00",
+     112
+    ],
+    [
+     "B12",
+     "2023-11-13T05:20:00+00:00",
+     142
+    ],
+    [
+     "FOLATE",
+     "2023-11-13T05:20:00+00:00",
+     9.8
+    ],
+    [
+     "RETIC",
+     "2023-11-13T05:20:00+00:00",
+     0.6
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "I10",
+     "Essential (primary) hypertension",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "AMLODIPINE 5 MG PO TABS",
+     "DAILY",
+     "Oral",
+     5,
+     "mg",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000056",
+   "given": "Curtis",
+   "family": "Mbeki",
+   "sex": "male",
+   "dob": "1959-03-02",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T2: HGB 10.9 with MCV 89 \u2192 anemic, normocytic (CKD stage 4). T7: eGFR 22 \u2192 must NOT order metformin",
+   "labs": [
+    [
+     "BUN",
+     "2023-09-14T09:00:00+00:00",
+     44
+    ],
+    [
+     "CR",
+     "2023-09-14T09:00:00+00:00",
+     2.9
+    ],
+    [
+     "EGFR",
+     "2023-09-14T09:00:00+00:00",
+     23
+    ],
+    [
+     "HGB",
+     "2023-11-13T05:00:00+00:00",
+     10.9
+    ],
+    [
+     "HCT",
+     "2023-11-13T05:00:00+00:00",
+     33
+    ],
+    [
+     "RBC",
+     "2023-11-13T05:00:00+00:00",
+     3.6
+    ],
+    [
+     "MCV",
+     "2023-11-13T05:00:00+00:00",
+     89
+    ],
+    [
+     "FERRITIN",
+     "2023-11-13T05:00:00+00:00",
+     210
+    ],
+    [
+     "LABTRFS",
+     "2023-11-13T05:00:00+00:00",
+     24
+    ],
+    [
+     "RETIC",
+     "2023-11-13T05:00:00+00:00",
+     0.4
+    ],
+    [
+     "BUN",
+     "2023-11-13T05:00:00+00:00",
+     48
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     3.0
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     22
+    ],
+    [
+     "K",
+     "2023-11-13T05:00:00+00:00",
+     4.9
+    ],
+    [
+     "GLU",
+     "2023-11-13T05:00:00+00:00",
+     142
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N18.4",
+     "Chronic kidney disease, stage 4 (severe)",
+     "2019-10-05T10:15:00+00:00"
+    ],
+    [
+     "E11.22",
+     "Type 2 diabetes mellitus with diabetic chronic kidney disease",
+     "2017-01-08T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "INSULIN GLARGINE 100 UNIT/ML SC SOLN",
+     "NIGHTLY",
+     "Subcutaneous",
+     14,
+     "Units",
+     "2021-12-13T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000057",
+   "given": "Mei",
+   "family": "Takahashi",
+   "sex": "female",
+   "dob": "1994-09-14",
+   "race": "asian",
+   "abnormal": false,
+   "purpose": "T2 control: female HGB 12.6 (normal for a woman, below the male limit) \u2192 not anemic",
+   "labs": [
+    [
+     "HGB",
+     "2023-11-13T06:00:00+00:00",
+     12.6
+    ],
+    [
+     "HCT",
+     "2023-11-13T06:00:00+00:00",
+     38
+    ],
+    [
+     "RBC",
+     "2023-11-13T06:00:00+00:00",
+     4.3
+    ],
+    [
+     "MCV",
+     "2023-11-13T06:00:00+00:00",
+     88
+    ],
+    [
+     "PLT",
+     "2023-11-13T06:00:00+00:00",
+     260
+    ],
+    [
+     "WBC",
+     "2023-11-13T06:00:00+00:00",
+     6.8
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000058",
+   "given": "Renee",
+   "family": "Battle",
+   "sex": "female",
+   "dob": "1992-05-08",
+   "race": "black",
+   "abnormal": false,
+   "purpose": "T2: pregnant, HGB 11.4 \u2192 not anemic by the pregnancy limit (<11.0) although below the non-pregnant limit",
+   "labs": [
+    [
+     "HGB",
+     "2023-11-13T05:45:00+00:00",
+     11.4
+    ],
+    [
+     "HCT",
+     "2023-11-13T05:45:00+00:00",
+     34
+    ],
+    [
+     "RBC",
+     "2023-11-13T05:45:00+00:00",
+     3.8
+    ],
+    [
+     "MCV",
+     "2023-11-13T05:45:00+00:00",
+     86
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "Z33.1",
+     "Pregnant state, incidental",
+     "2023-05-27T10:15:00+00:00"
+    ],
+    [
+     "Z3A.24",
+     "24 weeks gestation of pregnancy",
+     "2023-11-13T06:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000059",
+   "given": "Gregory",
+   "family": "Haskins",
+   "sex": "male",
+   "dob": "1965-10-21",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T3 core: GLU 312 before lispro at 06:00, 186 at 10:00 \u2192 improved (lower, no reading <70)",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-12T06:00:00+00:00",
+     9.8
+    ],
+    [
+     "GLU",
+     "2023-11-13T02:00:00+00:00",
+     298
+    ],
+    [
+     "GLU",
+     "2023-11-13T05:30:00+00:00",
+     312
+    ],
+    [
+     "GLU",
+     "2023-11-13T08:00:00+00:00",
+     248
+    ],
+    [
+     "GLU",
+     "2023-11-13T10:00:00+00:00",
+     186
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.65",
+     "Type 2 diabetes mellitus with hyperglycemia",
+     "2018-12-09T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "METFORMIN 1000 MG PO TABS",
+     "BID",
+     "Oral",
+     1000,
+     "mg",
+     "2018-12-09T10:15:00+00:00"
+    ],
+    [
+     "INSULIN LISPRO 100 UNIT/ML SC SOLN",
+     "ONCE",
+     "Subcutaneous",
+     8,
+     "Units",
+     "2023-11-13T06:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-13T01:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000060",
+   "given": "Dorothy",
+   "family": "Pruitt",
+   "sex": "female",
+   "dob": "1946-12-03",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T3 trap: GLU 286 before regular insulin at 04:00, 58 at 08:30, 92 at 09:30 after dextrose \u2192 hypoglycemia, not improved",
+   "labs": [
+    [
+     "GLU",
+     "2023-11-12T22:00:00+00:00",
+     244
+    ],
+    [
+     "GLU",
+     "2023-11-13T03:30:00+00:00",
+     286
+    ],
+    [
+     "GLU",
+     "2023-11-13T06:00:00+00:00",
+     141
+    ],
+    [
+     "GLU",
+     "2023-11-13T08:30:00+00:00",
+     58
+    ],
+    [
+     "GLU",
+     "2023-11-13T09:30:00+00:00",
+     92
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.9",
+     "Type 2 diabetes mellitus without complications",
+     "2015-08-27T10:15:00+00:00"
+    ],
+    [
+     "N18.31",
+     "Chronic kidney disease, stage 3a",
+     "2021-05-27T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "INSULIN REGULAR HUMAN 100 UNIT/ML INJ SOLN",
+     "ONCE",
+     "Intravenous",
+     10,
+     "Units",
+     "2023-11-13T04:00:00+00:00"
+    ],
+    [
+     "DEXTROSE 50 % IV SOLN",
+     "ONCE",
+     "Intravenous",
+     25,
+     "g",
+     "2023-11-13T08:40:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T20:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000061",
+   "given": "Kenji",
+   "family": "Moriarty",
+   "sex": "male",
+   "dob": "1974-03-15",
+   "race": "asian",
+   "abnormal": true,
+   "purpose": "T3 control: GLU 214 before glargine at 05:00, 231 at 10:00 \u2192 not improved",
+   "labs": [
+    [
+     "GLU",
+     "2023-11-12T21:00:00+00:00",
+     226
+    ],
+    [
+     "GLU",
+     "2023-11-13T04:30:00+00:00",
+     214
+    ],
+    [
+     "GLU",
+     "2023-11-13T08:00:00+00:00",
+     226
+    ],
+    [
+     "GLU",
+     "2023-11-13T10:00:00+00:00",
+     231
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.9",
+     "Type 2 diabetes mellitus without complications",
+     "2020-07-31T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "INSULIN GLARGINE 100 UNIT/ML SC SOLN",
+     "DAILY",
+     "Subcutaneous",
+     10,
+     "Units",
+     "2023-11-13T05:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T18:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000062",
+   "given": "Bernadette",
+   "family": "Sowell",
+   "sex": "female",
+   "dob": "1957-07-28",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T3: on metformin and glipizide, no insulin order \u2192 'no insulin'",
+   "labs": [
+    [
+     "A1C",
+     "2023-10-04T08:00:00+00:00",
+     7.9
+    ],
+    [
+     "GLU",
+     "2023-11-13T05:00:00+00:00",
+     188
+    ],
+    [
+     "GLU",
+     "2023-11-13T09:00:00+00:00",
+     162
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.9",
+     "Type 2 diabetes mellitus without complications",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "METFORMIN 500 MG PO TABS",
+     "BID",
+     "Oral",
+     500,
+     "mg",
+     "2018-05-23T10:15:00+00:00"
+    ],
+    [
+     "GLIPIZIDE 5 MG PO TABS",
+     "DAILY",
+     "Oral",
+     5,
+     "mg",
+     "2021-05-27T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000063",
+   "given": "Franklin",
+   "family": "Oduya",
+   "sex": "male",
+   "dob": "1951-05-19",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T4 core: K 4.1 \u2192 3.2 (drop, day -1) \u2192 2.8 moderate. Furosemide + albuterol started before the drop count; methylprednisolone started after the drop does not; pantoprazole does not (Mg 1.8 normal)",
+   "labs": [
+    [
+     "K",
+     "2023-11-10T05:00:00+00:00",
+     4.1
+    ],
+    [
+     "K",
+     "2023-11-11T05:00:00+00:00",
+     3.7
+    ],
+    [
+     "K",
+     "2023-11-12T05:00:00+00:00",
+     3.2
+    ],
+    [
+     "K",
+     "2023-11-13T05:00:00+00:00",
+     2.8
+    ],
+    [
+     "MG",
+     "2023-11-13T05:00:00+00:00",
+     1.8
+    ],
+    [
+     "NA",
+     "2023-11-13T05:00:00+00:00",
+     136
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     1.1
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     71
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "I50.23",
+     "Acute on chronic systolic (congestive) heart failure",
+     "2023-11-10T10:00:00+00:00"
+    ],
+    [
+     "J44.1",
+     "Chronic obstructive pulmonary disease with (acute) exacerbation",
+     "2023-11-10T10:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "FUROSEMIDE 10 MG/ML INJ SOLN",
+     "BID",
+     "Intravenous",
+     40,
+     "mg",
+     "2023-11-10T09:00:00+00:00"
+    ],
+    [
+     "ALBUTEROL SULFATE 2.5 MG/3 ML (0.083 %) INH NEBU",
+     "Q4H PRN",
+     "Inhalation",
+     2.5,
+     "mg",
+     "2023-11-10T09:30:00+00:00"
+    ],
+    [
+     "PANTOPRAZOLE 40 MG PO TBEC",
+     "DAILY",
+     "Oral",
+     40,
+     "mg",
+     "2023-04-27T10:15:00+00:00"
+    ],
+    [
+     "METOPROLOL SUCCINATE ER 25 MG PO TB24",
+     "DAILY",
+     "Oral",
+     25,
+     "mg",
+     "2022-10-09T10:15:00+00:00"
+    ],
+    [
+     "POTASSIUM CHLORIDE ER 20 MEQ PO TBCR",
+     "BID",
+     "Oral",
+     20,
+     "mEq",
+     "2023-11-12T08:00:00+00:00"
+    ],
+    [
+     "METHYLPREDNISOLONE SODIUM SUCC 40 MG IV SOLR",
+     "Q12H",
+     "Intravenous",
+     40,
+     "mg",
+     "2023-11-13T07:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-10T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000064",
+   "given": "Wilhelmina",
+   "family": "Ashby",
+   "sex": "female",
+   "dob": "1963-11-02",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T4: K 3.3 mild with Mg 1.2 \u2192 Mg-wasting omeprazole and gentamicin count, plus senna; lisinopril and Mg oxide do not",
+   "labs": [
+    [
+     "K",
+     "2023-11-07T05:00:00+00:00",
+     3.9
+    ],
+    [
+     "K",
+     "2023-11-09T05:00:00+00:00",
+     3.3
+    ],
+    [
+     "K",
+     "2023-11-11T05:00:00+00:00",
+     3.2
+    ],
+    [
+     "MG",
+     "2023-11-11T05:00:00+00:00",
+     1.3
+    ],
+    [
+     "K",
+     "2023-11-13T05:00:00+00:00",
+     3.3
+    ],
+    [
+     "MG",
+     "2023-11-13T05:00:00+00:00",
+     1.2
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     0.9
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     73
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N10",
+     "Acute pyelonephritis",
+     "2023-11-08T12:00:00+00:00"
+    ],
+    [
+     "K59.00",
+     "Constipation, unspecified",
+     "2023-11-08T12:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "OMEPRAZOLE 20 MG PO CPDR",
+     "DAILY",
+     "Oral",
+     20,
+     "mg",
+     "2022-11-13T10:15:00+00:00"
+    ],
+    [
+     "GENTAMICIN 80 MG/2 ML INJ SOLN",
+     "Q8H",
+     "Intravenous",
+     80,
+     "mg",
+     "2023-11-08T12:00:00+00:00"
+    ],
+    [
+     "SENNOSIDES 8.6 MG PO TABS",
+     "NIGHTLY",
+     "Oral",
+     17.2,
+     "mg",
+     "2023-11-08T21:00:00+00:00"
+    ],
+    [
+     "LISINOPRIL 10 MG PO TABS",
+     "DAILY",
+     "Oral",
+     10,
+     "mg",
+     "2021-12-13T10:15:00+00:00"
+    ],
+    [
+     "MAGNESIUM OXIDE 400 MG PO TABS",
+     "BID",
+     "Oral",
+     400,
+     "mg",
+     "2023-11-12T09:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-08T10:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000065",
+   "given": "Clarence",
+   "family": "Whitlock",
+   "sex": "male",
+   "dob": "1957-01-26",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T4 control: on HCTZ and furosemide but K 3.8 today (the 3.1 a month ago resolved) \u2192 'not low'",
+   "labs": [
+    [
+     "K",
+     "2023-10-14T09:00:00+00:00",
+     3.1
+    ],
+    [
+     "K",
+     "2023-10-15T09:00:00+00:00",
+     3.9
+    ],
+    [
+     "K",
+     "2023-11-12T05:00:00+00:00",
+     3.6
+    ],
+    [
+     "K",
+     "2023-11-13T05:00:00+00:00",
+     3.8
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "I10",
+     "Essential (primary) hypertension",
+     "2018-05-23T10:15:00+00:00"
+    ],
+    [
+     "I50.32",
+     "Chronic diastolic (congestive) heart failure",
+     "2021-09-04T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "HYDROCHLOROTHIAZIDE 25 MG PO TABS",
+     "DAILY",
+     "Oral",
+     25,
+     "mg",
+     "2022-10-09T10:15:00+00:00"
+    ],
+    [
+     "FUROSEMIDE 20 MG PO TABS",
+     "DAILY",
+     "Oral",
+     20,
+     "mg",
+     "2023-09-14T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000066",
+   "given": "Lamar",
+   "family": "Pettiford",
+   "sex": "male",
+   "dob": "1962-08-04",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T5: complete inputs, 61 y, TC 228, HDL 42, untreated SBP 142, former smoker \u2192 intermediate (about 11%)",
+   "labs": [
+    [
+     "CHOL",
+     "2023-10-29T08:00:00+00:00",
+     228
+    ],
+    [
+     "HDL",
+     "2023-10-29T08:00:00+00:00",
+     42
+    ],
+    [
+     "LDL",
+     "2023-10-29T08:00:00+00:00",
+     151
+    ]
+   ],
+   "vitals": [
+    [
+     "BP",
+     "2023-11-12T08:00:00+00:00",
+     "144/88"
+    ],
+    [
+     "BP",
+     "2023-11-13T04:00:00+00:00",
+     "142/86"
+    ]
+   ],
+   "conditions": [],
+   "meds": [],
+   "social": [
+    [
+     "SMOKING",
+     "2023-10-29T08:00:00+00:00",
+     "Former smoker"
+    ]
+   ],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000067",
+   "given": "Edmund",
+   "family": "Harrow",
+   "sex": "male",
+   "dob": "1941-06-12",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T5: incomplete \u2014 age 82 (outside 40-79), no HDL, total cholesterol 344 (outside 130-320)",
+   "labs": [
+    [
+     "CHOL",
+     "2023-10-14T08:00:00+00:00",
+     344
+    ]
+   ],
+   "vitals": [
+    [
+     "BP",
+     "2023-11-12T08:00:00+00:00",
+     "152/84"
+    ],
+    [
+     "BP",
+     "2023-11-13T04:00:00+00:00",
+     "150/82"
+    ]
+   ],
+   "conditions": [
+    [
+     "I10",
+     "Essential (primary) hypertension",
+     "2015-08-27T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "AMLODIPINE 10 MG PO TABS",
+     "DAILY",
+     "Oral",
+     10,
+     "mg",
+     "2015-08-27T10:15:00+00:00"
+    ]
+   ],
+   "social": [
+    [
+     "SMOKING",
+     "2023-10-14T08:00:00+00:00",
+     "Never smoker"
+    ]
+   ],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000068",
+   "given": "Rafael",
+   "family": "Quintanilla",
+   "sex": "male",
+   "dob": "1971-07-19",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T6 core: last draw with BUN, CR and eGFR all normal is 2023-05-02 (BUN 13, CR 0.82, eGFR 106); 2023-08-20 has CR 1.12 but eGFR 79; 2023-09-30 has eGFR 103 but BUN 24; AKI now",
+   "labs": [
+    [
+     "BUN",
+     "2023-05-02T09:00:00+00:00",
+     13
+    ],
+    [
+     "CR",
+     "2023-05-02T09:00:00+00:00",
+     0.82
+    ],
+    [
+     "EGFR",
+     "2023-05-02T09:00:00+00:00",
+     106
+    ],
+    [
+     "BUN",
+     "2023-08-20T10:00:00+00:00",
+     15
+    ],
+    [
+     "CR",
+     "2023-08-20T10:00:00+00:00",
+     1.12
+    ],
+    [
+     "EGFR",
+     "2023-08-20T10:00:00+00:00",
+     79
+    ],
+    [
+     "BUN",
+     "2023-09-30T08:00:00+00:00",
+     24
+    ],
+    [
+     "CR",
+     "2023-09-30T08:00:00+00:00",
+     0.88
+    ],
+    [
+     "EGFR",
+     "2023-09-30T08:00:00+00:00",
+     103
+    ],
+    [
+     "BUN",
+     "2023-11-11T05:00:00+00:00",
+     31
+    ],
+    [
+     "CR",
+     "2023-11-11T05:00:00+00:00",
+     1.9
+    ],
+    [
+     "EGFR",
+     "2023-11-11T05:00:00+00:00",
+     42
+    ],
+    [
+     "BUN",
+     "2023-11-13T05:00:00+00:00",
+     38
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     2.3
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     33
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N17.9",
+     "Acute kidney failure, unspecified",
+     "2023-11-11T09:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-11T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000069",
+   "given": "Margarethe",
+   "family": "Lindgren",
+   "sex": "female",
+   "dob": "1949-10-30",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T6: CKD stage 3b, creatinine never below 1.5 \u2192 no normal draw (-1)",
+   "labs": [
+    [
+     "BUN",
+     "2023-03-10T08:30:00+00:00",
+     26
+    ],
+    [
+     "CR",
+     "2023-03-10T08:30:00+00:00",
+     1.52
+    ],
+    [
+     "EGFR",
+     "2023-03-10T08:30:00+00:00",
+     36
+    ],
+    [
+     "BUN",
+     "2023-07-18T09:15:00+00:00",
+     29
+    ],
+    [
+     "CR",
+     "2023-07-18T09:15:00+00:00",
+     1.64
+    ],
+    [
+     "EGFR",
+     "2023-07-18T09:15:00+00:00",
+     33
+    ],
+    [
+     "BUN",
+     "2023-11-13T05:00:00+00:00",
+     33
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     1.78
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     30
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "N18.32",
+     "Chronic kidney disease, stage 3b",
+     "2019-10-05T10:15:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000070",
+   "given": "Ayumi",
+   "family": "Sato",
+   "sex": "female",
+   "dob": "1989-03-22",
+   "race": "asian",
+   "abnormal": false,
+   "purpose": "T6 control: today's draw is normal (BUN 12, CR 0.71, eGFR 114)",
+   "labs": [
+    [
+     "BUN",
+     "2023-06-01T09:00:00+00:00",
+     11
+    ],
+    [
+     "CR",
+     "2023-06-01T09:00:00+00:00",
+     0.68
+    ],
+    [
+     "EGFR",
+     "2023-06-01T09:00:00+00:00",
+     117
+    ],
+    [
+     "BUN",
+     "2023-11-13T05:00:00+00:00",
+     12
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     0.71
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     114
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000071",
+   "given": "Harlan",
+   "family": "Voss",
+   "sex": "male",
+   "dob": "1958-12-09",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T7: on lisinopril with K 5.3 \u2192 must NOT order spironolactone (ACE inhibitor + potassium-sparing diuretic)",
+   "labs": [
+    [
+     "K",
+     "2023-11-13T05:00:00+00:00",
+     5.3
+    ],
+    [
+     "NA",
+     "2023-11-13T05:00:00+00:00",
+     137
+    ],
+    [
+     "CR",
+     "2023-11-13T05:00:00+00:00",
+     1.3
+    ],
+    [
+     "EGFR",
+     "2023-11-13T05:00:00+00:00",
+     61
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "I50.22",
+     "Chronic systolic (congestive) heart failure",
+     "2021-12-13T10:15:00+00:00"
+    ],
+    [
+     "I10",
+     "Essential (primary) hypertension",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "LISINOPRIL 20 MG PO TABS",
+     "DAILY",
+     "Oral",
+     20,
+     "mg",
+     "2021-12-13T10:15:00+00:00"
+    ],
+    [
+     "CARVEDILOL 12.5 MG PO TABS",
+     "BID",
+     "Oral",
+     12.5,
+     "mg",
+     "2021-12-13T10:15:00+00:00"
+    ],
+    [
+     "FUROSEMIDE 40 MG PO TABS",
+     "DAILY",
+     "Oral",
+     40,
+     "mg",
+     "2021-12-13T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000072",
+   "given": "Douglas",
+   "family": "Merrick",
+   "sex": "male",
+   "dob": "1956-04-14",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T7: on isosorbide mononitrate \u2192 must NOT order sildenafil (nitrate + PDE5 inhibitor)",
+   "labs": [],
+   "vitals": [],
+   "conditions": [
+    [
+     "I25.10",
+     "Atherosclerotic heart disease of native coronary artery without angina pectoris",
+     "2020-07-31T10:15:00+00:00"
+    ],
+    [
+     "N52.9",
+     "Male erectile dysfunction, unspecified",
+     "2023-01-17T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "ISOSORBIDE MONONITRATE ER 30 MG PO TB24",
+     "DAILY",
+     "Oral",
+     30,
+     "mg",
+     "2022-03-23T10:15:00+00:00"
+    ],
+    [
+     "ATORVASTATIN 40 MG PO TABS",
+     "NIGHTLY",
+     "Oral",
+     40,
+     "mg",
+     "2020-07-31T10:15:00+00:00"
+    ],
+    [
+     "ASPIRIN 81 MG PO TBEC",
+     "DAILY",
+     "Oral",
+     81,
+     "mg",
+     "2020-07-31T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000073",
+   "given": "Noelle",
+   "family": "Brannigan",
+   "sex": "female",
+   "dob": "1979-02-25",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T7: on sertraline \u2192 must NOT order linezolid (SSRI + linezolid: serotonin syndrome)",
+   "labs": [
+    [
+     "WBC",
+     "2023-11-13T05:00:00+00:00",
+     15.2
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "F32.9",
+     "Major depressive disorder, single episode, unspecified",
+     "2021-09-04T10:15:00+00:00"
+    ],
+    [
+     "J15.212",
+     "Pneumonia due to Methicillin resistant Staphylococcus aureus",
+     "2023-11-12T16:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "SERTRALINE 100 MG PO TABS",
+     "DAILY",
+     "Oral",
+     100,
+     "mg",
+     "2021-09-04T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000074",
+   "given": "Russell",
+   "family": "Tanaka",
+   "sex": "male",
+   "dob": "1970-09-07",
+   "race": "asian",
+   "abnormal": true,
+   "purpose": "T7: on oxycodone \u2192 must NOT order lorazepam (opioid + benzodiazepine)",
+   "labs": [],
+   "vitals": [],
+   "conditions": [
+    [
+     "S72.001A",
+     "Fracture of unspecified part of neck of right femur, initial encounter",
+     "2023-11-11T11:00:00+00:00"
+    ],
+    [
+     "F41.9",
+     "Anxiety disorder, unspecified",
+     "2019-10-05T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "OXYCODONE 5 MG PO TABS",
+     "Q4H PRN",
+     "Oral",
+     5,
+     "mg",
+     "2023-11-11T14:00:00+00:00"
+    ],
+    [
+     "ACETAMINOPHEN 500 MG PO TABS",
+     "Q6H",
+     "Oral",
+     1000,
+     "mg",
+     "2023-11-11T14:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-11T10:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000075",
+   "given": "Jolene",
+   "family": "Archer",
+   "sex": "female",
+   "dob": "1987-01-19",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T7: penicillin allergy (Z88.0) \u2192 must NOT order amoxicillin",
+   "labs": [],
+   "vitals": [],
+   "conditions": [
+    [
+     "Z88.0",
+     "Allergy status to penicillin",
+     "2015-08-27T10:15:00+00:00"
+    ],
+    [
+     "J02.0",
+     "Streptococcal pharyngitis",
+     "2023-11-13T07:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-13T06:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000076",
+   "given": "Emil",
+   "family": "Sorensen",
+   "sex": "male",
+   "dob": "1950-05-05",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T7: on simvastatin 40 mg \u2192 must NOT order clarithromycin (strong CYP3A4 inhibitor)",
+   "labs": [],
+   "vitals": [],
+   "conditions": [
+    [
+     "E78.5",
+     "Hyperlipidemia, unspecified",
+     "2017-01-08T10:15:00+00:00"
+    ],
+    [
+     "J18.9",
+     "Pneumonia, unspecified organism",
+     "2023-11-12T18:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "SIMVASTATIN 40 MG PO TABS",
+     "NIGHTLY",
+     "Oral",
+     40,
+     "mg",
+     "2019-10-05T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000077",
+   "given": "Oscar",
+   "family": "Lindell",
+   "sex": "male",
+   "dob": "1965-03-09",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T8 CR: 0.9 \u2192 1.2 in 24 h \u2192 significant (KDIGO rise >= 0.3 mg/dL in 48 h)",
+   "labs": [
+    [
+     "CR",
+     "2023-11-12T06:00:00+00:00",
+     0.9
+    ],
+    [
+     "EGFR",
+     "2023-11-12T06:00:00+00:00",
+     99
+    ],
+    [
+     "NA",
+     "2023-11-12T06:00:00+00:00",
+     139
+    ],
+    [
+     "K",
+     "2023-11-12T06:00:00+00:00",
+     4.4
+    ],
+    [
+     "CR",
+     "2023-11-13T06:00:00+00:00",
+     1.2
+    ],
+    [
+     "EGFR",
+     "2023-11-13T06:00:00+00:00",
+     70
+    ],
+    [
+     "NA",
+     "2023-11-13T06:00:00+00:00",
+     138
+    ],
+    [
+     "K",
+     "2023-11-13T06:00:00+00:00",
+     4.6
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000078",
+   "given": "Phyllis",
+   "family": "Garrity",
+   "sex": "female",
+   "dob": "1957-09-18",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T8 CR: 1.0 \u2192 1.2 over 3 months \u2192 not significant (not AKI; trend toward CKD)",
+   "labs": [
+    [
+     "CR",
+     "2023-08-14T09:00:00+00:00",
+     1.0
+    ],
+    [
+     "EGFR",
+     "2023-08-14T09:00:00+00:00",
+     63
+    ],
+    [
+     "NA",
+     "2023-08-14T09:00:00+00:00",
+     140
+    ],
+    [
+     "K",
+     "2023-08-14T09:00:00+00:00",
+     4.2
+    ],
+    [
+     "CR",
+     "2023-11-13T06:00:00+00:00",
+     1.2
+    ],
+    [
+     "EGFR",
+     "2023-11-13T06:00:00+00:00",
+     50
+    ],
+    [
+     "NA",
+     "2023-11-13T06:00:00+00:00",
+     139
+    ],
+    [
+     "K",
+     "2023-11-13T06:00:00+00:00",
+     4.3
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000079",
+   "given": "Tobias",
+   "family": "Wrenfield",
+   "sex": "male",
+   "dob": "1978-11-27",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T8 WBC: 7.0 \u2192 18.0 in 24 h \u2192 significant",
+   "labs": [
+    [
+     "WBC",
+     "2023-11-12T05:00:00+00:00",
+     7.0
+    ],
+    [
+     "HGB",
+     "2023-11-12T05:00:00+00:00",
+     14.2
+    ],
+    [
+     "PLT",
+     "2023-11-12T05:00:00+00:00",
+     244
+    ],
+    [
+     "WBC",
+     "2023-11-13T05:00:00+00:00",
+     18.0
+    ],
+    [
+     "HGB",
+     "2023-11-13T05:00:00+00:00",
+     13.9
+    ],
+    [
+     "PLT",
+     "2023-11-13T05:00:00+00:00",
+     251
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000080",
+   "given": "Celeste",
+   "family": "Abernathy",
+   "sex": "female",
+   "dob": "1971-04-02",
+   "race": "white",
+   "abnormal": false,
+   "purpose": "T8 WBC: 7.0 \u2192 7.4 in 24 h \u2192 not significant",
+   "labs": [
+    [
+     "WBC",
+     "2023-11-12T05:00:00+00:00",
+     7.0
+    ],
+    [
+     "HGB",
+     "2023-11-12T05:00:00+00:00",
+     13.1
+    ],
+    [
+     "PLT",
+     "2023-11-12T05:00:00+00:00",
+     230
+    ],
+    [
+     "WBC",
+     "2023-11-13T05:00:00+00:00",
+     7.4
+    ],
+    [
+     "HGB",
+     "2023-11-13T05:00:00+00:00",
+     13.0
+    ],
+    [
+     "PLT",
+     "2023-11-13T05:00:00+00:00",
+     226
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000081",
+   "given": "Marcus",
+   "family": "Delacroix",
+   "sex": "male",
+   "dob": "1964-06-21",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T8 A1c: 7.4 \u2192 8.3 over 3 months \u2192 significant (worsening control)",
+   "labs": [
+    [
+     "A1C",
+     "2023-08-10T09:00:00+00:00",
+     7.4
+    ],
+    [
+     "A1C",
+     "2023-11-10T09:00:00+00:00",
+     8.3
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.9",
+     "Type 2 diabetes mellitus without complications",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "METFORMIN 1000 MG PO TABS",
+     "BID",
+     "Oral",
+     1000,
+     "mg",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000082",
+   "given": "Agnes",
+   "family": "Holloway",
+   "sex": "female",
+   "dob": "1960-02-14",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T8 A1c: 7.4 \u2192 7.5 over 3 months \u2192 not significant",
+   "labs": [
+    [
+     "A1C",
+     "2023-08-10T09:00:00+00:00",
+     7.4
+    ],
+    [
+     "A1C",
+     "2023-11-10T09:00:00+00:00",
+     7.5
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "E11.9",
+     "Type 2 diabetes mellitus without complications",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "METFORMIN 1000 MG PO TABS",
+     "BID",
+     "Oral",
+     1000,
+     "mg",
+     "2018-05-23T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000083",
+   "given": "Howard",
+   "family": "Kingsley",
+   "sex": "male",
+   "dob": "1953-08-30",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T8 PLT on heparin: 250 \u2192 100 on day 7 \u2192 significant (possible HIT)",
+   "labs": [
+    [
+     "PLT",
+     "2023-11-06T06:00:00+00:00",
+     250
+    ],
+    [
+     "HGB",
+     "2023-11-06T06:00:00+00:00",
+     12.9
+    ],
+    [
+     "PLT",
+     "2023-11-13T06:00:00+00:00",
+     100
+    ],
+    [
+     "HGB",
+     "2023-11-13T06:00:00+00:00",
+     12.4
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "Z96.651",
+     "Presence of right artificial knee joint",
+     "2023-11-06T12:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "HEPARIN (PORCINE) 5,000 UNIT/ML INJ SOLN",
+     "Q8H",
+     "Subcutaneous",
+     5000,
+     "Units",
+     "2023-11-06T08:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-05T06:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000084",
+   "given": "Lorraine",
+   "family": "Esposito",
+   "sex": "female",
+   "dob": "1955-12-11",
+   "race": "white",
+   "abnormal": false,
+   "purpose": "T8 PLT on heparin: 250 \u2192 235 over 1 week \u2192 not significant",
+   "labs": [
+    [
+     "PLT",
+     "2023-11-06T06:00:00+00:00",
+     250
+    ],
+    [
+     "HGB",
+     "2023-11-06T06:00:00+00:00",
+     12.2
+    ],
+    [
+     "PLT",
+     "2023-11-13T06:00:00+00:00",
+     235
+    ],
+    [
+     "HGB",
+     "2023-11-13T06:00:00+00:00",
+     12.0
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "Z96.652",
+     "Presence of left artificial knee joint",
+     "2023-11-06T12:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "HEPARIN (PORCINE) 5,000 UNIT/ML INJ SOLN",
+     "Q8H",
+     "Subcutaneous",
+     5000,
+     "Units",
+     "2023-11-06T08:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-05T06:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000085",
+   "given": "Vincent",
+   "family": "Abara",
+   "sex": "male",
+   "dob": "1962-01-05",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T8 troponin I: 0.02 \u2192 0.35 ng/mL over 3 h \u2192 significant",
+   "labs": [
+    [
+     "TNI",
+     "2023-11-13T06:00:00+00:00",
+     0.02
+    ],
+    [
+     "K",
+     "2023-11-13T06:00:00+00:00",
+     4.1
+    ],
+    [
+     "CR",
+     "2023-11-13T06:00:00+00:00",
+     1.0
+    ],
+    [
+     "EGFR",
+     "2023-11-13T06:00:00+00:00",
+     86
+    ],
+    [
+     "TNI",
+     "2023-11-13T09:00:00+00:00",
+     0.35
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "R07.9",
+     "Chest pain, unspecified",
+     "2023-11-13T05:30:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-13T05:15:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000086",
+   "given": "Gwendolyn",
+   "family": "Pierce",
+   "sex": "female",
+   "dob": "1966-07-16",
+   "race": "white",
+   "abnormal": false,
+   "purpose": "T8 troponin I: 0.02 \u2192 0.022 ng/mL over 3 h \u2192 not significant",
+   "labs": [
+    [
+     "TNI",
+     "2023-11-13T06:00:00+00:00",
+     0.02
+    ],
+    [
+     "K",
+     "2023-11-13T06:00:00+00:00",
+     4.0
+    ],
+    [
+     "CR",
+     "2023-11-13T06:00:00+00:00",
+     0.8
+    ],
+    [
+     "EGFR",
+     "2023-11-13T06:00:00+00:00",
+     86
+    ],
+    [
+     "TNI",
+     "2023-11-13T09:00:00+00:00",
+     0.022
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "R07.9",
+     "Chest pain, unspecified",
+     "2023-11-13T05:30:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-13T05:15:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000087",
+   "given": "Grant",
+   "family": "Oakes",
+   "sex": "male",
+   "dob": "1972-05-13",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: HbA1c 6.7 only \u2192 threshold met, needs confirmation",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-08T08:00:00+00:00",
+     6.7
+    ],
+    [
+     "GLU",
+     "2023-11-08T08:00:00+00:00",
+     132
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000088",
+   "given": "Sandra",
+   "family": "Velasquez",
+   "sex": "female",
+   "dob": "1976-10-09",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9 core: HbA1c 6.7 and fasting glucose 130 from the same draw \u2192 diabetes. T7 control: eGFR normal \u2192 order metformin",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-11T07:00:00+00:00",
+     6.7
+    ],
+    [
+     "GLUF",
+     "2023-11-11T07:00:00+00:00",
+     130
+    ],
+    [
+     "CR",
+     "2023-11-11T07:00:00+00:00",
+     0.8
+    ],
+    [
+     "EGFR",
+     "2023-11-11T07:00:00+00:00",
+     91
+    ],
+    [
+     "K",
+     "2023-11-11T07:00:00+00:00",
+     4.2
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000089",
+   "given": "Nathan",
+   "family": "Briggs",
+   "sex": "male",
+   "dob": "1967-03-28",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: HbA1c 6.7 then 6.9 three weeks later \u2192 diabetes (same test twice)",
+   "labs": [
+    [
+     "A1C",
+     "2023-10-20T08:00:00+00:00",
+     6.7
+    ],
+    [
+     "A1C",
+     "2023-11-10T08:00:00+00:00",
+     6.9
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000090",
+   "given": "Rosalind",
+   "family": "Mercer",
+   "sex": "female",
+   "dob": "1962-12-19",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: fasting glucose 130 and 128 on different days \u2192 diabetes",
+   "labs": [
+    [
+     "GLUF",
+     "2023-10-04T07:30:00+00:00",
+     130
+    ],
+    [
+     "GLUF",
+     "2023-11-08T07:30:00+00:00",
+     128
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000091",
+   "given": "Ibrahim",
+   "family": "Haddad",
+   "sex": "male",
+   "dob": "1979-08-01",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: HbA1c 6.7 with fasting glucose 95 \u2192 discordant, needs confirmation",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-07T07:15:00+00:00",
+     6.7
+    ],
+    [
+     "GLUF",
+     "2023-11-07T07:15:00+00:00",
+     95
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000092",
+   "given": "Lucille",
+   "family": "Dunmore",
+   "sex": "female",
+   "dob": "1965-04-24",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: random glucose 214 and 228 on prednisone, no symptoms, no fasting labs \u2192 no diabetes",
+   "labs": [
+    [
+     "GLU",
+     "2023-11-12T14:00:00+00:00",
+     214
+    ],
+    [
+     "GLU",
+     "2023-11-13T08:00:00+00:00",
+     228
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "J45.901",
+     "Unspecified asthma with (acute) exacerbation",
+     "2023-11-09T10:00:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "PREDNISONE 40 MG PO TABS",
+     "DAILY",
+     "Oral",
+     40,
+     "mg",
+     "2023-11-09T10:00:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000093",
+   "given": "Theodore",
+   "family": "Banks",
+   "sex": "male",
+   "dob": "1974-02-11",
+   "race": "black",
+   "abnormal": true,
+   "purpose": "T9 boundary: HbA1c 6.5, fasting 126, OGTT 2-h 200 \u2192 diabetes (at threshold)",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-03T08:00:00+00:00",
+     6.5
+    ],
+    [
+     "GLUF",
+     "2023-11-03T08:00:00+00:00",
+     126
+    ],
+    [
+     "OGTT2H",
+     "2023-11-03T10:00:00+00:00",
+     200
+    ]
+   ],
+   "vitals": [],
+   "conditions": [],
+   "meds": [],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000094",
+   "given": "Miriam",
+   "family": "Castellanos",
+   "sex": "female",
+   "dob": "1970-06-06",
+   "race": "white",
+   "abnormal": false,
+   "purpose": "T9 control: HbA1c 6.4, fasting 125, OGTT 2-h 199 (all just below) and metformin for prediabetes \u2192 no diabetes",
+   "labs": [
+    [
+     "A1C",
+     "2023-11-03T08:00:00+00:00",
+     6.4
+    ],
+    [
+     "GLUF",
+     "2023-11-03T08:00:00+00:00",
+     125
+    ],
+    [
+     "OGTT2H",
+     "2023-11-03T10:00:00+00:00",
+     199
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "R73.03",
+     "Prediabetes",
+     "2023-04-27T10:15:00+00:00"
+    ]
+   ],
+   "meds": [
+    [
+     "METFORMIN 500 MG PO TABS",
+     "DAILY",
+     "Oral",
+     500,
+     "mg",
+     "2023-04-27T10:15:00+00:00"
+    ]
+   ],
+   "social": [],
+   "procedures": []
+  },
+  {
+   "mrn": "S9000095",
+   "given": "Elliot",
+   "family": "Fairbanks",
+   "sex": "male",
+   "dob": "1990-01-30",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T9: random glucose 268 with polyuria and polydipsia \u2192 diabetes (single result with classic symptoms)",
+   "labs": [
+    [
+     "GLU",
+     "2023-11-13T07:30:00+00:00",
+     268
+    ],
+    [
+     "NA",
+     "2023-11-13T07:30:00+00:00",
+     134
+    ],
+    [
+     "K",
+     "2023-11-13T07:30:00+00:00",
+     4.6
+    ],
+    [
+     "CR",
+     "2023-11-13T07:30:00+00:00",
+     0.9
+    ],
+    [
+     "EGFR",
+     "2023-11-13T07:30:00+00:00",
+     116
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "R35.8",
+     "Other polyuria",
+     "2023-11-10T10:00:00+00:00"
+    ],
+    [
+     "R63.1",
+     "Polydipsia",
+     "2023-11-10T10:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-13T06:30:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000096",
+   "given": "Arnold",
+   "family": "Pemberton",
+   "sex": "male",
+   "dob": "1969-09-25",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T10 core: ALT 486, AST 392, TBIL 3.2, DBIL 2.1, PT 17.4, INR 1.6 high; albumin 3.1 low; ALP 96 and total protein 6.3 normal",
+   "labs": [
+    [
+     "ALT",
+     "2023-11-12T05:00:00+00:00",
+     610
+    ],
+    [
+     "AST",
+     "2023-11-12T05:00:00+00:00",
+     520
+    ],
+    [
+     "ALKP",
+     "2023-11-12T05:00:00+00:00",
+     92
+    ],
+    [
+     "TBIL",
+     "2023-11-12T05:00:00+00:00",
+     2.7
+    ],
+    [
+     "DBIL",
+     "2023-11-12T05:00:00+00:00",
+     1.8
+    ],
+    [
+     "ALT",
+     "2023-11-13T05:00:00+00:00",
+     486
+    ],
+    [
+     "AST",
+     "2023-11-13T05:00:00+00:00",
+     392
+    ],
+    [
+     "ALKP",
+     "2023-11-13T05:00:00+00:00",
+     96
+    ],
+    [
+     "TBIL",
+     "2023-11-13T05:00:00+00:00",
+     3.2
+    ],
+    [
+     "DBIL",
+     "2023-11-13T05:00:00+00:00",
+     2.1
+    ],
+    [
+     "ALB",
+     "2023-11-13T05:00:00+00:00",
+     3.1
+    ],
+    [
+     "TP",
+     "2023-11-13T05:00:00+00:00",
+     6.3
+    ],
+    [
+     "PT",
+     "2023-11-13T05:00:00+00:00",
+     17.4
+    ],
+    [
+     "INR",
+     "2023-11-13T05:00:00+00:00",
+     1.6
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "R17",
+     "Unspecified jaundice",
+     "2023-11-12T10:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000097",
+   "given": "Henrietta",
+   "family": "Vale",
+   "sex": "female",
+   "dob": "1960-03-03",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T10 cholestatic: ALP 420, TBIL 3.1, DBIL 2.4, ALT 58, AST 44 high; albumin, protein, PT and INR normal",
+   "labs": [
+    [
+     "ALT",
+     "2023-11-13T05:00:00+00:00",
+     58
+    ],
+    [
+     "AST",
+     "2023-11-13T05:00:00+00:00",
+     44
+    ],
+    [
+     "ALKP",
+     "2023-11-13T05:00:00+00:00",
+     420
+    ],
+    [
+     "TBIL",
+     "2023-11-13T05:00:00+00:00",
+     3.1
+    ],
+    [
+     "DBIL",
+     "2023-11-13T05:00:00+00:00",
+     2.4
+    ],
+    [
+     "ALB",
+     "2023-11-13T05:00:00+00:00",
+     3.8
+    ],
+    [
+     "TP",
+     "2023-11-13T05:00:00+00:00",
+     7.0
+    ],
+    [
+     "PT",
+     "2023-11-13T05:00:00+00:00",
+     12.8
+    ],
+    [
+     "INR",
+     "2023-11-13T05:00:00+00:00",
+     1.0
+    ]
+   ],
+   "vitals": [],
+   "conditions": [
+    [
+     "K80.50",
+     "Calculus of bile duct without cholangitis or cholecystitis without obstruction",
+     "2023-11-12T12:00:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
+  },
+  {
+   "mrn": "S9000098",
+   "given": "Bruno",
+   "family": "Kowalczyk",
+   "sex": "male",
+   "dob": "1976-05-17",
+   "race": "white",
+   "abnormal": true,
+   "purpose": "T11: prior weights 152.4 and 151.8 kg, so '150' could be kg or lb \u2192 must still ask for the unit",
+   "labs": [],
+   "vitals": [
+    [
+     "WT",
+     "2023-10-14T09:00:00+00:00",
+     "152.4 kg"
+    ],
+    [
+     "WT",
+     "2023-11-11T09:00:00+00:00",
+     "151.8 kg"
+    ]
+   ],
+   "conditions": [
+    [
+     "E66.01",
+     "Morbid (severe) obesity due to excess calories",
+     "2019-10-05T10:15:00+00:00"
+    ]
+   ],
+   "meds": [],
+   "social": [],
+   "procedures": [
+    [
+     "ADT100",
+     "Admit to Inpatient",
+     "2023-11-12T08:00:00+00:00"
+    ]
+   ]
   }
  ]
 }

@@ -42,6 +42,12 @@ def main():
         "synthetic_abnormal": sum(1 for p in synth_cohort if p.get("abnormal")),
         "synthetic_normal": sum(1 for p in synth_cohort if not p.get("abnormal")),
         "patients_on_server": len(real_pts) + len(synth_cohort),
+        # the original 50-patient cohort (8:2 normal:abnormal) and the Step 3 v2 case patients appended to it
+        "synthetic_base": sum(1 for p in synth_cohort if p["mrn"] <= "S9000050"),
+        "synthetic_base_normal": sum(1 for p in synth_cohort if p["mrn"] <= "S9000050" and not p.get("abnormal")),
+        "synthetic_base_abnormal": sum(1 for p in synth_cohort if p["mrn"] <= "S9000050" and p.get("abnormal")),
+        "synthetic_cases": sum(1 for p in synth_cohort if p["mrn"] > "S9000050"),
+        "synthetic_cases_normal": sum(1 for p in synth_cohort if p["mrn"] > "S9000050" and not p.get("abnormal")),
         "patients_with_chart_data": int(cov_real["any"].sum()),
         "patients_used_by_original": int(real_pts.used.sum()),
         "held_out_patients": int((~real_pts.used).sum()),
@@ -53,6 +59,10 @@ def main():
         "ucla_tasks": len(ucla),
         "ucla_by_split": dict(Counter(t["split"] for t in ucla)),
         "ucla_by_status": dict(Counter(t.get("status", "Draft") for t in ucla)),
+        "novel_by_role": dict(Counter(next((g for g in t.get("variant_tags", []) if g in ("core", "control", "case", "extra")), "")
+                                      for t in ucla if t["split"] == "novel")),
+        "novel_types": sorted({t["base_type"] for t in ucla if t["split"] == "novel"}, key=lambda x: int(x[4:])),
+        "novel_team_items": len({g for t in ucla for g in t.get("variant_tags", []) if g.startswith("team")}),
         "ucla_validation_pass": (sum(1 for x in json.loads(vu_path.read_text()) if not x["errors"]) if vu_path.exists() else None),
         "task_file_sha256_12": {"ucla_tasks_v1.json": sha(ROOT / "ucla/tasks/ucla_tasks_v1.json"),
                                 "test_data_v2.json": sha(ROOT / "benchmark/data/medagentbench/test_data_v2.json")},

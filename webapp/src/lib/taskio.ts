@@ -9,7 +9,7 @@ export type RowResult = { row: number; id: string; task: TaskIn | null; errors: 
 
 const LOOKUP = new Set([
   "task1", "task2", "task4", "task6", "task7",
-  "task12", "task14", "task15", "task16", "task17", "task18", "task19", "task20", "task21", "task22",
+  "task12", "task14", "task15", "task16", "task17", "task20", "task21", "task22", "task28",
 ]);
 
 export function tasksToCsv(tasks: Record<string, unknown>[]): string {

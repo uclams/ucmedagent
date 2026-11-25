@@ -82,8 +82,11 @@ def load_tasks(conn) -> list[dict]:
     return tasks
 
 
-def load_runs(conn, files: list[Path]):
-    n_runs = n_steps = 0
+def load_runs(conn, files: list[Path], task_ids: set[str] | None = None):
+    """Load run files. Runs of tasks that are not in the task file (e.g. retired Step 3 v1 tasks) are skipped."""
+    if task_ids is None:
+        task_ids = {t["id"] for t in json.loads((ROOT / "ucla/tasks/combined_340.json").read_text())}
+    n_runs = n_steps = n_skip = 0
     for f in files:
         source = f.stem
         with conn.cursor() as cur, f.open() as fh:
@@ -91,6 +94,9 @@ def load_runs(conn, files: list[Path]):
                 if not line.strip():
                     continue
                 r = json.loads(line)
+                if r["task_id"] not in task_ids:
+                    n_skip += 1
+                    continue
                 rid = f"{source}:{r['task_id']}:{r['run']}"
                 tot = r.get("totals", {})
                 fin = r.get("finished_at")
@@ -121,7 +127,7 @@ def load_runs(conn, files: list[Path]):
                 n_runs += 1
                 n_steps += len(rows)
         conn.commit()
-        print(f"runs from {f.name}: cumulative {n_runs} runs, {n_steps} steps")
+        print(f"runs from {f.name}: cumulative {n_runs} runs, {n_steps} steps" + (f", {n_skip} retired-task runs skipped" if n_skip else ""))
 
 
 def is_synthetic(p: dict, mrn: str) -> bool:

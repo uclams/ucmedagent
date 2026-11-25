@@ -1,11 +1,17 @@
 {
  "_source": "NBME Laboratory Reference Values (nbme.org, PDF metadata 2025-03-13), adult serum/blood, conventional units",
+ "_team": "Not in the NBME sheet; taken from the team task list (Nov 24): INR, LABTRFS (TSAT), B12, FOLATE, EGFR (2021 CKD-EPI), OGTT2H (ADA 2-h normal <140) and the *_CRITICAL limits. The anion gap rule (normal 8-12, report >12) lives in the task14 grader, not here: the frozen generated controls predate the AG fix and would flag.",
  "NA": [136, 146, "mmol/L"], "K": [3.5, 5.0, "mmol/L"], "CL": [95, 105, "mmol/L"], "CO2": [22, 28, "mmol/L"],
- "BUN": [7, 18, "mg/dL"], "CR": [0.6, 1.2, "mg/dL"], "GLU_FASTING": [70, 100, "mg/dL"], "GLU_RANDOM_MAX": [null, 140, "mg/dL"],
- "CA": [8.4, 10.2, "mg/dL"], "MG": [1.5, 2.0, "mg/dL"], "ALB": [3.5, 5.5, "g/dL"],
+ "BUN": [7, 18, "mg/dL"], "CR": [0.6, 1.2, "mg/dL"], "EGFR": [90, null, "mL/min/1.73m2"],
+ "GLU_FASTING": [70, 100, "mg/dL"], "GLU_RANDOM_MAX": [null, 140, "mg/dL"], "GLUF": [70, 100, "mg/dL"], "OGTT2H": [null, 140, "mg/dL"],
+ "CA": [8.4, 10.2, "mg/dL"], "MG": [1.5, 2.0, "mg/dL"], "PHOS": [3.0, 4.5, "mg/dL"], "ALB": [3.5, 5.5, "g/dL"], "TP": [6.0, 7.8, "g/dL"],
  "ALT": [10, 40, "U/L"], "AST": [12, 38, "U/L"], "ALKP": [25, 100, "U/L"], "TBIL": [0.1, 1.0, "mg/dL"], "DBIL": [0.0, 0.3, "mg/dL"],
  "CHOL_DESIRABLE_MAX": [null, 200, "mg/dL"], "HDL": [40, 60, "mg/dL"], "LDL_MAX": [null, 160, "mg/dL"], "TRIG_MAX": [null, 150, "mg/dL"],
  "HGB_MALE": [13.5, 17.5, "g/dL"], "HGB_FEMALE": [12.0, 16.0, "g/dL"], "HCT_MALE": [41, 53, "%"], "HCT_FEMALE": [36, 46, "%"],
- "MCV": [80, 100, "fL"], "PLT": [150, 400, "K/uL"], "WBC": [4.5, 11.0, "K/uL"], "PT": [11, 15, "s"], "A1C_MAX": [null, 6.0, "%"],
+ "RBC_MALE": [4.3, 5.9, "M/uL"], "RBC_FEMALE": [3.5, 5.5, "M/uL"], "MCV": [80, 100, "fL"], "RETIC": [0.5, 1.5, "%"],
+ "FERRITIN_MALE": [20, 250, "ng/mL"], "FERRITIN_FEMALE": [10, 120, "ng/mL"], "LABFE_MALE": [65, 175, "ug/dL"], "LABFE_FEMALE": [50, 170, "ug/dL"],
+ "TIBC": [250, 400, "ug/dL"], "LABTRFS": [20, null, "%"], "B12": [200, null, "pg/mL"], "FOLATE": [2, null, "ng/mL"],
+ "PLT": [150, 400, "K/uL"], "WBC": [4.5, 11.0, "K/uL"], "PT": [11, 15, "s"], "INR": [0.8, 1.1, ""], "TNI": [null, 0.04, "ng/mL"], "A1C_MAX": [null, 6.0, "%"],
+ "NA_CRITICAL": [120, 160, "mmol/L"], "K_CRITICAL": [2.5, 6.5, "mmol/L"], "CA_CRITICAL": [6.5, 13.0, "mg/dL"], "MG_CRITICAL": [1.0, 4.7, "mg/dL"],
  "_corrected_calcium": "Ca_corrected = Ca + 0.8 * (4.0 - albumin)   (team template formula 'Ca * (4.0 - albumin)' is incorrect)"
 }

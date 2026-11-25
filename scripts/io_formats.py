@@ -17,7 +17,7 @@ from pathlib import Path
 
 TASK_COLUMNS = ["new_id", "id", "split", "base_type", "kind", "instruction", "context", "eval_MRN", "sol",
                 "variant_tags", "author", "reviewer", "status", "notes"]
-LOOKUP_TYPES = {"task1", "task2", "task4", "task6", "task7", "task12", "task14", "task15", "task16", "task17", "task18", "task19", "task20", "task21", "task22"}
+LOOKUP_TYPES = {"task1", "task2", "task4", "task6", "task7", "task12", "task14", "task15", "task16", "task17", "task20", "task21", "task22", "task28"}
 RESULT_COLUMNS = ["model_key", "model", "task_id", "split", "run", "status", "correct", "result", "n_steps",
                   "n_get", "n_post", "prompt_tokens", "completion_tokens", "cost_usd", "wall_s", "grader_log"]
 
