@@ -45,40 +45,40 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <Link className="btn" href={`/grade${keep ? `?${keep}` : ""}`}>← Queue</Link>
-        {prevHref && <Link className="btn" href={prevHref}>← Prev (k)</Link>}
-        {nextHref && <Link className="btn" href={nextHref}>Next (j) →</Link>}
-        <h1 className="text-[15px] font-semibold ml-2">Grade {task.id}</h1>
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <Link className="btn btn-sm btn-ghost text-muted" href={`/grade${keep ? `?${keep}` : ""}`}>Queue</Link>
+        {prevHref && <Link className="btn btn-sm" href={prevHref}>Previous <kbd className="kbd">k</kbd></Link>}
+        {nextHref && <Link className="btn btn-sm" href={nextHref}>Next <kbd className="kbd">j</kbd></Link>}
+        <h1 className="text-[16px] font-semibold ml-2">Grade {task.id}</h1>
         <SplitBadge split={task.split} /><Chip>{STEP_LABEL[step] ?? step}</Chip>
         {variant && <Chip tone="accent">{VARIANT_LABEL[variant]}</Chip>}{role && <Chip tone="accent">{role}</Chip>}<Chip>{task.kind}</Chip>
-        {qi >= 0 && <span className="text-[11px] text-muted">queue {qi + 1} / {qItems.length}</span>}
+        {qi >= 0 && <span className="text-[12px] text-muted tnum">{qi + 1} of {qItems.length} in queue</span>}
         {sp.saved && <Chip tone="ok">saved</Chip>}
-        <span className="ml-auto text-[11px]">{blind
-          ? <>Blind mode: model names and auto-grades hidden until you submit. <Link className="link" href={`?${pairQs({ reveal: "1" })}`}>Reveal now</Link></>
+        <span className="ml-auto text-[12px] text-muted">{blind
+          ? <>Blind: model names and automatic grades stay hidden until you submit. <Link className="link" href={`?${pairQs({ reveal: "1" })}`}>Reveal now</Link></>
           : <span className="text-muted">Models revealed{mine.length ? " (you graded this pair)" : ""}.</span>}</span>
       </div>
 
-      <section className="card p-2 mb-2">
-        <div className="text-[12px]"><b>Task:</b> {task.instruction}</div>
-        <details className="mt-1"><summary className="text-[11px] cursor-pointer text-muted">Context given to the agent</summary><p className="pre mt-1">{task.context || "—"}</p></details>
-        <details className="mt-1" open><summary className="text-[11px] cursor-pointer text-muted">Grader&apos;s expected answer</summary>
+      <section className="card px-4 py-3 mb-3">
+        <div className="text-[13px]"><span className="text-muted mr-1.5">Task</span>{task.instruction}</div>
+        <details className="mt-2"><summary className="text-[12px] cursor-pointer text-muted">Context given to the agent</summary><p className="pre mt-1">{task.context || "—"}</p></details>
+        <details className="mt-1" open><summary className="text-[12px] cursor-pointer text-muted">Expected answer</summary>
           {exp ? (
-            <div className="text-[12px] mt-1">
+            <div className="text-[12.5px] mt-1">
               <div>FINISH <code>{JSON.stringify(exp.finish)}</code> · case <b>{exp.case_class}</b> · {exp.note}</div>
               {exp.posts.map(([u, p], i) => <details key={i} className="mt-0.5"><summary className="text-[11px] cursor-pointer">Expected order {i + 1}: POST {u.split("/").pop()}</summary><pre className="pre">{JSON.stringify(p, null, 1)}</pre></details>)}
               {exp.posts.length === 0 && <div className="text-muted">No orders expected.</div>}
             </div>) : <p className="text-[12px] text-muted mt-1">Not available (no reference run for this task).</p>}
         </details>
-        {task.eval_mrn && <div className="text-[11px] mt-1"><Link className="link" href={`/ehr/${task.eval_mrn}`}>Open patient chart</Link></div>}
+        {task.eval_mrn && <div className="text-[12px] mt-2"><Link className="link" href={`/ehr/${task.eval_mrn}`}>Open patient chart</Link></div>}
       </section>
 
       {opts.length === 0 ? <p className="card p-3 text-[12px] text-muted">No runs for this task yet.</p> : (
         <>
-          <form method="get" className="flex flex-wrap items-center gap-2 mb-2 text-[12px]">
+          <form method="get" className="flex flex-wrap items-center gap-2 mb-3 text-[12.5px]">
             {sp.ref && <input type="hidden" name="ref" value={sp.ref} />}{sp.step && <input type="hidden" name="step" value={sp.step} />}{sp.reveal && <input type="hidden" name="reveal" value={sp.reveal} />}
             {(["a", "b"] as const).map((k) => (
-              <label key={k} className="flex items-center gap-1">Model {k.toUpperCase()}
+              <label key={k} className="flex items-center gap-1.5 text-muted">Model {k.toUpperCase()}
                 <select name={k} className="input" defaultValue={k === "a" ? String(ai + 1) : bi !== null ? String(bi + 1) : ""}>
                   {k === "b" && <option value="">(none)</option>}
                   {opts.map((_, i) => <option key={i} value={i + 1}>{optLabel(i)}{mineBy.has(opts[i].id) ? " ✓ graded" : ""}</option>)}
@@ -86,9 +86,9 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
               </label>
             ))}
             <button className="btn" type="submit">Compare</button>
-            <span className="text-muted">{opts.length} run(s) available{blind ? " (anonymised order)" : ""}.</span>
+            <span className="text-muted">{opts.length} run{opts.length === 1 ? "" : "s"} available{blind ? ", shown in random order" : ""}.</span>
           </form>
-          <div className={`grid gap-2 ${B ? "lg:grid-cols-2" : ""}`}>
+          <div className={`grid gap-3 ${B ? "lg:grid-cols-2" : ""}`}>
             {A && <CompactRun runId={A.id} label="Model A" blind={blind} />}
             {B && <CompactRun runId={B.id} label="Model B" blind={blind} />}
           </div>

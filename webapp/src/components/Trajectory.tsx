@@ -24,7 +24,7 @@ async function StepCard({ s, compact, sex }: { s: Step; compact?: boolean; sex?:
         <span className="ml-auto num">{s.prompt_tokens + s.completion_tokens > 0 && `${s.prompt_tokens}+${s.completion_tokens} tok · `}{s.cost_usd > 0 && `${usd(s.cost_usd)} · `}{s.latency_s > 0 && `${s.latency_s.toFixed(1)}s`}</span>
       </div>
       <div className="mt-2">
-        <div className="text-[11px] uppercase tracking-wide text-muted mb-1">Model output</div>
+        <div className="text-[11.5px] text-muted mb-1">Model output</div>
         <div className="pre rounded-md bg-panel-2 p-2 max-h-60 overflow-auto">{s.model_output || <i>(empty)</i>}</div>
       </div>
       {s.url && (
@@ -39,7 +39,7 @@ async function StepCard({ s, compact, sex }: { s: Step; compact?: boolean; sex?:
       {s.model_error && <p className="text-xs text-bad mt-2">{s.model_error}</p>}
       {reads.length > 0 && (
         <div className="mt-2">
-          <div className="text-[11px] uppercase tracking-wide text-muted mb-1">EHR returned {s.read_ids.length} resource(s){s.read_ids.length > reads.length && ` · showing ${reads.length}`}</div>
+          <div className="text-[11.5px] text-muted mb-1">EHR returned {s.read_ids.length} resource(s){s.read_ids.length > reads.length && ` · showing ${reads.length}`}</div>
           <div className="overflow-auto max-h-56 border border-border">
             <table className="tbl text-xs">
               <thead><tr><th>Type</th><th>Code</th><th>Name</th><th>Time</th><th className="num">Value</th></tr></thead>
@@ -99,13 +99,13 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
       </ol>
       <div className="card p-4 mt-3 grid md:grid-cols-2 gap-4 text-sm">
         <div>
-          <div className="text-[11px] uppercase tracking-wide text-muted mb-1">Agent&apos;s final answer</div>
+          <div className="text-[11.5px] text-muted mb-1">Agent&apos;s final answer</div>
           <div className="pre">{run.result ?? "(no FINISH)"}</div>
-          <div className="text-[11px] uppercase tracking-wide text-muted mt-3 mb-1">Grader log</div>
+          <div className="text-[11.5px] text-muted mt-3 mb-1">Grader log</div>
           <div className="pre text-muted">{run.grader_log || "—"}</div>
         </div>
         <div>
-          <div className="text-[11px] uppercase tracking-wide text-muted mb-1">Grader expects</div>
+          <div className="text-[11.5px] text-muted mb-1">Grader expects</div>
           {expected ? (
             <>
               <div className="pre">{JSON.stringify(expected.finish)}</div>

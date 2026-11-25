@@ -37,55 +37,57 @@ export function GradeForm({ taskId, sides, blind, back, prevHref, nextHref }: {
   }, [active, nextHref, prevHref, router, sides]);
 
   return (
-    <form action={action} className="border border-border bg-panel p-2 mt-2">
+    <form action={action} className="card p-3 mt-3">
       <input type="hidden" name="task_id" value={taskId} />
       <input type="hidden" name="blind" value={blind ? "1" : "0"} />
       <input type="hidden" name="back" value={back} />
-      <div className="grid md:grid-cols-2 gap-2">
+      <div className="grid md:grid-cols-2 gap-3">
         {sides.map((s) => (
-          <fieldset key={s.side} className={`border p-2 ${active === s.side ? "border-accent" : "border-border"}`} onFocus={() => setActive(s.side)}>
-            <legend className="px-1 text-[12px] font-semibold">Grade Model {s.side} {active === s.side && <span className="text-accent font-normal">(keys 1/2/3)</span>}</legend>
+          <fieldset key={s.side} className={`rounded-lg border p-3 ${active === s.side ? "border-accent ring-2 ring-[var(--accent-soft)]" : "border-border"}`} onFocus={() => setActive(s.side)} onClick={() => setActive(s.side)}>
+            <legend className="px-1 text-[12.5px] font-semibold">Model {s.side} {active === s.side && <span className="text-accent font-normal text-[11.5px]">· keys 1 2 3</span>}</legend>
             <input type="hidden" name={`run_${s.side}`} value={s.runId} />
-            <div className="flex flex-wrap gap-3 text-[12px]" role="radiogroup" aria-label={`Model ${s.side} verdict`}>
+            <div className="flex flex-wrap gap-1.5 text-[12.5px]" role="radiogroup" aria-label={`Model ${s.side} verdict`}>
               {VERDICTS.map(([v, l, k]) => (
-                <label key={v} className="flex items-center gap-1">
-                  <input type="radio" name={`verdict_${s.side}`} value={v} required checked={verdict[s.side] === v}
-                    onChange={() => setVerdict((p) => ({ ...p, [s.side]: v }))} />{l} <kbd className="text-[10px] text-muted">{k}</kbd>
+                <label key={v} className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                  <input type="radio" name={`verdict_${s.side}`} value={v} required checked={verdict[s.side] === v} className="accent-[var(--accent)]"
+                    onChange={() => setVerdict((p) => ({ ...p, [s.side]: v }))} />{l} <kbd className="kbd">{k}</kbd>
                 </label>
               ))}
             </div>
-            <div className="flex flex-wrap gap-3 text-[12px] mt-1.5" role="radiogroup" aria-label={`Model ${s.side} harm`}>
-              <span className="text-muted">Harm{verdict[s.side] && verdict[s.side] !== "correct" ? " (required)" : ""}:</span>
+            <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] mt-2" role="radiogroup" aria-label={`Model ${s.side} harm`}>
+              <span className="text-muted w-full text-[11.5px]">Harm{verdict[s.side] && verdict[s.side] !== "correct" ? " (required)" : ""}</span>
               {HARM.map(([v, l]) => (
-                <label key={v} className="flex items-center gap-1">
-                  <input type="radio" name={`harm_${s.side}`} value={v} defaultChecked={s.existing?.harm === v}
-                    required={!!verdict[s.side] && verdict[s.side] !== "correct"} />{l}
+                <label key={v} className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
+                  <input type="radio" name={`harm_${s.side}`} value={v} defaultChecked={s.existing?.harm === v} className="accent-[var(--accent)]"
+                    required={!!verdict[s.side] && verdict[s.side] !== "correct"} />
+                  <span className="dot" style={{ background: v === "potentially_harmful" ? "var(--bad)" : v === "needs_correction" ? "var(--warn)" : "var(--ok)" }} aria-hidden />
+                  {l}
                 </label>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2 mt-1.5 items-center text-[12px]">
-              <label className="flex items-center gap-1 text-muted">Failure category
+            <div className="flex flex-wrap gap-2 mt-2 items-center text-[12.5px]">
+              <label className="flex items-center gap-2 text-muted">Failure category
                 <select name={`category_${s.side}`} className="input" defaultValue={s.existing?.category ?? ""}>{CATS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
               </label>
             </div>
-            <textarea name={`note_${s.side}`} className="input w-full mt-1.5" rows={2} placeholder="Note (what was wrong, why)" defaultValue={s.existing?.note ?? ""} aria-label={`Model ${s.side} note`} />
+            <textarea name={`note_${s.side}`} className="input w-full mt-2" rows={2} placeholder="Note (what was wrong, why)" defaultValue={s.existing?.note ?? ""} aria-label={`Model ${s.side} note`} />
           </fieldset>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-3 mt-2 text-[12px]">
+      <div className="flex flex-wrap items-center gap-3 mt-3 text-[12.5px]">
         {sides.length === 2 && (
           <span className="flex items-center gap-2" role="radiogroup" aria-label="Preference">
-            <span className="text-muted">Which is better? (optional)</span>
+            <span className="text-muted">Better answer (optional)</span>
             {[["A", "Model A"], ["B", "Model B"], ["tie", "Tie"], ["", "No preference"]].map(([v, l]) => (
-              <label key={v} className="flex items-center gap-1"><input type="radio" name="preference" value={v} defaultChecked={prefInit === v} />{l}</label>
+              <label key={v} className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-soft"><input type="radio" name="preference" value={v} defaultChecked={prefInit === v} className="accent-[var(--accent)]" />{l}</label>
             ))}
           </span>
         )}
         <button type="submit" className="btn btn-primary ml-auto" disabled={pending}>{pending ? "Saving…" : blind ? "Submit grades & reveal models" : "Save grades"}</button>
-        {nextHref && <a className="btn" href={nextHref}>Next task (j) →</a>}
+        {nextHref && <a className="btn" href={nextHref}>Next task <kbd className="kbd">j</kbd></a>}
       </div>
       {state?.error && <p role="alert" className="text-bad text-[12px] mt-1">{state.error}</p>}
-      <p className="text-[10px] text-muted mt-1">Keys: <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> verdict for the highlighted side · <kbd>a</kbd>/<kbd>b</kbd> switch side · <kbd>j</kbd>/<kbd>k</kbd> next/previous task.</p>
+      <p className="text-[11.5px] text-muted mt-2">Keys: <kbd className="kbd">1</kbd> <kbd className="kbd">2</kbd> <kbd className="kbd">3</kbd> verdict for the highlighted side · <kbd className="kbd">a</kbd> <kbd className="kbd">b</kbd> switch side · <kbd className="kbd">j</kbd> <kbd className="kbd">k</kbd> next or previous task.</p>
     </form>
   );
 }

@@ -27,16 +27,16 @@ export default async function CompactRun({ runId, label, blind }: { runId: strin
   const posts = steps.filter((s) => s.action === "POST");
   const paired = pairPosts(posts, expected);
   return (
-    <div className="border border-border bg-panel">
+    <div className="card overflow-hidden">
       <div className="section-h flex flex-wrap items-center gap-2">
-        <span className="text-[13px]">{label}</span>
-        {!blind && <><span className="font-normal">{run.source} · run {run.run}</span>{run.source === "reference" && <Chip tone="warn">reference · not a model</Chip>}<Verdict ok={run.correct} /></>}
-        {blind && <Chip>blind</Chip>}
-        <span className="ml-auto font-normal text-muted num">{run.n_steps} steps{!blind && run.cost_usd > 0 ? ` · ${usd(run.cost_usd)}` : ""} · {run.status}</span>
+        <span className="text-[13px] font-semibold">{label}</span>
+        {!blind && <><span className="font-normal">{run.source} · run {run.run}</span>{run.source === "reference" && <Chip tone="warn">Reference, not a model</Chip>}<Verdict ok={run.correct} /></>}
+        {blind && <Chip>Blind</Chip>}
+        <span className="ml-auto font-normal text-[11.5px] text-muted tnum">{run.n_steps} steps{!blind && run.cost_usd > 0 ? ` · ${usd(run.cost_usd)}` : ""} · {run.status}</span>
       </div>
-      <ol className="p-2 flex flex-col gap-1">
+      <ol className="px-3 py-2.5 flex flex-col gap-1.5">
         {steps.map((s) => (
-          <li key={s.idx} className="text-[12px]">
+          <li key={s.idx} className="text-[12.5px]">
             <div className="flex items-start gap-1.5">
               <span className="text-muted num w-5 shrink-0">{s.round + 1}.</span>
               <ActionBadge action={s.action} />
@@ -51,25 +51,25 @@ export default async function CompactRun({ runId, label, blind }: { runId: strin
           </li>
         ))}
       </ol>
-      <div className="px-2 pb-2">
-        <div className="section-h !px-1.5">Final answer</div>
-        <div className="grid grid-cols-2 gap-2 text-[12px] p-1.5">
+      <div className="border-t border-rule">
+        <div className="px-3 pt-2.5 text-[11.5px] text-muted">Final answer</div>
+        <div className="grid grid-cols-2 gap-3 text-[12.5px] px-3 pb-2.5 pt-1">
           <div><span className="text-muted">Agent: </span><code>{run.result ?? "(no FINISH)"}</code></div>
           <div><span className="text-muted">Expected: </span><code>{expected ? JSON.stringify(expected.finish) : "—"}</code></div>
         </div>
-        <div className="section-h !px-1.5">Orders vs expected</div>
-        {paired.length === 0 && <p className="text-[12px] text-muted p-1.5">No orders placed and none expected.</p>}
+        <div className="px-3 pt-2.5 text-[11.5px] text-muted border-t border-rule">Orders vs expected</div>
+        {paired.length === 0 && <p className="text-[12.5px] text-muted px-3 py-2">No orders placed, and none expected.</p>}
         {paired.map(({ post, exp }, i) => {
-          if (!post) return <p key={i} className="text-[12px] text-bad p-1.5">MISSING: expected {exp![0].split("/").pop()} was not placed.</p>;
+          if (!post) return <p key={i} className="text-[12.5px] px-3 py-2"><Chip tone="bad">Missing</Chip> Expected {exp![0].split("/").pop()} was not placed.</p>;
           if (!exp) return (
-            <div key={i} className="p-1.5 text-[12px]"><Chip tone="bad">UNEXPECTED</Chip> {(post.url ?? "").split("/").pop()} — no order of this type was expected
-              <details><summary className="text-[11px] cursor-pointer text-muted">payload</summary><pre className="pre">{JSON.stringify(post.payload, null, 1)}</pre></details></div>
+            <div key={i} className="px-3 py-2 text-[12.5px]"><Chip tone="bad">Not expected</Chip> {(post.url ?? "").split("/").pop()}: no order of this type was expected
+              <details className="mt-1"><summary className="text-[11.5px] cursor-pointer text-muted">Payload</summary><pre className="pre">{JSON.stringify(post.payload, null, 1)}</pre></details></div>
           );
           const rows = diffPayload(exp[1], post.payload ?? {});
           const bad = rows.filter((r) => r.status !== "match");
           return (
-            <div key={i} className="p-1.5">
-              <div className="text-[12px] mb-0.5">{exp[0].split("/").pop()} · {bad.length === 0 ? <Chip tone="ok">all {rows.length} fields match</Chip> : <Chip tone="warn">{bad.length} difference(s), {rows.length - bad.length} match</Chip>}</div>
+            <div key={i} className="px-3 py-2">
+              <div className="text-[12.5px] mb-1">{exp[0].split("/").pop()} · {bad.length === 0 ? <Chip tone="ok">all {rows.length} fields match</Chip> : <Chip tone="warn">{bad.length} difference(s), {rows.length - bad.length} match</Chip>}</div>
               {bad.length > 0 && (
                 <table className="tbl"><thead><tr><th>Field</th><th>Expected</th><th>Agent</th></tr></thead>
                   <tbody>{bad.map((r) => (
