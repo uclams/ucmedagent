@@ -117,7 +117,7 @@ export function PatientHeaderBar({
             <option value="">Off: chart only</option>
             {patientRuns.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.correct ? "✓" : "✗"} {r.label}
+                {r.label} · Automatic grade · {r.correct ? "Correct" : "Incorrect"}
               </option>
             ))}
           </select>

@@ -1,6 +1,6 @@
 import { getRun, type Expected } from "@/lib/runs";
 import { diffPayload, VERDICTS } from "@/lib/grading";
-import { ActionBadge, Chip, Verdict } from "@/components/ui";
+import { ActionBadge, Chip, AutomaticGrade } from "@/components/ui";
 import { usd } from "@/lib/stats";
 
 function short(v: unknown) {
@@ -39,7 +39,7 @@ export default async function CompactRun({ runId, label, blind, savedVerdict }: 
       </div>
       {!blind && (
         <div className="flex items-center gap-2 border-b border-rule px-3 py-1.5 text-[11.5px] text-muted">
-          Automatic benchmark grade <Verdict ok={run.correct} />
+          <AutomaticGrade ok={run.correct} />
         </div>
       )}
       <ol className="px-3 py-2.5 flex flex-col gap-1.5">

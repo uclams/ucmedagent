@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getRun, resolveReads, type Step } from "@/lib/runs";
-import { ActionBadge, Chip, SplitBadge, Verdict } from "@/components/ui";
+import { ActionBadge, Chip, SplitBadge, AutomaticGrade } from "@/components/ui";
 import { fmtTime } from "@/lib/consts";
 import { usd } from "@/lib/stats";
 import { Val } from "@/components/Val";
@@ -79,7 +79,7 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
           <span className="font-semibold">{run.source}</span>
           {run.source === "reference" && <Chip tone="warn">reference run · not a model</Chip>}
           <Chip>run {run.run}</Chip>
-          <Verdict ok={run.correct} />
+          <AutomaticGrade ok={run.correct} />
           <Chip tone={run.status === "completed" ? "neutral" : "bad"}>{run.status}</Chip>
           {task && <SplitBadge split={task.split} />}
           <span className="ml-auto text-xs text-muted num">{run.n_steps} steps · {run.prompt_tokens + run.completion_tokens} tokens · {usd(run.cost_usd)} · {run.wall_s?.toFixed(1)}s</span>

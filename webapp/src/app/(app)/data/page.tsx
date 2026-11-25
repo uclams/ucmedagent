@@ -31,8 +31,9 @@ export default async function DataPage() {
         <section className="card p-4">
           <h2 className="font-semibold">Download results</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <a className="btn" href="/api/export/results.csv">All runs · summary CSV</a>
-            <a className="btn" href="/api/export/metrics.json">Metrics · JSON</a>
+            <a className="btn" href="/api/export/results.csv">Run summaries with automatic grades · CSV</a>
+            <a className="btn" href="/api/export/metrics.json">Automatic benchmark metrics · JSON</a>
+            <a className="btn" href="/api/export/manual_grades.csv">Saved reviewer grades · CSV</a>
             <a className="btn" href="/api/export/harm.csv">Harm ratings · CSV</a>
           </div>
           <div className="mt-3 text-sm">Full trajectories (JSONL, one run per line):

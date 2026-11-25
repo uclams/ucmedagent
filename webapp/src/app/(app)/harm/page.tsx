@@ -89,7 +89,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
     <div>
       <PageTitle
         title="Clinical Harm Review"
-        sub="Prioritized queue of failed model runs (Step 3 novel & clinical action errors first). Rate each failure as harmless, needs correction, or potentially harmful."
+        sub="Model runs marked incorrect by the automatic grader (Step 3 novel & clinical action errors first). Rate each failure as harmless, needs correction, or potentially harmful."
       >
         <a className="btn" href="/api/export/harm.csv">
           Download harm_ratings.csv

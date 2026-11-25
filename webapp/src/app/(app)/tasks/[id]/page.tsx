@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { q } from "@/lib/db";
-import { PageTitle, SplitBadge, Chip, Verdict, RunLink } from "@/components/ui";
+import { PageTitle, SplitBadge, Chip, AutomaticGrade, RunLink } from "@/components/ui";
 import { usd } from "@/lib/stats";
 
 export default async function TaskDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -29,12 +29,12 @@ export default async function TaskDetail({ params }: { params: Promise<{ id: str
       <h2 className="text-sm font-semibold mt-6 mb-2">Runs</h2>
       <div className="card overflow-x-auto">
         <table className="tbl">
-          <thead><tr><th>Model / source</th><th className="num">Run</th><th>Status</th><th>Verdict</th><th>FINISH answer</th><th className="num">Steps</th><th className="num">Cost</th><th className="num">Time (s)</th></tr></thead>
+          <thead><tr><th>Model / source</th><th className="num">Run</th><th>Status</th><th>Grade</th><th>FINISH answer</th><th className="num">Steps</th><th className="num">Cost</th><th className="num">Time (s)</th></tr></thead>
           <tbody>
             {runs.map((r) => (
               <tr key={r.id}>
                 <td><RunLink id={r.id}>{r.source}</RunLink>{r.source === "reference" && <> <Chip tone="warn">not a model</Chip></>}</td>
-                <td className="num">{r.run}</td><td>{r.status}</td><td><Verdict ok={r.correct} /></td>
+                <td className="num">{r.run}</td><td>{r.status}</td><td><AutomaticGrade ok={r.correct} /></td>
                 <td className="pre max-w-[320px]">{r.result ?? "—"}</td><td className="num">{r.n_steps}</td>
                 <td className="num">{usd(r.cost_usd)}</td><td className="num">{r.wall_s?.toFixed(1)}</td>
               </tr>

@@ -34,7 +34,7 @@ export default async function Tasks({ searchParams }: { searchParams: Promise<Re
 
   return (
     <div>
-      <PageTitle title="Task explorer" sub="Every task in the benchmark. Cells show runs correct / runs for each model." />
+      <PageTitle title="Task explorer" sub="Every task in the benchmark. Cells show how many runs the automatic grader marked correct for each model." />
       <Filters
         values={sp}
         fields={[

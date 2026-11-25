@@ -1,21 +1,21 @@
 import Link from "next/link";
 import { SPLIT_LABEL } from "@/lib/consts";
 
-export function Verdict({ ok }: { ok: boolean | null | undefined }) {
-  if (ok === null || ok === undefined) return <span className="text-muted">—</span>;
+export function AutomaticGrade({ ok }: { ok: boolean | null | undefined }) {
+  if (ok === null || ok === undefined) return <span className="text-muted">Automatic grade unavailable</span>;
   return ok ? (
     <span className="badge badge-ok">
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
         <path d="M5 12.5l4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      Correct
+      Automatic grade · Correct
     </span>
   ) : (
     <span className="badge badge-bad">
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
         <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
       </svg>
-      Incorrect
+      Automatic grade · Incorrect
     </span>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ActionBadge, Chip, Verdict } from "@/components/ui";
+import { ActionBadge, Chip, AutomaticGrade } from "@/components/ui";
 
 export type ReplayStepLite = {
   idx: number;
@@ -68,7 +68,7 @@ export function ReplayBar({
         <Link className="link text-[12.5px]" href={`/runs/${encodeURIComponent(run.id)}`}>
           {run.source} · {run.task_id} · run {run.run}
         </Link>
-        <Verdict ok={run.correct} />
+        <AutomaticGrade ok={run.correct} />
         <span className="text-[12px] text-muted inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-sm bg-hl border border-[var(--warn)]/50" aria-hidden />
           {totalReadCount} chart record{totalReadCount !== 1 ? "s" : ""} read by the agent

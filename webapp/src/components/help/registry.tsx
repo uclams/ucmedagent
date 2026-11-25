@@ -339,7 +339,7 @@ export const HELP: HelpEntry[] = [
       { n: 2, text: "Model A and Model B are anonymised options. Choose which two runs to compare, or leave the defaults." },
       { n: 3, text: "Read both runs: requests, returned data, orders and final answers." },
       { n: 4, text: "For each side choose a verdict (correct, partially correct, incorrect). Harm is required when the verdict is not correct. Add a failure category and a short note." },
-      { n: 5, text: "Submit. The model names and the automatic grades are revealed after you submit." },
+      { n: 5, text: "Submit. Each model card shows your saved grade and the automatic benchmark grade after you submit." },
       { n: 6, text: "Move through the queue with Next and Prev." },
     ],
     tips: [

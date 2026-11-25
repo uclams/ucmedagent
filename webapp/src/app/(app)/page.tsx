@@ -148,8 +148,8 @@ export default async function Overview() {
         title="Overview"
         sub={
           syntheticOnly
-            ? "Benchmark runs on the synthetic patient cases. Success rates use 95% Wilson confidence intervals."
-            : `${count({ step: "original" })} original Stanford tasks and ${count({ ucla: true })} UCLA tasks, up to 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use 95% Wilson confidence intervals.`
+            ? "Benchmark runs on the synthetic patient cases. Success rates use automatic benchmark grades and 95% Wilson confidence intervals."
+            : `${count({ step: "original" })} original Stanford tasks and ${count({ ucla: true })} UCLA tasks, up to 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use automatic benchmark grades and 95% Wilson confidence intervals.`
         }
       >
         <Link href="/grade" className="btn">

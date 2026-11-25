@@ -2,7 +2,7 @@ import { q } from "@/lib/db";
 import { sources, sourceLabel } from "@/lib/queries";
 import { Filters } from "@/components/Filters";
 import { taskWhere, TASK_FILTER_FIELDS } from "@/lib/tags";
-import { PageTitle, RunLink, SplitBadge, Verdict } from "@/components/ui";
+import { PageTitle, RunLink, SplitBadge, AutomaticGrade } from "@/components/ui";
 import { usd } from "@/lib/stats";
 
 export default async function Runs({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -26,16 +26,16 @@ export default async function Runs({ searchParams }: { searchParams: Promise<Rec
       <Filters values={sp} fields={[
         { name: "source", label: "Model", options: src.map((s) => ({ v: s.source, label: sourceLabel(s) })) },
         ...TASK_FILTER_FIELDS,
-        { name: "verdict", label: "Verdict", options: [{ v: "correct", label: "Correct" }, { v: "incorrect", label: "Incorrect" }] },
+        { name: "verdict", label: "Automatic grade", options: [{ v: "correct", label: "Correct" }, { v: "incorrect", label: "Incorrect" }] },
       ]} />
       <div className="card overflow-x-auto">
         <table className="tbl">
-          <thead><tr><th>Run</th><th>Task</th><th>Split</th><th>Patient</th><th>Status</th><th>Verdict</th><th className="num">Steps</th><th className="num">Cost</th></tr></thead>
+          <thead><tr><th>Run</th><th>Task</th><th>Split</th><th>Patient</th><th>Status</th><th>Grade</th><th className="num">Steps</th><th className="num">Cost</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
                 <td><RunLink id={r.id}>{r.source} · r{r.run}</RunLink></td><td>{r.task_id}</td><td><SplitBadge split={r.split} /></td>
-                <td>{r.eval_mrn ?? "—"}</td><td>{r.status}</td><td><Verdict ok={r.correct} /></td>
+                <td>{r.eval_mrn ?? "—"}</td><td>{r.status}</td><td><AutomaticGrade ok={r.correct} /></td>
                 <td className="num">{r.n_steps}</td><td className="num">{usd(r.cost_usd)}</td>
               </tr>
             ))}
