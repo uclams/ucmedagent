@@ -41,20 +41,21 @@ const tabIs = (q: URLSearchParams, t: string) => (q.get("tab") ?? "review") === 
 
 /** Steps shared by every chart view; tab-specific steps are appended. */
 const CHART_STEPS: HelpStep[] = [
-  { n: 1, text: "The patient tab shows whose chart is open. Copy the MRN, switch to another chart, or close the chart to go back to Patient Lists." },
+  { n: 1, text: "The patient tab shows whose chart is open. Copy the MRN, switch patients, or close the chart to go back to Patient Lists. The arrows left of the activity tabs go back and forward." },
   {
     n: 2,
-    text: "The Storyboard on the left summarizes the patient: name, age, sex, MRN and date of birth; whether the patient is synthetic or a de-identified Stanford record; the inpatient day; alerts; the latest vitals and key labs; problems; and the benchmark tasks that use this chart.",
+    text: "The Storyboard on the left summarizes the patient: name, sex, age, date of birth and MRN; whether the patient is synthetic or a de-identified Stanford record; a search box for this chart; alerts; the admission day; the latest vitals; how many results arrived in the last 72 hours; key labs; problems; active medications; and the benchmark tasks that use this chart.",
   },
-  { n: 3, text: "The activity tabs move between Summary, Results Review, Flowsheets, MAR, Problem List and Orders." },
+  { n: 3, text: "The activity tabs move between Summary, Chart Review, Results, Flowsheets, MAR, Problem List and Orders." },
   { n: 4, text: "The range control limits time-based views to the 1, 3, 7 or 30 days before the benchmark clock, or All. Edit appears only on synthetic charts." },
-  { n: 5, text: "Replay agent run lays one model run over the chart, so you can see what the agent read and what it ordered." },
+  { n: 5, text: "Agent replay lays one model run over the chart, so you can see what the agent read and what it ordered." },
 ];
 
 const CHART_TIPS: ReactNode[] = [
   "This is the same FHIR data the agents query. Every time is relative to the fixed benchmark clock, 2023-11-13 10:15 (UTC).",
   "H and L mark values outside the NBME adult reference range; HH and LL mark critical values. Hover a flagged value to see the range.",
-  "Italic Storyboard fields such as allergies, code status and unit are display placeholders. They are not stored on the FHIR server, and no task uses them.",
+  "Allergies, code status and isolation show “Not recorded”: the MedAgentBench FHIR server has no such data, and no task uses them.",
+  "Type in “Search this chart” to find a lab, vital, medication, problem or order and jump straight to it.",
 ];
 
 export const HELP: HelpEntry[] = [
@@ -95,10 +96,10 @@ export const HELP: HelpEntry[] = [
       },
     ],
     tips: [
-      "Rows the agent received are highlighted in yellow in every tab. Turn on Agent-read only in Results Review to see just those rows.",
+      "Rows the agent received are highlighted in yellow in every tab. Turn on Read by agent in Results to see just those rows.",
       "POST orders are never executed on the FHIR server; the grader reads them from the run's history. That is why the chart itself does not change.",
       "The cart's check compares the resource type, code and dose only. The run's verdict always comes from the grader. Open the trajectory for the full grader log.",
-      "Pick “Normal chart view” in the replay selector to leave replay mode.",
+      "Choose “Off: chart only” in the Agent replay selector, or click Exit replay, to leave replay mode.",
     ],
     docs: "/docs/workflows/chart-replay",
     related: [{ href: "/docs/concepts/agent-runs", label: "How an agent run works" }],
@@ -106,7 +107,7 @@ export const HELP: HelpEntry[] = [
   {
     id: "chart-results",
     match: (p, q) => CHART.test(p) && tabIs(q, "results"),
-    title: "Results Review",
+    title: "Results",
     summary: "Every lab result in the selected range, grouped by panel, with the newest collection times on the left.",
     visual: <ChartSchematic variant="results" />,
     steps: [
@@ -121,7 +122,7 @@ export const HELP: HelpEntry[] = [
     id: "chart-flowsheets",
     match: (p, q) => CHART.test(p) && tabIs(q, "flowsheets"),
     title: "Flowsheets",
-    summary: "Vital signs in the same grid layout as Results Review: one row per measurement, one column per reading.",
+    summary: "Vital signs in the same grid layout as Results: one row per measurement, one column per reading.",
     visual: <ChartSchematic variant="flowsheets" />,
     steps: [
       ...CHART_STEPS,
@@ -174,6 +175,20 @@ export const HELP: HelpEntry[] = [
     docs: "/docs/pages/patient-chart#orders",
   },
   {
+    id: "chart-review",
+    match: (p, q) => CHART.test(p) && tabIs(q, "chart"),
+    title: "Chart Review",
+    summary: "Every record in this chart in one list, newest first: labs, vitals, medications, problems and orders.",
+    visual: <ChartSchematic variant="chart" />,
+    steps: [
+      ...CHART_STEPS,
+      { n: 6, text: "Filter by record type with the buttons in the section header: All, Labs, Vitals, Medications, Problems or Orders." },
+      { n: 7, text: "Read down the list to see what happened when. During a replay, rows the agent received are yellow." },
+    ],
+    tips: ["Long charts show the 300 most recent records; Results and Flowsheets show complete grids.", ...CHART_TIPS.slice(1, 2)],
+    docs: "/docs/pages/patient-chart",
+  },
+  {
     id: "chart",
     match: (p) => CHART.test(p),
     title: "Patient chart",
@@ -187,9 +202,9 @@ export const HELP: HelpEntry[] = [
       },
       {
         n: 7,
-        text: "The calculators show corrected calcium, the anion gap, creatinine change between encounters, the hemoglobin trend, 10-year ASCVD risk (or which inputs are missing) and how old the last A1c is.",
+        text: "Calculations show corrected calcium, the anion gap, creatinine change between encounters, the hemoglobin trend, 10-year ASCVD risk (or which inputs are missing) and how old the last A1c is.",
       },
-      { n: 8, text: "Key results shows each lab's latest value, where it sits in the reference range, when it was resulted, how many results exist, and a trend line." },
+      { n: 8, text: "Vitals show the last 24 hours as a min–max range plus the most recent reading. Key results show each lab's latest value, where it sits in the reference range, when it was resulted and a trend line." },
     ],
     tips: CHART_TIPS,
     docs: "/docs/pages/patient-chart",

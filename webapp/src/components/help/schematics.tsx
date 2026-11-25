@@ -154,22 +154,24 @@ export function PatientListsSchematic() {
   );
 }
 
-export type ChartVariant = "summary" | "results" | "flowsheets" | "meds" | "problems" | "orders" | "replay" | "edit";
+export type ChartVariant = "summary" | "chart" | "results" | "flowsheets" | "meds" | "problems" | "orders" | "replay" | "edit";
 
 const TABS: [string, number][] = [
-  ["Summary", 44],
-  ["Results Review", 62],
-  ["Flowsheets", 48],
-  ["MAR", 30],
-  ["Problem List", 52],
-  ["Orders", 34],
+  ["Summary", 38],
+  ["Chart Review", 50],
+  ["Results", 34],
+  ["Flowsheets", 44],
+  ["MAR", 24],
+  ["Problems", 38],
+  ["Orders", 32],
 ];
 const TAB_OF: Record<ChartVariant, string> = {
   summary: "Summary",
-  results: "Results Review",
+  chart: "Chart Review",
+  results: "Results",
   flowsheets: "Flowsheets",
   meds: "MAR",
-  problems: "Problem List",
+  problems: "Problems",
   orders: "Orders",
   replay: "Summary",
   edit: "Summary",
@@ -181,16 +183,23 @@ function chartContent(v: ChartVariant): SBox[] {
     case "summary":
       return [
         { x: X, y: 78, w: W, h: 12, kind: "soft", text: "Alerts for this chart", n: 6, nAt: "tr" },
-        { x: X, y: 94, w: 88, h: 42, label: "BMP", lines: 3 },
-        { x: X + 92, y: 94, w: 88, h: 42, label: "CBC", lines: 3 },
-        { x: X + 184, y: 94, w: 90, h: 42, label: "Calculators", lines: 3, n: 7, nAt: "tr" },
-        { x: X, y: 140, w: W, h: 58, label: "Key results · range · trend", rows: 4, cols: 6, n: 8, nAt: "tr" },
-        { x: X, y: 202, w: 135, h: 36, label: "Active problems", lines: 3 },
-        { x: X + 139, y: 202, w: 135, h: 36, label: "Active medications", lines: 3 },
+        { x: X, y: 94, w: 166, h: 30, label: "Vitals · 24 h min–max", rows: 2, cols: 4, n: 8, nAt: "tl" },
+        { x: X, y: 128, w: 81, h: 34, label: "BMP", lines: 2 },
+        { x: X + 85, y: 128, w: 81, h: 34, label: "CBC", lines: 2 },
+        { x: X, y: 166, w: 166, h: 72, label: "Key results · range · trend", rows: 4, cols: 5 },
+        { x: X + 170, y: 94, w: 104, h: 30, label: "Problem list", lines: 2 },
+        { x: X + 170, y: 128, w: 104, h: 30, label: "Medications", lines: 2 },
+        { x: X + 170, y: 162, w: 104, h: 44, label: "Calculations", lines: 3, n: 7, nAt: "tr" },
+        { x: X + 170, y: 210, w: 104, h: 28, label: "Encounters", lines: 1 },
+      ];
+    case "chart":
+      return [
+        { x: X, y: 78, w: W, h: 12, kind: "input", text: "All · Labs · Vitals · Medications · Problems · Orders", n: 6, nAt: "tr" },
+        { x: X, y: 94, w: W, h: 144, label: "Every record, newest first", rows: 9, cols: 5, n: 7, nAt: "tr" },
       ];
     case "results":
       return [
-        { x: X, y: 78, w: W, h: 12, kind: "input", text: "Search components · Abnormal only · Agent-read only", n: 6, nAt: "tr" },
+        { x: X, y: 78, w: W, h: 12, kind: "input", text: "Filter results · Abnormal only · Read by agent", n: 6, nAt: "tr" },
         { x: X, y: 94, w: W, h: 144, label: "Chemistry  ·  newest result first", rows: 9, cols: 7, n: 7, nAt: "tr" },
       ];
     case "flowsheets":
@@ -237,13 +246,14 @@ export function ChartSchematic({ variant = "summary" }: { variant?: ChartVariant
         BAR,
         { x: 0, y: 18, w: 400, h: 17, kind: "panel" },
         { x: 6, y: 21, w: 112, h: 11, kind: "tabActive", text: "Marquez, Elena  ×", n: 1 },
-        { x: 284, y: 21, w: 110, h: 11, kind: variant === "replay" ? "soft" : "input", text: "Replay agent run ▾", n: 5, nAt: "tr" },
+        { x: 284, y: 21, w: 110, h: 11, kind: variant === "replay" ? "soft" : "input", text: "Agent replay ▾", n: 5, nAt: "tr" },
         { x: 6, y: 40, w: 96, h: 204, kind: "panel" },
-        { x: 6, y: 40, w: 96, h: 30, kind: "dark", label: "MARQUEZ, Elena", lines: 2 },
-        { x: 10, y: 76, w: 88, h: 26, kind: "ghost", label: "Alerts", lines: 2 },
-        { x: 10, y: 106, w: 88, h: 34, kind: "ghost", label: "Vitals", lines: 3 },
-        { x: 10, y: 144, w: 88, h: 34, kind: "ghost", label: "Key labs", lines: 3 },
-        { x: 10, y: 182, w: 88, h: 26, kind: "ghost", label: "Problems", lines: 2 },
+        { x: 10, y: 43, w: 88, h: 22, kind: "ghost", label: "Marquez, Elena", lines: 2 },
+        { x: 10, y: 68, w: 88, h: 10, kind: "input", text: "Search this chart" },
+        { x: 10, y: 82, w: 88, h: 24, kind: "ghost", label: "Alerts · admission", lines: 2 },
+        { x: 10, y: 110, w: 88, h: 30, kind: "ghost", label: "Vitals · new results", lines: 2 },
+        { x: 10, y: 144, w: 88, h: 32, kind: "ghost", label: "Key labs", lines: 3 },
+        { x: 10, y: 180, w: 88, h: 28, kind: "ghost", label: "Problems · meds", lines: 2 },
         { x: 10, y: 212, w: 88, h: 28, kind: "ghost", label: "Benchmark tasks", lines: 2 },
         ...tabs,
         { x: 292, y: 57, w: 66, h: 11, kind: "input", text: "Range: 7 days" },
