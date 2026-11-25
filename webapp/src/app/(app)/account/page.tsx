@@ -82,7 +82,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
             </div>
             {factors.map((f) => (
               <div key={f.id} className="text-muted">
-                {f.name ?? "Authenticator app"} · added {when(f.createdAt)}
+                Authenticator app · added {when(f.createdAt)}
               </div>
             ))}
             <p className="text-muted">Replacing it (for example after getting a new phone) asks you to scan a new code; the old app stops working once the new one is confirmed.</p>

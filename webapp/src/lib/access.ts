@@ -8,16 +8,24 @@ export function devBypassEmail(): string | null {
   return email && isAllowed(email) ? email : null;
 }
 
-/** Mutations must come from a page on this origin (browsers send Origin on every form POST). */
+/**
+ * Mutations must come from a page on this origin.
+ * The app sends `Referrer-Policy: no-referrer`, so browsers submit plain form posts with `Origin: null`; a real Origin
+ * is compared with the host, otherwise the browser's `Sec-Fetch-Site` must say `same-origin`. A bare `null` origin
+ * (also what a hostile page can produce) is never enough on its own.
+ */
 export function sameOrigin(req: Request): boolean {
   const origin = req.headers.get("origin");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  if (!origin || !host) return false;
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
+  if (origin && origin !== "null") {
+    if (!host) return false;
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
   }
+  return req.headers.get("sec-fetch-site") === "same-origin";
 }
 
 /** Only same-site relative paths survive as redirect targets; anything else falls back to `fallback`. */

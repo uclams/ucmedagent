@@ -4,8 +4,13 @@ This guide is for teammates and reviewing physicians. The app is a research prot
 It is not affiliated with UCLA Health or Epic Systems, and it holds de-identified data covered by the study DUA.
 All screenshots below show **synthetic (fictional) patients only**.
 
-**Signing in.** Open `https://ucmedagent.com`, enter your study email, and type the one-time PIN that arrives by email (Cloudflare Access).
-Only the emails on the study list can get in. If you are locked out, ask the team lead.
+**Signing in.** The first time, open the setup link the study lead sends you, press **Continue**, choose a password
+(at least 12 characters, letters and a number), then scan the QR code with an authenticator app on your phone (Google
+Authenticator, Microsoft Authenticator, 1Password, Authy or Apple Passwords) and type the 6-digit code it shows.
+After that, sign in at `https://ucmedagent.com` with your email and password, then the current code from the app. The app
+asks for a new code every 12 hours. Only the emails on the study list can get in. Lost your phone or forgot your password?
+Ask the study lead for a new setup link. To change your password or move to a new phone, open your initials in the top
+right and choose **Account & security**.
 
 ---
 

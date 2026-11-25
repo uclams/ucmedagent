@@ -88,9 +88,10 @@ class Jar {
   }
 }
 
-async function call(jar, method, p, { form, json = false, origin = BASE } = {}) {
+async function call(jar, method, p, { form, json = false, origin = BASE, site } = {}) {
   const headers = { cookie: jar.header() };
   if (origin) headers.origin = origin;
+  if (site) headers["sec-fetch-site"] = site;
   if (json) headers.accept = "application/json";
   let body;
   if (form) {
@@ -158,7 +159,12 @@ try {
   check("setup link opens a confirmation page without signing in", r.status === 200 && r.text.includes("Continue") && jar.auth().length === 0);
   r = await call(jar, "POST", "/auth/link", { form: { token_hash: tokenHash, type: vtype }, origin: "https://evil.example" });
   check("setup link POST from another origin is refused", r.status === 303 && loc(r) === "/login?error=origin" && jar.auth().length === 0);
-  r = await call(jar, "POST", "/auth/link", { form: { token_hash: tokenHash, type: vtype } });
+  r = await call(jar, "POST", "/auth/link", { form: { token_hash: tokenHash, type: vtype }, origin: "null", site: "cross-site" });
+  check("'Origin: null' from a cross-site page is refused", r.status === 303 && loc(r) === "/login?error=origin" && jar.auth().length === 0);
+  r = await call(jar, "POST", "/auth/link", { form: { token_hash: tokenHash, type: vtype }, origin: "" });
+  check("a POST with neither Origin nor Sec-Fetch-Site is refused", r.status === 303 && loc(r) === "/login?error=origin" && jar.auth().length === 0);
+  // What a browser sends for a plain form post under Referrer-Policy: no-referrer.
+  r = await call(jar, "POST", "/auth/link", { form: { token_hash: tokenHash, type: vtype }, origin: "null", site: "same-origin" });
   check("Continue redeems the link and opens /setup", r.status === 303 && loc(r) === "/setup" && jar.auth().length > 0, loc(r));
   const flags = jar.flags.get(jar.auth()[0]) ?? [];
   check("session cookie is httpOnly and SameSite=Lax", flags.includes("httponly") && flags.includes("samesite=lax"), flags.join(";"));
@@ -200,8 +206,8 @@ try {
   check("account page shows two-step verification on", r.status === 200 && r.text.includes("Two-step verification") && r.text.includes(">On<"));
 
   // 6. Sign out, sign back in
-  r = await call(jar, "POST", "/auth/signout", { form: {} });
-  check("sign out", r.status === 303 && loc(r).startsWith("/login") && jar.auth().length === 0, loc(r));
+  r = await call(jar, "POST", "/auth/signout", { form: {}, origin: "null", site: "same-origin" });
+  check("sign out (plain form post, as a browser sends it)", r.status === 303 && loc(r).startsWith("/login") && jar.auth().length === 0, loc(r));
   r = await call(jar, "GET", "/");
   check("signed out again: redirected to /login", r.status === 307 && loc(r).startsWith("/login"));
   r = await call(jar, "POST", "/auth/login", { form: { email: ALLOWED_EMAIL, password: PASSWORD + "nope" }, json: true });
