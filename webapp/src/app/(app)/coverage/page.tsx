@@ -51,7 +51,7 @@ export default async function Coverage({ searchParams }: { searchParams: Promise
         <table className="tbl">
           <thead><tr><th>Code</th><th>Name</th><th className="num">Patients</th><th className="num">Held-out pts</th><th className="num">Pts within 24h</th><th className="num">Records</th></tr></thead>
           <tbody>{codes.map((c) => (
-            <tr key={c.code}><td className="font-medium">{c.code}</td><td>{c.display}</td><td className="num">{c.patients}</td>
+            <tr key={c.code || "(none)"}><td className="font-medium">{c.code || <span className="text-subtle font-normal">(no code)</span>}</td><td>{c.display || <span className="text-subtle">Text-only observation</span>}</td><td className="num">{c.patients}</td>
               <td className="num">{c.held_out ? <Chip tone="accent">{c.held_out}</Chip> : 0}</td><td className="num">{c.with_24h}</td><td className="num">{c.n.toLocaleString()}</td></tr>
           ))}</tbody>
         </table>
