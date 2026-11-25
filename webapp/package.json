@@ -12,13 +12,18 @@
     "deploy": "node scripts/sync-data.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "predev": "node scripts/sync-data.mjs",
-    "prebuild": "node scripts/sync-data.mjs"
+    "prebuild": "node scripts/sync-data.mjs",
+    "auth:admin": "node scripts/auth-admin.mjs",
+    "auth:config": "node scripts/supabase-auth-config.mjs",
+    "test:auth": "node --experimental-strip-types --test scripts/auth-policy.test.mjs",
+    "e2e:auth": "node scripts/e2e-auth.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.18",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.0",
     "csv-parse": "^7.0.3",
     "csv-stringify": "^6.9.0",
-    "jose": "^6.2.18",
     "next": "15.5.29",
     "pg": "^8.23.1",
     "react": "19.1.10",
