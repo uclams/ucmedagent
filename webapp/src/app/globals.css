@@ -283,4 +283,92 @@
   .flag-h { color: var(--flag-h); font-weight: 600; }
   .flag-l { color: var(--flag-l); font-weight: 600; }
   .flag-crit { display: inline-flex; align-items: center; height: 15px; padding: 0 4px; border-radius: 3px; background: var(--crit); color: #fff; font-size: 10px; font-weight: 600; }
+
+  /* Login EHR agent workflow diagram: defaults to complete static state; opts in to motion under no-preference */
+  .ehr-diagram .ehr-packet { display: none; }
+
+  .ehr-diagram .ehr-task-focus,
+  .ehr-diagram .ehr-ph-1,
+  .ehr-diagram .ehr-ph-2,
+  .ehr-diagram .ehr-ph-3,
+  .ehr-diagram .ehr-step-1-hi,
+  .ehr-diagram .ehr-step-2-hi,
+  .ehr-diagram .ehr-step-3-hi,
+  .ehr-diagram .ehr-order-placeholder,
+  .ehr-diagram .ehr-eval-pending { opacity: 0; }
+
+  .ehr-diagram .ehr-ph-1-txt,
+  .ehr-diagram .ehr-ph-2-txt,
+  .ehr-diagram .ehr-ph-3-txt { fill: var(--muted); }
+  .ehr-diagram .ehr-ph-4 { opacity: 1; }
+  .ehr-diagram .ehr-ph-4-txt { fill: var(--panel); }
+
+  .ehr-diagram .ehr-bus-get,
+  .ehr-diagram .ehr-bus-res,
+  .ehr-diagram .ehr-bus-post { opacity: 0.7; }
+
+  .ehr-diagram .ehr-orbit { transform-box: fill-box; transform-origin: center; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ehr-diagram .ehr-packet { display: inline; }
+    .ehr-diagram .ehr-orbit { animation: ehr-spin 12s linear infinite; }
+    .ehr-diagram .ehr-ph-1 { animation: ehr-ph1 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-2 { animation: ehr-ph2 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-3 { animation: ehr-ph3 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-4 { animation: ehr-ph4 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-1-txt { animation: ehr-ph1t 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-2-txt { animation: ehr-ph2t 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-3-txt { animation: ehr-ph3t 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-ph-4-txt { animation: ehr-ph4t 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-task-focus { animation: ehr-task 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-1 { animation: ehr-step1 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-2 { animation: ehr-step2 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-3 { animation: ehr-step3 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-1-hi { animation: ehr-step1-hi 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-2-hi { animation: ehr-step2-hi 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-step-3-hi { animation: ehr-step3-hi 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-bus-get { stroke-dasharray: 260; stroke-dashoffset: 260; animation: ehr-bus-get 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-bus-res { stroke-dasharray: 260; stroke-dashoffset: 260; animation: ehr-bus-res 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-bus-post { stroke-dasharray: 220; stroke-dashoffset: 220; animation: ehr-bus-post 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-lbl-get { animation: ehr-lbl-get 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-lbl-res { animation: ehr-lbl-res 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-lbl-post { animation: ehr-lbl-post 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-mg-scan { animation: ehr-mg-scan 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-order-placeholder { animation: ehr-order-hold 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-order-card { animation: ehr-order-in 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .ehr-diagram .ehr-eval-pending { animation: ehr-eval-pend 12s ease-in-out infinite; }
+    .ehr-diagram .ehr-eval-pass { animation: ehr-eval-pass 12s ease-in-out infinite; }
+  }
+
+  .ehr-diagram[data-paused="true"] * {
+    animation-play-state: paused !important;
+  }
 }
+
+@keyframes ehr-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ehr-ph1 { 0%, 2% { opacity: 0; } 4%, 17% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes ehr-ph2 { 0%, 17% { opacity: 0; } 20%, 38% { opacity: 1; } 41%, 100% { opacity: 0; } }
+@keyframes ehr-ph3 { 0%, 38% { opacity: 0; } 41%, 61% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes ehr-ph4 { 0%, 61% { opacity: 0; } 64%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes ehr-ph1t { 0%, 2% { fill: var(--muted); } 4%, 17% { fill: var(--panel); } 20%, 100% { fill: var(--muted); } }
+@keyframes ehr-ph2t { 0%, 17% { fill: var(--muted); } 20%, 38% { fill: var(--accent-fg); } 41%, 100% { fill: var(--muted); } }
+@keyframes ehr-ph3t { 0%, 38% { fill: var(--muted); } 41%, 61% { fill: var(--panel); } 64%, 100% { fill: var(--muted); } }
+@keyframes ehr-ph4t { 0%, 61% { fill: var(--muted); } 64%, 94% { fill: var(--panel); } 97%, 100% { fill: var(--muted); } }
+@keyframes ehr-task { 0%, 2% { opacity: 0; } 5%, 18% { opacity: 1; } 23%, 100% { opacity: 0; } }
+@keyframes ehr-step1 { 0%, 14% { opacity: 0.35; } 18%, 95% { opacity: 1; } 98%, 100% { opacity: 0.35; } }
+@keyframes ehr-step2 { 0%, 49% { opacity: 0.35; } 53%, 95% { opacity: 1; } 98%, 100% { opacity: 0.35; } }
+@keyframes ehr-step3 { 0%, 62% { opacity: 0.35; } 66%, 95% { opacity: 1; } 98%, 100% { opacity: 0.35; } }
+@keyframes ehr-step1-hi { 0%, 15% { opacity: 0; } 19%, 36% { opacity: 1; } 41%, 100% { opacity: 0; } }
+@keyframes ehr-step2-hi { 0%, 50% { opacity: 0; } 54%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes ehr-step3-hi { 0%, 63% { opacity: 0; } 67%, 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes ehr-bus-get { 0%, 18% { stroke-dashoffset: 260; opacity: 0; } 20% { opacity: 1; } 34% { stroke-dashoffset: 0; opacity: 1; } 41%, 95% { stroke-dashoffset: 0; opacity: 0.28; } 98%, 100% { stroke-dashoffset: 260; opacity: 0; } }
+@keyframes ehr-bus-res { 0%, 38% { stroke-dashoffset: 260; opacity: 0; } 40% { opacity: 1; } 53% { stroke-dashoffset: 0; opacity: 1; } 60%, 95% { stroke-dashoffset: 0; opacity: 0.28; } 98%, 100% { stroke-dashoffset: 260; opacity: 0; } }
+@keyframes ehr-bus-post { 0%, 64% { stroke-dashoffset: 220; opacity: 0; } 66% { opacity: 1; } 78% { stroke-dashoffset: 0; opacity: 1; } 95% { stroke-dashoffset: 0; opacity: 0.45; } 98%, 100% { stroke-dashoffset: 220; opacity: 0; } }
+@keyframes ehr-lbl-get { 0%, 17% { opacity: 0.45; } 20%, 37% { opacity: 1; } 42%, 100% { opacity: 0.55; } }
+@keyframes ehr-lbl-res { 0%, 37% { opacity: 0.45; } 40%, 56% { opacity: 1; } 62%, 100% { opacity: 0.55; } }
+@keyframes ehr-lbl-post { 0%, 63% { opacity: 0.45; } 66%, 94% { opacity: 1; } 98%, 100% { opacity: 0.45; } }
+@keyframes ehr-mg-scan { 0%, 31% { opacity: 0; } 35%, 54% { opacity: 1; } 60%, 95% { opacity: 0.45; } 98%, 100% { opacity: 0; } }
+@keyframes ehr-order-hold { 0%, 75% { opacity: 1; } 79%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes ehr-order-in { 0%, 75% { opacity: 0; transform: translateY(6px); } 80%, 95% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; transform: translateY(6px); } }
+@keyframes ehr-eval-pend { 0%, 80% { opacity: 1; } 83%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes ehr-eval-pass { 0%, 80% { opacity: 0; } 84%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
