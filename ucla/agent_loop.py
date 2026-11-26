@@ -148,9 +148,10 @@ class ModelClient:
         raise RuntimeError(f"model call failed after retries: {last_err!r}")
 
 
-def run_case(case: dict, client, run: int = 1, api_base: str = FHIR_API_BASE, max_round: int = MAX_ROUND) -> Trajectory:
+def run_case(case: dict, client, run: int = 1, api_base: str = FHIR_API_BASE, max_round: int = MAX_ROUND,
+             *, read_fhir=None) -> Trajectory:
     """`client` needs .model, .params and .chat(history) -> (text, usage)."""
-    send_get_request = _SEND_GET
+    send_get_request = read_fhir or _SEND_GET
     traj = Trajectory(task_id=case["id"], model=client.model, run=run, started_at=time.time(), model_params=dict(client.params))
     traj.history.append({"role": "user", "content": build_prompt(case, api_base)})
 

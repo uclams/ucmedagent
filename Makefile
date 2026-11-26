@@ -59,3 +59,7 @@ build: ## Lint and production-build the webapp
 
 lint: ## Run ESLint on the webapp
 	cd webapp && pnpm lint
+
+.PHONY: free-scheduler
+free-scheduler: ## Install or restart the local macOS free-model scheduler
+	$(PY) scripts/install_free_scheduler.py

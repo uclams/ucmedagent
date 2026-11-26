@@ -81,3 +81,17 @@ cp webapp/.env.example webapp/.env.local  # set DATABASE_URL, DEV_USER_EMAIL, AL
   1. In the frozen original cohort, three generated normals (`S9000013`, `S9000027`, `S9000050`) have albumin-corrected Ca just below 8.4, and 27 generated normals have independently sampled `Na/Cl/CO2` giving `AG > 12` (the webapp now flags these anion gaps, since `reference_ranges.json` has `AG` 8–12). No Step 3 v2 task uses these values: the electrolyte cases run on the designed patients `S9000051`–`S9000053`. `scripts/synth_patients.py` has the physiology fix for a future cohort, but `data/synthetic/cohort.json` is frozen: regenerating changes 36 of the first 50 patients and invalidates the graded Step 1 runs, so `--generate` refuses to overwrite it without `--force`. Run `.venv/bin/python scripts/mab.py audit-cohort` to list them.
   2. The electrolyte and liver panels (8 and 9 lab codes) would exceed the 8-round limit if an agent fetched one code per `GET`. Their contexts now say that several codes can be requested in one call (`code=NA,K,CL`); the server supports comma-separated codes.
 - **Guides:** Physician brief in `ucla/tasks/PHYSICIAN_BRIEF.md`; rewording rules in `ucla/tasks/reworded_candidates.md`; webapp docs in `webapp/README.md` and `webapp/docs/TEAM_GUIDE.md`.
+
+### Continuous free-model runs
+
+Run `make free-scheduler` to install or restart the macOS user LaunchAgent. It starts at login and works while the Mac, local FHIR server and network are available. On another platform, run `.venv/bin/python scripts/free_scheduler.py` under a process supervisor. The worker reads the project's existing OpenRouter credential and refreshes its catalog hourly. Only named text models with the `:free` suffix and zero published inference prices qualify.
+
+Each API turn shares the 20-request/minute allowance. The worker checks the account's remaining UTC-day quota at startup and at least every five minutes during inference, observes provider cooldowns and reads retry/reset headers. If the account has an additional hourly ceiling, install with `.venv/bin/python scripts/install_free_scheduler.py --hourly N`. Other programs using the account share provider-side limits. [OpenRouter limits](https://openrouter.ai/docs/api/reference/limits)
+
+The queue cycles through models, synthetic patients and task types. Each model repeats the case list after its current pass finishes. It includes frozen UCLA tasks assigned to synthetic charts and a latest-glucose task for each of the original 50 synthetic patients. Supplemental cases have a separate split and task IDs. Each model sees only the assigned synthetic chart. Orders are simulated by the benchmark.
+
+Completed JSON trajectories are written atomically to `outputs/free-scheduler/runs/<model>/<task>.<repeat>.json` with the model, MRN, split, actions, answer, benchmark grade, usage and cost. The SQLite database checkpoints completed turns and chart reads so deferred cases can resume. An interrupted in-flight request can require another call. Outputs stay local and separate from published benchmark results.
+
+- Check the service with `launchctl print gui/$(id -u)/edu.ucla.medagentbench.free-models`.
+- Follow results and throttling with `tail -f outputs/free-scheduler/worker.log`.
+- Stop it with `launchctl bootout gui/$(id -u)/edu.ucla.medagentbench.free-models`. To also disable login startup, move its plist out of `~/Library/LaunchAgents`.

@@ -19,3 +19,5 @@ outputs/runs/
 outputs/logs/
 data/derived/*
 !data/derived/synthetic_cohort.json
+
+outputs/free-scheduler/
