@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { SPLIT_LABEL } from "@/lib/consts";
 
+export function ScoreOnlyNotice() {
+  return <p className="rounded-md border border-rule bg-panel-2 p-3 text-sm"><strong>Score only.</strong> The source trajectory is withheld. The final answer, actions and orders are unavailable in this workspace.</p>;
+}
+
 export function AutomaticGrade({ ok }: { ok: boolean | null | undefined }) {
   if (ok === null || ok === undefined) return <span className="text-muted">Automatic grade unavailable</span>;
   return ok ? (

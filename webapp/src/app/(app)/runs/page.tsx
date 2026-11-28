@@ -16,8 +16,8 @@ export default async function Runs({ searchParams }: { searchParams: Promise<Rec
   where.push(...taskWhere({ step: sp.step, variant: sp.variant, role: sp.role, ptype: sp.ptype }, "t", params));
   if (sp.qs) add("(r.task_id ILIKE $? OR t.eval_mrn ILIKE $?)", `%${sp.qs}%`);
   const page = Math.max(1, Number(sp.page ?? 1));
-  const rows = await q<{ id: string; source: string; task_id: string; run: number; status: string; correct: boolean; n_steps: number; cost_usd: number; split: string; eval_mrn: string | null }>(
-    `SELECT r.id, r.source, r.task_id, r.run, r.status, r.correct, r.n_steps, r.cost_usd, t.split, t.eval_mrn
+  const rows = await q<{ id: string; source: string; task_id: string; run: number; status: string; correct: boolean; evidence: string; n_steps: number; cost_usd: number; split: string; eval_mrn: string | null }>(
+    `SELECT r.id, r.source, r.task_id, r.run, r.status, r.correct, r.evidence, r.n_steps, r.cost_usd, t.split, t.eval_mrn
        FROM runs r JOIN tasks t ON t.id = r.task_id ${where.length ? "WHERE " + where.join(" AND ") : ""}
       ORDER BY r.source, length(r.task_id), r.task_id, r.run LIMIT 200 OFFSET ${(page - 1) * 200}`, params);
   return (
@@ -36,7 +36,7 @@ export default async function Runs({ searchParams }: { searchParams: Promise<Rec
               <tr key={r.id}>
                 <td><RunLink id={r.id}>{r.source} · r{r.run}</RunLink></td><td>{r.task_id}</td><td><SplitBadge split={r.split} /></td>
                 <td>{r.eval_mrn ?? "—"}</td><td>{r.status}</td><td><AutomaticGrade ok={r.correct} /></td>
-                <td className="num">{r.n_steps}</td><td className="num">{usd(r.cost_usd)}</td>
+                <td className="num">{r.evidence === "score_only" ? "Withheld" : r.n_steps}</td><td className="num">{usd(r.cost_usd)}</td>
               </tr>
             ))}
           </tbody>

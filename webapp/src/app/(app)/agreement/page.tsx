@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireUser } from "@/lib/session";
 import { q } from "@/lib/db";
 import { cohenKappa } from "@/lib/kappa";
 import { pct } from "@/lib/stats";
@@ -7,7 +8,7 @@ import { roleOf, stepOf, variantOf, STEP_LABEL, VARIANT_LABEL, TASK_FILTER_FIELD
 import { Filters } from "@/components/Filters";
 
 type G = { run_id: string; task_id: string; source: string; run: number; rater_email: string; verdict: string; harm: string | null; auto: boolean;
-  split: string; base_type: string; variant_tags: string[] };
+  evidence: string; preference_pending: boolean; split: string; base_type: string; variant_tags: string[] };
 
 const k = (x: number | null) => (x === null ? "—" : x.toFixed(2));
 
@@ -20,11 +21,12 @@ function AgreeRow({ label, rows }: { label: string; rows: G[] }) {
 }
 
 export default async function Agreement({ searchParams }: { searchParams: Promise<{ ref?: string; step?: string; variant?: string; role?: string; ptype?: string }> }) {
-  const sp = await searchParams;
+  const [sp, rater] = await Promise.all([searchParams, requireUser()]);
   const all = await q<G>(
-    `SELECT mg.run_id, mg.task_id, mg.source, mg.run, mg.rater_email, mg.verdict, mg.harm, r.correct auto, t.split, t.base_type, t.variant_tags
-       FROM manual_grades mg JOIN runs r ON r.id = mg.run_id JOIN tasks t ON t.id = mg.task_id
-      WHERE $1::boolean OR mg.source <> 'reference'`, [sp.ref === "1"]);
+    `SELECT mg.run_id, mg.task_id, mg.source, mg.run, mg.rater_email, mg.verdict, mg.harm, mg.preference_pending, r.evidence, r.correct auto, t.split, t.base_type, t.variant_tags
+       FROM manual_grade_status mg JOIN runs r ON r.id = mg.run_id JOIN tasks t ON t.id = mg.task_id
+      WHERE NOT mg.verdict_pending AND ($1::boolean OR mg.source <> 'reference')`, [sp.ref === "1"]);
+  const [pending] = await q<{ n: number }>("SELECT count(*)::int n FROM manual_grade_status WHERE verdict_pending");
   const rows = all.filter((g) => (!sp.step || stepOf(g) === sp.step) && (!sp.variant || g.variant_tags?.includes(sp.variant)) && (!sp.role || g.variant_tags?.includes(sp.role))
     && (!sp.ptype || g.variant_tags?.includes(sp.ptype) || (sp.ptype === "real_patient" && !g.variant_tags?.includes("synthetic_patient") && g.split === "original")));
 
@@ -55,10 +57,15 @@ export default async function Agreement({ searchParams }: { searchParams: Promis
   const pooledK = cohenKappa(pooled.a, pooled.b);
   const disAuto = rows.filter((r) => (r.verdict === "correct") !== r.auto);
   const disRaters = multi.filter(([, gs]) => new Set(gs.map((g) => g.verdict)).size > 1);
-  const gradeLink = (g: G) => `/grade/${encodeURIComponent(g.task_id)}?run=${encodeURIComponent(g.run_id)}&reveal=1${g.source === "reference" ? "&ref=1" : ""}`;
+  const gradeLink = (g: G) => {
+    if (g.preference_pending && g.rater_email === rater) return `/grade/${encodeURIComponent(g.task_id)}?review=1`;
+    if (g.evidence === "score_only") return `/runs/${encodeURIComponent(g.run_id)}`;
+    return `/grade/${encodeURIComponent(g.task_id)}?run=${encodeURIComponent(g.run_id)}&reveal=1${g.source === "reference" ? "&ref=1" : ""}`;
+  };
 
   return (
     <div>
+      {pending.n > 0 && <p className="card p-2 mb-2 text-sm">{pending.n} {pending.n === 1 ? "verdict awaiting source re-review is" : "verdicts awaiting source re-review are"} excluded from agreement.</p>}
       <div className="flex flex-wrap items-end gap-2 mb-2">
         <div>
           <h1 className="text-[15px] font-semibold">Agreement</h1>

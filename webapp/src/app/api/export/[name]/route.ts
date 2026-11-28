@@ -1,3 +1,4 @@
+import batch from "@/data/steps12.json";
 import { NextResponse, type NextRequest } from "next/server";
 import { stringify } from "csv-stringify/sync";
 import { q } from "@/lib/db";
@@ -17,6 +18,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   const split = sp.get("split");
   const source = sp.get("source");
 
+  if (name === "steps12.csv") {
+    const rows = batch.models.map((m) => ({ release: batch.release, ...m,
+      runs_per_step: batch.tasks_per_step * batch.repeats, runs_combined: 2 * batch.tasks_per_step * batch.repeats,
+      tasks_per_step: batch.tasks_per_step, attempts_per_task: batch.repeats }));
+    return download(stringify(rows, { header: true }), "steps12.csv", "text/csv; charset=utf-8");
+  }
   if (name === "tasks.json" || name === "tasks.csv") {
     const rows = await q<{ raw: Record<string, unknown> }>(`SELECT raw FROM tasks ${split ? "WHERE split = $1" : ""} ORDER BY id`, split ? [split] : []);
     const tasks = rows.map((r) => r.raw);
@@ -30,12 +37,12 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   }
   if (name === "results.csv") {
     const rows = await q<Record<string, unknown>>(
-      `SELECT r.model_key, r.model, r.task_id, r.split, r.run, r.status, r.correct, r.result, r.n_steps,
-              (SELECT count(*) FROM steps s WHERE s.run_id = r.id AND s.action = 'GET')::int n_get,
-              (SELECT count(*) FROM steps s WHERE s.run_id = r.id AND s.action = 'POST')::int n_post,
+      `SELECT r.model_key, r.model, r.task_id, r.split, r.run, r.status, r.correct, r.result, CASE WHEN r.evidence <> 'score_only' THEN r.n_steps END AS n_steps, r.evidence,
+              CASE WHEN r.evidence <> 'score_only' THEN (SELECT count(*) FROM steps s WHERE s.run_id = r.id AND s.action = 'GET')::int END n_get,
+              CASE WHEN r.evidence <> 'score_only' THEN (SELECT count(*) FROM steps s WHERE s.run_id = r.id AND s.action = 'POST')::int END n_post,
               r.prompt_tokens, r.completion_tokens, r.cost_usd, r.wall_s, r.grader_log, r.source
          FROM runs r ${source ? "WHERE r.source = $1" : ""} ORDER BY r.source, r.task_id, r.run`, source ? [source] : []);
-    return download(stringify(rows, { header: true, columns: [...RESULT_COLUMNS, "source"], cast: { boolean: (v) => (v ? "true" : "false") } }), `results${source ? "_" + source : ""}.csv`, "text/csv; charset=utf-8");
+    return download(stringify(rows, { header: true, columns: [...RESULT_COLUMNS, "source", "evidence"], cast: { boolean: (v) => (v ? "true" : "false") } }), `results${source ? "_" + source : ""}.csv`, "text/csv; charset=utf-8");
   }
   if (name === "trajectories.jsonl") {
     if (!source) return NextResponse.json({ error: "?source= is required (files are large)" }, { status: 400 });
@@ -45,10 +52,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
     const by = new Map<string, Record<string, unknown>[]>();
     for (const s of steps) { const { run_id, ...rest } = s; (by.get(run_id) ?? by.set(run_id, []).get(run_id)!).push(rest); }
     const body = runs.map((r) => JSON.stringify({
-      task_id: r.task_id, model_key: r.model_key, model: r.model, run: r.run, status: r.status, correct: r.correct, result: r.result,
+      evidence: r.evidence, task_id: r.task_id, model_key: r.model_key, model: r.model, run: r.run, status: r.status, correct: r.correct, result: r.result,
       grader_log: r.grader_log, split: r.split, wall_s: r.wall_s, model_params: r.model_params, expected: r.expected,
-      totals: { prompt_tokens: r.prompt_tokens, completion_tokens: r.completion_tokens, cost_usd: r.cost_usd, n_steps: r.n_steps },
-      steps: by.get(String(r.id)) ?? [],
+      totals: { prompt_tokens: r.prompt_tokens, completion_tokens: r.completion_tokens, cost_usd: r.cost_usd, n_steps: r.evidence === "score_only" ? null : r.n_steps },
+      steps: r.evidence === "score_only" ? null : by.get(String(r.id)) ?? [],
     })).join("\n") + "\n";
     return download(body, `${source}.jsonl`, "application/x-ndjson");
   }
@@ -86,9 +93,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   if (name === "manual_grades.csv") {
     // Read by scripts/metrics.py as data/manual_grades.csv (also: scripts/export_web.py --dump-manual-grades data/manual_grades.csv)
     const rows = await q<Record<string, unknown>>(
-      `SELECT model_key, task_id, run, rater_email, verdict, harm, category, note, preference, source, run_id, side, blind, created_at
-         FROM manual_grades ORDER BY task_id, model_key, run, rater_email`);
-    return download(stringify(rows, { header: true, columns: ["model_key", "task_id", "run", "rater_email", "verdict", "harm", "category", "note", "preference", "source", "run_id", "side", "blind", "created_at"],
+      `SELECT model_key, task_id, run, rater_email, verdict, harm, category, note, preference, source, run_id, side, blind, created_at, verdict_pending, preference_pending
+         FROM manual_grade_status ORDER BY task_id, model_key, run, rater_email`);
+    return download(stringify(rows, { header: true, columns: ["model_key", "task_id", "run", "rater_email", "verdict", "harm", "category", "note", "preference", "source", "run_id", "side", "blind", "created_at", "verdict_pending", "preference_pending"],
       cast: { date: (d) => d.toISOString(), boolean: (v) => (v ? "true" : "false") } }), "manual_grades.csv", "text/csv; charset=utf-8");
   }
   if (name === "harm.csv") {

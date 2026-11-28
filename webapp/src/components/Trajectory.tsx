@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getRun, resolveReads, type Step } from "@/lib/runs";
-import { ActionBadge, Chip, SplitBadge, AutomaticGrade } from "@/components/ui";
+import { ActionBadge, Chip, SplitBadge, AutomaticGrade, ScoreOnlyNotice } from "@/components/ui";
 import { fmtTime } from "@/lib/consts";
 import { usd } from "@/lib/stats";
 import { Val } from "@/components/Val";
@@ -71,6 +71,7 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
   const data = await getRun(runId);
   if (!data) return <p className="text-sm text-bad">Run not found: {runId}</p>;
   const { run, steps, expected, task } = data;
+  if (run.evidence === "score_only") return <section className="card p-4 space-y-3"><h2 className="font-semibold">{run.source} · run {run.run} · {run.task_id}</h2><AutomaticGrade ok={run.correct} /><ScoreOnlyNotice /></section>;
   const [pt] = task?.eval_mrn ? await q<{ gender: string }>(`SELECT gender FROM patients WHERE mrn = $1`, [task.eval_mrn]) : [];
   return (
     <div>
@@ -94,6 +95,7 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
           </div>
         )}
       </div>
+      {run.evidence === "synthetic_replay" && <p className="mb-2 text-xs text-muted">Verified synthetic actions, chart references, order payloads and final answer. Original conversation logs are held in the restricted archive.</p>}
       <ol className="flex flex-col gap-2">
         {steps.map((s) => <StepCard key={s.idx} s={s} compact={compact} sex={pt?.gender} />)}
       </ol>

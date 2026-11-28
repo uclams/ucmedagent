@@ -262,22 +262,63 @@
 
 | model_key        |   tasks_covered |   min_runs_new_patient |   min_runs_novel |   min_runs_original |   min_runs_reworded |   tasks_total | complete   |
 |:-----------------|----------------:|-----------------------:|-----------------:|--------------------:|--------------------:|--------------:|:-----------|
+| fable-5.2        |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| gemini-4-neon    |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | gemma-4-26b      |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
+| gpt-4o           |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| gpt-6.2-astra    |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| gpt-6.2-sol      |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | haiku-5.5        |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
 | llama-3.3-70b    |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
-| nemotron-3-super |              65 |                    nan |                1 |                 nan |                 nan |           425 | False      |
+| nemotron-3-super |             125 |                      3 |                1 |                 nan |                   3 |           425 | False      |
+| opus-5.5         |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 
 ## partial_sr_by_step
 
 | model_key        | step   |   k |   n |     sr |   ci_lo |   ci_hi |
 |:-----------------|:-------|----:|----:|-------:|--------:|--------:|
+| fable-5.2        | step1  |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
+| fable-5.2        | step2  |  77 |  90 | 0.8556 |  0.7684 |  0.9136 |
+| gemini-4-neon    | step1  |  65 |  90 | 0.7222 |  0.622  |  0.8042 |
+| gemini-4-neon    | step2  |  52 |  90 | 0.5778 |  0.4746 |  0.6746 |
+| gpt-4o           | step1  |  57 |  90 | 0.6333 |  0.5302 |  0.7255 |
+| gpt-4o           | step2  |  56 |  90 | 0.6222 |  0.519  |  0.7154 |
+| gpt-6.2-astra    | step1  |  55 |  90 | 0.6111 |  0.5078 |  0.7053 |
+| gpt-6.2-astra    | step2  |  60 |  90 | 0.6667 |  0.5642 |  0.7555 |
+| gpt-6.2-sol      | step1  |  54 |  90 | 0.6    |  0.4967 |  0.6951 |
+| gpt-6.2-sol      | step2  |  55 |  90 | 0.6111 |  0.5078 |  0.7053 |
+| nemotron-3-super | step1  |  37 |  90 | 0.4111 |  0.3151 |  0.5144 |
+| nemotron-3-super | step2  |  42 |  90 | 0.4667 |  0.3671 |  0.569  |
 | nemotron-3-super | step3  |  35 |  65 | 0.5385 |  0.4185 |  0.6541 |
+| opus-5.5         | step1  |  74 |  90 | 0.8222 |  0.7306 |  0.8875 |
+| opus-5.5         | step2  |  74 |  90 | 0.8222 |  0.7306 |  0.8875 |
 
 ## partial_sr_by_variant
 
-| model_key        | step   | variant   |   k |   n |     sr |   ci_lo |   ci_hi |
-|:-----------------|:-------|:----------|----:|----:|-------:|--------:|--------:|
-| nemotron-3-super | step3  | case      |  21 |  36 | 0.5833 |  0.422  |  0.7286 |
-| nemotron-3-super | step3  | control   |   8 |  15 | 0.5333 |  0.3012 |  0.7519 |
-| nemotron-3-super | step3  | core      |   6 |  12 | 0.5    |  0.2538 |  0.7462 |
-| nemotron-3-super | step3  | extra     |   0 |   2 | 0      |  0      |  0.6576 |
+| model_key        | step   | variant      |   k |   n |     sr |   ci_lo |   ci_hi |
+|:-----------------|:-------|:-------------|----:|----:|-------:|--------:|--------:|
+| fable-5.2        | step2  | A_team       |  27 |  30 | 0.9    |  0.7438 |  0.9654 |
+| fable-5.2        | step2  | B_abbrev     |  25 |  30 | 0.8333 |  0.6644 |  0.9266 |
+| fable-5.2        | step2  | C_identifier |  25 |  30 | 0.8333 |  0.6644 |  0.9266 |
+| gemini-4-neon    | step2  | A_team       |  17 |  30 | 0.5667 |  0.392  |  0.7262 |
+| gemini-4-neon    | step2  | B_abbrev     |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
+| gemini-4-neon    | step2  | C_identifier |  20 |  30 | 0.6667 |  0.4878 |  0.8077 |
+| gpt-4o           | step2  | A_team       |  18 |  30 | 0.6    |  0.4232 |  0.7541 |
+| gpt-4o           | step2  | B_abbrev     |  21 |  30 | 0.7    |  0.5212 |  0.8334 |
+| gpt-4o           | step2  | C_identifier |  17 |  30 | 0.5667 |  0.392  |  0.7262 |
+| gpt-6.2-astra    | step2  | A_team       |  21 |  30 | 0.7    |  0.5212 |  0.8334 |
+| gpt-6.2-astra    | step2  | B_abbrev     |  18 |  30 | 0.6    |  0.4232 |  0.7541 |
+| gpt-6.2-astra    | step2  | C_identifier |  21 |  30 | 0.7    |  0.5212 |  0.8334 |
+| gpt-6.2-sol      | step2  | A_team       |  21 |  30 | 0.7    |  0.5212 |  0.8334 |
+| gpt-6.2-sol      | step2  | B_abbrev     |  16 |  30 | 0.5333 |  0.3614 |  0.6977 |
+| gpt-6.2-sol      | step2  | C_identifier |  18 |  30 | 0.6    |  0.4232 |  0.7541 |
+| nemotron-3-super | step2  | A_team       |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
+| nemotron-3-super | step2  | B_abbrev     |  12 |  30 | 0.4    |  0.2459 |  0.5768 |
+| nemotron-3-super | step2  | C_identifier |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
+| nemotron-3-super | step3  | case         |  21 |  36 | 0.5833 |  0.422  |  0.7286 |
+| nemotron-3-super | step3  | control      |   8 |  15 | 0.5333 |  0.3012 |  0.7519 |
+| nemotron-3-super | step3  | core         |   6 |  12 | 0.5    |  0.2538 |  0.7462 |
+| nemotron-3-super | step3  | extra        |   0 |   2 | 0      |  0      |  0.6576 |
+| opus-5.5         | step2  | A_team       |  26 |  30 | 0.8667 |  0.7032 |  0.9469 |
+| opus-5.5         | step2  | B_abbrev     |  23 |  30 | 0.7667 |  0.5907 |  0.8821 |
+| opus-5.5         | step2  | C_identifier |  25 |  30 | 0.8333 |  0.6644 |  0.9266 |

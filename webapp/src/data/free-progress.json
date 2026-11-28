@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-11-28T03:05:32+00:00",
+  "splits": {
+    "new_patient": 69,
+    "novel": 738,
+    "supplemental_glucose": 547
+  },
+  "total": 1354,
+  "models": 9,
+  "patients": 98,
+  "cost_usd": 0.0
+}

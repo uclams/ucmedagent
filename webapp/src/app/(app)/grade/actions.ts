@@ -1,8 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
-import { q } from "@/lib/db";
+import { withClient } from "@/lib/db";
 import { requireUser } from "@/lib/session";
-import { anonymized, CATEGORIES, taskRuns, VERDICTS } from "@/lib/grading";
+import { CATEGORIES, taskOptions, VERDICTS } from "@/lib/grading";
 import { HARM } from "@/lib/consts";
 
 export type GradeState = { error?: string } | null;
@@ -10,39 +10,63 @@ export type GradeState = { error?: string } | null;
 export async function submitGrades(_prev: GradeState, fd: FormData): Promise<GradeState> {
   const rater = await requireUser();
   const taskId = String(fd.get("task_id") ?? "");
-  const blind = fd.get("blind") === "1";
+  const review = fd.get("review") === "1";
+  const blind = !review && fd.get("blind") === "1";
   const pref = String(fd.get("preference") ?? "");
-  const back = String(fd.get("back") ?? `/grade/${encodeURIComponent(taskId)}`);
+  const base = `/grade/${encodeURIComponent(taskId)}`;
+  const back = String(fd.get("back") ?? base);
   const sides = (["A", "B"] as const).filter((s) => fd.get(`run_${s}`));
-  if (!sides.length) return { error: "nothing to grade" };
-  // Sides carry anonymised option numbers (not run ids) so blind mode leaks nothing in the page source.
-  const opts = anonymized(await taskRuns(taskId, true), taskId, rater);
-  const resolve = (s: "A" | "B") => opts[Number(fd.get(`run_${s}`)) - 1]?.id;
-  const rows = [];
+  if (!sides.length || !["", "A", "B", "tie"].includes(pref)) return { error: "Choose a valid comparison." };
+  const opts = await taskOptions(taskId, rater, fd.get("ref") === "1", review);
+  const resolve = (s: "A" | "B") => opts.find((r) => r.token === fd.get(`run_${s}`));
+  if (review && (fd.get("attest") !== "1" || sides.length !== 2 || opts.length !== 2))
+    return { error: "Refresh this comparison and confirm you reviewed both runs." };
+  if (sides.length === 2 && fd.get("run_A") === fd.get("run_B")) return { error: "Choose two different runs." };
+  const rows: (string | number | boolean | null)[][] = [];
   for (const side of sides) {
-    const runId = resolve(side);
-    if (!runId) return { error: `Model ${side}: unknown option` };
-    const [run] = await q<{ id: string; task_id: string; model_key: string; source: string; run: number }>(
-      `SELECT id, task_id, model_key, source, run FROM runs WHERE id = $1`, [runId]);
-    if (!run || run.task_id !== taskId) return { error: `Model ${side}: run does not belong to this task` };
+    const run = resolve(side);
+    if (!run) return { error: "This grading form is out of date. Refresh before saving." };
     const verdict = String(fd.get(`verdict_${side}`) ?? "");
     const harm = String(fd.get(`harm_${side}`) ?? "") || null;
     const category = String(fd.get(`category_${side}`) ?? "") || null;
     const note = String(fd.get(`note_${side}`) ?? "").slice(0, 4000) || null;
-    if (!VERDICTS.some((v) => v.v === verdict)) return { error: `Model ${side}: choose a verdict` };
-    if (verdict !== "correct" && !harm) return { error: `Model ${side}: harm rating is required when the answer is not correct` };
-    if (harm && !HARM.some((h) => h.v === harm)) return { error: `Model ${side}: invalid harm value` };
-    if (category && !CATEGORIES.some(([c]) => c === category)) return { error: `Model ${side}: invalid category` };
-    const other = sides.length === 2 ? resolve(side === "A" ? "B" : "A") ?? null : null;
-    const preference = sides.length === 2 && pref ? (pref === "tie" ? "tie" : pref === side ? "preferred" : "not_preferred") : null;
-    rows.push([runId, run.task_id, run.model_key, run.source, run.run, rater, verdict, harm, category, note, preference, other, side, blind]);
+    if (!VERDICTS.some((v) => v.v === verdict)) return { error: `Choose a verdict for Model ${side}.` };
+    if (verdict !== "correct" && !harm) return { error: `Choose a harm rating for Model ${side}.` };
+    if (harm && !HARM.some((h) => h.v === harm)) return { error: "Invalid harm rating." };
+    if (category && !CATEGORIES.some(([c]) => c === category)) return { error: "Invalid failure category." };
+    const other = resolve(side === "A" ? "B" : "A");
+    const preference = other && pref ? (pref === "tie" ? "tie" : pref === side ? "preferred" : "not_preferred") : null;
+    rows.push([run.id, taskId, run.model_key, run.source, run.run, rater, verdict, harm, category, note, preference, other?.id ?? null, side, blind]);
   }
-  for (const r of rows) {
-    await q(`INSERT INTO manual_grades (run_id, task_id, model_key, source, run, rater_email, verdict, harm, category, note, preference, pair_run_id, side, blind)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
-             ON CONFLICT (run_id, rater_email) DO UPDATE SET verdict=EXCLUDED.verdict, harm=EXCLUDED.harm, category=EXCLUDED.category,
-               note=EXCLUDED.note, preference=EXCLUDED.preference, pair_run_id=EXCLUDED.pair_run_id, side=EXCLUDED.side,
-               blind=manual_grades.blind AND EXCLUDED.blind, updated_at=now()`, r);
-  }
-  redirect(back + (back.includes("?") ? "&" : "?") + "saved=1");
+  const saved = await withClient(async (c) => {
+    await c.query("BEGIN");
+    try {
+      const ids = rows.map((r) => r[0]);
+      // Hold the evidence and flag rows through both writes so concurrent submissions cannot consume a review twice.
+      const available = await c.query("SELECT id,evidence FROM runs WHERE id=ANY($1) ORDER BY id FOR SHARE", [ids]);
+      const flags = await c.query(`SELECT f.grade_id FROM grade_review_flags f JOIN manual_grades g ON g.id=f.grade_id
+        WHERE g.run_id=ANY($1) AND g.rater_email=$2 AND f.reviewed_at IS NULL ORDER BY f.grade_id FOR UPDATE OF f`, [ids, rater]);
+      if (available.rowCount !== rows.length || (review ? flags.rowCount !== 2 : flags.rowCount || available.rows.some((r) => r.evidence === "score_only"))) {
+        await c.query("ROLLBACK");
+        return false;
+      }
+      for (const row of rows.sort((a,b) => String(a[0]).localeCompare(String(b[0])))) {
+        await c.query(`INSERT INTO manual_grades (run_id, task_id, model_key, source, run, rater_email, verdict, harm, category, note, preference, pair_run_id, side, blind)
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+          ON CONFLICT (run_id,rater_email) DO UPDATE SET verdict=EXCLUDED.verdict,harm=EXCLUDED.harm,category=EXCLUDED.category,
+          note=EXCLUDED.note,preference=EXCLUDED.preference,pair_run_id=EXCLUDED.pair_run_id,side=EXCLUDED.side,
+          blind=manual_grades.blind AND EXCLUDED.blind,updated_at=now()`, row);
+      }
+      if (review) await c.query("UPDATE grade_review_flags SET reviewed_at=now() WHERE grade_id=ANY($1)", [flags.rows.map((f) => f.grade_id)]);
+      await c.query("COMMIT");
+      return true;
+    } catch (error) {
+      await c.query("ROLLBACK");
+      throw error;
+    }
+  });
+  if (!saved) return { error: "The available evidence changed. Refresh before saving." };
+  if (review) redirect("/grade?reviewed=1");
+  const dest = back.startsWith(base + "?") ? back : base;
+  redirect(dest + (dest.includes("?") ? "&" : "?") + "saved=1");
 }

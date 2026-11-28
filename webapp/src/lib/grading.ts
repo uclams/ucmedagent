@@ -1,5 +1,6 @@
 import "server-only";
-import { q } from "@/lib/db";
+import { createHmac } from "node:crypto";
+import { q, connectionString } from "@/lib/db";
 import { stepOf } from "@/lib/tags";
 
 export const VERDICTS = [
@@ -21,12 +22,24 @@ function hash(s: string): number {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
-export function anonymized(runs: QRun[], taskId: string, rater: string): QRun[] {
+export function anonymized<T extends QRun>(runs: T[], taskId: string, rater: string): T[] {
   return [...runs].sort((a, b) => hash(`${taskId}|${rater}|${a.id}`) - hash(`${taskId}|${rater}|${b.id}`));
 }
 
-export async function taskRuns(taskId: string, includeReference = true): Promise<QRun[]> {
-  return q<QRun>(`SELECT id, source, model_key, run, correct, status FROM runs WHERE task_id = $1 ${includeReference ? "" : "AND source <> 'reference'"} ORDER BY source, run`, [taskId]);
+export async function taskOptions(taskId: string, rater: string, includeReference: boolean, review: boolean) {
+  type Option = QRun & { source_summary: string | null };
+  const rows = await q<Option>(`SELECT r.id, r.source, r.model_key, r.run, r.correct, r.status, f.source_summary
+    FROM runs r
+    LEFT JOIN manual_grades g ON g.run_id=r.id AND g.rater_email=$2
+    LEFT JOIN grade_review_flags f ON f.grade_id=g.id AND f.reviewed_at IS NULL
+    WHERE r.task_id=$1 AND ($3 OR r.source <> 'reference')
+      AND CASE WHEN $4 THEN f.grade_id IS NOT NULL ELSE r.evidence <> 'score_only' AND f.grade_id IS NULL END
+    ORDER BY g.side NULLS LAST, r.id`, [taskId, rater, includeReference, review]);
+  const secret = await connectionString();
+  const ordered = review ? rows : anonymized(rows, taskId, rater);
+  return ordered.map((r) => ({ ...r,
+    token: createHmac("sha256", secret).update(JSON.stringify([taskId, rater, r.id, review])).digest("base64url"),
+  }));
 }
 
 /** Default pair: prefer runs this rater hasn't graded, from two different sources. */
@@ -45,8 +58,8 @@ export type QueueItem = {
 
 export async function queue(rater: string, includeReference: boolean, f: { step?: string } = {}): Promise<QueueItem[]> {
   const rows = await q<{ task_id: string; split: string; variant_tags: string[]; base_type: string; instruction: string; n_runs: number; n_mine: number; n_grades: number; dis_auto: boolean; dis_raters: boolean }>(
-    `WITH r AS (SELECT * FROM runs WHERE $2::boolean OR source <> 'reference'),
-          g AS (SELECT mg.*, r.correct AS auto FROM manual_grades mg JOIN r ON r.id = mg.run_id)
+    `WITH r AS (SELECT * FROM runs WHERE evidence <> 'score_only' AND ($2::boolean OR source <> 'reference')),
+          g AS (SELECT mg.*, r.correct AS auto FROM manual_grade_status mg JOIN r ON r.id = mg.run_id WHERE NOT mg.verdict_pending)
      SELECT t.id task_id, t.split, t.variant_tags, t.base_type, t.instruction,
             (SELECT count(*) FROM r WHERE r.task_id = t.id)::int n_runs,
             (SELECT count(*) FROM g WHERE g.task_id = t.id AND g.rater_email = $1)::int n_mine,

@@ -46,7 +46,8 @@ def read_ids_of(env: str | None) -> list[str]:
 
 
 def schema(conn):
-    conn.execute((ROOT / "webapp/db/schema.sql").read_text())
+    for name in ("schema.sql", "grading-evidence.sql"):
+        conn.execute((ROOT / "webapp/db" / name).read_text())
 
 
 def load_models(conn):
@@ -101,7 +102,7 @@ def load_runs(conn, files: list[Path], task_ids: set[str] | None = None):
                 tot = r.get("totals", {})
                 fin = r.get("finished_at")
                 cur.execute(
-                    """INSERT INTO runs VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    """INSERT INTO runs (id, source, model_key, model, task_id, run, split, status, correct, result, grader_log, prompt_tokens, completion_tokens, cost_usd, n_steps, wall_s, expected, model_params, finished_at) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                        ON CONFLICT (id) DO UPDATE SET status=EXCLUDED.status, correct=EXCLUDED.correct, result=EXCLUDED.result,
                        grader_log=EXCLUDED.grader_log, prompt_tokens=EXCLUDED.prompt_tokens,
                        completion_tokens=EXCLUDED.completion_tokens, cost_usd=EXCLUDED.cost_usd, n_steps=EXCLUDED.n_steps,
@@ -269,10 +270,10 @@ def main():
     if a.dump_manual_grades:
         import csv
         cols = ["model_key", "task_id", "run", "rater_email", "verdict", "harm", "category", "note", "preference",
-                "source", "run_id", "side", "blind", "created_at"]
+                "source", "run_id", "side", "blind", "created_at", "verdict_pending", "preference_pending"]
         with psycopg.connect(a.db) as conn:
             schema(conn)
-            rows = conn.execute(f"SELECT {', '.join(cols)} FROM manual_grades ORDER BY task_id, model_key, run, rater_email").fetchall()
+            rows = conn.execute(f"SELECT {', '.join(cols)} FROM manual_grade_status ORDER BY task_id, model_key, run, rater_email").fetchall()
         Path(a.dump_manual_grades).parent.mkdir(parents=True, exist_ok=True)
         with open(a.dump_manual_grades, "w", newline="") as fh:
             w = csv.writer(fh)

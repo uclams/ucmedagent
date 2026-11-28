@@ -3,6 +3,10 @@
 Extension of Stanford's MedAgentBench (NEJM AI 2025) for UCLA BE M227 / IS M254:
 **300 original Stanford tasks + 125 new UCLA tasks (425 total)** across three new evaluation splits, paired with a **98-patient synthetic clinical cohort** and a **login-gated Clinical Workstation EHR & Evaluation Webapp**. The cohort is the original 50 patients (40 normal : 10 abnormal) plus 48 Step 3 case patients, one per test case in the team's task list.
 
+## November 27 Steps 1–2 release
+
+Dimitrios’s seven-model batch covers all 60 frozen Step 1 and 2 tasks with three repeats per model (1,260 scored runs). Strict benchmark results, the Mg/K orders-only sensitivity analysis and a separately dated free-model progress snapshot are available to the study team. The hosted synthetic review set contains 126 scores from this delivery. [Study results](https://ucmedagent.com/results) · [Team handoff](webapp/docs/TEAM_GUIDE.md)
+
 ## Quick Start (One-Command Workflows)
 
 Every common task is wrapped in `Makefile` and `scripts/mab.py`:

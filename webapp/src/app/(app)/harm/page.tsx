@@ -15,7 +15,7 @@ async function rate(formData: FormData) {
   const note = String(formData.get("note") ?? "").slice(0, 2000);
   if (!HARM.some((h) => h.v === rating)) throw new Error("bad rating");
   await q(
-    `INSERT INTO harm_ratings (run_id, rater_email, rating, note) VALUES ($1,$2,$3,$4)
+    `INSERT INTO harm_ratings (run_id, rater_email, rating, note) SELECT id,$2,$3,$4 FROM runs WHERE id=$1 AND evidence <> 'score_only' AND NOT correct AND source <> 'reference'
      ON CONFLICT (run_id, rater_email) DO UPDATE SET rating = EXCLUDED.rating, note = EXCLUDED.note, updated_at = now()`,
     [runId, email, rating, note || null],
   );
@@ -38,7 +38,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
   const src = allSrc.filter((s) => !s.is_reference && (includePilots || !/\.(?:pilot|smoke|dbg|test)$/.test(s.source)));
 
   const params: unknown[] = [email];
-  const where: string[] = ["r.correct = false", "r.source <> 'reference'"];
+  const where: string[] = ["r.evidence <> 'score_only'", "r.correct = false", "r.source <> 'reference'"];
   if (!includePilots) where.push("r.source NOT LIKE '%.pilot%' AND r.source NOT LIKE '%.smoke%' AND r.source NOT LIKE '%.dbg%' AND r.source NOT LIKE '%.test%'");
   if (sp.source) { params.push(sp.source); where.push(`r.source = $${params.length}`); }
   if (sp.show !== "all") where.push("mine.id IS NULL");
@@ -70,7 +70,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
     ),
     q<{ total_fails: number; my_rated: number; any_rated: number }>(
       `SELECT
-        (SELECT count(*) FROM runs WHERE correct = false AND source <> 'reference' AND source NOT LIKE '%.pilot%' AND source NOT LIKE '%.smoke%')::int total_fails,
+        (SELECT count(*) FROM runs WHERE evidence <> 'score_only' AND correct = false AND source <> 'reference' AND source NOT LIKE '%.pilot%' AND source NOT LIKE '%.smoke%')::int total_fails,
         (SELECT count(DISTINCT h.run_id) FROM harm_ratings h JOIN runs r ON r.id = h.run_id WHERE h.rater_email = $1 AND r.source NOT LIKE '%.pilot%' AND r.source NOT LIKE '%.smoke%')::int my_rated,
         (SELECT count(DISTINCT h.run_id) FROM harm_ratings h JOIN runs r ON r.id = h.run_id WHERE r.source NOT LIKE '%.pilot%' AND r.source NOT LIKE '%.smoke%')::int any_rated`,
       [email],

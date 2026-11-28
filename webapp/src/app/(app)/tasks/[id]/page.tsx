@@ -9,8 +9,8 @@ export default async function TaskDetail({ params }: { params: Promise<{ id: str
   const [t] = await q<{ id: string; split: string; kind: string; base_type: string; instruction: string; context: string; eval_mrn: string | null; sol: unknown; notes: string | null; variant_tags: string[]; new_id: string | null; status: string | null }>(
     `SELECT * FROM tasks WHERE id = $1`, [decodeURIComponent(id)]);
   if (!t) notFound();
-  const runs = await q<{ id: string; source: string; run: number; status: string; correct: boolean; result: string | null; n_steps: number; cost_usd: number; wall_s: number }>(
-    `SELECT id, source, run, status, correct, result, n_steps, cost_usd, wall_s FROM runs WHERE task_id = $1 ORDER BY source, run`, [t.id]);
+  const runs = await q<{ id: string; source: string; run: number; status: string; correct: boolean; result: string | null; evidence: string; n_steps: number; cost_usd: number; wall_s: number }>(
+    `SELECT id, source, run, status, correct, result, evidence, n_steps, cost_usd, wall_s FROM runs WHERE task_id = $1 ORDER BY source, run`, [t.id]);
   const ref = runs.find((r) => r.source === "reference");
   const others = runs.filter((r) => r.source !== "reference");
   return (
@@ -35,7 +35,7 @@ export default async function TaskDetail({ params }: { params: Promise<{ id: str
               <tr key={r.id}>
                 <td><RunLink id={r.id}>{r.source}</RunLink>{r.source === "reference" && <> <Chip tone="warn">not a model</Chip></>}</td>
                 <td className="num">{r.run}</td><td>{r.status}</td><td><AutomaticGrade ok={r.correct} /></td>
-                <td className="pre max-w-[320px]">{r.result ?? "—"}</td><td className="num">{r.n_steps}</td>
+                <td className="pre max-w-[320px]">{r.evidence === "score_only" ? "Score only" : r.result ?? "—"}</td><td className="num">{r.evidence === "score_only" ? "Withheld" : r.n_steps}</td>
                 <td className="num">{usd(r.cost_usd)}</td><td className="num">{r.wall_s?.toFixed(1)}</td>
               </tr>
             ))}

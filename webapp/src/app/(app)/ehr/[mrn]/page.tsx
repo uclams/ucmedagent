@@ -1,3 +1,4 @@
+import { ScoreOnlyNotice } from "@/components/ui";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { q } from "@/lib/db";
@@ -108,7 +109,7 @@ export default async function Chart({ params, searchParams }: { params: Promise<
   const onWorkers = typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
   const since = days ? new Date(NOW.getTime() - days * 86400000).toISOString() : "1900-01-01";
 
-  const [record, edits, replay, allSnapshotRows, quickPts, linkedTasks, patientRuns] = await Promise.all([
+  const [record, edits, requestedReplay, allSnapshotRows, quickPts, linkedTasks, patientRuns] = await Promise.all([
     editing ? getRecord(mrn) : Promise.resolve(null),
     editing
       ? q<{ id: number; editor: string; created_at: string; summary: string; applied: string }>(
@@ -136,13 +137,14 @@ export default async function Chart({ params, searchParams }: { params: Promise<
       `SELECT r.id, r.source, r.task_id, r.run, r.correct
          FROM runs r JOIN tasks t ON t.id = r.task_id
         WHERE (t.eval_mrn = $1 OR (jsonb_typeof(t.sol) = 'array' AND t.sol ? $1))
-          AND (r.run = 1 OR r.source = 'reference')
+          AND r.evidence <> 'score_only' AND (r.run = 1 OR r.source = 'reference')
           AND r.source NOT LIKE '%.pilot%' AND r.source NOT LIKE '%.smoke%'
         ORDER BY (r.source = 'reference') DESC, r.task_id, r.source LIMIT 40`,
       [mrn],
     ),
   ]);
 
+  const replay = requestedReplay?.run.evidence === "score_only" ? null : requestedReplay;
   const insights = computeClinicalInsights({ gender: p.gender, birth_date: p.birth_date, race: p.race, age }, allSnapshotRows);
 
   const readIds = replay ? [...new Set(replay.steps.flatMap((s) => s.read_ids ?? []))] : [];
@@ -514,6 +516,7 @@ export default async function Chart({ params, searchParams }: { params: Promise<
               />
             )}
 
+            {requestedReplay?.run.evidence === "score_only" && <ScoreOnlyNotice />}
             {replay && (
               <ReplayBar
                 mrn={mrn}

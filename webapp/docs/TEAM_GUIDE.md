@@ -4,7 +4,7 @@ This guide is for teammates and reviewing physicians. The [hosted workspace](htt
 for MedAgentBench evaluation. It is not affiliated with UCLA Health or Epic Systems. The hosted workspace and the screenshots
 below use **synthetic (fictional) patients only**. The full test server and its Stanford-derived records stay local.
 
-**Signing in.** Cloudflare Access currently sends an email PIN before you reach the app. For your first app sign-in,
+**Signing in.** All four invited study members have the same workspace tools. For your first sign-in,
 open the setup link the study lead sends you, press **Continue**, choose a password
 (at least 12 characters, letters and a number), then scan the QR code with an authenticator app on your phone (Google
 Authenticator, Microsoft Authenticator, 1Password, Authy or Apple Passwords) and type the 6-digit code it shows.
@@ -14,8 +14,21 @@ Ask the study lead for a new setup link. To change your password or move to a ne
 right and choose **Account & security**.
 
 Use **?** on each page for help with that view. The in-app **Docs** library covers tasks, chart replay, and review workflows.
-The hosted Step 3 revision includes all 65 cases and one scored attempt per case for each of four models. If an EHR read
-could not be verified as synthetic, the site shows the run's score and leaves out its replay details.
+### November 27 study handoff
+
+Dimitrios completed all 1,260 Steps 1–2 runs. Each of seven models attempted all 60 frozen tasks three times. Fable led with 79/90 and 77/90 strict passes. The full batch cost $77.28 including recovered attempts, or $77.77 including preliminary trials. The team’s primary comparison uses the strict answer key. The cumulative magnesium and potassium sensitivity analysis shows how the results change when the grader accepts the instructed route format, common synonyms and an orders-only answer. Both tables, consistency counts and the aggregate CSV are in [Study results](https://ucmedagent.com/results).
+
+The hosted workspace has 98 synthetic charts, six Step 1 cases and all 65 Step 3 cases. The November release added 126 scores and 124 verified action replays. Across all 511 hosted runs, 74 have only scores. Their source evidence is unavailable in the workspace. The full study archive is in the restricted UCLA Box folder. The synthetic leaderboard uses only the tasks available on the site.
+
+A grading option is one attempt on the selected task and patient. Choose two options to compare model answers or repeats. To compare patients or alternate findings, switch tasks. The separately dated free-model counts are at the bottom of Study results, with frozen tasks and supplemental glucose checks broken out.
+
+**Shiker’s sample comparison.** Both the Gemma and Haiku source runs returned 92 mg/dL. The strict glucose key expects the bare value and scored both incorrect. The old replay for Haiku was withheld and the page displayed it as a missing answer. The Grade queue links Shiker to the corrected source evidence. His original entries are archived. The Haiku verdict and harm, and the preference between the two answers, await re-review. Gemma’s individual verdict still counts.
+
+**Remaining team work**
+
+- Shiker can revisit the flagged comparison. The reviewing clinicians can continue blind grading, harm adjudication and sign-off on the revised Step 3 rules, LOINC and drug codes.
+- Decide which paid Step 3 models and repeats to fund. Steps 1 and 2 are complete for all seven models.
+- The UCLA Box folder lists Michael as owner and Dimitrios as editor. Michael can confirm how Sarah and Shiker should access the archive. Study-workspace invitations and Box membership are managed separately.
 
 ---
 

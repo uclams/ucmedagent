@@ -1,6 +1,6 @@
 import { getRun, type Expected } from "@/lib/runs";
 import { diffPayload, VERDICTS } from "@/lib/grading";
-import { ActionBadge, Chip, AutomaticGrade } from "@/components/ui";
+import { ActionBadge, Chip, AutomaticGrade, ScoreOnlyNotice } from "@/components/ui";
 import { usd } from "@/lib/stats";
 
 function short(v: unknown) {
@@ -20,7 +20,7 @@ function pairPosts(posts: { url: string | null; payload: Record<string, unknown>
   }).concat(pool.map((e) => ({ post: null as never, exp: e })));
 }
 
-export default async function CompactRun({ runId, label, blind, savedVerdict }: { runId: string; label: string; blind: boolean; savedVerdict?: string }) {
+export default async function CompactRun({ runId, label, blind, pendingVerdict, savedVerdict }: { runId: string; label: string; blind: boolean; savedVerdict?: string; pendingVerdict?: boolean }) {
   const data = await getRun(runId);
   if (!data) return <p className="text-bad text-[12px]">Run not found.</p>;
   const { run, steps, expected } = data;
@@ -33,15 +33,16 @@ export default async function CompactRun({ runId, label, blind, savedVerdict }: 
         <span className="text-[13px] font-semibold">{label}</span>
         {!blind && <span className="font-normal">{run.source} · run {run.run}</span>}
         {!blind && run.source === "reference" && <Chip tone="warn">Reference, not a model</Chip>}
-        {grade && <Chip tone={grade.v === "correct" ? "ok" : grade.v === "partial" ? "warn" : "bad"}>Your saved grade · {grade.label}</Chip>}
+        {grade && <Chip tone={pendingVerdict ? "warn" : grade.v === "correct" ? "ok" : grade.v === "partial" ? "warn" : "bad"}>{pendingVerdict ? "Prior grade awaiting review" : "Your saved grade"} · {grade.label}</Chip>}
         {blind && <Chip>Blind</Chip>}
-        <span className="ml-auto font-normal text-[11.5px] text-muted tnum">{run.n_steps} steps{!blind && run.cost_usd > 0 ? ` · ${usd(run.cost_usd)}` : ""} · {run.status}</span>
+        <span className="ml-auto font-normal text-[11.5px] text-muted tnum">{run.evidence === "score_only" ? "Replay withheld" : `${run.n_steps} steps`}{!blind && run.cost_usd > 0 ? ` · ${usd(run.cost_usd)}` : ""} · {run.status}</span>
       </div>
       {!blind && (
         <div className="flex items-center gap-2 border-b border-rule px-3 py-1.5 text-[11.5px] text-muted">
           <AutomaticGrade ok={run.correct} />
         </div>
       )}
+      {run.evidence === "score_only" ? <ScoreOnlyNotice /> : <>
       <ol className="px-3 py-2.5 flex flex-col gap-1.5">
         {steps.map((s) => (
           <li key={s.idx} className="text-[12.5px]">
@@ -89,7 +90,7 @@ export default async function CompactRun({ runId, label, blind, savedVerdict }: 
             </div>
           );
         })}
-      </div>
+      </div></>}
     </div>
   );
 }

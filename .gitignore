@@ -21,3 +21,6 @@ data/derived/*
 !data/derived/synthetic_cohort.json
 
 outputs/free-scheduler/
+
+# Private study delivery, including the Stanford-derived archive and trial runs.
+/medagent/

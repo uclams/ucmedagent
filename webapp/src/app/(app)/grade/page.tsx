@@ -7,19 +7,20 @@ import { STEPS, STEP_LABEL } from "@/lib/tags";
 
 const PRI = ["UCLA task — needs your grade", "Disagreement", "Original — needs your grade", "Done"];
 
-export default async function GradeQueue({ searchParams }: { searchParams: Promise<{ step?: string; ref?: string; show?: string }> }) {
+export default async function GradeQueue({ searchParams }: { searchParams: Promise<{ step?: string; ref?: string; show?: string; reviewed?: string }> }) {
   const rater = await requireUser();
   const sp = await searchParams;
   const includeRef = sp.ref === "1";
   const items = await queue(rater, includeRef, { step: sp.step });
   const shown = sp.show === "all" ? items : items.filter((i) => i.priority < 3);
+  const pending = await q<{ task_id: string }>(`SELECT DISTINCT task_id FROM manual_grade_status WHERE rater_email=$1 AND (verdict_pending OR preference_pending)`, [rater]);
   const progress = await q<{ rater_email: string; n: number; tasks: number; ucla: number }>(
     `SELECT mg.rater_email, count(*)::int n, count(DISTINCT mg.task_id)::int tasks,
             count(*) FILTER (WHERE t.split <> 'original')::int ucla
-       FROM manual_grades mg JOIN tasks t ON t.id = mg.task_id JOIN runs r ON r.id = mg.run_id
-      WHERE $1::boolean OR r.source <> 'reference' GROUP BY 1 ORDER BY n DESC`, [includeRef]);
+       FROM manual_grade_status mg JOIN tasks t ON t.id = mg.task_id JOIN runs r ON r.id = mg.run_id
+      WHERE NOT mg.verdict_pending AND r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference') GROUP BY 1 ORDER BY n DESC`, [includeRef]);
   const [tot] = await q<{ runs: number; ucla: number }>(
-    `SELECT count(*)::int runs, count(*) FILTER (WHERE t.split <> 'original')::int ucla FROM runs r JOIN tasks t ON t.id = r.task_id WHERE $1::boolean OR r.source <> 'reference'`, [includeRef]);
+    `SELECT count(*)::int runs, count(*) FILTER (WHERE t.split <> 'original')::int ucla FROM runs r JOIN tasks t ON t.id = r.task_id WHERE r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference')`, [includeRef]);
   const keep = new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step }).filter(([, v]) => v) as [string, string][]).toString();
   return (
     <div>
@@ -31,6 +32,8 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
         <a className="btn ml-auto" href="/api/export/manual_grades.csv">Download manual_grades.csv</a>
         <Link className="btn" href="/agreement">Agreement →</Link>
       </div>
+      {sp.reviewed && <p className="card p-3 mb-2">Re-reviewed comparison saved.</p>}
+      {pending.map((p) => <p className="card p-3 mb-2 text-sm" key={p.task_id}><b>Earlier comparison needs re-review.</b> A withheld trajectory was displayed as an absent answer. <Link className="link" href={`/grade/${encodeURIComponent(p.task_id)}?review=1`}>Review corrected evidence for {p.task_id}</Link></p>)}
       <form method="get" className="card p-2 mb-2 flex flex-wrap items-end gap-2 text-[12px]">
         <label className="flex flex-col text-[11px] text-muted">Step
           <select name="step" defaultValue={sp.step ?? ""} className="input"><option value="">All</option>{STEPS.map((s) => <option key={s} value={s}>{STEP_LABEL[s]}</option>)}</select></label>

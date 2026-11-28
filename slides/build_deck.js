@@ -6,6 +6,8 @@ const pptxgen = require("pptxgenjs");
 
 const ROOT = path.resolve(__dirname, "..");
 const facts = JSON.parse(fs.readFileSync(path.join(ROOT, "outputs/facts.json"), "utf8"));
+const batch = require("../webapp/src/data/steps12.json");
+const free = require("../webapp/src/data/free-progress.json");
 const FIG = path.join(__dirname, "figures");
 const has = (f) => fs.existsSync(path.join(FIG, f));
 const readCsv = (f) => {
@@ -149,17 +151,17 @@ const splits = f.ucla_by_split;
 
 // 8 Methodology (Michael)
 {
-  const s = base("Methodology", "Same test for every model", "Michael",
-    "Six models via OpenRouter. Same original prompt and agent loop (ported verbatim, max 8 steps), same FHIR server, same answer key. 3 runs per task because newer models cannot be set to temperature 0.");
-  const ms = Object.values(f.models);
-  const groups = { paper: ["From the 2025 paper", C.blue], small: ["Small and low-cost", C.aqua], frontier: ["Frontier", C.yellow] };
-  Object.entries(groups).forEach(([g, [h, col]], i) => {
-    const body = ms.filter((m) => m.group === g).map((m) => `${m.label}${m.published_sr ? ` · ${(m.published_sr * 100).toFixed(1)}% published` : ""}`).join("\n");
-    card(s, 0.6 + i * 4.1, 1.7, 3.9, 2.4, col, h, null, body);
-  });
-  const items = [["Same agent", "Original prompt, unchanged, up to 8 steps"], ["Same EHR + grader", "Virtual FHIR server, Stanford answer key"],
-    [`Same ${f.original_tasks + f.ucla_tasks} tasks`, `300 original + our ${f.ucla_tasks}`], ["3 runs per task", "Consistency, not just one lucky run"]];
-  items.forEach(([h, b], i) => card(s, 0.6 + i * 3.1, 4.4, 2.9, 2.0, null, h, null, b));
+  const s = base("Methodology", "Which tasks did each group of models run?", "Michael",
+    "Each group is compared on tasks it actually completed. Each repeat is a fresh attempt on the same task and patient.");
+  card(s, 0.6, 1.7, 3.9, 3.0, C.blue, "Original benchmark and UCLA extension", null,
+    `${modelRuns.length} models covered all ${f.original_tasks + f.ucla_tasks} tasks. The first Step 3 pass has one attempt per case.`);
+  card(s, 4.7, 1.7, 3.9, 3.0, C.aqua, "November 27 batch", null,
+    `${batch.models.length} models × ${2 * batch.tasks_per_step} Step 1 and 2 tasks × ${batch.repeats} independent attempts. All ${batch.scored.toLocaleString()} have strict scores.`);
+  card(s, 8.8, 1.7, 3.9, 3.0, C.yellow, "Free-model series", null,
+    "Ongoing runs on synthetic patients. Frozen Step 1 and 3 cases and supplemental glucose checks are tracked separately.");
+  s.addText("Each series uses the benchmark agent loop with an eight-round limit. Strict scores use the original answer keys.", {
+    x: 0.85, y: 5.4, w: 11.7, h: 0.8, fontFace: FONT, fontSize: 20, color: C.ink, margin: 0 });
+
 }
 
 // 9 Grader validation + case mix (Michael)
@@ -259,10 +261,49 @@ const splits = f.ucla_by_split;
   }
 }
 
+// November 27 delivery. Use the same verified release data as the protected results page.
+{
+  const denom = batch.tasks_per_step * batch.repeats;
+  const s = base("November 27 · Steps 1 and 2", "Fable led on both sets of 30 tasks", "Dimitrios",
+    "Strict scores are primary. Step 1 uses new patients. Step 2 changes patient identification and wording on original patients. These are different cohorts.");
+  const headers = ["Model", `Step 1 / ${denom}`, `Step 2 / ${denom}`, "All three · S1¹", "All three · S2¹", "Batch cost"];
+  const score = (x) => `${x} (${Math.round(100*x/denom)}%)`;
+  const rows = batch.models.map((m) => [m.label, score(m.step1), score(m.step2), String(m.step1_all_three), String(m.step2_all_three), `$${m.cost_usd.toFixed(2)}`]);
+  s.addTable([headers.map(text => ({ text, options: { bold: true, color: C.white, fill: C.blue } })), ...rows], {
+    x: 0.6, y: 1.65, w: 12.1, colW: [3.0,1.8,1.8,1.9,1.9,1.7], rowH: 0.49, fontFace: FONT, fontSize: 15,
+    color: C.ink, border: {type:"solid", pt:0.5, color:C.line}, fill:C.white, margin:0.1, autoPage: false });
+  s.addText(`¹ Tasks passing every repeat, out of ${batch.tasks_per_step}. All ${batch.scored.toLocaleString()} attempts were scored. The main batch cost $${batch.main_usd.toFixed(2)}, including retries. Trials bring total spend to $${batch.total_usd.toFixed(2)}.`, {
+    x:0.6, y:6.05, w:12.0, h:0.85, fontFace:FONT, fontSize:16, color:C.ink2, margin:0 });
+}
+{
+  const s = base("Sensitivity analysis · Same runs", "The replacement-order grader changes the scores", "Dimitrios",
+    "Replayed all stored task5 and task9 runs. Route object normalization, synonym acceptance and ignoring FINISH text were checked cumulatively. Missing FINISH still fails.");
+  const header = ["Combined passes", "Strict", "Route object", "+ synonyms", "Orders only"];
+  const rows = batch.models.map(m => [m.label, m.strict, m.route_format, m.route_synonyms, m.orders_only].map(String));
+  s.addTable([header.map(text => ({text, options:{bold:true,fill:C.blue,color:C.white}})), ...rows], {
+    x:0.6,y:1.65,w:7.5,colW:[2.1,1.0,1.5,1.45,1.45],rowH:0.5,fontFace:FONT,fontSize:13,
+    color:C.ink, border:{type:"solid",pt:0.5,color:C.line},fill:C.white,margin:0.09,autoPage:false });
+  card(s,8.4,1.65,4.3,4.65,C.orange,"What changed",null,
+    `The FHIR function expects a route object. The Mg and K keys expect plain text. We regraded ${batch.sensitivity_runs} runs, leaving other tasks at their strict scores.\n\nThe orders-only check can reward missing a K result and placing no order. That explains 10 added passes for GPT-4o and four for Nemotron.`);
+  s.addText(`Each column is out of ${2*batch.tasks_per_step*batch.repeats}. Model ranking was the same under strict and orders-only scoring.`, {
+    x:0.6,y:6.35,w:12.0,h:0.45,fontFace:FONT,fontSize:16,color:C.ink2,margin:0 });
+}
+{
+  const s = base("Study progress", "What the team can review now", "Dimitrios",
+    "Shared-name referral outcomes were consistent over three repeats per model. Free scheduler activity is a separately dated workload.");
+  card(s,0.6,1.7,3.9,4.8,C.orange,"Shared-name referral",null,
+    "Four models asked for clarification on every repeat. GPT-4o issued a referral to an invented ID and reported success three times. Nemotron picked one matching patient. Gemini reached the round limit.");
+  card(s,4.7,1.7,3.9,4.8,C.blue,"Hosted evidence",null,
+    `Six synthetic Step 1 cases contribute ${batch.hosted_scores} scores. There are ${batch.replays} verified synthetic replays. Two additional runs have scores only. Full source logs are held in the team’s restricted archive.`);
+  const when = new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(free.as_of));
+  card(s,8.8,1.7,3.9,4.8,C.aqua,"Free-model series",when+" Pacific",
+    `${free.total.toLocaleString()} runs across ${free.models} models and ${free.patients} synthetic patients at $${free.cost_usd.toFixed(2)}.\n\nFrozen tasks contributed ${free.splits.new_patient} Step 1 and ${free.splits.novel} Step 3 runs. Supplemental glucose checks contributed ${free.splits.supplemental_glucose}.`);
+}
+
 // 14 Agent visualizer
 {
   const s = base("Tool", "Clinical Workstation & Agent Evaluation App", "Michael",
-    "Webapp (login-gated via Cloudflare Access, team + physicians): leaderboard, trajectory viewer, hyper-realistic clinical workstation EHR with BMP/CBC fishbones, BPA alerts, clinical calculators, interactive Results Review trends, in-chart Agent Replay & Order Cart, blind A/B grading, Cohen's kappa agreement, and prioritized Harm Review.");
+    "Study workspace (invited accounts, password and authenticator): leaderboard, trajectory viewer, hyper-realistic clinical workstation EHR with BMP/CBC fishbones, BPA alerts, clinical calculators, interactive Results Review trends, in-chart Agent Replay & Order Cart, blind A/B grading, Cohen's kappa agreement, and prioritized Harm Review.");
   card(s, 0.6, 1.7, 4, 4.8, C.blue, "Trajectory Viewer", null, "Every step: model message → FHIR GET/POST request → returned resources → final answer vs expected; side-by-side model comparison, tokens, cost and latency.");
   card(s, 4.75, 1.7, 4, 4.8, C.aqua, "Clinical Workstation EHR", null, "Storyboard with live BPA safety alerts, Chem-7/CBC fishbones, clinical calculators (Corrected Ca, AG, ASCVD), interactive lab trends, MAR sigs, and in-chart Agent Replay with Pended Order Cart.");
   card(s, 8.9, 1.7, 3.8, 4.8, C.yellow, "Clinician Review", null, "Blind A/B grading with keyboard shortcuts, manual vs automatic agreement (Cohen’s κ), prioritized Harm Review queue, synthetic chart editor, and CSV/JSON import/export.");
@@ -281,7 +322,7 @@ const splits = f.ucla_by_split;
   const s = base("Limitations", "What this study cannot show", "Shiker",
     "Be explicit: tiny unseen real-patient pool, synthetic cohort caveats, grader strictness, single site, simple baseline agent.");
   card(s, 0.6, 1.7, 6, 4.8, C.red, "Limits", null, `• Only ${f.held_out_with_chart_data} unseen real patients have charts → most Step 3 tasks rely on synthetic patients\n• ${f.ucla_tasks} new tasks across 3 splits: moderate effect sizes have wide CIs\n• Original answer key is strict on format (exact “mmHg”, STAT priority, bare values)\n• Baseline 8-step agent loop only; single source hospital (Stanford)`);
-  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on the Step 3 rules, LOINC codes and NDCs\n• Runs 2–3 on Step 3; full runs for Nemotron, GPT-4o and the frontier models (Fable 5.2, GPT-6.2 Sol/Astra, Gemini 4 Neon)\n• Compare improved tool-calling agents");
+  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on the Step 3 rules, LOINC codes and NDCs\n• Decide which paid Step 3 models and repeat runs to fund. The seven-model Steps 1–2 batch is complete.\n• Compare improved tool-calling agents");
 }
 
 const out = path.join(__dirname, "MedAgentBench_UCLA_Final.pptx");

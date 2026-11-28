@@ -8,7 +8,7 @@ import { Client, Pool, type PoolClient, type QueryResultRow } from "pg";
  */
 const onWorkers = typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
 
-async function connectionString(): Promise<string> {
+export async function connectionString(): Promise<string> {
   if (onWorkers) {
     const { getCloudflareContext } = await import("@opennextjs/cloudflare");
     const { env } = await getCloudflareContext({ async: true });

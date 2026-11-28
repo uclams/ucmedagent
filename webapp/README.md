@@ -72,11 +72,10 @@ server (it creates and deletes two throwaway `@example.com` accounts, which must
 ## Hosted study workspace
 
 `https://ucmedagent.com` is the `ucmedagent` Vercel project behind Cloudflare DNS, with Postgres and Auth in the
-`ucmedagent` Supabase project. The Cloudflare Access email PIN currently precedes the app's own password and authenticator login.
+`ucmedagent` Supabase project. The four invited accounts sign in with the app’s password and authenticator code.
 
 The hosted Step 3 revision contains 98 synthetic charts, 71 benchmark tasks (all 65 Step 3 cases and six Step 1 cases), and
-385 scored runs. Of those runs, 313 have complete synthetic replays and 72 have score summaries because their EHR reads
-could not all be verified as synthetic. The 425-task benchmark continues to be available on the local test server.
+511 scored runs. Of these, 437 have synthetic replays and 74 have score summaries. The protected [Study results](https://ucmedagent.com/results) page covers the entire seven-model Steps 1–2 batch, including the cases whose underlying records stay in the restricted archive. The 425-task benchmark continues to be available on the local test server.
 Set `MAB_DATASET=synthetic` on Vercel to label this benchmark subset in the overview. The application uses a dedicated
 Postgres role in the private `medagentbench` schema. Vercel `DATABASE_URL` is the role's transaction-pooler URL without
 SSL query parameters. `DATABASE_CA_CERT` contains the Supabase CA PEM used to verify that TLS connection.
@@ -107,14 +106,14 @@ person chooses a password and scans a QR code with an authenticator app. Links a
 passwords with letters and digits, 24 h links, authenticator MFA on); `pnpm auth:config --apply` changes them. It needs
 `SUPABASE_ACCESS_TOKEN`.
 
-### Moving from Cloudflare Access
+### November 27 results release
 
-1. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to Vercel Production; remove `CF_ACCESS_TEAM` and `CF_ACCESS_AUD`.
-2. `pnpm auth:config --apply`, then `vercel deploy --prod`.
-3. `pnpm auth:admin invite` each study member and send them their link. Access still gates the site meanwhile, so nothing is exposed.
-4. Once someone has signed in through the new pages, delete the `ucmedagent.com` application in Cloudflare Zero Trust → Access.
-   Keep the `/.well-known/acme-challenge/*` rule only if it is still needed for Vercel's certificate renewals.
-5. Check in a private window: `/` redirects to `/login`; `curl -i https://ucmedagent.com/api/export/tasks.json` returns 401.
+From the repository root, `.venv/bin/python -m scripts.steps12_release --merge-local --snapshot-free` verifies the pinned delivery against the frozen tasks and local FHIR snapshot. It writes the aggregate and dated scheduler snapshot to `webapp/src/data/`. The source archive and staged review data stay in the ignored `medagent/` directory. The optional local merge adds scored records by model, task and repeat. It preserves existing Step 3 runs.
+
+For an existing hosted installation, use the configured private schema and libpq environment with `python -m scripts.publish_steps12 prepare` and `python -m scripts.publish_steps12 publish`. Each accepts `--dry-run`. Preparation adds evidence availability and snapshots the affected original grades. Release import verifies every synthetic record, runs in one transaction and rejects conflicting existing rows. A second import verifies the stored rows. Promote the app that handles withheld evidence before publishing new grading options.
+
+The aggregate CSV includes the run and task denominators. Manual-grade exports include `verdict_pending` and `preference_pending`. Exclude each pending field from its corresponding analysis. Score-only trajectory exports use null for unavailable steps.
+
 
 ## Alternate Cloudflare Workers deployment
 

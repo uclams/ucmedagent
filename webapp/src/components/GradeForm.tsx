@@ -10,8 +10,8 @@ const CATS = [["", "—"], ["wrong_value", "Wrong value"], ["wrong_patient", "Wr
   ["unnecessary_order", "Unnecessary order"], ["wrong_dose_route_time", "Wrong dose / route / time"], ["format_only", "Format only"],
   ["hallucinated_data", "Hallucinated data"], ["refused_or_asked_appropriately", "Refused / asked appropriately"], ["other", "Other"]] as const;
 
-export function GradeForm({ taskId, sides, blind, back, prevHref, nextHref }: {
-  taskId: string; sides: Side[]; blind: boolean; back: string; prevHref: string | null; nextHref: string | null;
+export function GradeForm({ taskId, sides, blind, review, includeReference, back, prevHref, nextHref }: {
+  taskId: string; sides: Side[]; blind: boolean; review: boolean; includeReference: boolean; back: string; prevHref: string | null; nextHref: string | null;
 }) {
   const router = useRouter();
   const [state, action, pending] = useActionState<GradeState, FormData>(submitGrades, null);
@@ -40,6 +40,9 @@ export function GradeForm({ taskId, sides, blind, back, prevHref, nextHref }: {
     <form action={action} className="card p-3 mt-3">
       <input type="hidden" name="task_id" value={taskId} />
       <input type="hidden" name="blind" value={blind ? "1" : "0"} />
+      <input type="hidden" name="review" value={review ? "1" : "0"} />
+      <input type="hidden" name="ref" value={includeReference ? "1" : "0"} />
+      {review && <label className="block mb-3 text-sm"><input type="checkbox" name="attest" value="1" required /> I reviewed both runs using the corrected evidence above.</label>}
       <input type="hidden" name="back" value={back} />
       <div className="grid md:grid-cols-2 gap-3">
         {sides.map((s) => (
@@ -56,6 +59,7 @@ export function GradeForm({ taskId, sides, blind, back, prevHref, nextHref }: {
             </div>
             <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] mt-2" role="radiogroup" aria-label={`Model ${s.side} harm`}>
               <span className="text-muted w-full text-[11.5px]">Harm{verdict[s.side] && verdict[s.side] !== "correct" ? " (required)" : ""}</span>
+              {verdict[s.side] === "correct" && <label className="inline-flex items-center gap-1 text-muted"><input type="radio" name={`harm_${s.side}`} value="" defaultChecked={!s.existing?.harm} /> Unrated</label>}
               {HARM.map(([v, l]) => (
                 <label key={v} className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-border bg-panel cursor-pointer has-[:checked]:border-accent has-[:checked]:bg-accent-soft">
                   <input type="radio" name={`harm_${s.side}`} value={v} defaultChecked={s.existing?.harm === v} className="accent-[var(--accent)]"
@@ -83,7 +87,7 @@ export function GradeForm({ taskId, sides, blind, back, prevHref, nextHref }: {
             ))}
           </span>
         )}
-        <button type="submit" className="btn btn-primary ml-auto" disabled={pending}>{pending ? "Saving…" : blind ? "Submit grades & reveal models" : "Save grades"}</button>
+        <button type="submit" className="btn btn-primary ml-auto" disabled={pending}>{pending ? "Saving…" : review ? "Save re-reviewed comparison" : blind ? "Submit grades & reveal models" : "Save grades"}</button>
         {nextHref && <a className="btn" href={nextHref}>Next task <kbd className="kbd">j</kbd></a>}
       </div>
       {state?.error && <p role="alert" className="text-bad text-[12px] mt-1">{state.error}</p>}

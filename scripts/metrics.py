@@ -112,6 +112,12 @@ def consistency(df):
     return pd.DataFrame(out)
 
 
+def eligible_verdicts(grades):
+    if "verdict_pending" in grades:
+        return grades[~grades["verdict_pending"].astype(str).str.lower().isin(["true", "1"])]
+    return grades
+
+
 def harm(df, harm_csv, manual_csv=None):
     """Merge harm ratings from harm_ratings.csv AND the harm column of manual_grades.csv.
     When multiple ratings exist for the same (model_key, task_id, run), keeps the most severe.
@@ -127,7 +133,7 @@ def harm(df, harm_csv, manual_csv=None):
             if "rating" in h.columns:
                 frames.append(h[["model_key", "task_id", "run", "rating"]].dropna(subset=["rating"]))
     if manual_csv and Path(manual_csv).exists() and Path(manual_csv).stat().st_size > 0:
-        m = pd.read_csv(manual_csv)
+        m = eligible_verdicts(pd.read_csv(manual_csv))
         if not m.empty and "harm" in m.columns:
             m = m.dropna(subset=["harm"])
             if "source" in m.columns:
@@ -171,9 +177,15 @@ def manual_agreement(df, path):
     """Outline step: manually grade, then compare manual grades with the automatic grader."""
     if not path or not Path(path).exists():
         return pd.DataFrame(), pd.DataFrame()
-    m = pd.read_csv(path)  # model_key, task_id, run, rater_email, verdict, harm, category, note, preference
+    m = eligible_verdicts(pd.read_csv(path))  # model_key, task_id, run, rater_email, verdict, harm, category, note, preference
     m["manual_correct"] = m["verdict"].str.lower().eq("correct")
-    j = m.merge(df[["model_key", "task_id", "run", "correct", "step", "base_type"]], on=["model_key", "task_id", "run"], how="inner")
+    keys = ["model_key", "task_id", "run"]
+    if "source" in m:
+        df = df.assign(source=df["file"].str.removesuffix(".jsonl"))
+        keys.append("source")
+    else:
+        df = df[~df.pilot]
+    j = m.merge(df[keys + ["correct", "step", "base_type"]], on=keys, how="inner", validate="many_to_one")
     out = []
     for key, g in [("all", j)] + [(f"step:{k}", v) for k, v in j.groupby("step")] + [(f"type:{k}", v) for k, v in j.groupby("base_type")]:
         out.append({"group": key, "n": len(g), "agreement": (g.manual_correct == g.correct).mean() if len(g) else float("nan"),
@@ -204,6 +216,7 @@ def main():
            .merge(runs_per.pivot_table(index="model_key", columns="split", values="run", aggfunc="min").add_prefix("min_runs_").reset_index(), on="model_key"))
     cov["tasks_total"] = n_tasks
     cov["complete"] = cov.tasks_covered == n_tasks
+    agree, disagree = manual_agreement(df, a.manual)
     partial = df[df.model_key.isin(cov[~cov.complete].model_key)]
     df = df[df.model_key.isin(cov[cov.complete].model_key)]
     if len(partial):
@@ -228,7 +241,6 @@ def main():
     status = df.pivot_table(index="model_key", columns="status", values="task_id", aggfunc="count", fill_value=0).reset_index()
     t_step = sr_table(df[df.step != ""], ["model_key", "step"])
     t_var = sr_table(df[df.variant != ""], ["model_key", "step", "variant"])
-    agree, disagree = manual_agreement(df, a.manual)
     tables = {"sr_by_step": t_step, "sr_by_variant": t_var, "manual_agreement": agree, "manual_disagreements": disagree, "sr_overall": t1, "sr_by_kind": t1k, "sr_by_split": t2, "sr_by_split_type": t2t,
               "split_diff": pd.DataFrame(diffs), "consistency": t3, "harm": t4, "cost_time": t5, "status": status, "coverage": cov,
               "partial_sr_by_step": sr_table(partial[partial.step != ""], ["model_key", "step"]) if len(partial) else pd.DataFrame(),

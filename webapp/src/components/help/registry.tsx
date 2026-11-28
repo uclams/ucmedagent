@@ -455,6 +455,18 @@ export const HELP: HelpEntry[] = [
     docs: "/docs/quick-start#signing-in",
   },
   {
+    id: "study-results",
+    match: (p) => p === "/results",
+    title: "Steps 1 and 2 results",
+    summary: "Dimitrios’s seven-model batch uses three attempts on each of 60 frozen tasks.",
+    steps: [
+      { n: 1, text: "Use the strict table for the primary comparison. All three counts tasks that passed every repeat." },
+      { n: 2, text: "Use the second table to see how the magnesium and potassium grading assumptions change scores on the same runs." },
+      { n: 3, text: "Download the aggregate CSV, or open Step 1 grading to inspect the synthetic cases with verified replays." },
+    ],
+    docs: "/docs/concepts/metrics",
+  },
+  {
     id: "overview",
     match: (p) => p === "/",
     title: "Overview",

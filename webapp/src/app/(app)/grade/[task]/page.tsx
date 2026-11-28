@@ -2,14 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/session";
-import { anonymized, defaultPair, queue, taskRuns } from "@/lib/grading";
+import { defaultPair, queue, taskOptions } from "@/lib/grading";
 import { getRun } from "@/lib/runs";
 import CompactRun from "@/components/CompactRun";
 import { GradeForm } from "@/components/GradeForm";
 import { Chip, SplitBadge } from "@/components/ui";
 import { roleOf, stepOf, variantOf, STEP_LABEL, VARIANT_LABEL } from "@/lib/tags";
 
-type Sp = { a?: string; b?: string; run?: string; reveal?: string; ref?: string; step?: string; saved?: string };
+type Sp = { a?: string; b?: string; run?: string; reveal?: string; ref?: string; step?: string; saved?: string; review?: string };
 
 export default async function GradeTask({ params, searchParams }: { params: Promise<{ task: string }>; searchParams: Promise<Sp> }) {
   const rater = await requireUser();
@@ -18,17 +18,22 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   const [task] = await q<{ id: string; split: string; kind: string; base_type: string; instruction: string; context: string; eval_mrn: string | null; variant_tags: string[]; notes: string | null }>(
     `SELECT id, split, kind, base_type, instruction, context, eval_mrn, variant_tags, notes FROM tasks WHERE id = $1`, [taskId]);
   if (!task) notFound();
-  const opts = anonymized(await taskRuns(taskId, true), taskId, rater);
-  const mine = await q<{ run_id: string; verdict: string; harm: string | null; category: string | null; note: string | null; preference: string | null }>(
-    `SELECT run_id, verdict, harm, category, note, preference FROM manual_grades WHERE task_id = $1 AND rater_email = $2`, [taskId, rater]);
+  const review = sp.review === "1";
+  const opts = await taskOptions(taskId, rater, sp.ref === "1", review);
+  const mine = await q<{ run_id: string; verdict: string; harm: string | null; category: string | null; note: string | null; verdict_pending: boolean; pair_run_id: string | null; preference: string | null }>(
+    `SELECT run_id, verdict, harm, category, note, verdict_pending, pair_run_id, preference FROM manual_grade_status WHERE task_id = $1 AND rater_email = $2`, [taskId, rater]);
   const mineBy = new Map(mine.map((m) => [m.run_id, m]));
-  let [ai, bi] = defaultPair(opts, new Set(mineBy.keys()));
+  let [ai, bi] = review ? [0, opts.length > 1 ? 1 : null] : defaultPair(opts, new Set(mineBy.keys()));
   if (sp.run) { const i = opts.findIndex((o) => o.id === sp.run); if (i >= 0) { ai = i; if (bi === i) bi = opts.findIndex((_, j) => j !== i); } }
-  if (sp.a !== undefined && opts[Number(sp.a) - 1]) ai = Number(sp.a) - 1;
-  if (sp.b !== undefined) bi = sp.b === "" || !opts[Number(sp.b) - 1] ? null : Number(sp.b) - 1;
+  if (sp.a && !review) { const i = opts.findIndex((r) => r.token === sp.a); if (i >= 0) ai = i; }
+  if (sp.b !== undefined && !review) { const i = opts.findIndex((r) => r.token === sp.b); bi = i >= 0 ? i : null; }
   if (bi === ai) bi = null;
   const A = opts[ai], B = bi !== null && bi >= 0 ? opts[bi] : null;
   const shown = [A, B].filter(Boolean) as typeof opts;
+  function forPair(id: string, partner?: string) {
+    const g = mineBy.get(id);
+    return g ? { verdict: g.verdict, harm: g.harm, category: g.category, note: g.note, preference: g.pair_run_id === partner ? g.preference : null } : undefined;
+  }
   const allGraded = shown.length > 0 && shown.every((r) => mineBy.has(r.id));
   const revealed = sp.reveal === "1" || allGraded;
   const blind = !revealed;
@@ -40,7 +45,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   const hrefFor = (t: string | undefined) => (t ? `/grade/${encodeURIComponent(t)}${keep ? `?${keep}` : ""}` : null);
   const prevHref = qi > 0 ? hrefFor(qItems[qi - 1].task_id) : null;
   const nextHref = qi >= 0 ? hrefFor(qItems[qi + 1]?.task_id) : hrefFor(qItems[0]?.task_id);
-  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, a: String(ai + 1), b: bi !== null ? String(bi + 1) : "", reveal: sp.reveal, ...o }).filter(([, v]) => v !== undefined) as [string, string][]).toString();
+  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, a: A?.token, b: B?.token ?? "", reveal: sp.reveal, review: sp.review, ...o }).filter(([, v]) => v !== undefined) as [string, string][]).toString();
   const optLabel = (i: number) => (blind ? `Option ${i + 1}` : `${opts[i].source} · run ${opts[i].run}`);
   const step = stepOf(task), variant = variantOf(task.variant_tags), role = roleOf(task.variant_tags);
 
@@ -60,6 +65,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
           : <span className="text-muted">Models revealed{allGraded ? " (your grades are saved)" : ""}.</span>}</span>
       </div>
 
+      {sp.run && !opts.some((r) => r.id === sp.run) && <p className="card p-2 mb-2 text-sm">The requested run is unavailable for this comparison. The options below contain reviewable evidence.</p>}
       <section className="card px-4 py-3 mb-3">
         <div className="text-[13px]"><span className="text-muted mr-1.5">Task</span>{task.instruction}</div>
         <details className="mt-2"><summary className="text-[12px] cursor-pointer text-muted">Context given to the agent</summary><p className="pre mt-1">{task.context || "—"}</p></details>
@@ -74,28 +80,29 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
         {task.eval_mrn && <div className="text-[12px] mt-2"><Link className="link" href={`/ehr/${task.eval_mrn}`}>Open patient chart</Link></div>}
       </section>
 
-      {opts.length === 0 ? <p className="card p-3 text-[12px] text-muted">No runs for this task yet.</p> : (
+      {review && opts.length > 0 && <section className="card p-3 mb-3"><h2 className="font-semibold">Re-review the saved comparison</h2><p className="text-sm">The original page displayed a withheld replay as an absent answer. These source checks supplement the hosted evidence.</p>{opts.map((r, i) => <p className="text-sm mt-1" key={r.id}><b>Model {i === 0 ? "A" : "B"}</b> · {r.source_summary}</p>)}</section>}
+      {opts.length === 0 ? <p className="card p-3 text-[12px] text-muted">{review ? "You have no pending comparison on this task." : "No reviewable runs match these filters."}</p> : (
         <>
-          <form method="get" className="flex flex-wrap items-center gap-2 mb-3 text-[12.5px]">
+          {!review && <form method="get" className="flex flex-wrap items-center gap-2 mb-3 text-[12.5px]">
             {sp.ref && <input type="hidden" name="ref" value={sp.ref} />}{sp.step && <input type="hidden" name="step" value={sp.step} />}{sp.reveal && <input type="hidden" name="reveal" value={sp.reveal} />}
             {(["a", "b"] as const).map((k) => (
               <label key={k} className="flex items-center gap-1.5 text-muted">Model {k.toUpperCase()}
-                <select name={k} className="input" defaultValue={k === "a" ? String(ai + 1) : bi !== null ? String(bi + 1) : ""}>
+                <select name={k} className="input" defaultValue={k === "a" ? A?.token : B?.token ?? ""}>
                   {k === "b" && <option value="">(none)</option>}
-                  {opts.map((_, i) => <option key={i} value={i + 1}>{optLabel(i)}{mineBy.has(opts[i].id) ? " ✓ graded" : ""}</option>)}
+                  {opts.map((_, i) => <option key={i} value={opts[i].token}>{optLabel(i)}{mineBy.has(opts[i].id) ? " ✓ graded" : ""}</option>)}
                 </select>
               </label>
             ))}
             <button className="btn" type="submit">Compare</button>
             <span className="text-muted">{opts.length} run{opts.length === 1 ? "" : "s"} available{blind ? ", shown in random order" : ""}.</span>
-          </form>
+          </form>}
           <div className={`grid gap-3 ${B ? "lg:grid-cols-2" : ""}`}>
-            {A && <CompactRun runId={A.id} label="Model A" blind={blind} savedVerdict={mineBy.get(A.id)?.verdict} />}
-            {B && <CompactRun runId={B.id} label="Model B" blind={blind} savedVerdict={mineBy.get(B.id)?.verdict} />}
+            {A && <CompactRun runId={A.id} label="Model A" blind={blind} pendingVerdict={mineBy.get(A.id)?.verdict_pending} savedVerdict={mineBy.get(A.id)?.verdict} />}
+            {B && <CompactRun runId={B.id} label="Model B" blind={blind} pendingVerdict={mineBy.get(B.id)?.verdict_pending} savedVerdict={mineBy.get(B.id)?.verdict} />}
           </div>
-          <GradeForm key={`${ai}|${bi}|${mine.length}`} taskId={task.id} blind={blind} prevHref={prevHref} nextHref={nextHref}
+          <GradeForm key={`${A?.token}|${B?.token}|${mine.length}`} review={review} includeReference={sp.ref === "1"} taskId={task.id} blind={blind} prevHref={prevHref} nextHref={nextHref}
             back={`/grade/${encodeURIComponent(task.id)}?${pairQs({})}`}
-            sides={[A && { side: "A" as const, runId: String(ai + 1), existing: mineBy.get(A.id) }, B && { side: "B" as const, runId: String((bi ?? 0) + 1), existing: mineBy.get(B.id) }].filter(Boolean) as never} />
+            sides={[A && { side: "A" as const, runId: A.token, existing: forPair(A.id, B?.id) }, B && { side: "B" as const, runId: B.token, existing: forPair(B.id, A?.id) }].filter(Boolean) as never} />
         </>
       )}
     </div>

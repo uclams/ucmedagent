@@ -2028,6 +2028,26 @@
  ],
  "coverage": [
   {
+   "model_key": "fable-5.2",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
    "model_key": "gemma-4-26b",
    "tasks_covered": 425,
    "min_runs_new_patient": 3.0,
@@ -2036,6 +2056,36 @@
    "min_runs_reworded": 3.0,
    "tasks_total": 425,
    "complete": true
+  },
+  {
+   "model_key": "gpt-4o",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
   },
   {
    "model_key": "haiku-5.5",
@@ -2059,16 +2109,134 @@
   },
   {
    "model_key": "nemotron-3-super",
-   "tasks_covered": 65,
-   "min_runs_new_patient": NaN,
+   "tasks_covered": 125,
+   "min_runs_new_patient": 3.0,
    "min_runs_novel": 1.0,
    "min_runs_original": NaN,
-   "min_runs_reworded": NaN,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
+   "model_key": "opus-5.5",
+   "tasks_covered": 60,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": NaN,
+   "min_runs_original": NaN,
+   "min_runs_reworded": 3.0,
    "tasks_total": 425,
    "complete": false
   }
  ],
  "partial_sr_by_step": [
+  {
+   "model_key": "fable-5.2",
+   "step": "step1",
+   "k": 79,
+   "n": 90,
+   "sr": 0.8777777777777778,
+   "ci_lo": 0.7942625751197446,
+   "ci_hi": 0.9303638406525853
+  },
+  {
+   "model_key": "fable-5.2",
+   "step": "step2",
+   "k": 77,
+   "n": 90,
+   "sr": 0.8555555555555555,
+   "ci_lo": 0.7684012200071395,
+   "ci_hi": 0.913600112484465
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "step": "step1",
+   "k": 65,
+   "n": 90,
+   "sr": 0.7222222222222222,
+   "ci_lo": 0.6220477241958795,
+   "ci_hi": 0.8042031086113735
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "step": "step2",
+   "k": 52,
+   "n": 90,
+   "sr": 0.5777777777777777,
+   "ci_lo": 0.4746118554478424,
+   "ci_hi": 0.674575936034696
+  },
+  {
+   "model_key": "gpt-4o",
+   "step": "step1",
+   "k": 57,
+   "n": 90,
+   "sr": 0.6333333333333333,
+   "ci_lo": 0.5302230468161866,
+   "ci_hi": 0.725527452868165
+  },
+  {
+   "model_key": "gpt-4o",
+   "step": "step2",
+   "k": 56,
+   "n": 90,
+   "sr": 0.6222222222222222,
+   "ci_lo": 0.5189976397611658,
+   "ci_hi": 0.7154403182828233
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "step": "step1",
+   "k": 55,
+   "n": 90,
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.5078245878332724,
+   "ci_hi": 0.705300828570354
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "step": "step2",
+   "k": 60,
+   "n": 90,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.5642231767760593,
+   "ci_hi": 0.7554649478293802
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "step": "step1",
+   "k": 54,
+   "n": 90,
+   "sr": 0.6,
+   "ci_lo": 0.4967030728268249,
+   "ci_hi": 0.6951098019364388
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "step": "step2",
+   "k": 55,
+   "n": 90,
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.5078245878332724,
+   "ci_hi": 0.705300828570354
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step1",
+   "k": 37,
+   "n": 90,
+   "sr": 0.4111111111111111,
+   "ci_lo": 0.31513203953888885,
+   "ci_hi": 0.5143676273382101
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step2",
+   "k": 42,
+   "n": 90,
+   "sr": 0.4666666666666667,
+   "ci_lo": 0.3670842488338195,
+   "ci_hi": 0.5689781262450926
+  },
   {
    "model_key": "nemotron-3-super",
    "step": "step3",
@@ -2077,9 +2245,207 @@
    "sr": 0.5384615384615384,
    "ci_lo": 0.41853399175528333,
    "ci_hi": 0.6540966596174824
+  },
+  {
+   "model_key": "opus-5.5",
+   "step": "step1",
+   "k": 74,
+   "n": 90,
+   "sr": 0.8222222222222222,
+   "ci_lo": 0.7305610787429871,
+   "ci_hi": 0.8875026288275295
+  },
+  {
+   "model_key": "opus-5.5",
+   "step": "step2",
+   "k": 74,
+   "n": 90,
+   "sr": 0.8222222222222222,
+   "ci_lo": 0.7305610787429871,
+   "ci_hi": 0.8875026288275295
   }
  ],
  "partial_sr_by_variant": [
+  {
+   "model_key": "fable-5.2",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 27,
+   "n": 30,
+   "sr": 0.9,
+   "ci_lo": 0.7437891726682571,
+   "ci_hi": 0.9654001115225814
+  },
+  {
+   "model_key": "fable-5.2",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 25,
+   "n": 30,
+   "sr": 0.8333333333333334,
+   "ci_lo": 0.6643564934133498,
+   "ci_hi": 0.9266345767456822
+  },
+  {
+   "model_key": "fable-5.2",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 25,
+   "n": 30,
+   "sr": 0.8333333333333334,
+   "ci_lo": 0.6643564934133498,
+   "ci_hi": 0.9266345767456822
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 17,
+   "n": 30,
+   "sr": 0.5666666666666667,
+   "ci_lo": 0.39197306873128,
+   "ci_hi": 0.7262251453005263
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 15,
+   "n": 30,
+   "sr": 0.5,
+   "ci_lo": 0.33154125522739103,
+   "ci_hi": 0.6684587447726089
+  },
+  {
+   "model_key": "gemini-4-neon",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 20,
+   "n": 30,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.4878005150467802,
+   "ci_hi": 0.8076950200327357
+  },
+  {
+   "model_key": "gpt-4o",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 18,
+   "n": 30,
+   "sr": 0.6,
+   "ci_lo": 0.42320360121215705,
+   "ci_hi": 0.7540937198355525
+  },
+  {
+   "model_key": "gpt-4o",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-4o",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 17,
+   "n": 30,
+   "sr": 0.5666666666666667,
+   "ci_lo": 0.39197306873128,
+   "ci_hi": 0.7262251453005263
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 18,
+   "n": 30,
+   "sr": 0.6,
+   "ci_lo": 0.42320360121215705,
+   "ci_hi": 0.7540937198355525
+  },
+  {
+   "model_key": "gpt-6.2-astra",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 16,
+   "n": 30,
+   "sr": 0.5333333333333333,
+   "ci_lo": 0.3614229949695976,
+   "ci_hi": 0.6976761120463056
+  },
+  {
+   "model_key": "gpt-6.2-sol",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 18,
+   "n": 30,
+   "sr": 0.6,
+   "ci_lo": 0.42320360121215705,
+   "ci_hi": 0.7540937198355525
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 15,
+   "n": 30,
+   "sr": 0.5,
+   "ci_lo": 0.33154125522739103,
+   "ci_hi": 0.6684587447726089
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 12,
+   "n": 30,
+   "sr": 0.4,
+   "ci_lo": 0.24590628016444746,
+   "ci_hi": 0.576796398787843
+  },
+  {
+   "model_key": "nemotron-3-super",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 15,
+   "n": 30,
+   "sr": 0.5,
+   "ci_lo": 0.33154125522739103,
+   "ci_hi": 0.6684587447726089
+  },
   {
    "model_key": "nemotron-3-super",
    "step": "step3",
@@ -2119,6 +2485,36 @@
    "sr": 0.0,
    "ci_lo": 0.0,
    "ci_hi": 0.6576197760453506
+  },
+  {
+   "model_key": "opus-5.5",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 26,
+   "n": 30,
+   "sr": 0.8666666666666667,
+   "ci_lo": 0.7031867316460598,
+   "ci_hi": 0.9469034455288754
+  },
+  {
+   "model_key": "opus-5.5",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 23,
+   "n": 30,
+   "sr": 0.7666666666666667,
+   "ci_lo": 0.5907167369328042,
+   "ci_hi": 0.8820761191944214
+  },
+  {
+   "model_key": "opus-5.5",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 25,
+   "n": 30,
+   "sr": 0.8333333333333334,
+   "ci_lo": 0.6643564934133498,
+   "ci_hi": 0.9266345767456822
   }
  ]
 }

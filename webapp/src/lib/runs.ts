@@ -3,7 +3,7 @@ import { q } from "@/lib/db";
 
 export type Run = {
   id: string; source: string; model_key: string; model: string | null; task_id: string; run: number; split: string | null;
-  status: string; correct: boolean; result: string | null; grader_log: string | null; prompt_tokens: number;
+  evidence: "replay" | "synthetic_replay" | "score_only"; status: string; correct: boolean; result: string | null; grader_log: string | null; prompt_tokens: number;
   completion_tokens: number; cost_usd: number; n_steps: number; wall_s: number; expected: Expected | null; model_params: unknown;
 };
 export type Expected = { finish: unknown[]; posts: [string, Record<string, unknown>][]; case_class: string; note: string };

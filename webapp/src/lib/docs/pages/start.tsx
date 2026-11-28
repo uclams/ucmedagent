@@ -48,7 +48,7 @@ export const START: DocPage[] = [
                 and a diabetes diagnosis, each with normal and abnormal cases. All use synthetic patients built for the study.
               </li>
             </ul>
-            <p>Every model runs every task three times, with the original prompt, functions and 8-round limit unchanged.</p>
+            <p>The November 27 release includes three attempts per model on every Step 1 and Step 2 task. Step 3 has its own run coverage. Each study uses the original eight-round limit.</p>
             <Figure caption="How the study moves from tasks to results.">
               <StudyPipelineDiagram />
             </Figure>
@@ -80,7 +80,8 @@ export const START: DocPage[] = [
           <Table
             head={["To…", "Go to"]}
             rows={[
-              ["See how each model scored", <AppLink key="o" href="/">Overview</AppLink>],
+              ["See the full seven-model Steps 1–2 study", <AppLink key="s12" href="/results">Study results</AppLink>],
+              ["Compare scores on the hosted tasks", <AppLink key="o" href="/">Overview</AppLink>],
               ["Find a task and its runs", <AppLink key="t" href="/tasks">Tasks</AppLink>],
               ["Step through what an agent did", <AppLink key="r" href="/runs">Trajectories</AppLink>],
               ["Look at a patient's chart, or replay a run on it", <AppLink key="e" href="/ehr">Patient Lists</AppLink>],

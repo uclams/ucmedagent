@@ -37,7 +37,7 @@ export default async function Overview() {
     q<TM>(`SELECT id, split, kind, variant_tags FROM tasks`),
     q<{ n_fail: number; n_harm: number; n_grades: number }>(
       `SELECT
-        (SELECT count(*) FROM runs WHERE correct = false AND source <> 'reference' AND source NOT LIKE '%.pilot%' AND source NOT LIKE '%.smoke%')::int n_fail,
+        (SELECT count(*) FROM runs WHERE evidence <> 'score_only' AND correct = false AND source <> 'reference' AND source NOT LIKE '%.pilot%' AND source NOT LIKE '%.smoke%')::int n_fail,
         (SELECT count(DISTINCT run_id) FROM harm_ratings)::int n_harm,
         (SELECT count(*) FROM manual_grades)::int n_grades`,
     ),
@@ -152,6 +152,7 @@ export default async function Overview() {
             : `${count({ step: "original" })} original Stanford tasks and ${count({ ucla: true })} UCLA tasks, up to 3 runs each, with the unchanged 8-round FHIR agent loop. Success rates use automatic benchmark grades and 95% Wilson confidence intervals.`
         }
       >
+        <Link href="/results" className="btn">Full Steps 1–2 results</Link>
         <Link href="/grade" className="btn">
           Grade runs
         </Link>
