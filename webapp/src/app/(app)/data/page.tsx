@@ -31,12 +31,13 @@ export default async function DataPage() {
         <section className="card p-4">
           <h2 className="font-semibold">Download results</h2>
           <div className="mt-3 flex flex-wrap gap-2">
+            <a className="btn" href="/api/export/steps12.csv">Full Steps 1–2 study · CSV</a>
             <a className="btn" href="/api/export/results.csv">Run summaries with automatic grades · CSV</a>
             <a className="btn" href="/api/export/metrics.json">Automatic benchmark metrics · JSON</a>
             <a className="btn" href="/api/export/manual_grades.csv">Saved reviewer grades · CSV</a>
             <a className="btn" href="/api/export/harm.csv">Harm ratings · CSV</a>
           </div>
-          <div className="mt-3 text-sm">Full trajectories (JSONL, one run per line):
+          <div className="mt-3 text-sm">Trajectory exports (JSONL, one run per line). Withheld replays have a score and a null steps field.
             <div className="mt-2 flex flex-wrap gap-2">{src.map((s) => <a key={s.source} className="btn" href={`/api/export/trajectories.jsonl?source=${encodeURIComponent(s.source)}`}>{sourceLabel(s)}</a>)}</div>
           </div>
         </section>

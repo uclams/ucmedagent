@@ -95,8 +95,9 @@ export default async function Overview() {
     });
   const auxSrc = src.filter((s) => isAuxSource(s.source, s.is_reference));
 
-  const totalFullRuns = fullSrc.reduce((a, s) => a + (ovBy[s.source]?.n ?? 0), 0);
-  const totalFullCost = fullSrc.reduce((a, s) => a + (ovBy[s.source]?.cost ?? 0) * (ovBy[s.source]?.n ?? 0), 0);
+  const countedSources = syntheticOnly ? [...fullSrc, ...partialSrc] : fullSrc;
+  const countedRuns = countedSources.reduce((a, s) => a + (ovBy[s.source]?.n ?? 0), 0);
+  const countedCost = countedSources.reduce((a, s) => a + (ovBy[s.source]?.cost ?? 0) * (ovBy[s.source]?.n ?? 0), 0);
   const leader = fullSrc[0];
   const leaderOv = leader ? ovBy[leader.source] : null;
 
@@ -187,9 +188,10 @@ export default async function Overview() {
         </div>
         <div className="card px-4 py-3">
           <div className="text-[12px] text-muted">{syntheticOnly ? "Model runs available" : "Full runs completed"}</div>
-          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">{totalFullRuns.toLocaleString()}</div>
+          <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">{countedRuns.toLocaleString()}</div>
           <div className="text-[12px] text-muted mt-0.5">
-            {fullSrc.length} models · ${totalFullCost.toFixed(2)} total API spend
+            {countedSources.length} models · ${countedCost.toFixed(2)} on these runs
+            {syntheticOnly && <> · {ovBy.reference?.n ?? 0} additional reference runs</>}
           </div>
         </div>
         <div className="card px-4 py-3">
@@ -198,7 +200,7 @@ export default async function Overview() {
             {reviewCounts?.n_harm ?? 0} <span className="text-[12px] font-normal text-muted">/ {reviewCounts?.n_fail ?? 0} failures</span>
           </div>
           <div className="text-[12px] text-muted mt-0.5">
-            {reviewCounts?.n_grades ?? 0} blind grades ·{" "}
+            {reviewCounts?.n_grades ?? 0} saved reviewer grades ·{" "}
             <Link href="/agreement" className="link">Agreement (κ)</Link>
           </div>
         </div>
