@@ -59,6 +59,40 @@
   },
   "workers": 3
  },
+ "haiku-5.5-cc": {
+  "label": "Claude Haiku 5.5 (Claude Code)",
+  "group": "small",
+  "backend": "claude-code",
+  "model_id": "claude-haiku-5-5",
+  "openrouter_id": null,
+  "params": {
+   "effort": "high",
+   "max_tokens": 8192
+  },
+  "price_per_mtok": {
+   "input": 0.1025,
+   "output": 0.22,
+   "source": "fitted to the cost OpenRouter recorded for the haiku-5.5 runs (median step error under 1%); not a published price"
+  },
+  "workers": 3
+ },
+ "fable-5.2-cc": {
+  "label": "Claude Fable 5.2 (Claude Code)",
+  "group": "frontier",
+  "backend": "claude-code",
+  "model_id": "claude-fable-5-2",
+  "openrouter_id": null,
+  "params": {
+   "effort": "medium",
+   "max_tokens": 8192
+  },
+  "price_per_mtok": {
+   "input": 8.0,
+   "output": 40.0,
+   "source": "rate that reproduces what OpenRouter billed for the fable-5.2 runs of Nov 27 ($0.1936 per run)"
+  },
+  "workers": 4
+ },
  "gpt-6-astra": {
   "label": "GPT-6 Astra",
   "group": "frontier",

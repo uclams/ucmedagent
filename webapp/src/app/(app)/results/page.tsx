@@ -1,5 +1,6 @@
 import Link from "next/link";
 import batch from "@/data/steps12.json";
+import study from "@/data/study-results.json";
 import free from "@/data/free-progress.json";
 import { PageTitle } from "@/components/ui";
 
@@ -11,9 +12,35 @@ const snapshot = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angel
 export default function Results() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
-      <PageTitle title="Steps 1 and 2 results" sub="November 27, 2026 · Dimitrios Stefanoudakis · Seven models on the frozen UCLA task set">
-        <a className="btn" href="/api/export/steps12.csv">Download aggregate CSV</a>
+      <PageTitle title="Study results" sub="Automated benchmark scores across the Stanford and UCLA tasks">
+        <a className="btn" href="/api/export/study-scores.csv">Download per-run scores</a>
       </PageTitle>
+      {[true, false].map((complete) => (
+        <section key={String(complete)} className="card overflow-hidden">
+          <div className="px-4 py-3">
+            <h2 className="text-base font-semibold">{complete ? "Full benchmark · 425 tasks × 3 runs" : "Additional model runs · partial coverage"}</h2>
+            <p className="mt-1 text-sm text-muted">{complete
+              ? "Each cell shows strict automatic passes out of scored attempts. Each model completed the same 1,275 task repetitions. Clinician reviews are tracked separately."
+              : "Denominators show the repetitions available for each cohort at publication. Provider and effort configurations are reported separately."}</p>
+          </div>
+          <div className="overflow-x-auto"><table className="tbl">
+            <thead><tr><th>Model and configuration</th><th className="num">Stanford</th><th className="num">Step 1</th><th className="num">Step 2</th><th className="num">Step 3</th><th className="num">Overall</th></tr></thead>
+            <tbody>{study.models.filter(m => m.complete === complete).map(m => (
+              <tr key={m.key}><th scope="row" className="text-left">{m.label}{m.graderExceptions > 0 && <span className="block text-xs font-normal text-muted">{m.graderExceptions} grader {m.graderExceptions === 1 ? "exception" : "exceptions"} scored as failed</span>}</th>
+                {(["original", "new_patient", "reworded", "novel"] as const).map(split => {
+                  const { passed, n } = m.splits[split];
+                  return <td key={split} className="num">{n ? score(passed, n) : "—"}</td>;
+                })}
+                <td className="num">{score(m.passed, m.n)}</td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+        </section>
+      ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold">Dimitrios’s Steps 1 and 2 analysis · November 27</h2>
+        <a className="btn" href="/api/export/steps12.csv">Download Steps 1 and 2 CSV</a>
+      </div>
       <section className="card overflow-hidden">
         <div className="px-4 py-3">
           <h2 className="text-base font-semibold">Strict benchmark scores</h2>
@@ -51,7 +78,7 @@ export default function Results() {
         <p className="text-sm mt-2">{free.total.toLocaleString()} completed runs across {free.models} models and {free.patients} synthetic patients, at ${free.cost_usd.toFixed(2)}. The frozen tasks account for {free.splits.new_patient} Step 1 runs and {free.splits.novel} Step 3 runs. Supplemental glucose cases account for {free.splits.supplemental_glucose} runs. This series has its own coverage and denominators.</p>
       </section>
       <section className="card p-4"><h2 className="font-semibold">Remaining team decisions</h2>
-        <p className="text-sm mt-2">Clinicians are reviewing the Step 3 rules and codes and adjudicating individual runs for correctness and harm. The team still needs to choose which paid Step 3 models and repeats to fund. Michael is the contact for access to the restricted Box archive.</p>
+        <p className="text-sm mt-2">Clinicians are reviewing the Step 3 rules and codes and adjudicating individual runs for correctness and harm. The team can select a subset of the completed models for the main comparison. Michael is the contact for access to the restricted Box archive.</p>
       </section>
     </div>
   );

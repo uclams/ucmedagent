@@ -1,0 +1,34 @@
+[
+  {
+    "model": "llama-3.3-70b",
+    "full_benchmark": 1275,
+    "step3": 195,
+    "passes": [
+      27,
+      26,
+      26
+    ],
+    "correct": 79,
+    "all_recorded_repeat_cost_usd": 0.345648,
+    "duplicate_records": 25,
+    "duplicates_with_different_verdict": 1,
+    "new_attempts": 155,
+    "median_new_wall_s": 3.89
+  },
+  {
+    "model": "gemma-4-26b",
+    "full_benchmark": 1275,
+    "step3": 195,
+    "passes": [
+      20,
+      20,
+      26
+    ],
+    "correct": 66,
+    "all_recorded_repeat_cost_usd": 0.159972,
+    "duplicate_records": 0,
+    "duplicates_with_different_verdict": 0,
+    "new_attempts": 130,
+    "median_new_wall_s": 1.72
+  }
+]

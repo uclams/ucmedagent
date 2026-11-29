@@ -1,3 +1,4 @@
+import scores from "@/data/study-scores.json";
 import batch from "@/data/steps12.json";
 import { NextResponse, type NextRequest } from "next/server";
 import { stringify } from "csv-stringify/sync";
@@ -18,6 +19,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
   const split = sp.get("split");
   const source = sp.get("source");
 
+  if (name === "study-scores.csv") {
+    return download(stringify(scores, { cast: { boolean: v => String(v) } }), name, "text/csv; charset=utf-8");
+  }
   if (name === "steps12.csv") {
     const rows = batch.models.map((m) => ({ release: batch.release, ...m,
       runs_per_step: batch.tasks_per_step * batch.repeats, runs_combined: 2 * batch.tasks_per_step * batch.repeats,

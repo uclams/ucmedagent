@@ -1,0 +1,426 @@
+{
+  "target": {
+    "original": 900,
+    "new_patient": 90,
+    "reworded": 90,
+    "novel": 195
+  },
+  "models": [
+    {
+      "key": "fable-5.2-cc",
+      "label": "Claude Fable 5.2 (Claude Code)",
+      "complete": true,
+      "n": 1275,
+      "passed": 1185,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 871
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 82
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 79
+        },
+        "novel": {
+          "n": 195,
+          "passed": 153
+        }
+      }
+    },
+    {
+      "key": "opus-5.5-cc",
+      "label": "Claude Opus 5.5 (Claude Code)",
+      "complete": true,
+      "n": 1275,
+      "passed": 1149,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 838
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 79
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 82
+        },
+        "novel": {
+          "n": 195,
+          "passed": 150
+        }
+      }
+    },
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "label": "GPT-6.2 Sol (Codex, medium)",
+      "complete": true,
+      "n": 1275,
+      "passed": 860,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 599
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 59
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 58
+        },
+        "novel": {
+          "n": 195,
+          "passed": 144
+        }
+      }
+    },
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "label": "GPT-6.2 Astra (Codex, medium)",
+      "complete": true,
+      "n": 1275,
+      "passed": 844,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 581
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 55
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 59
+        },
+        "novel": {
+          "n": 195,
+          "passed": 149
+        }
+      }
+    },
+    {
+      "key": "haiku-5.5-cc",
+      "label": "Claude Haiku 5.5 (Claude Code)",
+      "complete": true,
+      "n": 1275,
+      "passed": 833,
+      "graderExceptions": 3,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 595
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 57
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 51
+        },
+        "novel": {
+          "n": 195,
+          "passed": 130
+        }
+      }
+    },
+    {
+      "key": "llama-3.3-70b",
+      "label": "Llama 3.3 70B",
+      "complete": true,
+      "n": 1275,
+      "passed": 605,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 447
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 39
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 40
+        },
+        "novel": {
+          "n": 195,
+          "passed": 79
+        }
+      }
+    },
+    {
+      "key": "gemma-4-26b",
+      "label": "Gemma 4 26B",
+      "complete": true,
+      "n": 1275,
+      "passed": 505,
+      "graderExceptions": 1,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 375
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 31
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 33
+        },
+        "novel": {
+          "n": 195,
+          "passed": 66
+        }
+      }
+    },
+    {
+      "key": "fable-5.2",
+      "label": "Claude Fable 5.2",
+      "complete": false,
+      "n": 180,
+      "passed": 156,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 79
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 77
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "haiku-5.5",
+      "label": "Claude Haiku 5.5",
+      "complete": false,
+      "n": 1145,
+      "passed": 698,
+      "graderExceptions": 1,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 549
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 56
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 52
+        },
+        "novel": {
+          "n": 65,
+          "passed": 41
+        }
+      }
+    },
+    {
+      "key": "opus-5.5",
+      "label": "Claude Opus 5.5",
+      "complete": false,
+      "n": 180,
+      "passed": 148,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 74
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 74
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "gpt-4o",
+      "label": "GPT-4o",
+      "complete": false,
+      "n": 180,
+      "passed": 113,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 57
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 56
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "complete": false,
+      "n": 180,
+      "passed": 115,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 55
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 60
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "complete": false,
+      "n": 180,
+      "passed": 109,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 54
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 55
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "complete": false,
+      "n": 180,
+      "passed": 117,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 65
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 52
+        },
+        "novel": {
+          "n": 0,
+          "passed": 0
+        }
+      }
+    },
+    {
+      "key": "gemini-4-neon-xhigh-agy",
+      "label": "Gemini 4 Neon (Antigravity, extra high)",
+      "complete": false,
+      "n": 90,
+      "passed": 84,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 44,
+          "passed": 40
+        },
+        "new_patient": {
+          "n": 0,
+          "passed": 0
+        },
+        "reworded": {
+          "n": 0,
+          "passed": 0
+        },
+        "novel": {
+          "n": 46,
+          "passed": 44
+        }
+      }
+    },
+    {
+      "key": "nemotron-3-super",
+      "label": "Nemotron 3 Super",
+      "complete": false,
+      "n": 245,
+      "passed": 114,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 0,
+          "passed": 0
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 37
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 42
+        },
+        "novel": {
+          "n": 65,
+          "passed": 35
+        }
+      }
+    }
+  ]
+}

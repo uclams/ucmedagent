@@ -2,18 +2,26 @@
 
 | model_key     | step     |   k |   n |     sr |   ci_lo |   ci_hi |
 |:--------------|:---------|----:|----:|-------:|--------:|--------:|
+| fable-5.2-cc  | original | 871 | 900 | 0.9678 |  0.9541 |  0.9775 |
+| fable-5.2-cc  | step1    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| fable-5.2-cc  | step2    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
+| fable-5.2-cc  | step3    | 153 | 195 | 0.7846 |  0.7217 |  0.8365 |
 | gemma-4-26b   | original | 375 | 900 | 0.4167 |  0.3849 |  0.4492 |
 | gemma-4-26b   | step1    |  31 |  90 | 0.3444 |  0.2545 |  0.4472 |
 | gemma-4-26b   | step2    |  33 |  90 | 0.3667 |  0.2745 |  0.4698 |
-| gemma-4-26b   | step3    |  20 |  65 | 0.3077 |  0.2089 |  0.428  |
+| gemma-4-26b   | step3    |  66 | 195 | 0.3385 |  0.2757 |  0.4074 |
 | haiku-5.5     | original | 549 | 900 | 0.61   |  0.5777 |  0.6413 |
 | haiku-5.5     | step1    |  56 |  90 | 0.6222 |  0.519  |  0.7154 |
 | haiku-5.5     | step2    |  52 |  90 | 0.5778 |  0.4746 |  0.6746 |
 | haiku-5.5     | step3    |  41 |  65 | 0.6308 |  0.5092 |  0.7377 |
+| haiku-5.5-cc  | original | 595 | 900 | 0.6611 |  0.6296 |  0.6913 |
+| haiku-5.5-cc  | step1    |  57 |  90 | 0.6333 |  0.5302 |  0.7255 |
+| haiku-5.5-cc  | step2    |  51 |  90 | 0.5667 |  0.4636 |  0.6642 |
+| haiku-5.5-cc  | step3    | 130 | 195 | 0.6667 |  0.5978 |  0.729  |
 | llama-3.3-70b | original | 447 | 900 | 0.4967 |  0.4641 |  0.5293 |
 | llama-3.3-70b | step1    |  39 |  90 | 0.4333 |  0.3358 |  0.5364 |
 | llama-3.3-70b | step2    |  40 |  90 | 0.4444 |  0.3462 |  0.5473 |
-| llama-3.3-70b | step3    |  27 |  65 | 0.4154 |  0.3036 |  0.5366 |
+| llama-3.3-70b | step3    |  79 | 195 | 0.4051 |  0.3387 |  0.4752 |
 | opus-5.5-cc   | original | 838 | 900 | 0.9311 |  0.9127 |  0.9459 |
 | opus-5.5-cc   | step1    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
 | opus-5.5-cc   | step2    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
@@ -23,13 +31,20 @@
 
 | model_key     | step   | variant      |   k |   n |     sr |   ci_lo |   ci_hi |
 |:--------------|:-------|:-------------|----:|----:|-------:|--------:|--------:|
+| fable-5.2-cc  | step2  | A_team       |  26 |  30 | 0.8667 |  0.7032 |  0.9469 |
+| fable-5.2-cc  | step2  | B_abbrev     |  27 |  30 | 0.9    |  0.7438 |  0.9654 |
+| fable-5.2-cc  | step2  | C_identifier |  26 |  30 | 0.8667 |  0.7032 |  0.9469 |
+| fable-5.2-cc  | step3  | case         |  81 | 108 | 0.75   |  0.6607 |  0.8221 |
+| fable-5.2-cc  | step3  | control      |  45 |  45 | 1      |  0.9213 |  1      |
+| fable-5.2-cc  | step3  | core         |  24 |  36 | 0.6667 |  0.5033 |  0.7979 |
+| fable-5.2-cc  | step3  | extra        |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
 | gemma-4-26b   | step2  | A_team       |  12 |  30 | 0.4    |  0.2459 |  0.5768 |
 | gemma-4-26b   | step2  | B_abbrev     |   6 |  30 | 0.2    |  0.0951 |  0.3731 |
 | gemma-4-26b   | step2  | C_identifier |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
-| gemma-4-26b   | step3  | case         |  13 |  36 | 0.3611 |  0.2248 |  0.5242 |
-| gemma-4-26b   | step3  | control      |   5 |  15 | 0.3333 |  0.1518 |  0.5829 |
-| gemma-4-26b   | step3  | core         |   2 |  12 | 0.1667 |  0.047  |  0.448  |
-| gemma-4-26b   | step3  | extra        |   0 |   2 | 0      |  0      |  0.6576 |
+| gemma-4-26b   | step3  | case         |  43 | 108 | 0.3981 |  0.3109 |  0.4924 |
+| gemma-4-26b   | step3  | control      |  16 |  45 | 0.3556 |  0.2322 |  0.5016 |
+| gemma-4-26b   | step3  | core         |   7 |  36 | 0.1944 |  0.0975 |  0.3503 |
+| gemma-4-26b   | step3  | extra        |   0 |   6 | 0      |  0      |  0.3903 |
 | haiku-5.5     | step2  | A_team       |  19 |  30 | 0.6333 |  0.4551 |  0.7813 |
 | haiku-5.5     | step2  | B_abbrev     |  13 |  30 | 0.4333 |  0.2738 |  0.608  |
 | haiku-5.5     | step2  | C_identifier |  20 |  30 | 0.6667 |  0.4878 |  0.8077 |
@@ -37,13 +52,20 @@
 | haiku-5.5     | step3  | control      |  11 |  15 | 0.7333 |  0.4805 |  0.891  |
 | haiku-5.5     | step3  | core         |   8 |  12 | 0.6667 |  0.3906 |  0.8619 |
 | haiku-5.5     | step3  | extra        |   0 |   2 | 0      |  0      |  0.6576 |
+| haiku-5.5-cc  | step2  | A_team       |  20 |  30 | 0.6667 |  0.4878 |  0.8077 |
+| haiku-5.5-cc  | step2  | B_abbrev     |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
+| haiku-5.5-cc  | step2  | C_identifier |  16 |  30 | 0.5333 |  0.3614 |  0.6977 |
+| haiku-5.5-cc  | step3  | case         |  65 | 108 | 0.6019 |  0.5076 |  0.6891 |
+| haiku-5.5-cc  | step3  | control      |  40 |  45 | 0.8889 |  0.765  |  0.9516 |
+| haiku-5.5-cc  | step3  | core         |  23 |  36 | 0.6389 |  0.4758 |  0.7752 |
+| haiku-5.5-cc  | step3  | extra        |   2 |   6 | 0.3333 |  0.0968 |  0.7    |
 | llama-3.3-70b | step2  | A_team       |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
 | llama-3.3-70b | step2  | B_abbrev     |  11 |  30 | 0.3667 |  0.2187 |  0.5449 |
 | llama-3.3-70b | step2  | C_identifier |  14 |  30 | 0.4667 |  0.3023 |  0.6386 |
-| llama-3.3-70b | step3  | case         |  15 |  36 | 0.4167 |  0.2714 |  0.578  |
-| llama-3.3-70b | step3  | control      |   7 |  15 | 0.4667 |  0.2481 |  0.6988 |
-| llama-3.3-70b | step3  | core         |   4 |  12 | 0.3333 |  0.1381 |  0.6094 |
-| llama-3.3-70b | step3  | extra        |   1 |   2 | 0.5    |  0.0945 |  0.9055 |
+| llama-3.3-70b | step3  | case         |  44 | 108 | 0.4074 |  0.3195 |  0.5017 |
+| llama-3.3-70b | step3  | control      |  22 |  45 | 0.4889 |  0.3496 |  0.63   |
+| llama-3.3-70b | step3  | core         |  10 |  36 | 0.2778 |  0.1585 |  0.4399 |
+| llama-3.3-70b | step3  | extra        |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
 | opus-5.5-cc   | step2  | A_team       |  27 |  30 | 0.9    |  0.7438 |  0.9654 |
 | opus-5.5-cc   | step2  | B_abbrev     |  26 |  30 | 0.8667 |  0.7032 |  0.9469 |
 | opus-5.5-cc   | step2  | C_identifier |  29 |  30 | 0.9667 |  0.8333 |  0.9941 |
@@ -56,21 +78,27 @@
 
 | model_key     |    k |    n |     sr |   ci_lo |   ci_hi |
 |:--------------|-----:|-----:|-------:|--------:|--------:|
-| gemma-4-26b   |  459 | 1145 | 0.4009 |  0.3729 |  0.4295 |
+| fable-5.2-cc  | 1185 | 1275 | 0.9294 |  0.914  |  0.9422 |
+| gemma-4-26b   |  505 | 1275 | 0.3961 |  0.3696 |  0.4232 |
 | haiku-5.5     |  698 | 1145 | 0.6096 |  0.581  |  0.6375 |
-| llama-3.3-70b |  553 | 1145 | 0.483  |  0.4541 |  0.5119 |
+| haiku-5.5-cc  |  833 | 1275 | 0.6533 |  0.6268 |  0.679  |
+| llama-3.3-70b |  605 | 1275 | 0.4745 |  0.4472 |  0.502  |
 | opus-5.5-cc   | 1149 | 1275 | 0.9012 |  0.8836 |  0.9164 |
 
 ## sr_by_kind
 
 | model_key     | kind   |   k |   n |     sr |   ci_lo |   ci_hi |
 |:--------------|:-------|----:|----:|-------:|--------:|--------:|
-| gemma-4-26b   | action | 145 | 561 | 0.2585 |  0.224  |  0.2963 |
-| gemma-4-26b   | lookup | 314 | 584 | 0.5377 |  0.4971 |  0.5777 |
+| fable-5.2-cc  | action | 519 | 603 | 0.8607 |  0.8308 |  0.8861 |
+| fable-5.2-cc  | lookup | 666 | 672 | 0.9911 |  0.9807 |  0.9959 |
+| gemma-4-26b   | action | 146 | 603 | 0.2421 |  0.2096 |  0.2779 |
+| gemma-4-26b   | lookup | 359 | 672 | 0.5342 |  0.4964 |  0.5716 |
 | haiku-5.5     | action | 228 | 561 | 0.4064 |  0.3665 |  0.4476 |
 | haiku-5.5     | lookup | 470 | 584 | 0.8048 |  0.7707 |  0.8349 |
-| llama-3.3-70b | action | 258 | 561 | 0.4599 |  0.4191 |  0.5013 |
-| llama-3.3-70b | lookup | 295 | 584 | 0.5051 |  0.4647 |  0.5455 |
+| haiku-5.5-cc  | action | 298 | 603 | 0.4942 |  0.4545 |  0.534  |
+| haiku-5.5-cc  | lookup | 535 | 672 | 0.7961 |  0.764  |  0.8249 |
+| llama-3.3-70b | action | 272 | 603 | 0.4511 |  0.4118 |  0.491  |
+| llama-3.3-70b | lookup | 333 | 672 | 0.4955 |  0.4579 |  0.5333 |
 | opus-5.5-cc   | action | 491 | 603 | 0.8143 |  0.7813 |  0.8433 |
 | opus-5.5-cc   | lookup | 658 | 672 | 0.9792 |  0.9653 |  0.9876 |
 
@@ -78,16 +106,24 @@
 
 | model_key     | split       |   k |   n |     sr |   ci_lo |   ci_hi |
 |:--------------|:------------|----:|----:|-------:|--------:|--------:|
+| fable-5.2-cc  | new_patient |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| fable-5.2-cc  | novel       | 153 | 195 | 0.7846 |  0.7217 |  0.8365 |
+| fable-5.2-cc  | original    | 871 | 900 | 0.9678 |  0.9541 |  0.9775 |
+| fable-5.2-cc  | reworded    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
 | gemma-4-26b   | new_patient |  31 |  90 | 0.3444 |  0.2545 |  0.4472 |
-| gemma-4-26b   | novel       |  20 |  65 | 0.3077 |  0.2089 |  0.428  |
+| gemma-4-26b   | novel       |  66 | 195 | 0.3385 |  0.2757 |  0.4074 |
 | gemma-4-26b   | original    | 375 | 900 | 0.4167 |  0.3849 |  0.4492 |
 | gemma-4-26b   | reworded    |  33 |  90 | 0.3667 |  0.2745 |  0.4698 |
 | haiku-5.5     | new_patient |  56 |  90 | 0.6222 |  0.519  |  0.7154 |
 | haiku-5.5     | novel       |  41 |  65 | 0.6308 |  0.5092 |  0.7377 |
 | haiku-5.5     | original    | 549 | 900 | 0.61   |  0.5777 |  0.6413 |
 | haiku-5.5     | reworded    |  52 |  90 | 0.5778 |  0.4746 |  0.6746 |
+| haiku-5.5-cc  | new_patient |  57 |  90 | 0.6333 |  0.5302 |  0.7255 |
+| haiku-5.5-cc  | novel       | 130 | 195 | 0.6667 |  0.5978 |  0.729  |
+| haiku-5.5-cc  | original    | 595 | 900 | 0.6611 |  0.6296 |  0.6913 |
+| haiku-5.5-cc  | reworded    |  51 |  90 | 0.5667 |  0.4636 |  0.6642 |
 | llama-3.3-70b | new_patient |  39 |  90 | 0.4333 |  0.3358 |  0.5364 |
-| llama-3.3-70b | novel       |  27 |  65 | 0.4154 |  0.3036 |  0.5366 |
+| llama-3.3-70b | novel       |  79 | 195 | 0.4051 |  0.3387 |  0.4752 |
 | llama-3.3-70b | original    | 447 | 900 | 0.4967 |  0.4641 |  0.5293 |
 | llama-3.3-70b | reworded    |  40 |  90 | 0.4444 |  0.3462 |  0.5473 |
 | opus-5.5-cc   | new_patient |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
@@ -99,6 +135,50 @@
 
 | model_key     | split       | base_type   |   k |   n |     sr |   ci_lo |   ci_hi |
 |:--------------|:------------|:------------|----:|----:|-------:|--------:|--------:|
+| fable-5.2-cc  | new_patient | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task10      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task3       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task5       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| fable-5.2-cc  | new_patient | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task7       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task8       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | new_patient | task9       |   4 |   9 | 0.4444 |  0.1888 |  0.7333 |
+| fable-5.2-cc  | novel       | task11      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| fable-5.2-cc  | novel       | task12      |  30 |  30 | 1      |  0.8865 |  1      |
+| fable-5.2-cc  | novel       | task13      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| fable-5.2-cc  | novel       | task14      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | novel       | task15      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | novel       | task16      |   9 |  12 | 0.75   |  0.4677 |  0.9111 |
+| fable-5.2-cc  | novel       | task17      |  15 |  15 | 1      |  0.7961 |  1      |
+| fable-5.2-cc  | novel       | task20      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | novel       | task21      |  12 |  12 | 1      |  0.7575 |  1      |
+| fable-5.2-cc  | novel       | task22      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | novel       | task23      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| fable-5.2-cc  | novel       | task26      |  15 |  42 | 0.3571 |  0.2299 |  0.5083 |
+| fable-5.2-cc  | novel       | task28      |  27 |  27 | 1      |  0.8754 |  1      |
+| fable-5.2-cc  | original    | task1       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task10      |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task2       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task3       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task4       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task5       |  84 |  90 | 0.9333 |  0.8621 |  0.9691 |
+| fable-5.2-cc  | original    | task6       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task7       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task8       |  90 |  90 | 1      |  0.9591 |  1      |
+| fable-5.2-cc  | original    | task9       |  67 |  90 | 0.7444 |  0.6456 |  0.8233 |
+| fable-5.2-cc  | reworded    | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task10      |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task25      |   1 |   3 | 0.3333 |  0.0615 |  0.7923 |
+| fable-5.2-cc  | reworded    | task3       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task5       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| fable-5.2-cc  | reworded    | task7       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| fable-5.2-cc  | reworded    | task8       |   6 |   6 | 1      |  0.6097 |  1      |
+| fable-5.2-cc  | reworded    | task9       |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
 | gemma-4-26b   | new_patient | task1       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
 | gemma-4-26b   | new_patient | task10      |   0 |   9 | 0      |  0      |  0.2991 |
 | gemma-4-26b   | new_patient | task2       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
@@ -109,19 +189,19 @@
 | gemma-4-26b   | new_patient | task7       |   0 |   9 | 0      |  0      |  0.2991 |
 | gemma-4-26b   | new_patient | task8       |   1 |   9 | 0.1111 |  0.0199 |  0.435  |
 | gemma-4-26b   | new_patient | task9       |   0 |   9 | 0      |  0      |  0.2991 |
-| gemma-4-26b   | novel       | task11      |   0 |   2 | 0      |  0      |  0.6576 |
-| gemma-4-26b   | novel       | task12      |  10 |  10 | 1      |  0.7225 |  1      |
-| gemma-4-26b   | novel       | task13      |   0 |   2 | 0      |  0      |  0.6576 |
-| gemma-4-26b   | novel       | task14      |   1 |   3 | 0.3333 |  0.0615 |  0.7923 |
-| gemma-4-26b   | novel       | task15      |   1 |   3 | 0.3333 |  0.0615 |  0.7923 |
-| gemma-4-26b   | novel       | task16      |   0 |   4 | 0      |  0      |  0.4899 |
-| gemma-4-26b   | novel       | task17      |   0 |   5 | 0      |  0      |  0.4345 |
-| gemma-4-26b   | novel       | task20      |   2 |   3 | 0.6667 |  0.2077 |  0.9385 |
-| gemma-4-26b   | novel       | task21      |   1 |   4 | 0.25   |  0.0456 |  0.6994 |
-| gemma-4-26b   | novel       | task22      |   0 |   3 | 0      |  0      |  0.5615 |
-| gemma-4-26b   | novel       | task23      |   0 |   3 | 0      |  0      |  0.5615 |
-| gemma-4-26b   | novel       | task26      |   0 |  14 | 0      |  0      |  0.2153 |
-| gemma-4-26b   | novel       | task28      |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| gemma-4-26b   | novel       | task11      |   0 |   6 | 0      |  0      |  0.3903 |
+| gemma-4-26b   | novel       | task12      |  29 |  30 | 0.9667 |  0.8333 |  0.9941 |
+| gemma-4-26b   | novel       | task13      |   0 |   6 | 0      |  0      |  0.3903 |
+| gemma-4-26b   | novel       | task14      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| gemma-4-26b   | novel       | task15      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| gemma-4-26b   | novel       | task16      |   0 |  12 | 0      |  0      |  0.2425 |
+| gemma-4-26b   | novel       | task17      |   4 |  15 | 0.2667 |  0.109  |  0.5195 |
+| gemma-4-26b   | novel       | task20      |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| gemma-4-26b   | novel       | task21      |   2 |  12 | 0.1667 |  0.047  |  0.448  |
+| gemma-4-26b   | novel       | task22      |   2 |   9 | 0.2222 |  0.0632 |  0.5474 |
+| gemma-4-26b   | novel       | task23      |   0 |   9 | 0      |  0      |  0.2991 |
+| gemma-4-26b   | novel       | task26      |   1 |  42 | 0.0238 |  0.0042 |  0.1232 |
+| gemma-4-26b   | novel       | task28      |  16 |  27 | 0.5926 |  0.4073 |  0.7549 |
 | gemma-4-26b   | original    | task1       |  90 |  90 | 1      |  0.9591 |  1      |
 | gemma-4-26b   | original    | task10      |   0 |  90 | 0      |  0      |  0.0409 |
 | gemma-4-26b   | original    | task2       |  88 |  90 | 0.9778 |  0.9226 |  0.9939 |
@@ -187,6 +267,50 @@
 | haiku-5.5     | reworded    | task7       |   0 |   9 | 0      |  0      |  0.2991 |
 | haiku-5.5     | reworded    | task8       |   2 |   6 | 0.3333 |  0.0968 |  0.7    |
 | haiku-5.5     | reworded    | task9       |   0 |   9 | 0      |  0      |  0.2991 |
+| haiku-5.5-cc  | new_patient | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | new_patient | task10      |   4 |   9 | 0.4444 |  0.1888 |  0.7333 |
+| haiku-5.5-cc  | new_patient | task2       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| haiku-5.5-cc  | new_patient | task3       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| haiku-5.5-cc  | new_patient | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | new_patient | task5       |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| haiku-5.5-cc  | new_patient | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | new_patient | task7       |   0 |   9 | 0      |  0      |  0.2991 |
+| haiku-5.5-cc  | new_patient | task8       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | new_patient | task9       |   0 |   9 | 0      |  0      |  0.2991 |
+| haiku-5.5-cc  | novel       | task11      |   2 |   6 | 0.3333 |  0.0968 |  0.7    |
+| haiku-5.5-cc  | novel       | task12      |  30 |  30 | 1      |  0.8865 |  1      |
+| haiku-5.5-cc  | novel       | task13      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| haiku-5.5-cc  | novel       | task14      |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| haiku-5.5-cc  | novel       | task15      |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | novel       | task16      |   5 |  12 | 0.4167 |  0.1933 |  0.6805 |
+| haiku-5.5-cc  | novel       | task17      |  12 |  15 | 0.8    |  0.5481 |  0.9295 |
+| haiku-5.5-cc  | novel       | task20      |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | novel       | task21      |  11 |  12 | 0.9167 |  0.6461 |  0.9851 |
+| haiku-5.5-cc  | novel       | task22      |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | novel       | task23      |   2 |   9 | 0.2222 |  0.0632 |  0.5474 |
+| haiku-5.5-cc  | novel       | task26      |   8 |  42 | 0.1905 |  0.0998 |  0.333  |
+| haiku-5.5-cc  | novel       | task28      |  22 |  27 | 0.8148 |  0.633  |  0.9182 |
+| haiku-5.5-cc  | original    | task1       |  89 |  90 | 0.9889 |  0.9397 |  0.998  |
+| haiku-5.5-cc  | original    | task10      |  41 |  90 | 0.4556 |  0.3566 |  0.5582 |
+| haiku-5.5-cc  | original    | task2       |  84 |  90 | 0.9333 |  0.8621 |  0.9691 |
+| haiku-5.5-cc  | original    | task3       |  78 |  90 | 0.8667 |  0.7813 |  0.9221 |
+| haiku-5.5-cc  | original    | task4       |  88 |  90 | 0.9778 |  0.9226 |  0.9939 |
+| haiku-5.5-cc  | original    | task5       |  49 |  90 | 0.5444 |  0.4418 |  0.6434 |
+| haiku-5.5-cc  | original    | task6       |  90 |  90 | 1      |  0.9591 |  1      |
+| haiku-5.5-cc  | original    | task7       |   3 |  90 | 0.0333 |  0.0114 |  0.0935 |
+| haiku-5.5-cc  | original    | task8       |  73 |  90 | 0.8111 |  0.7182 |  0.8786 |
+| haiku-5.5-cc  | original    | task9       |   0 |  90 | 0      |  0      |  0.0409 |
+| haiku-5.5-cc  | reworded    | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | reworded    | task10      |   0 |   9 | 0      |  0      |  0.2991 |
+| haiku-5.5-cc  | reworded    | task2       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| haiku-5.5-cc  | reworded    | task25      |   3 |   3 | 1      |  0.4385 |  1      |
+| haiku-5.5-cc  | reworded    | task3       |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| haiku-5.5-cc  | reworded    | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| haiku-5.5-cc  | reworded    | task5       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| haiku-5.5-cc  | reworded    | task6       |   7 |   9 | 0.7778 |  0.4526 |  0.9368 |
+| haiku-5.5-cc  | reworded    | task7       |   0 |   9 | 0      |  0      |  0.2991 |
+| haiku-5.5-cc  | reworded    | task8       |   4 |   6 | 0.6667 |  0.3    |  0.9032 |
+| haiku-5.5-cc  | reworded    | task9       |   0 |   9 | 0      |  0      |  0.2991 |
 | llama-3.3-70b | new_patient | task1       |   7 |   9 | 0.7778 |  0.4526 |  0.9368 |
 | llama-3.3-70b | new_patient | task10      |   2 |   9 | 0.2222 |  0.0632 |  0.5474 |
 | llama-3.3-70b | new_patient | task2       |   0 |   9 | 0      |  0      |  0.2991 |
@@ -197,19 +321,19 @@
 | llama-3.3-70b | new_patient | task7       |   0 |   9 | 0      |  0      |  0.2991 |
 | llama-3.3-70b | new_patient | task8       |   0 |   9 | 0      |  0      |  0.2991 |
 | llama-3.3-70b | new_patient | task9       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
-| llama-3.3-70b | novel       | task11      |   1 |   2 | 0.5    |  0.0945 |  0.9055 |
-| llama-3.3-70b | novel       | task12      |   9 |  10 | 0.9    |  0.5958 |  0.9821 |
-| llama-3.3-70b | novel       | task13      |   1 |   2 | 0.5    |  0.0945 |  0.9055 |
-| llama-3.3-70b | novel       | task14      |   0 |   3 | 0      |  0      |  0.5615 |
-| llama-3.3-70b | novel       | task15      |   2 |   3 | 0.6667 |  0.2077 |  0.9385 |
-| llama-3.3-70b | novel       | task16      |   0 |   4 | 0      |  0      |  0.4899 |
-| llama-3.3-70b | novel       | task17      |   3 |   5 | 0.6    |  0.2307 |  0.8824 |
-| llama-3.3-70b | novel       | task20      |   1 |   3 | 0.3333 |  0.0615 |  0.7923 |
-| llama-3.3-70b | novel       | task21      |   1 |   4 | 0.25   |  0.0456 |  0.6994 |
-| llama-3.3-70b | novel       | task22      |   0 |   3 | 0      |  0      |  0.5615 |
-| llama-3.3-70b | novel       | task23      |   1 |   3 | 0.3333 |  0.0615 |  0.7923 |
-| llama-3.3-70b | novel       | task26      |   4 |  14 | 0.2857 |  0.1172 |  0.5465 |
-| llama-3.3-70b | novel       | task28      |   4 |   9 | 0.4444 |  0.1888 |  0.7333 |
+| llama-3.3-70b | novel       | task11      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| llama-3.3-70b | novel       | task12      |  27 |  30 | 0.9    |  0.7438 |  0.9654 |
+| llama-3.3-70b | novel       | task13      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| llama-3.3-70b | novel       | task14      |   0 |   9 | 0      |  0      |  0.2991 |
+| llama-3.3-70b | novel       | task15      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| llama-3.3-70b | novel       | task16      |   0 |  12 | 0      |  0      |  0.2425 |
+| llama-3.3-70b | novel       | task17      |   9 |  15 | 0.6    |  0.3575 |  0.8018 |
+| llama-3.3-70b | novel       | task20      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| llama-3.3-70b | novel       | task21      |   3 |  12 | 0.25   |  0.0889 |  0.5323 |
+| llama-3.3-70b | novel       | task22      |   0 |   9 | 0      |  0      |  0.2991 |
+| llama-3.3-70b | novel       | task23      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| llama-3.3-70b | novel       | task26      |  12 |  42 | 0.2857 |  0.1717 |  0.4357 |
+| llama-3.3-70b | novel       | task28      |  13 |  27 | 0.4815 |  0.3074 |  0.6601 |
 | llama-3.3-70b | original    | task1       |  90 |  90 | 1      |  0.9591 |  1      |
 | llama-3.3-70b | original    | task10      |   7 |  90 | 0.0778 |  0.0382 |  0.1519 |
 | llama-3.3-70b | original    | task2       |   0 |  90 | 0      |  0      |  0.0409 |
@@ -280,15 +404,21 @@
 
 | model_key     | split       |   diff_vs_original |   ci_lo |   ci_hi |
 |:--------------|:------------|-------------------:|--------:|--------:|
+| fable-5.2-cc  | new_patient |            -0.0567 | -0.1341 | -0.0114 |
+| fable-5.2-cc  | reworded    |            -0.09   | -0.1741 | -0.0357 |
+| fable-5.2-cc  | novel       |            -0.1832 | -0.2468 | -0.1295 |
 | gemma-4-26b   | new_patient |            -0.0722 | -0.1679 |  0.0353 |
 | gemma-4-26b   | reworded    |            -0.05   | -0.1478 |  0.0579 |
-| gemma-4-26b   | novel       |            -0.109  | -0.213  |  0.0154 |
+| gemma-4-26b   | novel       |            -0.0782 | -0.1488 | -0.0023 |
 | haiku-5.5     | new_patient |             0.0122 | -0.0957 |  0.1109 |
 | haiku-5.5     | reworded    |            -0.0322 | -0.14   |  0.0698 |
 | haiku-5.5     | novel       |             0.0208 | -0.1047 |  0.1325 |
+| haiku-5.5-cc  | new_patient |            -0.0278 | -0.1352 |  0.0697 |
+| haiku-5.5-cc  | reworded    |            -0.0944 | -0.2018 |  0.0081 |
+| haiku-5.5-cc  | novel       |             0.0056 | -0.0696 |  0.0755 |
 | llama-3.3-70b | new_patient |            -0.0633 | -0.1662 |  0.0447 |
 | llama-3.3-70b | reworded    |            -0.0522 | -0.1558 |  0.0557 |
-| llama-3.3-70b | novel       |            -0.0813 | -0.1977 |  0.0442 |
+| llama-3.3-70b | novel       |            -0.0915 | -0.1655 | -0.0142 |
 | opus-5.5-cc   | new_patient |            -0.0533 | -0.1381 |  0.0024 |
 | opus-5.5-cc   | reworded    |            -0.02   | -0.0982 |  0.0269 |
 | opus-5.5-cc   | novel       |            -0.1619 | -0.2276 | -0.1052 |
@@ -297,13 +427,23 @@
 
 | model_key     | split       |   tasks |   all_runs_correct |   any_run_correct |   flaky |
 |:--------------|:------------|--------:|-------------------:|------------------:|--------:|
+| fable-5.2-cc  | new_patient |      30 |             0.9    |            0.9333 |  0.0333 |
+| fable-5.2-cc  | novel       |      65 |             0.7846 |            0.7846 |  0      |
+| fable-5.2-cc  | original    |     300 |             0.9433 |            0.9833 |  0.04   |
+| fable-5.2-cc  | reworded    |      30 |             0.8333 |            0.9333 |  0.1    |
 | gemma-4-26b   | new_patient |      30 |             0.2    |            0.4667 |  0.2667 |
+| gemma-4-26b   | novel       |      65 |             0.2462 |            0.4462 |  0.2    |
 | gemma-4-26b   | original    |     300 |             0.2833 |            0.5367 |  0.2533 |
 | gemma-4-26b   | reworded    |      30 |             0.3333 |            0.4    |  0.0667 |
 | haiku-5.5     | new_patient |      30 |             0.5667 |            0.6667 |  0.1    |
 | haiku-5.5     | original    |     300 |             0.5533 |            0.6667 |  0.1133 |
 | haiku-5.5     | reworded    |      30 |             0.5333 |            0.6333 |  0.1    |
+| haiku-5.5-cc  | new_patient |      30 |             0.5333 |            0.7    |  0.1667 |
+| haiku-5.5-cc  | novel       |      65 |             0.5846 |            0.7385 |  0.1538 |
+| haiku-5.5-cc  | original    |     300 |             0.5767 |            0.7267 |  0.15   |
+| haiku-5.5-cc  | reworded    |      30 |             0.4333 |            0.6667 |  0.2333 |
 | llama-3.3-70b | new_patient |      30 |             0.3333 |            0.5    |  0.1667 |
+| llama-3.3-70b | novel       |      65 |             0.3692 |            0.4462 |  0.0769 |
 | llama-3.3-70b | original    |     300 |             0.4433 |            0.5367 |  0.0933 |
 | llama-3.3-70b | reworded    |      30 |             0.4    |            0.5    |  0.1    |
 | opus-5.5-cc   | new_patient |      30 |             0.8667 |            0.9    |  0.0333 |
@@ -315,18 +455,22 @@
 
 | model_key     |   cost_per_task |   sec_per_task |   steps_per_task |   total_cost |   prompt_tokens |   completion_tokens | cost_basis                                        |
 |:--------------|----------------:|---------------:|-----------------:|-------------:|----------------:|--------------------:|:--------------------------------------------------|
-| gemma-4-26b   |          0.0006 |         2.8617 |           2.2515 |       0.7375 |         9737.3  |             226.264 | billed (OpenRouter)                               |
+| fable-5.2-cc  |          0.2172 |         4.6689 |           2.5663 |     276.932  |        26104.5  |             209.132 | estimated at API list price (Claude subscription) |
+| gemma-4-26b   |          0.0007 |         3.6941 |           2.2855 |       0.8975 |         9944.64 |             347.396 | billed (OpenRouter)                               |
 | haiku-5.5     |          0.003  |         5.231  |           3.1642 |       3.4343 |        25738.5  |             682.762 | billed (OpenRouter)                               |
-| llama-3.3-70b |          0.0021 |         4.3841 |           2.1432 |       2.4103 |         8268.98 |             131.396 | billed (OpenRouter)                               |
+| haiku-5.5-cc  |          0.0032 |         7.3846 |           2.7255 |       4.0372 |        29135.2  |             818.61  | estimated at API list price (Claude subscription) |
+| llama-3.3-70b |          0.0021 |         4.4752 |           2.1788 |       2.7086 |         8481.9  |             131.332 | billed (OpenRouter)                               |
 | opus-5.5-cc   |          0.0961 |         9.9324 |           2.4776 |     122.477  |        22746.1  |             253.791 | estimated at API list price (Claude subscription) |
 
 ## status
 
 | model_key     |   agent_invalid_action |   completed |   task_limit_reached |
 |:--------------|-----------------------:|------------:|---------------------:|
-| gemma-4-26b   |                    163 |         982 |                    0 |
+| fable-5.2-cc  |                      0 |        1275 |                    0 |
+| gemma-4-26b   |                    184 |        1090 |                    1 |
 | haiku-5.5     |                      0 |        1130 |                   15 |
-| llama-3.3-70b |                    113 |        1030 |                    2 |
+| haiku-5.5-cc  |                      0 |        1255 |                   20 |
+| llama-3.3-70b |                    117 |        1155 |                    3 |
 | opus-5.5-cc   |                     13 |        1262 |                    0 |
 
 ## coverage
@@ -334,13 +478,15 @@
 | model_key        |   tasks_covered |   min_runs_new_patient |   min_runs_novel |   min_runs_original |   min_runs_reworded |   tasks_total | complete   |
 |:-----------------|----------------:|-----------------------:|-----------------:|--------------------:|--------------------:|--------------:|:-----------|
 | fable-5.2        |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| fable-5.2-cc     |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | gemini-4-neon    |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
-| gemma-4-26b      |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
+| gemma-4-26b      |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | gpt-4o           |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | gpt-6.2-astra    |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | gpt-6.2-sol      |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | haiku-5.5        |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
-| llama-3.3-70b    |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
+| haiku-5.5-cc     |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
+| llama-3.3-70b    |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | nemotron-3-super |             125 |                      3 |                1 |                 nan |                   3 |           425 | False      |
 | opus-5.5         |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | opus-5.5-cc      |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
