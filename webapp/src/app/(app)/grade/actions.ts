@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { withClient } from "@/lib/db";
 import { requireUser } from "@/lib/session";
-import { CATEGORIES, taskOptions, VERDICTS } from "@/lib/grading";
+import { actionRuns, CATEGORIES, taskOptions, VERDICTS } from "@/lib/grading";
 import { HARM } from "@/lib/consts";
 
 export type GradeState = { error?: string } | null;
@@ -43,7 +43,14 @@ export async function submitGrades(_prev: GradeState, fd: FormData): Promise<Gra
     try {
       const ids = rows.map((r) => r[0]);
       // Hold the evidence and flag rows through both writes so concurrent submissions cannot consume a review twice.
-      const available = await c.query("SELECT id,evidence FROM runs WHERE id=ANY($1) ORDER BY id FOR SHARE", [ids]);
+      const available = await c.query("SELECT id,evidence FROM runs WHERE id=ANY($1) ORDER BY id FOR UPDATE", [ids]);
+      if (!review && fd.get("action_queue") === "1") {
+        const pending = await c.query(actionRuns + " SELECT id FROM actionable WHERE id=ANY($3::text[])", [rater,taskId,ids]);
+        if (pending.rowCount !== ids.length) {
+          await c.query("ROLLBACK");
+          return false;
+        }
+      }
       const flags = await c.query(`SELECT f.grade_id FROM grade_review_flags f JOIN manual_grades g ON g.id=f.grade_id
         WHERE g.run_id=ANY($1) AND g.rater_email=$2 AND f.reviewed_at IS NULL ORDER BY f.grade_id FOR UPDATE OF f`, [ids, rater]);
       if (available.rowCount !== rows.length || (review ? flags.rowCount !== 2 : flags.rowCount || available.rows.some((r) => r.evidence === "score_only"))) {
@@ -65,7 +72,7 @@ export async function submitGrades(_prev: GradeState, fd: FormData): Promise<Gra
       throw error;
     }
   });
-  if (!saved) return { error: "The available evidence changed. Refresh before saving." };
+  if (!saved) return { error: "This comparison has already been reviewed or its evidence changed. Refresh the queue." };
   if (review) redirect("/grade?reviewed=1");
   const dest = back.startsWith(base + "?") ? back : base;
   redirect(dest + (dest.includes("?") ? "&" : "?") + "saved=1");

@@ -34,7 +34,7 @@ export const WORKFLOWS: DocPage[] = [
             </Figure>
             <Steps>
               <li>
-                Open <AppLink href="/grade">Grade</AppLink> and press <strong>Start grading</strong>. The queue starts with UCLA tasks you have not graded.
+                Open <AppLink href="/grade">Grade</AppLink> and press <strong>Start grading</strong>. Needs action prioritizes independent second opinions, medication conflicts and other actions. Exact successful lookups are available under All tasks with runs.
               </li>
               <li>Read the task, the context and the grader&apos;s expected answer. Open the patient chart if you need to check the data.</li>
               <li>Read Model A and Model B: what each requested, what came back, what it ordered, and its final answer.</li>

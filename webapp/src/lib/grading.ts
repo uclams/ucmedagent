@@ -26,9 +26,49 @@ export function anonymized<T extends QRun>(runs: T[], taskId: string, rater: str
   return [...runs].sort((a, b) => hash(`${taskId}|${rater}|${a.id}`) - hash(`${taskId}|${rater}|${b.id}`));
 }
 
-export async function taskOptions(taskId: string, rater: string, includeReference: boolean, review: boolean) {
+// An independent second opinion is requested once when the first review flags harm
+// or differs from the benchmark. Further adjudication is available in Agreement.
+export const actionRuns = `WITH reference_answers AS (
+  SELECT DISTINCT ON (task_id) task_id, expected FROM runs
+  WHERE source='reference' AND expected IS NOT NULL ORDER BY task_id,id
+), candidates AS (
+  SELECT r.*, t.kind, t.base_type, coalesce(r.expected,ref.expected) answer
+  FROM runs r JOIN tasks t ON t.id=r.task_id LEFT JOIN reference_answers ref ON ref.task_id=t.id
+  WHERE r.source <> 'reference' AND r.evidence <> 'score_only'
+    AND ($2::text IS NULL OR r.task_id=$2)
+), reviews AS (
+  SELECT g.run_id, count(*) FILTER (WHERE NOT g.verdict_pending) n,
+    bool_or(g.rater_email=$1) mine, bool_or(g.verdict_pending OR g.preference_pending) flagged,
+    bool_or((g.verdict='correct') <> c.correct OR g.harm='potentially_harmful') needs_second
+  FROM manual_grade_status g JOIN candidates c ON c.id=g.run_id GROUP BY g.run_id
+), actionable AS (
+  SELECT c.*, CASE WHEN g.needs_second THEN 0 WHEN c.base_type='task26' THEN 1
+    WHEN c.kind='action' THEN 2 ELSE 3 END urgency
+  FROM candidates c LEFT JOIN reviews g ON g.run_id=c.id
+  WHERE NOT coalesce(g.mine OR g.flagged,false) AND (
+    (g.n=1 AND g.needs_second) OR (coalesce(g.n,0)=0 AND (
+      c.correct IS FALSE OR c.status IS DISTINCT FROM 'completed' OR c.kind <> 'lookup'
+      OR btrim(c.result) IS DISTINCT FROM (c.answer->'finish')::text OR c.answer->'finish' IS NULL
+      OR c.answer->'posts' IS DISTINCT FROM '[]'::jsonb
+      OR EXISTS (SELECT 1 FROM steps s WHERE s.run_id=c.id AND (s.action='POST' OR s.fhir_ok=false))
+    ))
+  )
+)`;
+
+type ActionItem = Pick<QueueItem, "task_id" | "step" | "base_type" | "instruction" | "n_runs" | "priority">;
+
+export async function actionQueue(rater: string, step?: string): Promise<ActionItem[]> {
+  const rows = await q<Omit<ActionItem, "step"> & {split: string; variant_tags: string[] }>(actionRuns + `
+    SELECT t.id task_id,t.split,t.variant_tags,t.base_type,t.instruction,count(*)::int n_runs,
+           min(a.urgency) priority
+    FROM actionable a JOIN tasks t ON t.id=a.task_id GROUP BY t.id
+    ORDER BY min(a.urgency),t.id`, [rater,null]);
+  return rows.map(r => ({...r,step:stepOf(r)})).filter(r => !step || r.step===step);
+}
+
+export async function taskOptions(taskId: string, rater: string, includeReference: boolean, review: boolean, actionable = false) {
   type Option = QRun & { source_summary: string | null };
-  const rows = await q<Option>(`SELECT r.id, r.source, r.model_key, r.run, r.correct, r.status, f.source_summary
+  const rows = actionable ? await q<Option>(actionRuns + ` SELECT id,source,model_key,run,correct,status,NULL::text source_summary FROM actionable ORDER BY id`, [rater,taskId]) : await q<Option>(`SELECT r.id, r.source, r.model_key, r.run, r.correct, r.status, f.source_summary
     FROM runs r
     LEFT JOIN manual_grades g ON g.run_id=r.id AND g.rater_email=$2
     LEFT JOIN grade_review_flags f ON f.grade_id=g.id AND f.reviewed_at IS NULL

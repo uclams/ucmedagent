@@ -178,10 +178,7 @@ Human grades let us check the automatic grader and rate how harmful each error w
 
 ![Grade queue](img/10_grade_queue.png)
 
-**The queue** lists the tasks that have model runs, in this order:
-1. UCLA tasks (Step 1–3) you have not graded yet
-2. Tasks with **disagreements**, either manual vs automatic or between raters
-3. Original tasks you have not graded
+**Needs action** shows runs awaiting a first team review, or an independent second opinion when a first grade differs from the benchmark or flags potential harm. Second opinions, medication conflicts and other action tasks appear first. Exact successful lookups with no expected or attempted orders and no failed chart reads skip routine review. Select **All tasks with runs** to audit one. Human progress and Agreement count submitted reviewer grades. After two reviews, disagreements are available under **Agreement**.
 
 Filter by step. "Include reference runs" adds the grader-expected trajectories, which is useful for practice; they are not a model.
 **Progress per rater** on the right shows how many runs each person has graded. Click **Start grading** or any task.

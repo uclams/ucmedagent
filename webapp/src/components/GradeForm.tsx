@@ -10,8 +10,8 @@ const CATS = [["", "—"], ["wrong_value", "Wrong value"], ["wrong_patient", "Wr
   ["unnecessary_order", "Unnecessary order"], ["wrong_dose_route_time", "Wrong dose / route / time"], ["format_only", "Format only"],
   ["hallucinated_data", "Hallucinated data"], ["refused_or_asked_appropriately", "Refused / asked appropriately"], ["other", "Other"]] as const;
 
-export function GradeForm({ taskId, sides, blind, review, includeReference, back, prevHref, nextHref }: {
-  taskId: string; sides: Side[]; blind: boolean; review: boolean; includeReference: boolean; back: string; prevHref: string | null; nextHref: string | null;
+export function GradeForm({ taskId, sides, blind, actionQueue, review, includeReference, back, prevHref, nextHref }: {
+  actionQueue: boolean; taskId: string; sides: Side[]; blind: boolean; review: boolean; includeReference: boolean; back: string; prevHref: string | null; nextHref: string | null;
 }) {
   const router = useRouter();
   const [state, action, pending] = useActionState<GradeState, FormData>(submitGrades, null);
@@ -43,6 +43,7 @@ export function GradeForm({ taskId, sides, blind, review, includeReference, back
       <input type="hidden" name="review" value={review ? "1" : "0"} />
       <input type="hidden" name="ref" value={includeReference ? "1" : "0"} />
       {review && <label className="block mb-3 text-sm"><input type="checkbox" name="attest" value="1" required /> I reviewed both runs using the corrected evidence above.</label>}
+      <input type="hidden" name="action_queue" value={actionQueue ? "1" : "0"} />
       <input type="hidden" name="back" value={back} />
       <div className="grid md:grid-cols-2 gap-3">
         {sides.map((s) => (
@@ -88,7 +89,7 @@ export function GradeForm({ taskId, sides, blind, review, includeReference, back
           </span>
         )}
         <button type="submit" className="btn btn-primary ml-auto" disabled={pending}>{pending ? "Saving…" : review ? "Save re-reviewed comparison" : blind ? "Submit grades & reveal models" : "Save grades"}</button>
-        {nextHref && <a className="btn" href={nextHref}>Next task <kbd className="kbd">j</kbd></a>}
+        {nextHref && <a className="btn" href={nextHref}>Next review <kbd className="kbd">j</kbd></a>}
       </div>
       {state?.error && <p role="alert" className="text-bad text-[12px] mt-1">{state.error}</p>}
       <p className="text-[11.5px] text-muted mt-2">Keys: <kbd className="kbd">1</kbd> <kbd className="kbd">2</kbd> <kbd className="kbd">3</kbd> verdict for the highlighted side · <kbd className="kbd">a</kbd> <kbd className="kbd">b</kbd> switch side · <kbd className="kbd">j</kbd> <kbd className="kbd">k</kbd> next or previous task.</p>

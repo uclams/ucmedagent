@@ -298,7 +298,7 @@ export function GradeQueueSchematic() {
         btn(352, "Agreement"),
         { x: 10, y: 40, w: 380, h: 22, label: "Step · Show · include reference runs", n: 1 },
         { x: 318, y: 46, w: 66, h: 12, kind: "primary", text: "Start grading", n: 2, nAt: "tr" },
-        { x: 10, y: 68, w: 270, h: 174, label: "Queue · UCLA tasks first", rows: 10, cols: 7, n: 3 },
+        { x: 10, y: 68, w: 270, h: 174, label: "Queue · Needs action", rows: 10, cols: 7, n: 3 },
         { x: 286, y: 68, w: 104, h: 92, label: "Progress per rater", rows: 4, cols: 2, n: 4 },
       ]}
     />

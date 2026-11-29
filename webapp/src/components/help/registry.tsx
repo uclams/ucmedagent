@@ -361,7 +361,7 @@ export const HELP: HelpEntry[] = [
     steps: [
       { n: 1, text: "Filter by step, show all tasks or only those that need work, and include reference runs if you want to practise." },
       { n: 2, text: "Start grading opens the first task in the queue." },
-      { n: 3, text: "The queue lists UCLA tasks you have not graded first, then tasks with disagreements, then original tasks." },
+      { n: 3, text: "Needs action lists team reviews and independent second opinions. Choose All tasks with runs to audit a particular answer." },
       { n: 4, text: "Progress per rater shows how many runs each team member has graded." },
     ],
     tips: ["Download manual_grades.csv to analyse the grades; make dump-grades on the analysis machine feeds them into the metrics."],
