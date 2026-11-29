@@ -114,13 +114,50 @@ def grader_for(task_id: str):
     return fn
 
 
+class _PerThreadStdout:
+    """sys.stdout that sends a thread's writes to that thread's buffer while grade() captures it.
+
+    contextlib.redirect_stdout swaps the process-wide sys.stdout, so with several grading threads one task's grader
+    output (and the runner's progress lines) could land in another task's grader_log, and the console could go silent.
+    """
+
+    def __init__(self, default):
+        self.default = default
+        self.local = threading.local()
+
+    def write(self, s):
+        return (getattr(self.local, "buf", None) or self.default).write(s)
+
+    def flush(self):
+        return (getattr(self.local, "buf", None) or self.default).flush()
+
+    def __getattr__(self, name):  # encoding, isatty, fileno, ... come from the real stream
+        return getattr(self.default, name)
+
+
+_STDOUT_LOCK = threading.Lock()
+
+
+@contextlib.contextmanager
+def _capture_stdout():
+    with _STDOUT_LOCK:
+        if not isinstance(sys.stdout, _PerThreadStdout):
+            sys.stdout = _PerThreadStdout(sys.stdout)
+        proxy = sys.stdout
+    buf, prev = io.StringIO(), getattr(proxy.local, "buf", None)
+    proxy.local.buf = buf
+    try:
+        yield buf
+    finally:
+        proxy.local.buf = prev
+
+
 def grade(case: dict, results: Results, fhir_api_base: str) -> dict:
     """Mirror upstream eval(): result None -> not graded (counts as incorrect)."""
     if results.result is None:
         return {"correct": False, "grader_log": f"no FINISH ({results.status})"}
-    buf = io.StringIO()
     correct = False
-    with contextlib.redirect_stdout(buf):
+    with _capture_stdout() as buf:
         try:
             correct = grader_for(case["id"])(case, results, fhir_api_base) is True
         except Exception as e:  # upstream eval() swallows grader exceptions as False

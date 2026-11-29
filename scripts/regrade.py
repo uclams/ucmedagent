@@ -37,7 +37,7 @@ def main():
     for mk in a.models:
         path = RUNS / f"{mk}.jsonl"
         lines = path.read_text().splitlines()
-        out, n, flips = [], 0, []
+        out, n, flips, logs = [], 0, [], 0
         for line in lines:
             if not line.strip():
                 continue
@@ -47,12 +47,13 @@ def main():
                 n += 1
                 if bool(g["correct"]) != bool(r["correct"]):
                     flips.append(f"{r['task_id']} r{r['run']}: {r['correct']} → {g['correct']}")
+                logs += (g["grader_log"] or "") != (r.get("grader_log") or "")
                 r["correct"], r["grader_log"] = g["correct"], g["grader_log"]
             out.append(json.dumps(r, default=str))
-        print(f"[{mk}] re-graded {n} runs, {len(flips)} changed")
+        print(f"[{mk}] re-graded {n} runs, {len(flips)} verdicts changed, {logs} grader logs changed")
         for f in flips:
             print("   ", f)
-        if flips and not a.dry_run:
+        if (flips or logs) and not a.dry_run:
             backup = RUNS / "backup"
             backup.mkdir(exist_ok=True)
             shutil.copy2(path, backup / f"{mk}.{time.strftime('%Y%m%d-%H%M%S')}.jsonl")
