@@ -1,13 +1,15 @@
 import "server-only";
 import { q } from "@/lib/db";
 
-export type SourceRow = { source: string; model_key: string; label: string; is_reference: boolean; grp: string | null; published_sr: number | null };
+export type SourceRow = { source: string; model_key: string; label: string; is_reference: boolean; grp: string | null; published_sr: number | null; est_cost: boolean };
 
 export async function sources(): Promise<SourceRow[]> {
   return q<SourceRow>(
-    `SELECT DISTINCT r.source, r.model_key, COALESCE(m.label, r.model_key) AS label, COALESCE(m.is_reference, false) AS is_reference,
-            m.grp, m.published_sr
-       FROM runs r LEFT JOIN models m ON m.key = r.model_key ORDER BY is_reference DESC, label, source`,
+    `SELECT r.source, r.model_key, COALESCE(m.label, r.model_key) AS label, COALESCE(m.is_reference, false) AS is_reference,
+            m.grp, m.published_sr, COALESCE(bool_or(r.model_params->>'backend' = 'claude-code'), false) AS est_cost
+       FROM runs r LEFT JOIN models m ON m.key = r.model_key
+      GROUP BY r.source, r.model_key, m.label, m.is_reference, m.grp, m.published_sr
+      ORDER BY is_reference DESC, label, source`,
   );
 }
 

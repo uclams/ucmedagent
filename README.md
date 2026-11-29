@@ -86,6 +86,23 @@ cp webapp/.env.example webapp/.env.local  # set DATABASE_URL, DEV_USER_EMAIL, AL
   2. The electrolyte and liver panels (8 and 9 lab codes) would exceed the 8-round limit if an agent fetched one code per `GET`. Their contexts now say that several codes can be requested in one call (`code=NA,K,CL`); the server supports comma-separated codes.
 - **Guides:** Physician brief in `ucla/tasks/PHYSICIAN_BRIEF.md`; rewording rules in `ucla/tasks/reworded_candidates.md`; webapp docs in `webapp/README.md` and `webapp/docs/TEAM_GUIDE.md`.
 
+### Claude models on a Claude subscription (Claude Code)
+
+`opus-5.5-cc` runs Claude Opus 5.5 through the local `claude` CLI signed in with a Claude subscription, so it isn't billed per token:
+
+```bash
+.venv/bin/python scripts/run.py --models opus-5.5-cc --tasks ucla --ids task14_v01 --runs 1   # needs `claude auth status` → claude.ai
+```
+
+- **Setup and protocol.** Same prompt, parsing and 8-round loop as the OpenRouter runs. Each conversation runs in one `claude -p` stream-json process with no tools, MCP servers, CLAUDE.md, memory or skills, and an empty system prompt, from the empty folder `outputs/cc_cwd`.
+- **Differences from the API runs.** Every request carries a fixed Claude Code context of about 620 tokens. Temperature can't be set (the OpenRouter Claude runs didn't set it either). Thinking is adaptive, and effort is pinned to `high` in `models.json`.
+- **Cost.** `cost_usd` is an estimate at API list prices (`price_per_mtok`: $4 / $20 per million input / output tokens, the rate OpenRouter billed for the `opus-5.5` runs). Every input token is charged at the uncached rate, so the estimate compares directly with billed runs. Claude Code's own figure, which applies prompt caching, is in each step's `meta.cc_cost_usd`. Records carry `model_params.backend = "claude-code"`; metrics, figures, the deck and the webapp label these costs as estimated and keep them out of billed totals.
+- **Latency.** `latency_s` is the wall time per round, including the CLI. `meta.api_s` is the API time.
+- **Safeguards.**
+  - The client refuses to start, and stops the run, if the CLI uses an API key or loads any tools, MCP servers or a different model.
+  - The runner stops new work when a plan usage window reaches `--plan-stop` (default 0.9) or the plan refuses a request. Rerun the same command to resume.
+  - The plan's usage limits are shared with everything else on that account.
+
 ### Continuous free-model runs
 
 Run `make free-scheduler` to install or restart the macOS user LaunchAgent. It starts at login and works while the Mac, local FHIR server and network are available. On another platform, run `.venv/bin/python scripts/free_scheduler.py` under a process supervisor. The worker reads the project's existing OpenRouter credential and refreshes its catalog hourly. Only named text models with the `:free` suffix and zero published inference prices qualify.

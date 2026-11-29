@@ -42,6 +42,23 @@
   },
   "workers": 2
  },
+ "opus-5.5-cc": {
+  "label": "Claude Opus 5.5 (Claude Code)",
+  "group": "frontier",
+  "backend": "claude-code",
+  "model_id": "claude-opus-5-5",
+  "openrouter_id": null,
+  "params": {
+   "effort": "high",
+   "max_tokens": 8192
+  },
+  "price_per_mtok": {
+   "input": 4.0,
+   "output": 20.0,
+   "source": "API list price; equals what OpenRouter billed for the opus-5.5 runs of Nov 27"
+  },
+  "workers": 3
+ },
  "gpt-6-astra": {
   "label": "GPT-6 Astra",
   "group": "frontier",

@@ -246,15 +246,17 @@ const splits = f.ucla_by_split;
 
   // Slide 13: Cost & Time + Harm Rating status
   {
-    const spend = cost.reduce((t, r) => t + Number(r.total_cost || 0), 0);
+    const isEst = (r) => String(r.cost_basis || "").startsWith("estimated");
+    const spend = cost.filter((r) => !isEst(r)).reduce((t, r) => t + Number(r.total_cost || 0), 0);
+    const estSpend = cost.filter(isEst).reduce((t, r) => t + Number(r.total_cost || 0), 0);
     const s = base("Results", "Cost, latency, and clinical harm review", "Michael",
-      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × ${f.original_tasks + f.ucla_tasks} tasks = $${spend.toFixed(2)}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
+      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × ${f.original_tasks + f.ucla_tasks} tasks = $${spend.toFixed(2)}${estSpend ? ` billed, plus ≈$${estSpend.toFixed(2)} estimated at API prices for runs on a Claude subscription` : ""}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
     if (RESULTS && has("fig_harm.png")) {
       s.addImage({ path: path.join(FIG, "fig_harm.png"), altText: "Bar chart: failed runs by harm rating for each model", x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
       if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });
     } else if (RESULTS && has("fig_cost_time.png")) {
       s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 0.55, y: 1.65, w: 8.3, h: 4.8, sizing: { type: "contain", w: 8.3, h: 4.8 } });
-      const costLines = cost.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: $${Number(r.cost_per_task).toFixed(4)}/task · ${Number(r.sec_per_task).toFixed(1)}s ($${Number(r.total_cost).toFixed(2)} total)`).join("\n");
+      const costLines = cost.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${isEst(r) ? "≈" : ""}$${Number(r.cost_per_task).toFixed(4)}/task${isEst(r) ? " (est.)" : ""} · ${Number(r.sec_per_task).toFixed(1)}s ($${Number(r.total_cost).toFixed(2)} total)`).join("\n");
       card(s, 9.05, 1.65, 3.7, 4.8, C.yellow, "Cost & Harm", null,
         `${costLines}\n\nHarm ratings pending physician review in /harm (prioritized by Step 3 & action errors).`);
     } else pending(s, "Cost/time and harm figures pending.");

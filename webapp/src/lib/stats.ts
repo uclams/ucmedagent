@@ -13,3 +13,8 @@ export const pct = (x: number | null | undefined, digits = 1) =>
 
 export const usd = (x: number | null | undefined) =>
   x === null || x === undefined ? "—" : x < 0.01 ? `$${x.toFixed(4)}` : `$${x.toFixed(3)}`;
+
+/** Runs made through Claude Code on a Claude subscription: not billed per token; cost_usd is an API list-price estimate. */
+export const isEstimatedCost = (modelParams: unknown) =>
+  (modelParams as { backend?: string } | null | undefined)?.backend === "claude-code";
+export const EST_COST_NOTE = "Run through Claude Code on a Claude subscription. Not billed per token; cost is estimated at API list prices.";

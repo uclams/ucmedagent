@@ -24,3 +24,4 @@ outputs/free-scheduler/
 
 # Private study delivery, including the Stanford-derived archive and trial runs.
 /medagent/
+outputs/cc_cwd/

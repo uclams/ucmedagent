@@ -2,14 +2,19 @@
 
 Same prompt (extracted verbatim from the upstream file at import time), same function list, same
 parsing of GET/POST/FINISH, same injected user messages, same max_round. Differences, by design:
-  * the model is called through OpenRouter's OpenAI-compatible API instead of AgentBench's client;
+  * the model is called through OpenRouter's OpenAI-compatible API instead of AgentBench's client, or through the
+    Claude Code CLI on a Claude subscription (ClaudeCodeClient);
   * every step is recorded with the exact FHIR URL, the response, tokens, cost and latency.
 """
 from __future__ import annotations
 
 import json
 import os
+import queue
 import re
+import subprocess
+import tempfile
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -72,6 +77,7 @@ class Step:
     cost_usd: float = 0.0
     latency_s: float = 0.0
     model_error: str | None = None
+    meta: dict | None = None  # backend details (Claude Code: API time, cache tokens, its own cost figure, plan use)
 
 
 @dataclass
@@ -148,6 +154,199 @@ class ModelClient:
         raise RuntimeError(f"model call failed after retries: {last_err!r}")
 
 
+CC_CWD = ROOT / "outputs" / "cc_cwd"  # an empty folder, so no project CLAUDE.md, .mcp.json or settings apply
+# Variables that would send Claude Code to paid API billing, a proxy or another provider instead of the subscription.
+CC_ENV_DROP = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
+               "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY", "OPENROUTER_API_KEY", "openrouter_key")
+CC_ENV_SET = {"ENABLE_CLAUDEAI_MCP_SERVERS": "false", "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+              "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+PLAN_STOP = threading.Event()  # set once the subscription's usage window is used up (or reaches the stop level)
+
+
+class PlanLimit(RuntimeError):
+    """The Claude subscription refused the request: a usage window is used up."""
+
+
+class ClaudeCodeClient:
+    """The Claude Code CLI (`claude -p`, stream-json in and out) as the model, signed in with a Claude subscription.
+
+    One CLI process per conversation; each round sends only the newest user message and the CLI keeps the
+    conversation. The CLI runs with no tools, MCP servers, CLAUDE.md, memory, skills or commands, and an empty
+    system prompt (upstream sends none). Claude Code still adds a fixed context of about 620 tokens to every request,
+    temperature cannot be set, and adaptive thinking cannot be turned off on current models; `effort` is pinned.
+
+    Cost: a subscription is not billed per token. `cost_usd` is an estimate at API list prices (`price_per_mtok`),
+    charging every input token at the uncached rate the way OpenRouter billed the API runs. Claude Code's own
+    list-price figure, which applies its prompt caching, is kept in the step's meta as `cc_cost_usd`.
+    """
+
+    def __init__(self, model: str, params: dict | None = None, price_per_mtok: dict | None = None,
+                 cli: str = "claude", turn_timeout: float = 600.0, plan_stop_at: float = 0.9):
+        if not price_per_mtok:
+            raise ValueError("price_per_mtok (API list price per million tokens) is required for the cost estimate")
+        self.model = model
+        self.price = price_per_mtok
+        self.cli, self.turn_timeout, self.plan_stop_at = cli, turn_timeout, plan_stop_at
+        self.params = {**(params or {}), "backend": "claude-code", "billing": "subscription",
+                       "cost_basis": "estimate at API list price, input uncached", "price_per_mtok": dict(price_per_mtok)}
+        self.proc = None
+        self.sent = 0
+        self.plan: dict = {}
+
+    # -- process --------------------------------------------------------------------------------------------------
+    def _start(self):
+        self.close()
+        CC_CWD.mkdir(parents=True, exist_ok=True)
+        cmd = [self.cli, "-p", "--model", self.model, "--input-format", "stream-json", "--output-format", "stream-json",
+               "--verbose", "--system-prompt", "", "--tools", "", "--strict-mcp-config", "--safe-mode",
+               "--disable-slash-commands", "--no-session-persistence"]
+        if self.params.get("effort"):
+            cmd += ["--effort", str(self.params["effort"])]
+        env = {k: v for k, v in os.environ.items() if k not in CC_ENV_DROP}
+        env.update(CC_ENV_SET)
+        if self.params.get("max_tokens"):
+            env["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(self.params["max_tokens"])
+        self._err = tempfile.TemporaryFile(mode="w+")
+        self.proc = subprocess.Popen(cmd, cwd=CC_CWD, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=self._err, text=True, bufsize=1)
+        self._q: queue.Queue = queue.Queue()
+        threading.Thread(target=self._pump, args=(self.proc.stdout, self._q), daemon=True).start()
+        self.sent, self._cum_cost, self._cum_api_ms = 0, 0.0, 0.0
+
+    @staticmethod
+    def _pump(stream, q):
+        for line in stream:
+            q.put(line)
+        q.put(None)
+
+    def _stderr_tail(self) -> str:
+        try:
+            self._err.seek(0)
+            return self._err.read()[-500:]
+        except Exception:
+            return ""
+
+    def close(self):
+        p, self.proc = self.proc, None
+        if p is None:
+            return
+        try:
+            p.stdin.close()
+            p.wait(timeout=15)
+        except Exception:
+            p.kill()
+        try:
+            self._err.close()
+        except Exception:
+            pass
+
+    def _events(self, deadline: float):
+        while True:
+            try:
+                line = self._q.get(timeout=max(0.1, deadline - time.time()))
+            except queue.Empty:
+                self.close()
+                raise RuntimeError(f"claude CLI gave no result within {self.turn_timeout:.0f}s")
+            if line is None:
+                tail = self._stderr_tail()
+                self.close()
+                raise RuntimeError(f"claude CLI exited: {tail}")
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                yield json.loads(line)
+            except ValueError:
+                continue
+
+    def _check_init(self, ev: dict):
+        problems = []
+        if ev.get("apiKeySource") not in (None, "none"):
+            problems.append(f"it is using an API key ({ev.get('apiKeySource')}), which bills per token")
+        if ev.get("tools"):
+            problems.append(f"tools are loaded: {ev['tools']}")
+        if ev.get("mcp_servers"):
+            problems.append(f"MCP servers are loaded: {ev['mcp_servers']}")
+        if ev.get("model") and ev["model"] != self.model:
+            problems.append(f"model is {ev['model']}, expected {self.model}")
+        if problems:
+            self.close()
+            PLAN_STOP.set()
+            raise PlanLimit("refusing to run: " + "; ".join(problems))
+
+    def _note_plan(self, info: dict):
+        for name, w in (info.get("unifiedWindows") or {}).items():
+            if isinstance(w, dict) and w.get("utilization") is not None:
+                self.plan[name] = w["utilization"]
+                self.plan[name + "_resets_at"] = w.get("resetsAt")
+        if info.get("rateLimitType") and info.get("utilization") is not None:
+            self.plan[info["rateLimitType"]] = info["utilization"]
+        if info.get("status") == "rejected" or any(
+                isinstance(v, (int, float)) and not k.endswith("_resets_at") and v >= self.plan_stop_at for k, v in self.plan.items()):
+            PLAN_STOP.set()
+
+    # -- one round ------------------------------------------------------------------------------------------------
+    def chat(self, history: list[dict]) -> tuple[str, dict]:
+        users = [h["content"] for h in history if h["role"] == "user"]
+        if self.proc is None or len(users) == 1:
+            self._start()  # a new conversation
+        if history[-1]["role"] != "user" or len(users) != self.sent + 1:
+            raise RuntimeError("history is out of step with the CLI conversation")
+        t0 = time.time()
+        self.proc.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": users[-1]}}) + "\n")
+        self.proc.stdin.flush()
+        self.sent += 1
+        texts, res = [], None
+        for ev in self._events(t0 + self.turn_timeout):
+            kind = ev.get("type")
+            if kind == "system" and ev.get("subtype") == "init":
+                self._check_init(ev)
+            elif kind == "rate_limit_event":
+                self._note_plan(ev.get("rate_limit_info") or {})
+            elif kind == "assistant":
+                texts += [b.get("text", "") for b in (ev.get("message") or {}).get("content") or [] if b.get("type") == "text"]
+            elif kind == "result":
+                res = ev
+                break
+        dt = time.time() - t0
+        if res.get("is_error") or res.get("subtype") != "success":
+            msg = str(res.get("result") or res.get("subtype") or "error")
+            low = msg.lower()
+            if res.get("api_error_status") == 429 or any(s in low for s in ("usage limit", "hit your", "limit reached", "rate limit")):
+                PLAN_STOP.set()
+                raise PlanLimit(msg[:300])
+            raise RuntimeError(f"claude CLI error: {msg[:300]}")
+        used = set((res.get("modelUsage") or {}).keys())
+        if used - {self.model}:
+            PLAN_STOP.set()
+            raise PlanLimit(f"the CLI answered with another model: {sorted(used)}")
+        u = res.get("usage") or {}
+        fresh, write, read = (int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+        out = int(u.get("output_tokens") or 0)
+        thinking = int((u.get("output_tokens_details") or {}).get("thinking_tokens") or 0)
+        prompt = fresh + write + read
+        cum_cost, cum_api = float(res.get("total_cost_usd") or 0), float(res.get("duration_api_ms") or 0)
+        meta = {"api_s": round((cum_api - self._cum_api_ms) / 1000, 3), "ttft_s": (res.get("ttft_ms") or 0) / 1000,
+                "cache_read_tokens": read, "cache_write_tokens": write, "uncached_input_tokens": fresh,
+                "cc_cost_usd": round(cum_cost - self._cum_cost, 6), "plan": dict(self.plan)}
+        self._cum_cost, self._cum_api_ms = cum_cost, cum_api
+        est = (prompt * self.price["input"] + out * self.price["output"]) / 1e6
+        text = "".join(texts) if texts else str(res.get("result") or "")
+        return text, {"prompt_tokens": prompt, "completion_tokens": out, "reasoning_tokens": thinking,
+                      "cost_usd": round(est, 6), "latency_s": dt, "meta": meta}
+
+
+def make_client(m: dict, **kw):
+    """The client for one models.json entry: OpenRouter by default, or `"backend": "claude-code"`."""
+    if m.get("backend") == "claude-code":
+        return ClaudeCodeClient(m["model_id"], m.get("params", {}), m.get("price_per_mtok"), **kw)
+    return ModelClient(m["openrouter_id"], m.get("params", {}))
+
+
+def model_id(m: dict) -> str:
+    return m.get("openrouter_id") or f"claude-code/{m['model_id']}"
+
+
 def run_case(case: dict, client, run: int = 1, api_base: str = FHIR_API_BASE, max_round: int = MAX_ROUND,
              *, read_fhir=None) -> Trajectory:
     """`client` needs .model, .params and .chat(history) -> (text, usage)."""
@@ -172,7 +371,7 @@ def run_case(case: dict, client, run: int = 1, api_base: str = FHIR_API_BASE, ma
                 traj.status = "model_error"
                 break
             traj.history.append({"role": "agent", "content": content})
-            step = Step(round=rnd, model_output=content, action="INVALID", **{k: usage.get(k, 0) for k in
+            step = Step(round=rnd, model_output=content, action="INVALID", meta=usage.get("meta"), **{k: usage.get(k, 0) for k in
                         ("prompt_tokens", "completion_tokens", "reasoning_tokens", "cost_usd", "latency_s")})
             traj.steps.append(step)
 

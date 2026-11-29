@@ -238,6 +238,10 @@ def main():
     t5 = df.groupby("model_key").agg(cost_per_task=("cost_usd", "mean"), sec_per_task=("wall_s", "mean"),
                                      steps_per_task=("n_steps", "mean"), total_cost=("cost_usd", "sum"),
                                      prompt_tokens=("prompt_tokens", "mean"), completion_tokens=("completion_tokens", "mean")).reset_index()
+    # Claude Code runs on a Claude subscription are not billed per token; their cost_usd is an API list-price estimate.
+    backends = {k: v.get("backend") for k, v in json.loads((ROOT / "ucla/models.json").read_text()).items()}
+    t5["cost_basis"] = t5.model_key.map(lambda k: "estimated at API list price (Claude subscription)"
+                                        if backends.get(k) == "claude-code" else "billed (OpenRouter)")
     status = df.pivot_table(index="model_key", columns="status", values="task_id", aggfunc="count", fill_value=0).reset_index()
     t_step = sr_table(df[df.step != ""], ["model_key", "step"])
     t_var = sr_table(df[df.variant != ""], ["model_key", "step", "variant"])

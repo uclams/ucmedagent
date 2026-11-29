@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { overall, sources, sourceLabel } from "@/lib/queries";
-import { pct, usd, wilson } from "@/lib/stats";
+import { EST_COST_NOTE, pct, usd, wilson } from "@/lib/stats";
 import { Chip, PageTitle } from "@/components/ui";
 import { q } from "@/lib/db";
 import { roleOf, stepOf, variantOf, STEP_SHORT, VARIANT_LABEL } from "@/lib/tags";
@@ -97,7 +97,9 @@ export default async function Overview() {
 
   const countedSources = syntheticOnly ? [...fullSrc, ...partialSrc] : fullSrc;
   const countedRuns = countedSources.reduce((a, s) => a + (ovBy[s.source]?.n ?? 0), 0);
-  const countedCost = countedSources.reduce((a, s) => a + (ovBy[s.source]?.cost ?? 0) * (ovBy[s.source]?.n ?? 0), 0);
+  const sumCost = (list: typeof src) => list.reduce((a, s) => a + (ovBy[s.source]?.cost ?? 0) * (ovBy[s.source]?.n ?? 0), 0);
+  const countedCost = sumCost(countedSources.filter((s) => !s.est_cost));
+  const estimatedCost = sumCost(countedSources.filter((s) => s.est_cost));
   const leader = fullSrc[0];
   const leaderOv = leader ? ovBy[leader.source] : null;
 
@@ -112,6 +114,7 @@ export default async function Overview() {
           <Chip tone="warn" title="Not run on every task yet; not ranked">{`Partial · ${covered.get(s.source) ?? 0} of ${tasks.length} tasks`}</Chip>
         )}
         {s.published_sr != null && <Chip tone="accent">Published {pct(s.published_sr)}</Chip>}
+        {s.est_cost && <Chip title={EST_COST_NOTE}>Claude plan · est. cost</Chip>}
       </div>
     </td>
   );
@@ -137,7 +140,7 @@ export default async function Overview() {
               <span className="text-muted" title="needs ≥3 runs per task">—</span>
             )}
           </td>
-          <td className="num">{s.is_reference ? "—" : usd(o?.cost)}</td>
+          <td className="num" title={s.est_cost ? EST_COST_NOTE : undefined}>{s.is_reference ? "—" : `${s.est_cost ? "≈" : ""}${usd(o?.cost)}`}</td>
           <td className="num">{s.is_reference ? "—" : o?.wall?.toFixed(1)}</td>
         </tr>
       );
@@ -190,7 +193,8 @@ export default async function Overview() {
           <div className="text-[12px] text-muted">{syntheticOnly ? "Model runs available" : "Full runs completed"}</div>
           <div className="text-[22px] font-semibold tracking-tight text-fg mt-0.5 tnum">{countedRuns.toLocaleString()}</div>
           <div className="text-[12px] text-muted mt-0.5">
-            {countedSources.length} models · ${countedCost.toFixed(2)} on these runs
+            {countedSources.length} models · ${countedCost.toFixed(2)} {estimatedCost > 0 ? "billed" : "on these runs"}
+            {estimatedCost > 0 && <span title={EST_COST_NOTE}> · ≈${estimatedCost.toFixed(2)} estimated</span>}
             {syntheticOnly && <> · {ovBy.reference?.n ?? 0} additional reference runs</>}
           </div>
         </div>

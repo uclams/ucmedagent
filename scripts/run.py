@@ -3,6 +3,10 @@
   python scripts/run.py --models haiku-5.5 --tasks combined --runs 3
   python scripts/run.py --pilot                       # 10 pilot tasks (task1_1..task10_1) × every model, 1 run
   python scripts/run.py --models gpt-4o --budget 25   # stop when cumulative spend in this output dir hits $25
+  python scripts/run.py --models opus-5.5-cc --tasks ucla --ids ...   # Claude Code on your Claude subscription
+
+Models with "backend": "claude-code" run through the `claude` CLI signed in with a Claude subscription: no per-token
+charge, cost_usd is an estimate at API list prices, and new work stops when a plan usage window reaches --plan-stop.
 
 Output: outputs/runs/<model_key>.jsonl
 """
@@ -20,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ucla.agent_loop import FHIR_API_BASE, ModelClient, run_case  # noqa: E402
+from ucla.agent_loop import FHIR_API_BASE, PLAN_STOP, make_client, model_id, run_case  # noqa: E402
 from ucla.refsol_loader import grade, results_from_history  # noqa: E402
 
 MODELS = json.loads((ROOT / "ucla" / "models.json").read_text())
@@ -51,13 +55,16 @@ def done_keys(path: Path) -> tuple[set, float]:
     return keys, spend
 
 
-def one(case, model_key, run):
+def one(case, model_key, run, client_kw=None):
     m = MODELS[model_key]
-    client = ModelClient(m["openrouter_id"], m.get("params", {}))
-    tr = run_case(case, client, run=run)
+    client = make_client(m, **(client_kw or {}))
+    try:
+        tr = run_case(case, client, run=run)
+    finally:
+        getattr(client, "close", lambda: None)()
     g = grade(case, results_from_history(tr.history, tr.result, tr.status), FHIR_API_BASE)
     rec = asdict(tr)
-    rec.update(model_key=model_key, model=m["openrouter_id"], correct=g["correct"], grader_log=g["grader_log"],
+    rec.update(model_key=model_key, model=model_id(m), correct=g["correct"], grader_log=g["grader_log"],
                totals=tr.totals(), split=case.get("split", "original"), finished_at=time.time())
     return rec
 
@@ -72,6 +79,8 @@ def main():
     ap.add_argument("--budget", type=float, default=None, help="USD cap per model file")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--tag", default="", help="suffix for output file, e.g. 'pilot'")
+    ap.add_argument("--plan-stop", type=float, default=0.9,
+                    help="Claude Code models: stop new work when a subscription usage window reaches this fraction")
     a = ap.parse_args()
     from ucla.refsol_loader import refsol, ucla_graders, upstream_utils
     refsol(); ucla_graders(); upstream_utils()  # load graders once, before worker threads start
@@ -90,10 +99,13 @@ def main():
         print(f"[{mk}] {len(todo)} to run, {len(done)} done, spent ${spend:.2f}", flush=True)
         stop = threading.Event()
         n_ok = n = 0
+        cc = MODELS[mk].get("backend") == "claude-code"
+        kw = {"plan_stop_at": a.plan_stop} if cc else {}
+        est = "est. " if cc else ""
         with cf.ThreadPoolExecutor(max_workers=MODELS[mk].get("workers", a.workers)) as ex:
             futs = {}
             for c, r in todo:
-                futs[ex.submit(lambda c=c, r=r: None if stop.is_set() else one(c, mk, r))] = (c["id"], r)
+                futs[ex.submit(lambda c=c, r=r: None if stop.is_set() or (cc and PLAN_STOP.is_set()) else one(c, mk, r, kw))] = (c["id"], r)
             for f in cf.as_completed(futs):
                 rec = f.result()
                 if rec is None:
@@ -104,10 +116,17 @@ def main():
                     spend += rec["totals"]["cost_usd"]
                     n += 1
                     n_ok += rec["correct"]
+                    plan = next((s["meta"]["plan"] for s in reversed(rec["steps"]) if (s.get("meta") or {}).get("plan")), {})
+                    use = "  plan " + " ".join(f"{k} {v:.0%}" for k, v in plan.items() if not k.endswith("_resets_at")) if plan else ""
                     print(f"[{mk}] {rec['task_id']} r{rec['run']} {rec['status']:<20} {'✓' if rec['correct'] else '✗'} "
-                          f"${rec['totals']['cost_usd']:.4f}  acc {n_ok}/{n}  total ${spend:.2f}", flush=True)
+                          f"{est}${rec['totals']['cost_usd']:.4f}  acc {n_ok}/{n}  total {est}${spend:.2f}{use}", flush=True)
+                    if rec["status"] == "model_error":
+                        print(f"[{mk}]   error: {(rec['steps'][-1].get('model_error') or '')[:200]}", flush=True)
                     if a.budget is not None and spend >= a.budget and not stop.is_set():
                         print(f"[{mk}] budget ${a.budget} reached — stopping new work", flush=True)
+                        stop.set()
+                    if cc and PLAN_STOP.is_set() and not stop.is_set():
+                        print(f"[{mk}] Claude plan usage at the stop level or limit reached — stopping new work; rerun to resume", flush=True)
                         stop.set()
 
 

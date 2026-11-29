@@ -139,9 +139,11 @@ def fig_cost(m, out):
         return
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
     for ax, col, xl in ((axs[0], "cost_per_task", "Cost per task (USD, log scale)"), (axs[1], "sec_per_task", "Seconds per task")):
+        est = c.get("cost_basis", pd.Series("", index=c.index)).fillna("").str.startswith("estimated")
         ax.scatter(c[col].clip(lower=1e-5), c.sr * 100, s=60, color="#2a78d6", edgecolor="white", linewidth=2, zorder=3)
         for _, r in c.iterrows():
-            ax.annotate(label(r.model_key), (max(r[col], 1e-5), r.sr * 100), xytext=(6, 4), textcoords="offset points", fontsize=9, color=INK)
+            name = label(r.model_key) + (" (est. cost)" if col == "cost_per_task" and est[_] else "")
+            ax.annotate(name, (max(r[col], 1e-5), r.sr * 100), xytext=(6, 4), textcoords="offset points", fontsize=9, color=INK)
         ax.set_xlabel(xl)
         ax.set_ylim(0, 105)
     axs[0].set_xscale("log")

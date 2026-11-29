@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getRun, resolveReads, type Step } from "@/lib/runs";
 import { ActionBadge, Chip, SplitBadge, AutomaticGrade, ScoreOnlyNotice } from "@/components/ui";
 import { fmtTime } from "@/lib/consts";
-import { usd } from "@/lib/stats";
+import { EST_COST_NOTE, isEstimatedCost, usd } from "@/lib/stats";
 import { Val } from "@/components/Val";
 import { q } from "@/lib/db";
 
@@ -11,7 +11,7 @@ function short(s: string | null, n = 200) {
   return s.length > n ? s.slice(0, n) + "…" : s;
 }
 
-async function StepCard({ s, compact, sex }: { s: Step; compact?: boolean; sex?: string | null }) {
+async function StepCard({ s, compact, sex, est }: { s: Step; compact?: boolean; sex?: string | null; est?: boolean }) {
   const reads = s.action === "GET" && s.read_ids?.length ? await resolveReads(s.read_ids, compact ? 12 : 40) : [];
   return (
     <li className="card p-3">
@@ -21,7 +21,7 @@ async function StepCard({ s, compact, sex }: { s: Step; compact?: boolean; sex?:
         {s.fhir_ok === false && <Chip tone="bad">FHIR error</Chip>}
         {s.payload_error && <Chip tone="bad">invalid JSON</Chip>}
         {s.model_error && <Chip tone="bad">model error</Chip>}
-        <span className="ml-auto num">{s.prompt_tokens + s.completion_tokens > 0 && `${s.prompt_tokens}+${s.completion_tokens} tok · `}{s.cost_usd > 0 && `${usd(s.cost_usd)} · `}{s.latency_s > 0 && `${s.latency_s.toFixed(1)}s`}</span>
+        <span className="ml-auto num">{s.prompt_tokens + s.completion_tokens > 0 && `${s.prompt_tokens}+${s.completion_tokens} tok · `}{s.cost_usd > 0 && `${est ? "≈" : ""}${usd(s.cost_usd)} · `}{s.latency_s > 0 && `${s.latency_s.toFixed(1)}s`}</span>
       </div>
       <div className="mt-2">
         <div className="text-[11.5px] text-muted mb-1">Model output</div>
@@ -83,7 +83,8 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
           <AutomaticGrade ok={run.correct} />
           <Chip tone={run.status === "completed" ? "neutral" : "bad"}>{run.status}</Chip>
           {task && <SplitBadge split={task.split} />}
-          <span className="ml-auto text-xs text-muted num">{run.n_steps} steps · {run.prompt_tokens + run.completion_tokens} tokens · {usd(run.cost_usd)} · {run.wall_s?.toFixed(1)}s</span>
+          {isEstimatedCost(run.model_params) && <Chip title={EST_COST_NOTE}>Claude plan · est. cost</Chip>}
+          <span className="ml-auto text-xs text-muted num">{run.n_steps} steps · {run.prompt_tokens + run.completion_tokens} tokens · {isEstimatedCost(run.model_params) ? "≈" : ""}{usd(run.cost_usd)} · {run.wall_s?.toFixed(1)}s</span>
         </div>
         {task && (
           <div className="mt-3 text-sm">
@@ -97,7 +98,7 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
       </div>
       {run.evidence === "synthetic_replay" && <p className="mb-2 text-xs text-muted">Verified synthetic actions, chart references, order payloads and final answer. Original conversation logs are held in the restricted archive.</p>}
       <ol className="flex flex-col gap-2">
-        {steps.map((s) => <StepCard key={s.idx} s={s} compact={compact} sex={pt?.gender} />)}
+        {steps.map((s) => <StepCard key={s.idx} s={s} compact={compact} sex={pt?.gender} est={isEstimatedCost(run.model_params)} />)}
       </ol>
       <div className="card p-4 mt-3 grid md:grid-cols-2 gap-4 text-sm">
         <div>
