@@ -49,7 +49,7 @@ def newcombe(k1, n1, k2, n2):
 
 def load_runs(include_reference: bool) -> pd.DataFrame:
     tasks = {t["id"]: t for t in json.loads((ROOT / "ucla/tasks/combined_340.json").read_text())}
-    rows, retired = [], 0
+    rows, retired, ungraded = [], 0, {}
     for p in sorted((ROOT / "outputs/runs").glob("*.jsonl")):
         if any(t in p.name for t in (".smoke", ".dbg", ".test")):
             continue
@@ -61,6 +61,9 @@ def load_runs(include_reference: bool) -> pd.DataFrame:
                 continue
             if r["task_id"] not in tasks:  # run of a task that is no longer in the task set (e.g. Step 3 v1)
                 retired += 1
+                continue
+            if r.get("graded") is False:  # recorded with run.py --no-grade; scripts/regrade.py grades it
+                ungraded[p.name] = ungraded.get(p.name, 0) + 1
                 continue
             t = tasks[r["task_id"]]
             tags = t.get("variant_tags", [])
@@ -76,6 +79,8 @@ def load_runs(include_reference: bool) -> pd.DataFrame:
             })
     if retired:
         print(f"skipped {retired} run records of tasks no longer in the task set")
+    if ungraded:
+        print("skipped ungraded runs (grade them with scripts/regrade.py):", ", ".join(f"{k} {v}" for k, v in ungraded.items()))
     df = pd.DataFrame(rows)
     if df.empty:
         return df

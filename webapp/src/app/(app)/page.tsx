@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { overall, sources, sourceLabel } from "@/lib/queries";
-import { EST_COST_NOTE, pct, usd, wilson } from "@/lib/stats";
+import { EST_COST_NOTE, estCostLabel, estCostNote, pct, usd, wilson } from "@/lib/stats";
 import { Chip, PageTitle } from "@/components/ui";
 import { q } from "@/lib/db";
 import { roleOf, stepOf, variantOf, STEP_SHORT, VARIANT_LABEL } from "@/lib/tags";
@@ -114,7 +114,7 @@ export default async function Overview() {
           <Chip tone="warn" title="Not run on every task yet; not ranked">{`Partial · ${covered.get(s.source) ?? 0} of ${tasks.length} tasks`}</Chip>
         )}
         {s.published_sr != null && <Chip tone="accent">Published {pct(s.published_sr)}</Chip>}
-        {s.est_cost && <Chip title={EST_COST_NOTE}>Claude plan · est. cost</Chip>}
+        {s.est_cost && <Chip title={estCostNote(s.cost_backend)}>{estCostLabel(s.cost_backend)}</Chip>}
       </div>
     </td>
   );
@@ -140,7 +140,7 @@ export default async function Overview() {
               <span className="text-muted" title="needs ≥3 runs per task">—</span>
             )}
           </td>
-          <td className="num" title={s.est_cost ? EST_COST_NOTE : undefined}>{s.is_reference ? "—" : `${s.est_cost ? "≈" : ""}${usd(o?.cost)}`}</td>
+          <td className="num" title={s.est_cost ? estCostNote(s.cost_backend) : undefined}>{s.is_reference ? "—" : `${s.est_cost ? "≈" : ""}${usd(o?.cost)}`}</td>
           <td className="num">{s.is_reference ? "—" : o?.wall?.toFixed(1)}</td>
         </tr>
       );

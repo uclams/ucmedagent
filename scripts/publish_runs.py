@@ -80,7 +80,7 @@ def load(model_key: str, hosted: set[str]) -> tuple[list[dict], list[str]]:
                 r = json.loads(line)
             except ValueError:  # a line still being appended by a running benchmark
                 continue
-            if r["status"] != "model_error":
+            if r["status"] != "model_error" and r.get("graded") is not False:  # ungraded runs wait for regrade.py
                 latest[(r["task_id"], r["run"])] = r  # a retried run appends a new line; the latest attempt wins
     keep, dropped = [], []
     for (tid, _), r in sorted(latest.items()):

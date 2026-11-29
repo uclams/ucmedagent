@@ -52,7 +52,27 @@ def _extract_upstream_prompt() -> str:
 
 
 PROMPT_TEMPLATE = _extract_upstream_prompt()
-_SEND_GET = upstream_utils().send_get_request  # resolved once, single-threaded, at import
+_UPSTREAM_GET = upstream_utils().send_get_request  # resolved once, single-threaded, at import
+# Where GETs really go when the FHIR server can't sit at FHIR_API_BASE (on the rad server port 8080 belongs to another
+# program). Prompts, stored URLs and grading keep FHIR_API_BASE, so the records match runs made elsewhere.
+FHIR_FETCH_BASE = os.environ.get("FHIR_FETCH_BASE", "").strip()
+
+
+def fetch_url(url: str) -> str:
+    if FHIR_FETCH_BASE:
+        for base in {FHIR_API_BASE, FHIR_API_BASE.replace("://localhost:", "://127.0.0.1:")}:
+            if url.startswith(base):
+                return FHIR_FETCH_BASE + url[len(base):]
+    return url
+
+
+def _SEND_GET(url, *args, **kwargs):
+    res = _UPSTREAM_GET(fetch_url(url), *args, **kwargs)
+    if FHIR_FETCH_BASE:  # links, fullUrls and HTTP error messages name the server's real address
+        for k in ("data", "error"):
+            if isinstance(res.get(k), str):
+                res[k] = res[k].replace(FHIR_FETCH_BASE.rstrip("/"), FHIR_API_BASE.rstrip("/"))
+    return res
 
 
 def build_prompt(case: dict, api_base: str = FHIR_API_BASE) -> str:
@@ -106,24 +126,41 @@ class ContextLimit(RuntimeError):
     """Upstream AGENT_CONTEXT_LIMIT equivalent."""
 
 
-class ModelClient:
-    """OpenRouter chat client. `params` are passed through (temperature, max_tokens, reasoning ...)."""
+RECORD_ONLY = ("backend", "base_url", "billing", "cost_basis", "price_per_mtok")  # kept in model_params, never sent
 
-    def __init__(self, model: str, params: dict | None = None):
-        key = os.environ.get("OPENROUTER_API_KEY")
-        if not key:
-            raise RuntimeError("OPENROUTER_API_KEY is not set")
-        self.client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=key, timeout=180)
+
+class ModelClient:
+    """OpenAI-compatible chat client: OpenRouter by default, or a local server (llama.cpp's llama-server) via base_url.
+
+    `params` are passed through (temperature, max_tokens, reasoning ...). A local server is not billed; with
+    price_per_mtok, cost_usd is an estimate at that API rate, and llama-server's timings are kept in the step's meta.
+    """
+
+    def __init__(self, model: str, params: dict | None = None, base_url: str | None = None,
+                 price_per_mtok: dict | None = None):
+        self.local = bool(base_url)
+        if self.local:
+            self.client = OpenAI(base_url=base_url, api_key=os.environ.get("LOCAL_LLM_API_KEY", "local"), timeout=1800)
+        else:
+            key = os.environ.get("OPENROUTER_API_KEY")
+            if not key:
+                raise RuntimeError("OPENROUTER_API_KEY is not set")
+            self.client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=key, timeout=180)
         self.model = model
-        self.params = params or {}
+        self.price = price_per_mtok
+        self.params = dict(params or {})
+        if self.local:
+            self.params.update(backend="local", base_url=base_url, billing="none (local GPU)")
+            if price_per_mtok:
+                self.params.update(cost_basis="estimate at the average OpenRouter rate", price_per_mtok=dict(price_per_mtok))
 
     def chat(self, history: list[dict]) -> tuple[str, dict]:
         messages = [{"role": "assistant" if h["role"] == "agent" else "user", "content": h["content"]} for h in history]
-        extra = {"usage": {"include": True}}
+        extra = {} if self.local else {"usage": {"include": True}}
         for k in ("reasoning", "provider"):
             if k in self.params:
                 extra[k] = self.params[k]
-        kwargs = {k: v for k, v in self.params.items() if k not in ("reasoning", "provider")}
+        kwargs = {k: v for k, v in self.params.items() if k not in ("reasoning", "provider", *RECORD_ONLY)}
         last_err = None
         attempts = 9 if self.model.endswith(":free") else 6
         for attempt in range(attempts):
@@ -142,10 +179,17 @@ class ModelClient:
                     "cost_usd": float(getattr(u, "cost", 0) or (u.model_extra or {}).get("cost", 0) or 0) if u else 0.0,
                     "latency_s": dt,
                 }
+                if self.local:
+                    if self.price:
+                        usage["cost_usd"] = round((usage["prompt_tokens"] * self.price["input"]
+                                                   + usage["completion_tokens"] * self.price["output"]) / 1e6, 8)
+                    t = (resp.model_extra or {}).get("timings") or {}
+                    usage["meta"] = {k: t[k] for k in ("prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "cache_n") if k in t}
                 return text, usage
             except Exception as e:  # retry transient errors (429/5xx/timeouts); context overflow is terminal
                 msg = str(e).lower()
-                if any(k in msg for k in ("context length", "context_length", "maximum context", "too many tokens", "prompt is too long")):
+                if any(k in msg for k in ("context length", "context_length", "maximum context", "too many tokens", "prompt is too long",
+                                          "exceeds the available context", "exceed_context_size", "context size")):
                     raise ContextLimit(str(e)) from e
                 if "error code: 401" in msg or "error code: 402" in msg or "error code: 403" in msg:
                     raise
@@ -337,14 +381,17 @@ class ClaudeCodeClient:
 
 
 def make_client(m: dict, **kw):
-    """The client for one models.json entry: OpenRouter by default, or `"backend": "claude-code"`."""
+    """The client for one models.json entry: OpenRouter by default, `"backend": "claude-code"`, or `"backend": "local"`
+    (an OpenAI-compatible server at `base_url`, such as llama.cpp's llama-server)."""
     if m.get("backend") == "claude-code":
         return ClaudeCodeClient(m["model_id"], m.get("params", {}), m.get("price_per_mtok"), **kw)
+    if m.get("backend") == "local":
+        return ModelClient(m["model_id"], m.get("params", {}), base_url=m["base_url"], price_per_mtok=m.get("price_per_mtok"))
     return ModelClient(m["openrouter_id"], m.get("params", {}))
 
 
 def model_id(m: dict) -> str:
-    return m.get("openrouter_id") or f"claude-code/{m['model_id']}"
+    return m.get("openrouter_id") or f"{m.get('backend', 'claude-code')}/{m['model_id']}"
 
 
 def run_case(case: dict, client, run: int = 1, api_base: str = FHIR_API_BASE, max_round: int = MAX_ROUND,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getRun, resolveReads, type Step } from "@/lib/runs";
 import { ActionBadge, Chip, SplitBadge, AutomaticGrade, ScoreOnlyNotice } from "@/components/ui";
 import { fmtTime } from "@/lib/consts";
-import { EST_COST_NOTE, isEstimatedCost, usd } from "@/lib/stats";
+import { costBackend, estCostLabel, estCostNote, isEstimatedCost, usd } from "@/lib/stats";
 import { Val } from "@/components/Val";
 import { q } from "@/lib/db";
 
@@ -83,7 +83,7 @@ export default async function Trajectory({ runId, compact = false }: { runId: st
           <AutomaticGrade ok={run.correct} />
           <Chip tone={run.status === "completed" ? "neutral" : "bad"}>{run.status}</Chip>
           {task && <SplitBadge split={task.split} />}
-          {isEstimatedCost(run.model_params) && <Chip title={EST_COST_NOTE}>Claude plan · est. cost</Chip>}
+          {isEstimatedCost(run.model_params) && <Chip title={estCostNote(costBackend(run.model_params))}>{estCostLabel(costBackend(run.model_params))}</Chip>}
           <span className="ml-auto text-xs text-muted num">{run.n_steps} steps · {run.prompt_tokens + run.completion_tokens} tokens · {isEstimatedCost(run.model_params) ? "≈" : ""}{usd(run.cost_usd)} · {run.wall_s?.toFixed(1)}s</span>
         </div>
         {task && (

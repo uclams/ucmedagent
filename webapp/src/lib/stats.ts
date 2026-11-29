@@ -14,7 +14,15 @@ export const pct = (x: number | null | undefined, digits = 1) =>
 export const usd = (x: number | null | undefined) =>
   x === null || x === undefined ? "—" : x < 0.01 ? `$${x.toFixed(4)}` : `$${x.toFixed(3)}`;
 
-/** Runs made through Claude Code on a Claude subscription: not billed per token; cost_usd is an API list-price estimate. */
-export const isEstimatedCost = (modelParams: unknown) =>
-  (modelParams as { backend?: string } | null | undefined)?.backend === "claude-code";
-export const EST_COST_NOTE = "Run through Claude Code on a Claude subscription. Not billed per token; cost is estimated at API list prices.";
+/**
+ * Runs that are not billed per token, so cost_usd is an estimate at API prices: Claude Code on a Claude subscription
+ * ("claude-code") and open models on a local GPU server ("local").
+ */
+export const costBackend = (modelParams: unknown) => (modelParams as { backend?: string } | null | undefined)?.backend ?? null;
+export const isEstimatedCost = (modelParams: unknown) => ["claude-code", "local"].includes(costBackend(modelParams) ?? "");
+export const estCostLabel = (backend: string | null) => (backend === "local" ? "Local GPU · est. cost" : "Claude plan · est. cost");
+export const estCostNote = (backend: string | null) =>
+  backend === "local"
+    ? "Run on a local GPU server. Not billed per token; cost is estimated at the average OpenRouter rate."
+    : "Run through Claude Code on a Claude subscription. Not billed per token; cost is estimated at API list prices.";
+export const EST_COST_NOTE = "Not billed per token; cost is estimated at API prices.";

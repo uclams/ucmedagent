@@ -120,5 +120,43 @@
    "max_tokens": 4096
   },
   "workers": 1
+ },
+ "llama-3.3-70b-q8-local": {
+  "label": "Llama 3.3 70B (8-bit, local)",
+  "group": "local",
+  "backend": "local",
+  "model_id": "llama-3.3-70b-q8",
+  "base_url": "http://127.0.0.1:18081/v1",
+  "openrouter_id": null,
+  "weights": "bartowski/Llama-3.3-70B-Instruct-GGUF Q8_0 on llama.cpp (2x RTX 8000)",
+  "params": {
+   "temperature": 0,
+   "max_tokens": 4096
+  },
+  "price_per_mtok": {
+   "input": 0.21,
+   "output": 0.65,
+   "source": "average rate OpenRouter billed for the llama-3.3-70b runs (Nov 24)"
+  },
+  "workers": 4
+ },
+ "gemma-4-26b-q8-local": {
+  "label": "Gemma 4 26B (8-bit, local)",
+  "group": "local",
+  "backend": "local",
+  "model_id": "gemma-4-26b-q8",
+  "base_url": "http://127.0.0.1:18082/v1",
+  "openrouter_id": null,
+  "weights": "ggml-org/gemma-4-26B-A4B-it-GGUF Q8_0 on llama.cpp (1x RTX 8000)",
+  "params": {
+   "temperature": 0,
+   "max_tokens": 4096
+  },
+  "price_per_mtok": {
+   "input": 0.067,
+   "output": 0.28,
+   "source": "average rate OpenRouter billed for the gemma-4-26b runs (Nov 24)"
+  },
+  "workers": 4
  }
 }

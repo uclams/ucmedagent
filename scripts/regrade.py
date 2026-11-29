@@ -37,7 +37,7 @@ def main():
     for mk in a.models:
         path = RUNS / f"{mk}.jsonl"
         lines = path.read_text().splitlines()
-        out, n, flips, logs = [], 0, [], 0
+        out, n, flips, logs, ungraded = [], 0, [], 0, 0
         for line in lines:
             if not line.strip():
                 continue
@@ -45,12 +45,15 @@ def main():
             if r["task_id"] in keep and r["status"] != "model_error":
                 g = grade(tasks[r["task_id"]], results_from_history(r["history"], r.get("result"), r["status"]), FHIR_API_BASE)
                 n += 1
-                if bool(g["correct"]) != bool(r["correct"]):
+                first = r.pop("graded", True) is False  # recorded with run.py --no-grade: this is its first grading
+                if bool(g["correct"]) != bool(r["correct"]) and not first:
                     flips.append(f"{r['task_id']} r{r['run']}: {r['correct']} → {g['correct']}")
-                logs += (g["grader_log"] or "") != (r.get("grader_log") or "")
+                logs += first or (g["grader_log"] or "") != (r.get("grader_log") or "")
+                ungraded += first
                 r["correct"], r["grader_log"] = g["correct"], g["grader_log"]
             out.append(json.dumps(r, default=str))
-        print(f"[{mk}] re-graded {n} runs, {len(flips)} verdicts changed, {logs} grader logs changed")
+        print(f"[{mk}] re-graded {n} runs ({ungraded} graded for the first time), {len(flips)} verdicts changed, "
+              f"{logs} grader logs changed")
         for f in flips:
             print("   ", f)
         if (flips or logs) and not a.dry_run:

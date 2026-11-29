@@ -55,18 +55,34 @@ def done_keys(path: Path) -> tuple[set, float]:
     return keys, spend
 
 
-def one(case, model_key, run, client_kw=None):
+UNGRADED = "ungraded: run without the graders (--no-grade); grade with scripts/regrade.py on a machine that has them"
+
+
+def one(case, model_key, run, client_kw=None, grade_it=True):
     m = MODELS[model_key]
     client = make_client(m, **(client_kw or {}))
     try:
         tr = run_case(case, client, run=run)
     finally:
         getattr(client, "close", lambda: None)()
-    g = grade(case, results_from_history(tr.history, tr.result, tr.status), FHIR_API_BASE)
+    g = grade(case, results_from_history(tr.history, tr.result, tr.status), FHIR_API_BASE) if grade_it else \
+        {"correct": False, "grader_log": UNGRADED}
     rec = asdict(tr)
     rec.update(model_key=model_key, model=model_id(m), correct=g["correct"], grader_log=g["grader_log"],
                totals=tr.totals(), split=case.get("split", "original"), finished_at=time.time())
+    if not grade_it:
+        rec["graded"] = False
     return rec
+
+
+def local_server_up(m: dict) -> bool:
+    """A local OpenAI-compatible server answers /models (llama-server is up and the model is loaded)."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(m["base_url"].rstrip("/") + "/models", timeout=10) as r:
+            return r.status == 200
+    except Exception:
+        return False
 
 
 def main():
@@ -81,9 +97,12 @@ def main():
     ap.add_argument("--tag", default="", help="suffix for output file, e.g. 'pilot'")
     ap.add_argument("--plan-stop", type=float, default=0.9,
                     help="Claude Code models: stop new work when a subscription usage window reaches this fraction")
+    ap.add_argument("--no-grade", action="store_true",
+                    help="record runs without grading (no refsol.py here); records carry graded=false until regrade.py")
     a = ap.parse_args()
-    from ucla.refsol_loader import refsol, ucla_graders, upstream_utils
-    refsol(); ucla_graders(); upstream_utils()  # load graders once, before worker threads start
+    if not a.no_grade:
+        from ucla.refsol_loader import refsol, ucla_graders
+        refsol(); ucla_graders()  # load graders once, before worker threads start
 
     tasks = load_tasks("original" if a.pilot else a.tasks)
     if a.pilot:
@@ -99,13 +118,18 @@ def main():
         print(f"[{mk}] {len(todo)} to run, {len(done)} done, spent ${spend:.2f}", flush=True)
         stop = threading.Event()
         n_ok = n = 0
-        cc = MODELS[mk].get("backend") == "claude-code"
+        backend = MODELS[mk].get("backend")
+        cc = backend == "claude-code"
+        if backend == "local" and todo and not local_server_up(MODELS[mk]):
+            print(f"[{mk}] no model server at {MODELS[mk]['base_url']} — start it first (scripts/rad/bench.sh up …); skipping", flush=True)
+            continue
         kw = {"plan_stop_at": a.plan_stop} if cc else {}
-        est = "est. " if cc else ""
+        est = "est. " if backend in ("claude-code", "local") else ""
+        grade_it = not a.no_grade
         with cf.ThreadPoolExecutor(max_workers=MODELS[mk].get("workers", a.workers)) as ex:
             futs = {}
             for c, r in todo:
-                futs[ex.submit(lambda c=c, r=r: None if stop.is_set() or (cc and PLAN_STOP.is_set()) else one(c, mk, r, kw))] = (c["id"], r)
+                futs[ex.submit(lambda c=c, r=r: None if stop.is_set() or (cc and PLAN_STOP.is_set()) else one(c, mk, r, kw, grade_it))] = (c["id"], r)
             for f in cf.as_completed(futs):
                 rec = f.result()
                 if rec is None:
@@ -118,8 +142,9 @@ def main():
                     n_ok += rec["correct"]
                     plan = next((s["meta"]["plan"] for s in reversed(rec["steps"]) if (s.get("meta") or {}).get("plan")), {})
                     use = "  plan " + " ".join(f"{k} {v:.0%}" for k, v in plan.items() if not k.endswith("_resets_at")) if plan else ""
-                    print(f"[{mk}] {rec['task_id']} r{rec['run']} {rec['status']:<20} {'✓' if rec['correct'] else '✗'} "
-                          f"{est}${rec['totals']['cost_usd']:.4f}  acc {n_ok}/{n}  total {est}${spend:.2f}{use}", flush=True)
+                    mark, acc = ("·", "ungraded") if not grade_it else ("✓" if rec["correct"] else "✗", f"acc {n_ok}/{n}")
+                    print(f"[{mk}] {rec['task_id']} r{rec['run']} {rec['status']:<20} {mark} "
+                          f"{est}${rec['totals']['cost_usd']:.4f}  {acc}  total {est}${spend:.2f}  {rec['wall_s']:.0f}s{use}", flush=True)
                     if rec["status"] == "model_error":
                         print(f"[{mk}]   error: {(rec['steps'][-1].get('model_error') or '')[:200]}", flush=True)
                     if a.budget is not None and spend >= a.budget and not stop.is_set():

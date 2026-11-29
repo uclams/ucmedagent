@@ -98,6 +98,9 @@ def load_runs(conn, files: list[Path], task_ids: set[str] | None = None):
                 if r["task_id"] not in task_ids:
                     n_skip += 1
                     continue
+                if r.get("graded") is False:  # recorded with run.py --no-grade; scripts/regrade.py grades it
+                    n_skip += 1
+                    continue
                 rid = f"{source}:{r['task_id']}:{r['run']}"
                 tot = r.get("totals", {})
                 fin = r.get("finished_at")
