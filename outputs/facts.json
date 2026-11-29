@@ -128,6 +128,16 @@
     "max_tokens": 8192
    }
   },
+  "opus-5.5-cc": {
+   "label": "Claude Opus 5.5 (Claude Code)",
+   "openrouter_id": null,
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "effort": "high",
+    "max_tokens": 8192
+   }
+  },
   "gpt-6-astra": {
    "label": "GPT-6 Astra",
    "openrouter_id": "openai/gpt-6-astra",
@@ -188,6 +198,26 @@
    "group": "frontier",
    "published_sr": null,
    "params": {
+    "max_tokens": 4096
+   }
+  },
+  "llama-3.3-70b-q8-local": {
+   "label": "Llama 3.3 70B (8-bit, local)",
+   "openrouter_id": null,
+   "group": "local",
+   "published_sr": null,
+   "params": {
+    "temperature": 0,
+    "max_tokens": 4096
+   }
+  },
+  "gemma-4-26b-q8-local": {
+   "label": "Gemma 4 26B (8-bit, local)",
+   "openrouter_id": null,
+   "group": "local",
+   "published_sr": null,
+   "params": {
+    "temperature": 0,
     "max_tokens": 4096
    }
   }

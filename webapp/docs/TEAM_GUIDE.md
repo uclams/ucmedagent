@@ -24,10 +24,21 @@ A grading option is one attempt on the selected task and patient. Choose two opt
 
 **Shiker’s sample comparison.** Both the Gemma and Haiku source runs returned 92 mg/dL. The strict glucose key expects the bare value and scored both incorrect. The old replay for Haiku was withheld and the page displayed it as a missing answer. The Grade queue links Shiker to the corrected source evidence. His original entries are archived. The Haiku verdict and harm, and the preference between the two answers, await re-review. Gemma’s individual verdict still counts.
 
+### November 29: Opus 5.5 through Claude Code
+
+Opus 5.5 also ran through Claude Code on a Claude subscription. It is listed as **Claude Opus 5.5 (Claude Code)** (source `opus-5.5-cc`).
+
+- **Step 3:** all 65 hosted cases, three times each; 150 of 195 runs passed.
+- **Step 1:** on the six hosted cases, 12 of 18 runs passed. The API runs of the same cases passed 11 of 18 and failed the same tasks.
+- **Grading:** these 213 runs are in the Grade queue like the others.
+- **Full set (kept local):** Opus also ran the original 300 and the Stanford-patient Steps 1–2 tasks three times each. It passed 1,149 of 1,275 runs (90.1%): 93.1% on the original 300, 87.8% on Step 1, 91.1% on Step 2 and 76.9% on Step 3. Through the API, Opus scored 82.2% on Step 1 and on Step 2. This setup, with effort pinned to high, scores higher, so compare models within one access path.
+
+A subscription isn't billed per token, so this source's costs are estimates at API list prices. The rates are $4 and $20 per million input and output tokens, the same rates billed for the API runs. The site marks these costs **Claude plan · est. cost** and keeps them out of billed totals. Step 3 came to about $13.80, and all 1,275 runs to about $122. The repository README lists how these runs differ from API runs.
+
 **Remaining team work**
 
 - Shiker can revisit the flagged comparison. The reviewing clinicians can continue blind grading, harm adjudication and sign-off on the revised Step 3 rules, LOINC and drug codes.
-- Decide which paid Step 3 models and repeats to fund. Steps 1 and 2 are complete for all seven models.
+- Decide which paid Step 3 models and repeats to fund. Steps 1 and 2 are complete for all seven models. Opus 5.5 has Step 3 through Claude Code, and Fable 5.2 could run the same way on a Claude plan.
 - The UCLA Box folder lists Michael as owner and Dimitrios as editor. Michael can confirm how Sarah and Shiker should access the archive. Study-workspace invitations and Box membership are managed separately.
 
 ---

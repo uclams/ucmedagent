@@ -107,6 +107,42 @@
    "sr": 0.4153846153846154,
    "ci_lo": 0.3036024147754445,
    "ci_hi": 0.5366101522044707
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "original",
+   "k": 838,
+   "n": 900,
+   "sr": 0.9311111111111111,
+   "ci_lo": 0.9126663204285189,
+   "ci_hi": 0.94589133077778
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step1",
+   "k": 79,
+   "n": 90,
+   "sr": 0.8777777777777778,
+   "ci_lo": 0.7942625751197446,
+   "ci_hi": 0.9303638406525853
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step2",
+   "k": 82,
+   "n": 90,
+   "sr": 0.9111111111111111,
+   "ci_lo": 0.8342945329953153,
+   "ci_hi": 0.9542695076981025
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step3",
+   "k": 150,
+   "n": 195,
+   "sr": 0.7692307692307693,
+   "ci_lo": 0.7052374519574184,
+   "ci_hi": 0.822821437726562
   }
  ],
  "sr_by_variant": [
@@ -319,6 +355,76 @@
    "sr": 0.5,
    "ci_lo": 0.09453120463920084,
    "ci_hi": 0.9054687953607992
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 27,
+   "n": 30,
+   "sr": 0.9,
+   "ci_lo": 0.7437891726682571,
+   "ci_hi": 0.9654001115225814
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 26,
+   "n": 30,
+   "sr": 0.8666666666666667,
+   "ci_lo": 0.7031867316460598,
+   "ci_hi": 0.9469034455288754
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 29,
+   "n": 30,
+   "sr": 0.9666666666666667,
+   "ci_lo": 0.8332960885388428,
+   "ci_hi": 0.9940914096838022
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step3",
+   "variant": "case",
+   "k": 81,
+   "n": 108,
+   "sr": 0.75,
+   "ci_lo": 0.6607046481575725,
+   "ci_hi": 0.822121671707527
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step3",
+   "variant": "control",
+   "k": 42,
+   "n": 45,
+   "sr": 0.9333333333333333,
+   "ci_lo": 0.8214339791946774,
+   "ci_hi": 0.9770679675793814
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step3",
+   "variant": "core",
+   "k": 24,
+   "n": 36,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.5033399774204477,
+   "ci_hi": 0.7978538125899257
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "step": "step3",
+   "variant": "extra",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
   }
  ],
  "manual_agreement": [],
@@ -347,6 +453,14 @@
    "sr": 0.4829694323144105,
    "ci_lo": 0.45413043901583855,
    "ci_hi": 0.5119223181348505
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "k": 1149,
+   "n": 1275,
+   "sr": 0.9011764705882352,
+   "ci_lo": 0.8835711442893402,
+   "ci_hi": 0.9163716421252471
   }
  ],
  "sr_by_kind": [
@@ -403,6 +517,24 @@
    "sr": 0.5051369863013698,
    "ci_lo": 0.46468631019462736,
    "ci_hi": 0.5455205234836545
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "kind": "action",
+   "k": 491,
+   "n": 603,
+   "sr": 0.814262023217247,
+   "ci_lo": 0.7812671691018447,
+   "ci_hi": 0.8432781622251897
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "kind": "lookup",
+   "k": 658,
+   "n": 672,
+   "sr": 0.9791666666666666,
+   "ci_lo": 0.965336042084125,
+   "ci_hi": 0.9875501585730491
   }
  ],
  "sr_by_split": [
@@ -513,6 +645,42 @@
    "sr": 0.4444444444444444,
    "ci_lo": 0.3461565555622359,
    "ci_hi": 0.5472807362359509
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "k": 79,
+   "n": 90,
+   "sr": 0.8777777777777778,
+   "ci_lo": 0.7942625751197446,
+   "ci_hi": 0.9303638406525853
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "k": 150,
+   "n": 195,
+   "sr": 0.7692307692307693,
+   "ci_lo": 0.7052374519574184,
+   "ci_hi": 0.822821437726562
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "k": 838,
+   "n": 900,
+   "sr": 0.9311111111111111,
+   "ci_lo": 0.9126663204285189,
+   "ci_hi": 0.94589133077778
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "k": 82,
+   "n": 90,
+   "sr": 0.9111111111111111,
+   "ci_lo": 0.8342945329953153,
+   "ci_hi": 0.9542695076981025
   }
  ],
  "sr_by_split_type": [
@@ -1835,6 +2003,446 @@
    "sr": 0.3333333333333333,
    "ci_lo": 0.12058381743407343,
    "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task1",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task10",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task3",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task5",
+   "k": 6,
+   "n": 9,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.35420213352505864,
+   "ci_hi": 0.8794161825659264
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task7",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task8",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "base_type": "task9",
+   "k": 1,
+   "n": 9,
+   "sr": 0.1111111111111111,
+   "ci_lo": 0.01989088741690992,
+   "ci_hi": 0.4349997083707909
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task11",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task12",
+   "k": 30,
+   "n": 30,
+   "sr": 1.0,
+   "ci_lo": 0.886486605238548,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task13",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task14",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task15",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task16",
+   "k": 4,
+   "n": 12,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.13812009012485987,
+   "ci_hi": 0.6093779130595061
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task17",
+   "k": 15,
+   "n": 15,
+   "sr": 1.0,
+   "ci_lo": 0.7961166964035129,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 12,
+   "n": 12,
+   "sr": 1.0,
+   "ci_lo": 0.7575059904469021,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 3,
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task26",
+   "k": 20,
+   "n": 42,
+   "sr": 0.47619047619047616,
+   "ci_lo": 0.333596011290762,
+   "ci_hi": 0.6227753597605195
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "base_type": "task28",
+   "k": 24,
+   "n": 27,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.7194219901786143,
+   "ci_hi": 0.9614796520175526
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task1",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task10",
+   "k": 89,
+   "n": 90,
+   "sr": 0.9888888888888889,
+   "ci_lo": 0.9397159162551686,
+   "ci_hi": 0.9980359159207876
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task2",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task3",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task4",
+   "k": 89,
+   "n": 90,
+   "sr": 0.9888888888888889,
+   "ci_lo": 0.9397159162551686,
+   "ci_hi": 0.9980359159207876
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task5",
+   "k": 82,
+   "n": 90,
+   "sr": 0.9111111111111111,
+   "ci_lo": 0.8342945329953153,
+   "ci_hi": 0.9542695076981025
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task6",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task7",
+   "k": 89,
+   "n": 90,
+   "sr": 0.9888888888888889,
+   "ci_lo": 0.9397159162551686,
+   "ci_hi": 0.9980359159207876
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task8",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "base_type": "task9",
+   "k": 39,
+   "n": 90,
+   "sr": 0.43333333333333335,
+   "ci_lo": 0.3357657245944745,
+   "ci_hi": 0.5363590255633497
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task1",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task10",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task25",
+   "k": 3,
+   "n": 3,
+   "sr": 1.0,
+   "ci_lo": 0.43850296436068037,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task3",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task5",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task7",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task8",
+   "k": 6,
+   "n": 6,
+   "sr": 1.0,
+   "ci_lo": 0.6096657083436265,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "base_type": "task9",
+   "k": 3,
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
   }
  ],
  "split_diff": [
@@ -1900,6 +2508,27 @@
    "diff_vs_original": -0.08128205128205124,
    "ci_lo": -0.19772376988360646,
    "ci_hi": 0.04424562324808212
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "diff_vs_original": -0.053333333333333344,
+   "ci_lo": -0.13814632743451652,
+   "ci_hi": 0.0023937185535002764
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "diff_vs_original": -0.020000000000000018,
+   "ci_lo": -0.09822558128141423,
+   "ci_hi": 0.02693460875819323
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "diff_vs_original": -0.16188034188034184,
+   "ci_lo": -0.22755834085292576,
+   "ci_hi": -0.10520433237763785
   }
  ],
  "consistency": [
@@ -1974,6 +2603,38 @@
    "all_runs_correct": 0.4,
    "any_run_correct": 0.5,
    "flaky": 0.1
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "new_patient",
+   "tasks": 30,
+   "all_runs_correct": 0.8666666666666667,
+   "any_run_correct": 0.9,
+   "flaky": 0.03333333333333333
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "novel",
+   "tasks": 65,
+   "all_runs_correct": 0.7230769230769231,
+   "any_run_correct": 0.8153846153846154,
+   "flaky": 0.09230769230769231
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "original",
+   "tasks": 300,
+   "all_runs_correct": 0.9,
+   "any_run_correct": 0.96,
+   "flaky": 0.06
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "split": "reworded",
+   "tasks": 30,
+   "all_runs_correct": 0.8666666666666667,
+   "any_run_correct": 0.9333333333333333,
+   "flaky": 0.06666666666666667
   }
  ],
  "harm": [],
@@ -1985,7 +2646,8 @@
    "steps_per_task": 2.2515283842794758,
    "total_cost": 0.737518,
    "prompt_tokens": 9737.296069868995,
-   "completion_tokens": 226.26375545851528
+   "completion_tokens": 226.26375545851528,
+   "cost_basis": "billed (OpenRouter)"
   },
   {
    "model_key": "haiku-5.5",
@@ -1994,7 +2656,8 @@
    "steps_per_task": 3.1641921397379913,
    "total_cost": 3.43433,
    "prompt_tokens": 25738.531877729256,
-   "completion_tokens": 682.7615720524018
+   "completion_tokens": 682.7615720524018,
+   "cost_basis": "billed (OpenRouter)"
   },
   {
    "model_key": "llama-3.3-70b",
@@ -2003,7 +2666,18 @@
    "steps_per_task": 2.143231441048035,
    "total_cost": 2.410305,
    "prompt_tokens": 8268.976419213974,
-   "completion_tokens": 131.39563318777292
+   "completion_tokens": 131.39563318777292,
+   "cost_basis": "billed (OpenRouter)"
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "cost_per_task": 0.09606042039215687,
+   "sec_per_task": 9.932366234087477,
+   "steps_per_task": 2.4776470588235293,
+   "total_cost": 122.47703600000001,
+   "prompt_tokens": 22746.148235294117,
+   "completion_tokens": 253.7913725490196,
+   "cost_basis": "estimated at API list price (Claude subscription)"
   }
  ],
  "status": [
@@ -2024,6 +2698,12 @@
    "agent_invalid_action": 113,
    "completed": 1030,
    "task_limit_reached": 2
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "agent_invalid_action": 13,
+   "completed": 1262,
+   "task_limit_reached": 0
   }
  ],
  "coverage": [
@@ -2126,6 +2806,16 @@
    "min_runs_reworded": 3.0,
    "tasks_total": 425,
    "complete": false
+  },
+  {
+   "model_key": "opus-5.5-cc",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 3.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
   }
  ],
  "partial_sr_by_step": [

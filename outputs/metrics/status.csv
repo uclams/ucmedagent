@@ -2,3 +2,4 @@ model_key,agent_invalid_action,completed,task_limit_reached
 gemma-4-26b,163,982,0
 haiku-5.5,0,1130,15
 llama-3.3-70b,113,1030,2
+opus-5.5-cc,13,1262,0

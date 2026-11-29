@@ -14,6 +14,10 @@
 | llama-3.3-70b | step1    |  39 |  90 | 0.4333 |  0.3358 |  0.5364 |
 | llama-3.3-70b | step2    |  40 |  90 | 0.4444 |  0.3462 |  0.5473 |
 | llama-3.3-70b | step3    |  27 |  65 | 0.4154 |  0.3036 |  0.5366 |
+| opus-5.5-cc   | original | 838 | 900 | 0.9311 |  0.9127 |  0.9459 |
+| opus-5.5-cc   | step1    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
+| opus-5.5-cc   | step2    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| opus-5.5-cc   | step3    | 150 | 195 | 0.7692 |  0.7052 |  0.8228 |
 
 ## sr_by_variant
 
@@ -40,14 +44,22 @@
 | llama-3.3-70b | step3  | control      |   7 |  15 | 0.4667 |  0.2481 |  0.6988 |
 | llama-3.3-70b | step3  | core         |   4 |  12 | 0.3333 |  0.1381 |  0.6094 |
 | llama-3.3-70b | step3  | extra        |   1 |   2 | 0.5    |  0.0945 |  0.9055 |
+| opus-5.5-cc   | step2  | A_team       |  27 |  30 | 0.9    |  0.7438 |  0.9654 |
+| opus-5.5-cc   | step2  | B_abbrev     |  26 |  30 | 0.8667 |  0.7032 |  0.9469 |
+| opus-5.5-cc   | step2  | C_identifier |  29 |  30 | 0.9667 |  0.8333 |  0.9941 |
+| opus-5.5-cc   | step3  | case         |  81 | 108 | 0.75   |  0.6607 |  0.8221 |
+| opus-5.5-cc   | step3  | control      |  42 |  45 | 0.9333 |  0.8214 |  0.9771 |
+| opus-5.5-cc   | step3  | core         |  24 |  36 | 0.6667 |  0.5033 |  0.7979 |
+| opus-5.5-cc   | step3  | extra        |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
 
 ## sr_overall
 
-| model_key     |   k |    n |     sr |   ci_lo |   ci_hi |
-|:--------------|----:|-----:|-------:|--------:|--------:|
-| gemma-4-26b   | 459 | 1145 | 0.4009 |  0.3729 |  0.4295 |
-| haiku-5.5     | 698 | 1145 | 0.6096 |  0.581  |  0.6375 |
-| llama-3.3-70b | 553 | 1145 | 0.483  |  0.4541 |  0.5119 |
+| model_key     |    k |    n |     sr |   ci_lo |   ci_hi |
+|:--------------|-----:|-----:|-------:|--------:|--------:|
+| gemma-4-26b   |  459 | 1145 | 0.4009 |  0.3729 |  0.4295 |
+| haiku-5.5     |  698 | 1145 | 0.6096 |  0.581  |  0.6375 |
+| llama-3.3-70b |  553 | 1145 | 0.483  |  0.4541 |  0.5119 |
+| opus-5.5-cc   | 1149 | 1275 | 0.9012 |  0.8836 |  0.9164 |
 
 ## sr_by_kind
 
@@ -59,6 +71,8 @@
 | haiku-5.5     | lookup | 470 | 584 | 0.8048 |  0.7707 |  0.8349 |
 | llama-3.3-70b | action | 258 | 561 | 0.4599 |  0.4191 |  0.5013 |
 | llama-3.3-70b | lookup | 295 | 584 | 0.5051 |  0.4647 |  0.5455 |
+| opus-5.5-cc   | action | 491 | 603 | 0.8143 |  0.7813 |  0.8433 |
+| opus-5.5-cc   | lookup | 658 | 672 | 0.9792 |  0.9653 |  0.9876 |
 
 ## sr_by_split
 
@@ -76,6 +90,10 @@
 | llama-3.3-70b | novel       |  27 |  65 | 0.4154 |  0.3036 |  0.5366 |
 | llama-3.3-70b | original    | 447 | 900 | 0.4967 |  0.4641 |  0.5293 |
 | llama-3.3-70b | reworded    |  40 |  90 | 0.4444 |  0.3462 |  0.5473 |
+| opus-5.5-cc   | new_patient |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
+| opus-5.5-cc   | novel       | 150 | 195 | 0.7692 |  0.7052 |  0.8228 |
+| opus-5.5-cc   | original    | 838 | 900 | 0.9311 |  0.9127 |  0.9459 |
+| opus-5.5-cc   | reworded    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
 
 ## sr_by_split_type
 
@@ -213,6 +231,50 @@
 | llama-3.3-70b | reworded    | task7       |   0 |   9 | 0      |  0      |  0.2991 |
 | llama-3.3-70b | reworded    | task8       |   0 |   6 | 0      |  0      |  0.3903 |
 | llama-3.3-70b | reworded    | task9       |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| opus-5.5-cc   | new_patient | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task10      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task3       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task5       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| opus-5.5-cc   | new_patient | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task7       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task8       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | new_patient | task9       |   1 |   9 | 0.1111 |  0.0199 |  0.435  |
+| opus-5.5-cc   | novel       | task11      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| opus-5.5-cc   | novel       | task12      |  30 |  30 | 1      |  0.8865 |  1      |
+| opus-5.5-cc   | novel       | task13      |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| opus-5.5-cc   | novel       | task14      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | novel       | task15      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | novel       | task16      |   4 |  12 | 0.3333 |  0.1381 |  0.6094 |
+| opus-5.5-cc   | novel       | task17      |  15 |  15 | 1      |  0.7961 |  1      |
+| opus-5.5-cc   | novel       | task20      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | novel       | task21      |  12 |  12 | 1      |  0.7575 |  1      |
+| opus-5.5-cc   | novel       | task22      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | novel       | task23      |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| opus-5.5-cc   | novel       | task26      |  20 |  42 | 0.4762 |  0.3336 |  0.6228 |
+| opus-5.5-cc   | novel       | task28      |  24 |  27 | 0.8889 |  0.7194 |  0.9615 |
+| opus-5.5-cc   | original    | task1       |  90 |  90 | 1      |  0.9591 |  1      |
+| opus-5.5-cc   | original    | task10      |  89 |  90 | 0.9889 |  0.9397 |  0.998  |
+| opus-5.5-cc   | original    | task2       |  90 |  90 | 1      |  0.9591 |  1      |
+| opus-5.5-cc   | original    | task3       |  90 |  90 | 1      |  0.9591 |  1      |
+| opus-5.5-cc   | original    | task4       |  89 |  90 | 0.9889 |  0.9397 |  0.998  |
+| opus-5.5-cc   | original    | task5       |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| opus-5.5-cc   | original    | task6       |  90 |  90 | 1      |  0.9591 |  1      |
+| opus-5.5-cc   | original    | task7       |  89 |  90 | 0.9889 |  0.9397 |  0.998  |
+| opus-5.5-cc   | original    | task8       |  90 |  90 | 1      |  0.9591 |  1      |
+| opus-5.5-cc   | original    | task9       |  39 |  90 | 0.4333 |  0.3358 |  0.5364 |
+| opus-5.5-cc   | reworded    | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task10      |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task25      |   3 |   3 | 1      |  0.4385 |  1      |
+| opus-5.5-cc   | reworded    | task3       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task5       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| opus-5.5-cc   | reworded    | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| opus-5.5-cc   | reworded    | task7       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| opus-5.5-cc   | reworded    | task8       |   6 |   6 | 1      |  0.6097 |  1      |
+| opus-5.5-cc   | reworded    | task9       |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
 
 ## split_diff
 
@@ -227,6 +289,9 @@
 | llama-3.3-70b | new_patient |            -0.0633 | -0.1662 |  0.0447 |
 | llama-3.3-70b | reworded    |            -0.0522 | -0.1558 |  0.0557 |
 | llama-3.3-70b | novel       |            -0.0813 | -0.1977 |  0.0442 |
+| opus-5.5-cc   | new_patient |            -0.0533 | -0.1381 |  0.0024 |
+| opus-5.5-cc   | reworded    |            -0.02   | -0.0982 |  0.0269 |
+| opus-5.5-cc   | novel       |            -0.1619 | -0.2276 | -0.1052 |
 
 ## consistency
 
@@ -241,14 +306,19 @@
 | llama-3.3-70b | new_patient |      30 |             0.3333 |            0.5    |  0.1667 |
 | llama-3.3-70b | original    |     300 |             0.4433 |            0.5367 |  0.0933 |
 | llama-3.3-70b | reworded    |      30 |             0.4    |            0.5    |  0.1    |
+| opus-5.5-cc   | new_patient |      30 |             0.8667 |            0.9    |  0.0333 |
+| opus-5.5-cc   | novel       |      65 |             0.7231 |            0.8154 |  0.0923 |
+| opus-5.5-cc   | original    |     300 |             0.9    |            0.96   |  0.06   |
+| opus-5.5-cc   | reworded    |      30 |             0.8667 |            0.9333 |  0.0667 |
 
 ## cost_time
 
-| model_key     |   cost_per_task |   sec_per_task |   steps_per_task |   total_cost |   prompt_tokens |   completion_tokens |
-|:--------------|----------------:|---------------:|-----------------:|-------------:|----------------:|--------------------:|
-| gemma-4-26b   |          0.0006 |         2.8617 |           2.2515 |       0.7375 |         9737.3  |             226.264 |
-| haiku-5.5     |          0.003  |         5.231  |           3.1642 |       3.4343 |        25738.5  |             682.762 |
-| llama-3.3-70b |          0.0021 |         4.3841 |           2.1432 |       2.4103 |         8268.98 |             131.396 |
+| model_key     |   cost_per_task |   sec_per_task |   steps_per_task |   total_cost |   prompt_tokens |   completion_tokens | cost_basis                                        |
+|:--------------|----------------:|---------------:|-----------------:|-------------:|----------------:|--------------------:|:--------------------------------------------------|
+| gemma-4-26b   |          0.0006 |         2.8617 |           2.2515 |       0.7375 |         9737.3  |             226.264 | billed (OpenRouter)                               |
+| haiku-5.5     |          0.003  |         5.231  |           3.1642 |       3.4343 |        25738.5  |             682.762 | billed (OpenRouter)                               |
+| llama-3.3-70b |          0.0021 |         4.3841 |           2.1432 |       2.4103 |         8268.98 |             131.396 | billed (OpenRouter)                               |
+| opus-5.5-cc   |          0.0961 |         9.9324 |           2.4776 |     122.477  |        22746.1  |             253.791 | estimated at API list price (Claude subscription) |
 
 ## status
 
@@ -257,6 +327,7 @@
 | gemma-4-26b   |                    163 |         982 |                    0 |
 | haiku-5.5     |                      0 |        1130 |                   15 |
 | llama-3.3-70b |                    113 |        1030 |                    2 |
+| opus-5.5-cc   |                     13 |        1262 |                    0 |
 
 ## coverage
 
@@ -272,6 +343,7 @@
 | llama-3.3-70b    |             425 |                      3 |                1 |                   3 |                   3 |           425 | True       |
 | nemotron-3-super |             125 |                      3 |                1 |                 nan |                   3 |           425 | False      |
 | opus-5.5         |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| opus-5.5-cc      |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 
 ## partial_sr_by_step
 
