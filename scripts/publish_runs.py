@@ -76,7 +76,10 @@ def load(model_key: str, hosted: set[str]) -> tuple[list[dict], list[str]]:
     latest = {}
     for line in (ROOT / f"outputs/runs/{model_key}.jsonl").open():
         if line.strip():
-            r = json.loads(line)
+            try:
+                r = json.loads(line)
+            except ValueError:  # a line still being appended by a running benchmark
+                continue
             if r["status"] != "model_error":
                 latest[(r["task_id"], r["run"])] = r  # a retried run appends a new line; the latest attempt wins
     keep, dropped = [], []
