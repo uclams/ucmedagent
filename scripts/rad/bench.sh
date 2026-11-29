@@ -10,6 +10,9 @@
 #   scripts/rad/bench.sh run llama|gemma   the 71 synthetic tasks x RUNS (default 3); rerun to resume
 #   scripts/rad/bench.sh status | logs | down [llama|gemma|fhir]
 #   scripts/rad/bench.sh push-results      send the run files to the rad-results branch (synthetic data only)
+#   scripts/rad/bench.sh gpus              which cards 0-4 are idle now, and which the models would get
+#   scripts/rad/bench.sh clean-models [--yes] [--force]   delete the downloaded weights (dry run unless --yes)
+#   PILOT=1 scripts/rad/bench.sh all       10 synthetic tasks x 1 run per model, to time the server first
 #
 # GPUs 5-9 belong to HTCondor and are never used. Processes are tracked by PID files under $MAB_STATE
 # (default ~/mab-bench), so other users' servers, including llama-server jobs, are never touched.
@@ -45,15 +48,18 @@ up_url() { curl -sf -o /dev/null --max-time 10 "$1"; }
 model_conf() {  # sets KEY PORT NGPU REPO_ID QUANT ALIAS CTX SLOTS for llama | gemma
   case "$1" in
     llama) KEY=llama-3.3-70b-q8-local; PORT=$LLAMA_PORT; NGPU=2; REPO_ID=$LLAMA_REPO; QUANT=$LLAMA_QUANT
-           ALIAS=llama-3.3-70b-q8; CTX=${LLAMA_CTX:-65536}; SLOTS=${LLAMA_SLOTS:-4}; NEED_GB=80 ;;
+           ALIAS=llama-3.3-70b-q8; CTX=${LLAMA_CTX:-98304}; SLOTS=${LLAMA_SLOTS:-4}; NEED_GB=80 ;;
     gemma) KEY=gemma-4-26b-q8-local; PORT=$GEMMA_PORT; NGPU=1; REPO_ID=$GEMMA_REPO; QUANT=$GEMMA_QUANT
-           ALIAS=gemma-4-26b-q8; CTX=${GEMMA_CTX:-65536}; SLOTS=${GEMMA_SLOTS:-4}; NEED_GB=30 ;;
+           ALIAS=gemma-4-26b-q8; CTX=${GEMMA_CTX:-98304}; SLOTS=${GEMMA_SLOTS:-4}; NEED_GB=30 ;;
     *) die "unknown model '$1' (llama or gemma)" ;;
   esac
 }
 
 # ---- GPUs and ports -----------------------------------------------------------------------------------------------
-gpu_table() { nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv,noheader | sed 's/^/  /'; }
+gpu_table() {
+  if ! command -v nvidia-smi >/dev/null 2>&1; then warn "nvidia-smi not found: no NVIDIA driver on this machine"; return 0; fi
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv,noheader | sed 's/^/  /'
+}
 
 free_gpus() {  # idle GPUs among 0-4: no compute process and under 1 GiB in use
   command -v nvidia-smi >/dev/null || die "nvidia-smi not found"
@@ -71,8 +77,11 @@ choose_gpus() {  # model count -> comma list of GPU indices
   local override="" g list="" n=0
   case "$1" in llama) override=${LLAMA_GPUS:-} ;; gemma) override=${GEMMA_GPUS:-} ;; esac
   if [ -n "$override" ]; then
+    local idle
+    idle=" $(free_gpus | tr '\n' ' ' || true)"
     for g in ${override//,/ }; do
       case " $ALLOWED_GPUS " in *" $g "*) ;; *) die "GPU $g is not allowed: use 0-4 (HTCondor owns 5-9)" ;; esac
+      case "$idle" in *" $g "*) ;; *) die "GPU $g is busy right now (idle among 0-4: ${idle# }); pick idle cards or wait" ;; esac
     done
     echo "$override"
     return
@@ -302,6 +311,18 @@ run_model() {
   up_url "http://127.0.0.1:$FHIR_PORT/fhir/metadata" || die "FHIR is not up: bench.sh fhir-up"
   local ids
   ids=$(synthetic_ids)
+  if [ "${PILOT:-0}" = 1 ]; then
+    local arr=() n=0 t
+    read -ra arr <<<"$ids"
+    ids=""
+    for t in "${arr[@]}"; do
+      [ "$n" -lt 10 ] || break
+      ids="${ids:+$ids }$t"
+      n=$((n + 1))
+    done
+    RUNS=1
+    say "PILOT: the first $n synthetic tasks, 1 run each; these records count toward the full run"
+  fi
   say "running $KEY on $(wc -w <<<"$ids" | tr -d ' ') synthetic tasks x $RUNS (resumable; log: $LOGS/run-$KEY.log)"
   # Prompts and stored URLs keep http://localhost:8080/fhir/ (as in every other run); requests go to this FHIR server.
   # shellcheck disable=SC2086
@@ -386,6 +407,11 @@ push_results() {  # one commit on origin/rad-results holding the run files; the 
            git -C "$REPO" commit-tree "$tree" ${parent:+-p "$parent"} \
              -m "Local-model runs from the rad server, $(date -u +%Y-%m-%d)" \
              -m "Synthetic tasks only, ungraded; scripts/rad/pull_results.sh grades them on the Mac.")
+  if [ "${MAB_DRY_RUN:-0}" = 1 ]; then
+    say "dry run: commit $commit would go to origin/$branch with:"
+    git -C "$REPO" ls-tree -r --name-only "$commit" | sed 's/^/  /'
+    return 0
+  fi
   git -C "$REPO" push -q origin "$commit:refs/heads/$branch"
   say "pushed ${files[*]} to origin/$branch ($commit)"
 }
@@ -416,7 +442,7 @@ all() {
   down_one llama
   down_one gemma
   say "run files: outputs/runs/llama-3.3-70b-q8-local.jsonl, outputs/runs/gemma-4-26b-q8-local.jsonl (ungraded)"
-  say "next: scripts/rad/bench.sh push-results, then scripts/rad/pull_results.sh on the Mac; FHIR is still up (bench.sh down fhir)"
+  say "next: scripts/rad/bench.sh push-results; on the Mac scripts/rad/pull_results.sh; then scripts/rad/bench.sh down all and clean-models"
   return "$rc"
 }
 
@@ -429,6 +455,7 @@ doctor() {
     printf '  port %-6s %s\n' "$p" "$(port_in_use "$p" && echo 'in use' || echo free)"
   done
   printf '  container runtime for FHIR: %s\n' "$(container_runtime || echo 'none found (needed)')"
+  printf '  RAM available: %s\n' "$(awk '/MemAvailable/ {printf "%d GB", $2/1048576}' /proc/meminfo 2>/dev/null || echo unknown)"
   printf '  python 3.10+: %s\n' "$(find_python || echo 'none (uv will install 3.11)')"
   printf '  cmake: %s   nvcc: %s\n' "$(command -v cmake || echo missing)" \
     "$(command -v nvcc || sed -n 's/^CMAKE_CUDA_COMPILER:[A-Z]*=//p' "$HOME/llama.cpp/build/CMakeCache.txt" 2>/dev/null || echo missing)"
@@ -436,6 +463,83 @@ doctor() {
   while [ ! -d "$dir" ]; do dir=$(dirname "$dir"); done
   printf '  free disk at %s: %s GB (models need ~110)\n' "$MODELS_DIR" "$(( $(df -Pk "$dir" | awk 'NR==2 {print $4}') / 1048576 ))"
   printf '  HF_TOKEN: %s\n' "$([ -n "${HF_TOKEN:-}" ] && echo set || echo 'not set (only needed for gated repos)')"
+}
+
+show_gpus() {
+  local idle c n=0 l="" g=""
+  idle=$(free_gpus | paste -sd' ' - || true)
+  say "idle among 0-4: ${idle:-none}"
+  for c in $idle; do
+    n=$((n + 1))
+    if [ "$n" -le 2 ]; then l="${l:+$l,}$c"; elif [ "$n" -eq 3 ]; then g=$c; fi
+  done
+  if [ "$n" -ge 2 ]; then say "llama 70B would get cards $l"; else say "llama 70B needs 2 idle cards: not enough right now"; fi
+  if [ "$n" -ge 3 ]; then say "gemma 26B would get card $g (both models run at once)"
+  elif [ "$n" -eq 2 ]; then say "gemma 26B would run after llama finishes, on the same cards"
+  elif [ "$n" -eq 1 ]; then say "gemma 26B would get card $idle"
+  else say "gemma 26B: no idle card"; fi
+  if [ -n "${LLAMA_GPUS:-}${GEMMA_GPUS:-}" ]; then say "pins are set (LLAMA_GPUS=${LLAMA_GPUS:-} GEMMA_GPUS=${GEMMA_GPUS:-}) and override this"; fi
+}
+
+# Deletes each model's downloaded weights only when its run file is on GitHub (origin/rad-results) unchanged.
+clean_models() {
+  local yes=0 force=0 a m d f local_blob remote_blob
+  local todo=()
+  for a in "$@"; do
+    case "$a" in
+      --yes) yes=1 ;;
+      --force) force=1 ;;
+      *) die "usage: bench.sh clean-models [--yes] [--force]" ;;
+    esac
+  done
+  for m in llama gemma; do
+    if alive "$m"; then die "the $m server is running: bench.sh down $m first"; fi
+  done
+  git -C "$REPO" fetch -q origin rad-results 2>/dev/null || warn "could not refresh origin/rad-results from GitHub; using the copy already here"
+  for m in llama gemma; do
+    model_conf "$m"
+    local present=0
+    for d in "$MODELS_DIR/${REPO_ID//\//__}" "$HOME/.cache/huggingface/hub/models--${REPO_ID//\//--}"; do
+      if [ -e "$d" ]; then present=1; fi
+    done
+    if [ "$present" -ne 1 ]; then continue; fi
+    if [ "$force" -ne 1 ]; then
+      f="$REPO/outputs/runs/$KEY.jsonl"
+      if [ ! -f "$f" ]; then
+        say "$m: no $KEY.jsonl in this checkout, so its weights are kept"
+        continue
+      fi
+      local_blob=$(git -C "$REPO" hash-object "$f")
+      remote_blob=$(git -C "$REPO" rev-parse -q --verify "origin/rad-results:outputs/runs/$KEY.jsonl" 2>/dev/null || echo none)
+      if [ "$local_blob" != "$remote_blob" ]; then
+        say "$m: origin/rad-results does not hold this exact run file, so its weights are kept (run push-results, then try again)"
+        continue
+      fi
+    fi
+    todo+=("$m")
+  done
+  if [ "${#todo[@]}" -eq 0 ]; then say "nothing to delete"; return 0; fi
+  for m in "${todo[@]}"; do
+    model_conf "$m"
+    for d in "$MODELS_DIR/${REPO_ID//\//__}" "$HOME/.cache/huggingface/hub/models--${REPO_ID//\//--}"; do
+      if [ -e "$d" ]; then du -sh "$d" | sed 's/^/  /'; fi
+    done
+  done
+  if [ "$yes" -ne 1 ]; then
+    say "dry run: the folders above would be deleted; add --yes to delete them"
+    return 0
+  fi
+  for m in "${todo[@]}"; do
+    model_conf "$m"
+    for d in "$MODELS_DIR/${REPO_ID//\//__}" "$HOME/.cache/huggingface/hub/models--${REPO_ID//\//--}"; do
+      if [ ! -e "$d" ]; then continue; fi
+      case "$d" in
+        "$MODELS_DIR"/*|"$HOME"/.cache/huggingface/hub/models--*) rm -rf -- "$d"; say "deleted $d" ;;
+        *) die "refusing to delete $d" ;;
+      esac
+    done
+  done
+  df -h "$MODELS_DIR" 2>/dev/null | sed 's/^/  /' || true
 }
 
 cmd=${1:-help}
@@ -451,6 +555,8 @@ case "$cmd" in
   logs) tail -n 40 -F "$LOGS"/*.log ;;
   down) down "${1:-all}" ;;
   push-results) push_results ;;
-  help | -h | --help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
+  clean-models) clean_models "$@" ;;
+  gpus) show_gpus ;;
+  help | -h | --help) sed -n '2,/^set -euo/p' "$0" | sed '$d; s/^# \{0,1\}//' ;;
   *) die "unknown command '$cmd' (bench.sh help)" ;;
 esac
