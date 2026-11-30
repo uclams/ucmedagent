@@ -96,8 +96,7 @@ Cost and time (Table A2, p. 371; GPT-4.1; 10 tasks; OpenAI list prices)
    Table 3 (Table 4 is difficulty). Check the NEJM AI numbering before quoting either.
 3. The bibliography entry `jiang2025medagentbench` (NEJM AI) gives the title "A Virtual EHR Environment …". The arXiv
    title is "A Realistic Virtual EHR Environment …". Verify the NEJM AI title, DOI and pages on the journal page.
-4. The deck's results figure says "published score (NEJM AI 2025)". The numbers in `models.json` (for example Llama
-   0.4633) match arXiv v2 Table 3. Confirm they also match the NEJM AI table before keeping the label.
+4. The original-cohort reproduction check uses arXiv v2 Table 3. The pooled figure spans all four cohorts. Verify any attribution to the NEJM AI table against that edition.
 5. "MedAgentBench v2" (Chen et al.) is a different study. Our task set is the "UCLA extension (425 tasks)". Do not write
    "v2" for our set.
 6. The PSB 91.0% and 98.0% use GPT-4.1 and a redesigned agent. They are not comparable with our runs (original prompt,
@@ -118,7 +117,7 @@ Reproduction (Llama 3.3 70B, original 300)
   independent samples, so they are too narrow. Use the task-level interval in the text (decision needed; see outline).
 
 Original 300, three runs per task (task-level 95% intervals in `sr_task_ci.csv`)
-- Claude Opus 5.5 (Claude Code): 93.1% (838/900), 90.4–95.4%.
+- Claude Opus 5.5 (Claude Code): 93.1% (838/900), 90.4–95.6%.
 - Claude Haiku 5.5 (Claude Code): 66.1% (595/900), task-level 61.3–71.0%.
 - Claude Haiku 5.5 (OpenRouter): 61.0% (549/900).
 - Llama 3.3 70B (OpenRouter): 49.7% (447/900).
