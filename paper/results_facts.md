@@ -157,3 +157,7 @@ The supplemental glucose grader expects the numeric value; a correct number with
 
 - Each backend has its own model context and reasoning settings. Subscription costs are API equivalents; OpenRouter rows use recorded charges.
 - Table E reports mean agent-loop wall time. Neon's end-to-end timing also includes CLI startup and grading.
+
+## Cross-task memory on held-out UCLA patients
+
+[Frozen protocol](memory_protocol.md) · [Paired rates and patient-level intervals](../outputs/metrics/memory_study.md) · [Matched outcomes by model, task and repeat](../outputs/metrics/memory_pairs.csv)

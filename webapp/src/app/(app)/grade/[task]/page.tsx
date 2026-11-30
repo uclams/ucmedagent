@@ -64,7 +64,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
         <h1 className="text-[16px] font-semibold ml-2">Grade {task.id}</h1>
         <SplitBadge split={task.split} /><Chip>{STEP_LABEL[step] ?? step}</Chip>
         {variant && <Chip tone="accent">{VARIANT_LABEL[variant]}</Chip>}{role && <Chip tone="accent">{role}</Chip>}<Chip>{task.kind}</Chip>
-        {qi >= 0 && <span className="text-[12px] text-muted tnum">{qi + 1} of {qItems.length} in queue</span>}
+        {qi >= 0 && <span className="text-[12px] text-muted tnum">Task {qi + 1} of {qItems.length}</span>}
         {sp.saved && <Chip tone="ok">saved</Chip>}
         <span className="ml-auto text-[12px] text-muted">{blind
           ? <>Blind: model names and automatic grades stay hidden until you submit. <Link className="link" href={`?${pairQs({ reveal: "1" })}`}>Reveal now</Link></>

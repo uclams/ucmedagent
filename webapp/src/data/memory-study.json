@@ -1,0 +1,205 @@
+{
+  "study": "ucla-memory-v1",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "primary": "gpt-6.2-sol",
+  "repetitions": 3,
+  "training_tasks": 42,
+  "held_out_tasks": 83,
+  "training_patients": 34,
+  "held_out_patients": 69,
+  "verified": 996,
+  "bootstrap_draws": 10000,
+  "models": {
+    "gpt-6.2-sol": {
+      "label": "Sol 6.2 medium",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 181,
+          "memory": 200,
+          "improved": 32,
+          "worsened": 13,
+          "delta_pp": 7.63,
+          "ci_pp": [
+            -0.77,
+            16.23
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 41,
+          "memory": 40,
+          "improved": 4,
+          "worsened": 5,
+          "delta_pp": -1.67,
+          "ci_pp": [
+            -23.81,
+            9.33
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 38,
+          "memory": 46,
+          "improved": 10,
+          "worsened": 2,
+          "delta_pp": 13.33,
+          "ci_pp": [
+            -3.17,
+            33.33
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 102,
+          "memory": 114,
+          "improved": 18,
+          "worsened": 6,
+          "delta_pp": 9.3,
+          "ci_pp": [
+            -2.38,
+            21.67
+          ]
+        }
+      },
+      "arms": {
+        "baseline": {
+          "turns": 612,
+          "input_tokens": 8432968,
+          "output_tokens": 35174,
+          "api_estimate_usd": 4.0156,
+          "median_s": 8.11,
+          "grader_exceptions": 0
+        },
+        "memory": {
+          "turns": 707,
+          "input_tokens": 10215742,
+          "output_tokens": 34498,
+          "api_estimate_usd": 4.9531,
+          "median_s": 8.54,
+          "grader_exceptions": 0
+        }
+      },
+      "training": {
+        "turns": 15,
+        "input_tokens": 145599,
+        "output_tokens": 1173,
+        "api_estimate_usd": 0.2044,
+        "lessons": 15,
+        "failed_training_cases": 15,
+        "bank_sha256": "3ad71294eb3c25f4544f08756d758bf1b38c5205c51c8dcf76c40d8c8a3d56f4"
+      },
+      "interrupted_attempts": 0,
+      "interrupted_usage": {
+        "turns": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_estimate_usd": 0
+      }
+    },
+    "gpt-6.2-astra": {
+      "label": "Astra 6.2 medium",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 178,
+          "memory": 195,
+          "improved": 43,
+          "worsened": 26,
+          "delta_pp": 6.83,
+          "ci_pp": [
+            -4.57,
+            17.78
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 38,
+          "memory": 43,
+          "improved": 12,
+          "worsened": 7,
+          "delta_pp": 8.33,
+          "ci_pp": [
+            -23.81,
+            28.0
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 38,
+          "memory": 42,
+          "improved": 13,
+          "worsened": 9,
+          "delta_pp": 6.67,
+          "ci_pp": [
+            -20.63,
+            35.0
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 102,
+          "memory": 110,
+          "improved": 18,
+          "worsened": 10,
+          "delta_pp": 6.2,
+          "ci_pp": [
+            -6.35,
+            18.6
+          ]
+        }
+      },
+      "arms": {
+        "baseline": {
+          "turns": 647,
+          "input_tokens": 8723652,
+          "output_tokens": 29560,
+          "api_estimate_usd": 15.3693,
+          "median_s": 13.06,
+          "grader_exceptions": 0
+        },
+        "memory": {
+          "turns": 783,
+          "input_tokens": 11384368,
+          "output_tokens": 31317,
+          "api_estimate_usd": 21.2889,
+          "median_s": 14.93,
+          "grader_exceptions": 0
+        }
+      },
+      "training": {
+        "turns": 14,
+        "input_tokens": 135216,
+        "output_tokens": 695,
+        "api_estimate_usd": 0.9228,
+        "lessons": 14,
+        "failed_training_cases": 14,
+        "bank_sha256": "051ca44e134cf23d1131505a513a2f291a9a191ff2df3da9dbb9f4b8f36ac7e2"
+      },
+      "interrupted_attempts": 0,
+      "interrupted_usage": {
+        "turns": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_estimate_usd": 0
+      }
+    }
+  },
+  "finished_at": "2026-11-30T02:59:04+00:00"
+}

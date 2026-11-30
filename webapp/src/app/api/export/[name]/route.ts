@@ -1,4 +1,5 @@
 import scores from "@/data/study-scores.json";
+import memoryPairs from "@/data/memory-pairs.json";
 import batch from "@/data/steps12.json";
 import { NextResponse, type NextRequest } from "next/server";
 import { stringify } from "csv-stringify/sync";
@@ -21,6 +22,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
 
   if (name === "study-scores.csv") {
     return download(stringify(scores, { cast: { boolean: v => String(v) } }), name, "text/csv; charset=utf-8");
+  }
+  if (name === "memory-pairs.csv") {
+    return download(stringify(memoryPairs, { cast: { boolean: v => String(v) } }), name, "text/csv; charset=utf-8");
   }
   if (name === "steps12.csv") {
     const rows = batch.models.map((m) => ({ release: batch.release, ...m,

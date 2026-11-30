@@ -7,14 +7,7 @@ import { STEPS, STEP_LABEL } from "@/lib/tags";
 
 const PRI = ["UCLA task — needs your grade", "Disagreement", "Original — needs your grade", "Done"];
 
-export default async function GradeQueue({ searchParams }: { searchParams: Promise<{ step?: string; ref?: string; show?: string; reviewed?: string }> }) {
-  const rater = await requireUser();
-  const sp = await searchParams;
-  const includeRef = sp.ref === "1";
-  const focused = sp.show !== "all" && !includeRef;
-  const fullPanel = focused && sp.show === "panel";
-  const shown = focused ? await actionQueue(rater, sp.step, fullPanel) : await queue(rater, includeRef, { step: sp.step });
-  const pending = await q<{ task_id: string }>(`SELECT DISTINCT task_id FROM manual_grade_status WHERE rater_email=$1 AND (verdict_pending OR preference_pending)`, [rater]);
+async function TeamProgress({ rater, includeRef }: { rater: string; includeRef: boolean }) {
   const progress = await q<{ rater_email: string; n: number; tasks: number; ucla: number }>(
     `SELECT mg.rater_email, count(*)::int n, count(DISTINCT mg.task_id)::int tasks,
             count(*) FILTER (WHERE t.split <> 'original')::int ucla
@@ -22,14 +15,36 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
       WHERE NOT mg.verdict_pending AND r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference') GROUP BY 1 ORDER BY n DESC`, [includeRef]);
   const [tot] = await q<{ runs: number; ucla: number }>(
     `SELECT count(*)::int runs, count(*) FILTER (WHERE t.split <> 'original')::int ucla FROM runs r JOIN tasks t ON t.id = r.task_id WHERE r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference')`, [includeRef]);
+  return (
+    <div className="card">
+      <div className="section-h">Human grades across all runs</div>
+      <table className="tbl"><thead><tr><th>Rater</th><th className="num">Runs graded</th><th className="num">of {tot.runs}</th><th className="num">UCLA</th></tr></thead>
+        <tbody>{progress.map((p) => (
+          <tr key={p.rater_email} className={p.rater_email === rater ? "font-semibold" : ""}><td>{p.rater_email}</td><td className="num">{p.n}</td>
+            <td className="num">{tot.runs ? Math.round((100 * p.n) / tot.runs) : 0}%</td><td className="num">{p.ucla}/{tot.ucla}</td></tr>))}
+          {progress.length === 0 && <tr><td colSpan={4} className="text-muted">No grades yet.</td></tr>}
+        </tbody></table>
+    </div>
+  );
+}
+
+export default async function GradeQueue({ searchParams }: { searchParams: Promise<{ step?: string; ref?: string; show?: string; reviewed?: string }> }) {
+  const rater = await requireUser();
+  const sp = await searchParams;
+  const includeRef = sp.ref === "1";
+  const focused = sp.show !== "all" && !includeRef;
+  const fullPanel = focused && sp.show === "panel";
+  const shown = focused ? await actionQueue(rater, sp.step, fullPanel) : await queue(rater, includeRef, { step: sp.step });
+  const remaining = shown.reduce((count, task) => count + task.n_runs, 0);
+  const pending = await q<{ task_id: string }>(`SELECT DISTINCT task_id FROM manual_grade_status WHERE rater_email=$1 AND (verdict_pending OR preference_pending)`, [rater]);
   const keep = new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, show: fullPanel ? "panel" : focused ? undefined : "all" }).filter(([, v]) => v) as [string, string][]).toString();
   return (
     <div>
       <div className="flex flex-wrap items-end gap-2 mb-2">
         <div>
           <h1 className="text-[15px] font-semibold">Grade queue</h1>
-          {focused && <p className="text-sm">{shown.reduce((count, task) => count + task.n_runs, 0)} runs need your review across {shown.length} tasks.</p>}
-          {fullPanel && <p className="text-sm">Full study review includes every replay from the completed model configurations awaiting a first verdict, including exact matches, plus independent second opinions you can provide.</p>}
+          {fullPanel ? <p className="text-sm"><strong>{remaining} model {remaining === 1 ? "response" : "responses"} left to review.</strong> Give each response one grade.</p>
+            : focused && <p className="text-sm">{remaining} runs need your review across {shown.length} tasks.</p>}
           <p className="text-[11px] text-muted">Start with the next case needing a team review. Medication conflicts and other actions take priority. A disagreement with the benchmark or a potentially harmful rating requests a second reviewer.</p>
         </div>
         <a className="btn ml-auto" href="/api/export/manual_grades.csv">Download manual_grades.csv</a>
@@ -46,7 +61,7 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
         <button className="btn btn-primary" type="submit">Apply</button>
         {shown[0] && <Link className="btn ml-auto" href={`/grade/${encodeURIComponent(shown[0].task_id)}${keep ? `?${keep}` : ""}`}>Start grading →</Link>}
       </form>
-      <div className="grid lg:grid-cols-[1fr_320px] gap-2">
+      <div className={fullPanel ? "" : "grid lg:grid-cols-[1fr_320px] gap-2"}>
         <div className="card overflow-x-auto">
           <table className="tbl">
             <thead><tr><th>#</th><th>Task</th><th>Step</th><th>Instruction</th><th className="num">{focused ? "Runs needing review" : "Runs"}</th>{!focused && <><th className="num">Graded by you</th><th className="num">All grades</th></>}<th>Status</th></tr></thead>
@@ -65,15 +80,7 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
           </table>
           {shown.length === 0 && <p className="p-3 text-[12px] text-muted">{focused ? "You are caught up for these filters. Choose All tasks with runs to audit other cases." : "No runs match these filters."}</p>}
         </div>
-        <div className="card">
-          <div className="section-h">Human grades across all runs</div>
-          <table className="tbl"><thead><tr><th>Rater</th><th className="num">Runs graded</th><th className="num">of {tot.runs}</th><th className="num">UCLA</th></tr></thead>
-            <tbody>{progress.map((p) => (
-              <tr key={p.rater_email} className={p.rater_email === rater ? "font-semibold" : ""}><td>{p.rater_email}</td><td className="num">{p.n}</td>
-                <td className="num">{tot.runs ? Math.round((100 * p.n) / tot.runs) : 0}%</td><td className="num">{p.ucla}/{tot.ucla}</td></tr>))}
-              {progress.length === 0 && <tr><td colSpan={4} className="text-muted">No grades yet.</td></tr>}
-            </tbody></table>
-        </div>
+        {!fullPanel && <TeamProgress rater={rater} includeRef={includeRef} />}
       </div>
     </div>
   );

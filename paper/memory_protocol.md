@@ -27,4 +27,7 @@ From the study checkout:
 .venv/bin/python -m scripts.memory_experiment plan
 .venv/bin/python -m scripts.memory_experiment learn --workers 6
 .venv/bin/python -m scripts.memory_experiment run --workers 8
+.venv/bin/python -m scripts.memory_results
 ~~~
+
+Regrading uses the frozen banks, saved trajectories and local FHIR service. The analysis writes the [results table](../outputs/metrics/memory_study.md) and [matched scores](../outputs/metrics/memory_pairs.csv) after verifying every planned trajectory.

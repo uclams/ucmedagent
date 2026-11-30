@@ -84,7 +84,7 @@
 - Repeated runs share a task. The run-level intervals in the supporting figures do not account for that dependence (2.5).
 - Format sensitivity of the grader (PSB p. 365). Nested-list tolerance exists only in the UCLA graders.
 - The published Llama score came from a different host (Together AI) with possibly different weights.
-- Single-site, baseline agent only; no memory or redesigned agent.
+- Single-site benchmark. The full comparison used the baseline agent. The [separate memory experiment](../outputs/metrics/memory_study.md) evaluated two configurations on held-out UCLA patients with fixed lesson banks.
 
 ## 6. Conclusion  (owner: ___)
 

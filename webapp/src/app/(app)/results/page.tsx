@@ -3,6 +3,7 @@ import batch from "@/data/steps12.json";
 import study from "@/data/study-results.json";
 import analysis from "@/data/study-analysis.json";
 import free from "@/data/free-progress.json";
+import memory from "@/data/memory-study.json";
 import { PageTitle } from "@/components/ui";
 
 const perStep = batch.tasks_per_step * batch.repeats;
@@ -11,6 +12,7 @@ const score = (n: number, total: number) => `${n}/${total} (${Math.round(100 * n
 const snapshot = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(free.as_of));
 
 const percent = (fraction: number) => `${(100 * fraction).toFixed(1)}%`;
+const signedPoints = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
 const { neon, weight, review } = analysis;
 const neonCutoff = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(neon.latest_finish));
 const reviewDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" }).format(new Date(review.as_of));
@@ -43,6 +45,42 @@ export default function Results() {
           </table></div>
         </section>
       ))}
+      <section id="memory" className="card overflow-hidden">
+        <div className="px-4 py-3">
+          <h2 className="font-semibold">Do lessons from past mistakes help on new patients?</h2>
+          <p className="mt-1 text-sm text-muted">Each model learned short instructions from its own training failures. We froze those lessons, then ran the same {memory.held_out_tasks} UCLA tasks on {memory.held_out_patients} other patients with and without the lessons. Both conditions used {memory.repetitions} fresh repetitions per task and the same automatic grader.</p>
+        </div>
+        <div className="overflow-x-auto"><table className="tbl">
+          <thead><tr><th scope="col">Model</th><th scope="col" className="num">Without lessons</th><th scope="col" className="num">With lessons</th><th scope="col" className="num">Change in percentage points (95% interval)</th></tr></thead>
+          <tbody>{Object.entries(memory.models).map(([key, model]) => {
+            const g = model.strata.all;
+            return <tr key={key}>
+              <th scope="row" className="text-left">{model.label}<span className="block text-xs font-normal text-muted">{key === memory.primary ? "Primary comparison" : "Replication"}</span></th>
+              <td className="num">{score(g.baseline, g.n)}</td><td className="num">{score(g.memory, g.n)}</td>
+              <td className="num">{signedPoints(g.delta_pp)} ({signedPoints(g.ci_pp[0])} to {signedPoints(g.ci_pp[1])})</td>
+            </tr>;
+          })}</tbody>
+        </table></div>
+        <details className="border-t border-border px-4 py-3">
+          <summary className="cursor-pointer text-sm font-medium">Results by UCLA step</summary>
+          <div className="mt-2 overflow-x-auto"><table className="tbl">
+            <thead><tr><th scope="col">Model</th><th scope="col">Cohort</th><th scope="col" className="num">Without lessons</th><th scope="col" className="num">With lessons</th><th scope="col" className="num">Changed to pass</th><th scope="col" className="num">Changed to fail</th></tr></thead>
+            <tbody>{Object.values(memory.models).flatMap(model =>
+              ([["new_patient", "Step 1"], ["reworded", "Step 2"], ["novel", "Step 3"]] as const).map(([step, label]) => {
+                const g = model.strata[step];
+                return <tr key={model.label + step}><th scope="row" className="text-left">{model.label}</th><td>{label}</td>
+                  <td className="num">{score(g.baseline, g.n)}</td><td className="num">{score(g.memory, g.n)}</td><td className="num">{g.improved}</td><td className="num">{g.worsened}</td></tr>;
+              })
+            )}</tbody>
+          </table></div>
+        </details>
+        <div className="px-4 pb-3 text-sm text-muted">
+          {Object.values(memory.models).every(({ strata: { all } }) => all.delta_pp > 0 && all.ci_pp[0] <= 0 && all.ci_pp[1] >= 0) &&
+            <p className="mb-1">Both models passed more runs with lessons. For each model, the interval also includes no change.</p>}
+          <p>Intervals keep each patient’s paired runs together. The comparison measures strict benchmark accuracy for these two lesson sets. Clinician grades played no role in training or scoring.</p>
+          <a className="link mt-2 inline-block" href="/api/export/memory-pairs.csv">Download paired scores</a>
+        </div>
+      </section>
       <section className="card overflow-hidden">
         <div className="px-4 py-3">
           <h2 className="text-base font-semibold">Repeatability and the partial Neon comparison</h2>
