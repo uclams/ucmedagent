@@ -31,3 +31,20 @@ From the study checkout:
 ~~~
 
 Regrading uses the frozen banks, saved trajectories and local FHIR service. The analysis writes the [results table](../outputs/metrics/memory_study.md) and [matched scores](../outputs/metrics/memory_pairs.csv) after verifying every planned trajectory.
+
+## Llama and Gemma replication
+
+The November 29 planning estimate uses the same 83 held-out tasks and three fresh repetitions per condition. Each model would get 249 runs without lessons and 249 with its own frozen lessons. Existing failures on the 42 training tasks supply the examples for lesson writing.
+
+| OpenRouter configuration | Actual charge for the 249 archived baseline runs on these tasks | Training examples eligible for lessons | Estimated charge for both fresh arms and lesson writing |
+|---|---:|---:|---:|
+| Llama 3.3 70B Instruct | $0.564 | 28 | $1.33 |
+| Gemma 4 26B A4B | $0.220 | 30 | $0.51 |
+
+The estimate doubles each observed baseline bill, then adds lesson writing and one copy of the lesson bank per model request in the memory arm. It uses the archived 587 Llama and 602 Gemma requests per arm, the median 221-character lesson from the completed experiments, and the study’s observed OpenRouter rates for the additional tokens. Provider routing, lesson length and the number of tool calls can change the bill.
+
+Both arms use the archived OpenRouter model IDs at temperature zero, with identical routing price limits per model and the original case prompt and tool loop. The memory arm receives its own model’s lessons in a system message. A durable ledger records charges for lesson writing, evaluations and retries against a combined $5 ceiling. Both model-specific bank fingerprints are written before either model sees a held-out case. The seed fixes the order of paired submissions. OpenRouter chooses an eligible provider for each request.
+
+The [replication report](../outputs/metrics/memory_study_openrouter.md) gives observed scores and actual charges. Run `.venv/bin/python -m scripts.memory_openrouter report` to verify the saved pairs again with the local FHIR server. The `all` command resumes missing work using the private billing ledger and frozen banks.
+
+**Review scope.** Both arms use automatic reference grading and an independent automated regrade. Store these repetitions in a separate experiment directory under `outputs/raw/` and publish the experiment scores through the memory report. Keep the trajectories out of the baseline run imports and the hosted grading and harm-review queues. This adds zero assignments for Shiker or the other reviewers.

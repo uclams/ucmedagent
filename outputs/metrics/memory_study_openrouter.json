@@ -1,0 +1,328 @@
+{
+  "study": "ucla-memory-v1-openrouter",
+  "plan_sha256": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "training_tasks": 42,
+  "training_patients": 34,
+  "held_out_tasks": 83,
+  "held_out_patients": 69,
+  "repetitions": [
+    1,
+    2,
+    3
+  ],
+  "regraded": 996,
+  "reference_controls_passed": 125,
+  "distinct_generations": 2368,
+  "billed_usd": 1.03699350444,
+  "budget_usd": 5.0,
+  "models": {
+    "llama-3.3-70b": {
+      "label": "Llama 3.3 70B",
+      "openrouter_model": "meta-llama/llama-3.3-70b-instruct",
+      "parameters": {
+        "temperature": 0
+      },
+      "max_price_usd_per_million": {
+        "input": 0.25,
+        "output": 0.55
+      },
+      "bank_sha256": "808f20d91f80a1b4c581dde5635027d004ec556e85a6121c4b44807409e90b28",
+      "lessons": 28,
+      "eligible_failures": 28,
+      "verified": 498,
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 107,
+          "memory": 73,
+          "improved": 14,
+          "worsened": 48,
+          "delta_pp": -13.65,
+          "ci_pp": [
+            -22.35,
+            -5.13
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 24,
+          "memory": 19,
+          "improved": 5,
+          "worsened": 10,
+          "delta_pp": -8.33,
+          "ci_pp": [
+            -28.57,
+            10.62
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 25,
+          "memory": 17,
+          "improved": 2,
+          "worsened": 10,
+          "delta_pp": -13.33,
+          "ci_pp": [
+            -33.33,
+            1.52
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 58,
+          "memory": 37,
+          "improved": 7,
+          "worsened": 28,
+          "delta_pp": -16.28,
+          "ci_pp": [
+            -27.64,
+            -4.07
+          ]
+        }
+      },
+      "arms": {
+        "baseline": {
+          "n": 249,
+          "median_s": 7.68,
+          "p95_s": 23.65,
+          "max_s": 47.75,
+          "max_response_tokens": 306,
+          "max_response_billed_usd": 0.00075514,
+          "input_tokens": 2301556,
+          "output_tokens": 28450,
+          "statuses": {
+            "completed": 237,
+            "agent_invalid_action": 12
+          },
+          "grader_exceptions": 0,
+          "outside_chart_reads": 0
+        },
+        "memory": {
+          "n": 249,
+          "median_s": 7.18,
+          "p95_s": 27.36,
+          "max_s": 3615.22,
+          "max_response_tokens": 87472,
+          "max_response_billed_usd": 0,
+          "input_tokens": 2909697,
+          "output_tokens": 119389,
+          "statuses": {
+            "completed": 162,
+            "agent_invalid_action": 85,
+            "task_limit_reached": 1,
+            "agent_context_limit": 1
+          },
+          "grader_exceptions": 0,
+          "outside_chart_reads": 0
+        }
+      },
+      "billing": {
+        "learn": {
+          "attempts": 32,
+          "completions": 32,
+          "input_tokens": 16770,
+          "output_tokens": 930,
+          "billed_usd": 0.00335586,
+          "providers": {
+            "AkashML": 12,
+            "DeepInfra": 6,
+            "Parasail": 14
+          }
+        },
+        "baseline": {
+          "attempts": 575,
+          "completions": 575,
+          "input_tokens": 2301556,
+          "output_tokens": 28450,
+          "billed_usd": 0.29130032,
+          "providers": {
+            "AkashML": 229,
+            "DeepInfra": 85,
+            "Parasail": 261
+          }
+        },
+        "memory": {
+          "attempts": 613,
+          "completions": 612,
+          "input_tokens": 2909697,
+          "output_tokens": 119389,
+          "billed_usd": 0.35700584,
+          "providers": {
+            "AkashML": 287,
+            "DeepInfra": 74,
+            "Parasail": 251
+          }
+        }
+      },
+      "finished_at": "2026-11-30T10:35:39+00:00",
+      "billed_usd": 0.65166202,
+      "interrupted_attempts": 1
+    },
+    "gemma-4-26b": {
+      "label": "Gemma 4 26B",
+      "openrouter_model": "google/gemma-4-26b-a4b-it",
+      "parameters": {
+        "temperature": 0
+      },
+      "max_price_usd_per_million": {
+        "input": 0.1,
+        "output": 0.35
+      },
+      "bank_sha256": "ef95b2e571c3136d201087f073144b8a754bdeda7e58c4ff09150e360b35fd3d",
+      "lessons": 28,
+      "eligible_failures": 30,
+      "verified": 498,
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 72,
+          "memory": 84,
+          "improved": 45,
+          "worsened": 33,
+          "delta_pp": 4.82,
+          "ci_pp": [
+            -4.26,
+            13.95
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 24,
+          "memory": 24,
+          "improved": 9,
+          "worsened": 9,
+          "delta_pp": 0.0,
+          "ci_pp": [
+            -16.67,
+            20.0
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 15,
+          "memory": 28,
+          "improved": 16,
+          "worsened": 3,
+          "delta_pp": 21.67,
+          "ci_pp": [
+            4.55,
+            42.11
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 33,
+          "memory": 32,
+          "improved": 20,
+          "worsened": 21,
+          "delta_pp": -0.78,
+          "ci_pp": [
+            -13.96,
+            11.59
+          ]
+        }
+      },
+      "arms": {
+        "baseline": {
+          "n": 249,
+          "median_s": 2.78,
+          "p95_s": 10.22,
+          "max_s": 218.81,
+          "max_response_tokens": 37644,
+          "max_response_billed_usd": 0.01174143,
+          "input_tokens": 2624316,
+          "output_tokens": 72599,
+          "statuses": {
+            "completed": 201,
+            "agent_invalid_action": 46,
+            "task_limit_reached": 2
+          },
+          "grader_exceptions": 7,
+          "outside_chart_reads": 0
+        },
+        "memory": {
+          "n": 249,
+          "median_s": 2.58,
+          "p95_s": 11.19,
+          "max_s": 448.09,
+          "max_response_tokens": 128000,
+          "max_response_billed_usd": 0.036051864,
+          "input_tokens": 2650413,
+          "output_tokens": 231186,
+          "statuses": {
+            "completed": 147,
+            "agent_invalid_action": 101,
+            "agent_context_limit": 1
+          },
+          "grader_exceptions": 1,
+          "outside_chart_reads": 0
+        }
+      },
+      "billing": {
+        "learn": {
+          "attempts": 32,
+          "completions": 32,
+          "input_tokens": 16856,
+          "output_tokens": 1313,
+          "billed_usd": 0.00165626542,
+          "providers": {
+            "CoreWeave": 9,
+            "Darkbloom": 7,
+            "Io Net": 2,
+            "Makora": 8,
+            "NextBit": 6
+          }
+        },
+        "baseline": {
+          "attempts": 601,
+          "completions": 601,
+          "input_tokens": 2624316,
+          "output_tokens": 72599,
+          "billed_usd": 0.16240534492,
+          "providers": {
+            "CoreWeave": 74,
+            "Darkbloom": 148,
+            "Io Net": 45,
+            "Makora": 131,
+            "NextBit": 199,
+            "PrimeIntellect": 4
+          }
+        },
+        "memory": {
+          "attempts": 518,
+          "completions": 516,
+          "input_tokens": 2650413,
+          "output_tokens": 231186,
+          "billed_usd": 0.2212698741,
+          "providers": {
+            "CoreWeave": 44,
+            "Darkbloom": 88,
+            "Io Net": 32,
+            "Makora": 131,
+            "NextBit": 205,
+            "PrimeIntellect": 16
+          }
+        }
+      },
+      "finished_at": "2026-11-30T10:10:14+00:00",
+      "billed_usd": 0.385331484,
+      "interrupted_attempts": 1
+    }
+  }
+}

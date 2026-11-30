@@ -116,6 +116,16 @@ def checked_plan(cases):
 
 def failure_examples(model, cases, plan):
     series = ROOT / "outputs/raw" / (model.rsplit("-", 1)[1] + "-medium") / "runs"
+    def archived(tid, rep):
+        rec = read(series / f"{tid}.{rep}.json")
+        if (rec["model"], rec["model_params"]["effort"]) != (model, EFFORT):
+            raise ValueError(f"Unexpected model configuration for {model}/{tid}/{rep}")
+        return rec
+    return select_failure_examples(cases, plan, archived)
+
+
+def select_failure_examples(cases, plan, archived):
+    """Select and reference-check training evidence identically across model backends."""
     examples, by_type = {}, Counter()
     for tid in sorted(plan["training"], key=lambda t: digest([SEED, t])):
         case = cases[tid]
@@ -123,10 +133,10 @@ def failure_examples(model, cases, plan):
         if by_type[kind] >= plan["max_failed_tasks_per_type"]:
             continue
         for rep in REPS:
-            rec = read(series / f"{tid}.{rep}.json")
-            if ((rec["task_id"], rec["run"], rec["model"], rec["model_params"]["effort"]) != (tid, rep, model, EFFORT)
+            rec = archived(tid, rep)
+            if ((rec["task_id"], rec["run"]) != (tid, rep)
                     or rec["history"][0]["content"] != build_prompt(case) or not isinstance(rec["correct"], bool)):
-                raise ValueError(f"Archived training run differs for {model}/{tid}/{rep}")
+                raise ValueError(f"Archived training run differs for {tid}/{rep}")
             if rec["correct"] or rec["status"] in ("task_error", "model_error") or "grader exception:" in rec["grader_log"].lower():
                 continue
             actions = [s["model_output"] for s in rec["steps"]]
