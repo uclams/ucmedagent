@@ -29,15 +29,16 @@ MODEL = "gpt-6.2-astra"
 EFFORT = "medium"
 OUT = ROOT / "outputs/raw/astra-medium"
 PRICES = {"gpt-6.2-astra": (8, 0.4, 10, 40), "gpt-6.2-sol": (2, 0.1, 2.5, 10)}
+BASE_INSTRUCTIONS = "Follow the benchmark instructions. Return only the requested action as text."
 
 
 # OpenAI Standard API prices checked Nov 29, 2026, USD per million tokens.
-def estimate(usage):
+def estimate(usage, model=None):
     inp, out = usage["inputTokens"], usage["outputTokens"]
     cached, write = usage["cachedInputTokens"], usage.get("cacheWriteInputTokens") or 0
     if not (0 <= cached + write <= inp and 0 <= usage["reasoningOutputTokens"] <= out):
         raise ValueError("Inconsistent token accounting")
-    ir, cr, wr, ore = PRICES[MODEL]
+    ir, cr, wr, ore = PRICES[model or MODEL]
     if inp > 272000:
         ir, cr, wr, ore = 2 * ir, 2 * cr, 2 * wr, 1.5 * ore
     return ((inp - cached - write) * ir + cached * cr + write * wr + out * ore) / 1e6, (
@@ -53,7 +54,9 @@ class Client:
         "effort": EFFORT,
     }
 
-    def __init__(self, cwd):
+    def __init__(self, cwd, *, model=None, base_instructions=BASE_INSTRUCTIONS):
+        self.model = model or type(self).model
+        self.base_instructions = base_instructions
         cli = shutil.which("codex")
         args = [cli, "app-server", "--stdio"]
         for feature in [
@@ -150,7 +153,7 @@ class Client:
         r = self.rpc(
             "thread/start",
             {
-                "model": MODEL,
+                "model": self.model,
                 "modelProvider": "openai",
                 "allowProviderModelFallback": False,
                 "config": {"model_reasoning_effort": EFFORT},
@@ -161,12 +164,12 @@ class Client:
                 "environments": [],
                 "selectedCapabilityRoots": [],
                 "dynamicTools": [],
-                "baseInstructions": "Follow the benchmark instructions. Return only the requested action as text.",
+                "baseInstructions": self.base_instructions,
                 "developerInstructions": "",
             },
         )
         if (r["model"], r["modelProvider"], r["reasoningEffort"]) != (
-            MODEL,
+            self.model,
             "openai",
             EFFORT,
         ):
@@ -201,7 +204,7 @@ class Client:
         self.check_limits()
         req = {
             "threadId": self.thread,
-            "model": MODEL,
+            "model": self.model,
             "effort": EFFORT,
             "input": [{"type": "text", "text": history[-1]["content"]}],
         }
@@ -231,7 +234,7 @@ class Client:
                 if usage is None or output is None:
                     raise RuntimeError("Missing usage or text")
                 break
-        cached, uncached = estimate(usage)
+        cached, uncached = estimate(usage, self.model)
         elapsed = time.monotonic() - start
         meta = {
             "usage": usage,
@@ -295,38 +298,42 @@ def read_fhir(url):
     }
 
 
+def score_case(case, rep, client, start, *, keep_grader_exceptions=False):
+    client.start()
+    tr = run_case(case, client, rep, read_fhir=read_fhir)
+    if tr.status in {"task_error", "model_error"}:
+        raise RuntimeError(
+            (tr.steps[-1].model_error if tr.steps else tr.status)
+            or (
+                tr.history[-1]["content"]
+                if tr.status == "task_error"
+                else tr.status
+            )
+        )
+    scored = grade(
+        case,
+        results_from_history(tr.history, tr.result, tr.status),
+        FHIR_API_BASE,
+    )
+    if "grader exception:" in scored["grader_log"].lower() and not keep_grader_exceptions:
+        raise RuntimeError("Reference grader unavailable")
+    return dict(
+        asdict(tr),
+        **scored,
+        totals=tr.totals(),
+        split=case.get("split", "original"),
+        finished_at=time.time(),
+        end_to_end_s=time.time() - start,
+        model_key=f"{client.model}-{EFFORT}-codex",
+    )
+
+
 def execute(case, rep):
     start = time.time()
     with tempfile.TemporaryDirectory() as cwd:
         client = Client(cwd)
         try:
-            client.start()
-            tr = run_case(case, client, rep, read_fhir=read_fhir)
-            if tr.status in {"task_error", "model_error"}:
-                raise RuntimeError(
-                    (tr.steps[-1].model_error if tr.steps else tr.status)
-                    or (
-                        tr.history[-1]["content"]
-                        if tr.status == "task_error"
-                        else tr.status
-                    )
-                )
-            scored = grade(
-                case,
-                results_from_history(tr.history, tr.result, tr.status),
-                FHIR_API_BASE,
-            )
-            if "grader exception:" in scored["grader_log"]:
-                raise RuntimeError("Reference grader unavailable")
-            record = dict(
-                asdict(tr),
-                **scored,
-                totals=tr.totals(),
-                split=case.get("split", "original"),
-                finished_at=time.time(),
-                end_to_end_s=time.time() - start,
-                model_key=f"{MODEL}-{EFFORT}-codex",
-            )
+            record = score_case(case, rep, client, start)
             atomic(OUT / "runs" / f"{case['id']}.{rep}.json", record)
         except Exception as err:
             atomic(
