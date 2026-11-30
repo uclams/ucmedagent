@@ -10,8 +10,8 @@ const CATS = [["", "—"], ["wrong_value", "Wrong value"], ["wrong_patient", "Wr
   ["unnecessary_order", "Unnecessary order"], ["wrong_dose_route_time", "Wrong dose / route / time"], ["format_only", "Format only"],
   ["hallucinated_data", "Hallucinated data"], ["refused_or_asked_appropriately", "Refused / asked appropriately"], ["other", "Other"]] as const;
 
-export function GradeForm({ taskId, sides, blind, actionQueue, review, includeReference, back, prevHref, nextHref }: {
-  actionQueue: boolean; taskId: string; sides: Side[]; blind: boolean; review: boolean; includeReference: boolean; back: string; prevHref: string | null; nextHref: string | null;
+export function GradeForm({ taskId, sides, blind, queueMode, review, includeReference, back, prevHref, nextHref }: {
+  queueMode: "0" | "1" | "panel"; taskId: string; sides: Side[]; blind: boolean; review: boolean; includeReference: boolean; back: string; prevHref: string | null; nextHref: string | null;
 }) {
   const router = useRouter();
   const [state, action, pending] = useActionState<GradeState, FormData>(submitGrades, null);
@@ -43,7 +43,7 @@ export function GradeForm({ taskId, sides, blind, actionQueue, review, includeRe
       <input type="hidden" name="review" value={review ? "1" : "0"} />
       <input type="hidden" name="ref" value={includeReference ? "1" : "0"} />
       {review && <label className="block mb-3 text-sm"><input type="checkbox" name="attest" value="1" required /> I reviewed both runs using the corrected evidence above.</label>}
-      <input type="hidden" name="action_queue" value={actionQueue ? "1" : "0"} />
+      <input type="hidden" name="action_queue" value={queueMode} />
       <input type="hidden" name="back" value={back} />
       <div className="grid md:grid-cols-2 gap-3">
         {sides.map((s) => (

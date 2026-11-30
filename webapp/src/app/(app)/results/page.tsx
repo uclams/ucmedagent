@@ -63,7 +63,7 @@ export default function Results() {
         <p className="text-sm mt-2">Across the seven complete configurations, {review.reviewed}/{review.hosted.toLocaleString()} Step 3 runs have a human verdict, covering {review.reviewed_models} of the {analysis.full.length} configurations. Another {review.reviewable - review.reviewed} have a replay available for a first review, and {review.hosted - review.reviewable} have only a score on the site. {review.needs_second} reviewed runs qualify for a second opinion.</p>
         <p className="text-sm mt-2">Across all reviewed configurations, {review.agree}/{review.verdicts - review.partial} correct-or-incorrect verdicts agreed with the automatic score. Clinicians also gave {review.partial} partial verdicts. Harm ratings in this selected sample include {review.harmless} harmless, {review.needs_correction} needing correction and {review.potentially_harmful} potentially harmful.</p>
         <p className="text-sm mt-2">In the two unitless weight cases, {weight.bare_posts}/{weight.unitless} runs attempted to chart “150”. When the request specified pounds, {weight.explicit_passed}/{weight.explicit} passed. The interface accepts a clarification inside FINISH and then ends the conversation. The strict grader requires the agent to ask before writing.</p>
-        <Link className="link text-sm mt-2 inline-block" href="/grade?step=step3">Open Step 3 review</Link>
+        <Link className="link text-sm mt-2 inline-block" href="/grade?step=step3&show=panel">Open full Step 3 review</Link>
       </section>
       <details className="card p-4">
         <summary className="font-semibold cursor-pointer">How the answer format affects Codex scores</summary>

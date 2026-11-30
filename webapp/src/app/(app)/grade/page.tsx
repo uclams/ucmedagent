@@ -12,7 +12,8 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const includeRef = sp.ref === "1";
   const focused = sp.show !== "all" && !includeRef;
-  const shown = focused ? await actionQueue(rater, sp.step) : await queue(rater, includeRef, { step: sp.step });
+  const fullPanel = focused && sp.show === "panel";
+  const shown = focused ? await actionQueue(rater, sp.step, fullPanel) : await queue(rater, includeRef, { step: sp.step });
   const pending = await q<{ task_id: string }>(`SELECT DISTINCT task_id FROM manual_grade_status WHERE rater_email=$1 AND (verdict_pending OR preference_pending)`, [rater]);
   const progress = await q<{ rater_email: string; n: number; tasks: number; ucla: number }>(
     `SELECT mg.rater_email, count(*)::int n, count(DISTINCT mg.task_id)::int tasks,
@@ -21,13 +22,14 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
       WHERE NOT mg.verdict_pending AND r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference') GROUP BY 1 ORDER BY n DESC`, [includeRef]);
   const [tot] = await q<{ runs: number; ucla: number }>(
     `SELECT count(*)::int runs, count(*) FILTER (WHERE t.split <> 'original')::int ucla FROM runs r JOIN tasks t ON t.id = r.task_id WHERE r.evidence <> 'score_only' AND ($1::boolean OR r.source <> 'reference')`, [includeRef]);
-  const keep = new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, show: focused ? undefined : "all" }).filter(([, v]) => v) as [string, string][]).toString();
+  const keep = new URLSearchParams(Object.entries({ ref: sp.ref, step: sp.step, show: fullPanel ? "panel" : focused ? undefined : "all" }).filter(([, v]) => v) as [string, string][]).toString();
   return (
     <div>
       <div className="flex flex-wrap items-end gap-2 mb-2">
         <div>
           <h1 className="text-[15px] font-semibold">Grade queue</h1>
           {focused && <p className="text-sm">{shown.reduce((count, task) => count + task.n_runs, 0)} runs need your review across {shown.length} tasks.</p>}
+          {fullPanel && <p className="text-sm">Full study review includes every replay from the completed model configurations awaiting a first verdict, including exact matches, plus independent second opinions you can provide.</p>}
           <p className="text-[11px] text-muted">Start with the next case needing a team review. Medication conflicts and other actions take priority. A disagreement with the benchmark or a potentially harmful rating requests a second reviewer.</p>
         </div>
         <a className="btn ml-auto" href="/api/export/manual_grades.csv">Download manual_grades.csv</a>
@@ -39,7 +41,7 @@ export default async function GradeQueue({ searchParams }: { searchParams: Promi
         <label className="flex flex-col text-[11px] text-muted">Step
           <select name="step" defaultValue={sp.step ?? ""} className="input"><option value="">All</option>{STEPS.map((s) => <option key={s} value={s}>{STEP_LABEL[s]}</option>)}</select></label>
         <label className="flex flex-col text-[11px] text-muted">Show
-          <select name="show" defaultValue={sp.show ?? ""} className="input"><option value="">Needs action</option><option value="all">All tasks with runs</option></select></label>
+          <select name="show" defaultValue={sp.show ?? ""} className="input"><option value="">Needs action</option><option value="panel">Full study review · completed models</option><option value="all">All tasks with runs</option></select></label>
         <label className="flex items-center gap-1 pb-1"><input type="checkbox" name="ref" value="1" defaultChecked={includeRef} /> include reference runs (for practice / testing)</label>
         <button className="btn btn-primary" type="submit">Apply</button>
         {shown[0] && <Link className="btn ml-auto" href={`/grade/${encodeURIComponent(shown[0].task_id)}${keep ? `?${keep}` : ""}`}>Start grading →</Link>}

@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { withClient } from "@/lib/db";
 import { requireUser } from "@/lib/session";
-import { actionRuns, CATEGORIES, taskOptions, VERDICTS } from "@/lib/grading";
+import { actionRuns, CATEGORIES, fullStudyModels, taskOptions, VERDICTS } from "@/lib/grading";
 import { HARM } from "@/lib/consts";
 
 export type GradeState = { error?: string } | null;
@@ -44,8 +44,9 @@ export async function submitGrades(_prev: GradeState, fd: FormData): Promise<Gra
       const ids = rows.map((r) => r[0]);
       // Hold the evidence and flag rows through both writes so concurrent submissions cannot consume a review twice.
       const available = await c.query("SELECT id,evidence FROM runs WHERE id=ANY($1) ORDER BY id FOR UPDATE", [ids]);
-      if (!review && fd.get("action_queue") === "1") {
-        const pending = await c.query(actionRuns + " SELECT id FROM actionable WHERE id=ANY($3::text[])", [rater,taskId,ids]);
+      const mode = fd.get("action_queue");
+      if (!review && (mode === "1" || mode === "panel")) {
+        const pending = await c.query(actionRuns + " SELECT id FROM actionable WHERE id=ANY($4::text[])", [rater,taskId,mode === "panel" ? fullStudyModels : null,ids]);
         if (pending.rowCount !== ids.length) {
           await c.query("ROLLBACK");
           return false;

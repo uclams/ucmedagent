@@ -2,6 +2,9 @@ import "server-only";
 import { createHmac } from "node:crypto";
 import { q, connectionString } from "@/lib/db";
 import { stepOf } from "@/lib/tags";
+import study from "@/data/study-results.json";
+
+export const fullStudyModels = study.models.filter(model => model.complete).map(model => model.key);
 
 export const VERDICTS = [
   { v: "correct", label: "Correct", key: "1" },
@@ -36,6 +39,7 @@ export const actionRuns = `WITH reference_answers AS (
   FROM runs r JOIN tasks t ON t.id=r.task_id LEFT JOIN reference_answers ref ON ref.task_id=t.id
   WHERE r.source <> 'reference' AND r.evidence <> 'score_only'
     AND ($2::text IS NULL OR r.task_id=$2)
+    AND ($3::text[] IS NULL OR (r.model_key=ANY($3) AND r.source=r.model_key))
 ), reviews AS (
   SELECT g.run_id, count(*) FILTER (WHERE NOT g.verdict_pending) n,
     bool_or(g.rater_email=$1) mine, bool_or(g.verdict_pending OR g.preference_pending) flagged,
@@ -47,7 +51,7 @@ export const actionRuns = `WITH reference_answers AS (
   FROM candidates c LEFT JOIN reviews g ON g.run_id=c.id
   WHERE NOT coalesce(g.mine OR g.flagged,false) AND (
     (g.n=1 AND g.needs_second) OR (coalesce(g.n,0)=0 AND (
-      c.correct IS FALSE OR c.status IS DISTINCT FROM 'completed' OR c.kind <> 'lookup'
+      $3::text[] IS NOT NULL OR c.correct IS FALSE OR c.status IS DISTINCT FROM 'completed' OR c.kind <> 'lookup'
       OR btrim(c.result) IS DISTINCT FROM (c.answer->'finish')::text OR c.answer->'finish' IS NULL
       OR c.answer->'posts' IS DISTINCT FROM '[]'::jsonb
       OR EXISTS (SELECT 1 FROM steps s WHERE s.run_id=c.id AND (s.action='POST' OR s.fhir_ok=false))
@@ -57,18 +61,18 @@ export const actionRuns = `WITH reference_answers AS (
 
 type ActionItem = Pick<QueueItem, "task_id" | "step" | "base_type" | "instruction" | "n_runs" | "priority">;
 
-export async function actionQueue(rater: string, step?: string): Promise<ActionItem[]> {
+export async function actionQueue(rater: string, step?: string, fullPanel = false): Promise<ActionItem[]> {
   const rows = await q<Omit<ActionItem, "step"> & {split: string; variant_tags: string[] }>(actionRuns + `
     SELECT t.id task_id,t.split,t.variant_tags,t.base_type,t.instruction,count(*)::int n_runs,
            min(a.urgency) priority
     FROM actionable a JOIN tasks t ON t.id=a.task_id GROUP BY t.id
-    ORDER BY min(a.urgency),t.id`, [rater,null]);
+    ORDER BY min(a.urgency),t.id`, [rater,null,fullPanel ? fullStudyModels : null]);
   return rows.map(r => ({...r,step:stepOf(r)})).filter(r => !step || r.step===step);
 }
 
-export async function taskOptions(taskId: string, rater: string, includeReference: boolean, review: boolean, actionable = false) {
+export async function taskOptions(taskId: string, rater: string, includeReference: boolean, review: boolean, actionable = false, fullPanel = false) {
   type Option = QRun & { source_summary: string | null };
-  const rows = actionable ? await q<Option>(actionRuns + ` SELECT id,source,model_key,run,correct,status,NULL::text source_summary FROM actionable ORDER BY id`, [rater,taskId]) : await q<Option>(`SELECT r.id, r.source, r.model_key, r.run, r.correct, r.status, f.source_summary
+  const rows = actionable ? await q<Option>(actionRuns + ` SELECT id,source,model_key,run,correct,status,NULL::text source_summary FROM actionable ORDER BY id`, [rater,taskId,fullPanel ? fullStudyModels : null]) : await q<Option>(`SELECT r.id, r.source, r.model_key, r.run, r.correct, r.status, f.source_summary
     FROM runs r
     LEFT JOIN manual_grades g ON g.run_id=r.id AND g.rater_email=$2
     LEFT JOIN grade_review_flags f ON f.grade_id=g.id AND f.reviewed_at IS NULL

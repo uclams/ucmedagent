@@ -20,8 +20,10 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   if (!task) notFound();
   const review = sp.review === "1";
   const focused = !review && sp.show !== "all" && !sp.run && sp.ref !== "1";
+  const fullPanel = focused && sp.show === "panel";
+  const queueView = fullPanel ? "panel" : focused ? undefined : "all";
   const savedPair = focused && sp.saved === "1" && !!sp.a;
-  let opts = await taskOptions(taskId, rater, sp.ref === "1", review, focused && !savedPair);
+  let opts = await taskOptions(taskId, rater, sp.ref === "1", review, focused && !savedPair, fullPanel);
   const mine = await q<{ run_id: string; verdict: string; harm: string | null; category: string | null; note: string | null; verdict_pending: boolean; pair_run_id: string | null; preference: string | null }>(
     `SELECT run_id, verdict, harm, category, note, verdict_pending, pair_run_id, preference FROM manual_grade_status WHERE task_id = $1 AND rater_email = $2`, [taskId, rater]);
   const mineBy = new Map(mine.map((m) => [m.run_id, m]));
@@ -42,14 +44,14 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
   const blind = !revealed;
   const exp = A ? (await getRun(A.id))?.expected : null;
 
-  const qItems = focused ? await actionQueue(rater, sp.step) : await queue(rater, sp.ref === "1", { step: sp.step });
+  const qItems = focused ? await actionQueue(rater, sp.step, fullPanel) : await queue(rater, sp.ref === "1", { step: sp.step });
   const qi = qItems.findIndex((x) => x.task_id === taskId);
-  const keep = new URLSearchParams(Object.entries({ show: focused ? undefined : "all", ref: sp.ref, step: sp.step }).filter(([, v]) => v) as [string, string][]).toString();
+  const keep = new URLSearchParams(Object.entries({ show: queueView, ref: sp.ref, step: sp.step }).filter(([, v]) => v) as [string, string][]).toString();
   const hrefFor = (t: string | undefined) => (t ? `/grade/${encodeURIComponent(t)}${keep ? `?${keep}` : ""}` : null);
   const prevHref = qi > 0 ? hrefFor(qItems[qi - 1].task_id) : null;
   const nextHref = savedPair && qi >= 0 ? hrefFor(taskId) :
     (qi >= 0 ? hrefFor(qItems[qi + 1]?.task_id) : hrefFor(qItems[0]?.task_id)) ?? (focused ? `/grade?${keep}` : null);
-  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ show: focused ? undefined : "all", ref: sp.ref, step: sp.step, a: A?.token, b: B?.token ?? "", reveal: sp.reveal, review: sp.review, ...o }).filter(([, v]) => v !== undefined) as [string, string][]).toString();
+  const pairQs = (o: Partial<Sp>) => new URLSearchParams(Object.entries({ show: queueView, ref: sp.ref, step: sp.step, a: A?.token, b: B?.token ?? "", reveal: sp.reveal, review: sp.review, ...o }).filter(([, v]) => v !== undefined) as [string, string][]).toString();
   const optLabel = (i: number) => (blind ? `Option ${i + 1}` : `${opts[i].source} · run ${opts[i].run}`);
   const step = stepOf(task), variant = variantOf(task.variant_tags), role = roleOf(task.variant_tags);
 
@@ -88,7 +90,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
       {opts.length === 0 ? <p className="card p-3 text-[12px] text-muted">{review ? "You have no pending comparison on this task." : "No reviewable runs match these filters."}</p> : (
         <>
           {!review && !savedPair && <form method="get" className="flex flex-wrap items-center gap-2 mb-3 text-[12.5px]">
-            {!focused && <input type="hidden" name="show" value="all" />}{sp.ref && <input type="hidden" name="ref" value={sp.ref} />}{sp.step && <input type="hidden" name="step" value={sp.step} />}{sp.reveal && <input type="hidden" name="reveal" value={sp.reveal} />}
+            {queueView && <input type="hidden" name="show" value={queueView} />}{sp.ref && <input type="hidden" name="ref" value={sp.ref} />}{sp.step && <input type="hidden" name="step" value={sp.step} />}{sp.reveal && <input type="hidden" name="reveal" value={sp.reveal} />}
             {(["a", "b"] as const).map((k) => (
               <label key={k} className="flex items-center gap-1.5 text-muted">Model {k.toUpperCase()}
                 <select name={k} className="input" defaultValue={k === "a" ? A?.token : B?.token ?? ""}>
@@ -104,7 +106,7 @@ export default async function GradeTask({ params, searchParams }: { params: Prom
             {A && <CompactRun runId={A.id} label="Model A" blind={blind} pendingVerdict={mineBy.get(A.id)?.verdict_pending} savedVerdict={mineBy.get(A.id)?.verdict} />}
             {B && <CompactRun runId={B.id} label="Model B" blind={blind} pendingVerdict={mineBy.get(B.id)?.verdict_pending} savedVerdict={mineBy.get(B.id)?.verdict} />}
           </div>
-          <GradeForm key={`${A?.token}|${B?.token}|${mine.length}`} actionQueue={focused && !savedPair} review={review} includeReference={sp.ref === "1"} taskId={task.id} blind={blind} prevHref={prevHref} nextHref={nextHref}
+          <GradeForm key={`${A?.token}|${B?.token}|${mine.length}`} queueMode={focused && !savedPair ? (fullPanel ? "panel" : "1") : "0"} review={review} includeReference={sp.ref === "1"} taskId={task.id} blind={blind} prevHref={prevHref} nextHref={nextHref}
             back={`/grade/${encodeURIComponent(task.id)}?${pairQs({})}`}
             sides={[A && { side: "A" as const, runId: A.token, existing: forPair(A.id, B?.id) }, B && { side: "B" as const, runId: B.token, existing: forPair(B.id, A?.id) }].filter(Boolean) as never} />
         </>
