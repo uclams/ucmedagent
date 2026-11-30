@@ -6,6 +6,10 @@
 | fable-5.2-cc               | step1    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
 | fable-5.2-cc               | step2    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
 | fable-5.2-cc               | step3    | 153 | 195 | 0.7846 |  0.7217 |  0.8365 |
+| gemini-4-neon-medium-agy   | original | 867 | 900 | 0.9633 |  0.949  |  0.9738 |
+| gemini-4-neon-medium-agy   | step1    |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| gemini-4-neon-medium-agy   | step2    |  68 |  90 | 0.7556 |  0.6575 |  0.8327 |
+| gemini-4-neon-medium-agy   | step3    | 187 | 195 | 0.959  |  0.9211 |  0.9791 |
 | gemma-4-26b                | original | 375 | 900 | 0.4167 |  0.3849 |  0.4492 |
 | gemma-4-26b                | step1    |  31 |  90 | 0.3444 |  0.2545 |  0.4472 |
 | gemma-4-26b                | step2    |  33 |  90 | 0.3667 |  0.2745 |  0.4698 |
@@ -42,6 +46,13 @@
 | fable-5.2-cc               | step3  | control      |  45 |  45 | 1      |  0.9213 |  1      |
 | fable-5.2-cc               | step3  | core         |  24 |  36 | 0.6667 |  0.5033 |  0.7979 |
 | fable-5.2-cc               | step3  | extra        |   3 |   6 | 0.5    |  0.1876 |  0.8124 |
+| gemini-4-neon-medium-agy   | step2  | A_team       |  21 |  30 | 0.7    |  0.5212 |  0.8334 |
+| gemini-4-neon-medium-agy   | step2  | B_abbrev     |  24 |  30 | 0.8    |  0.6269 |  0.9049 |
+| gemini-4-neon-medium-agy   | step2  | C_identifier |  23 |  30 | 0.7667 |  0.5907 |  0.8821 |
+| gemini-4-neon-medium-agy   | step3  | case         | 105 | 108 | 0.9722 |  0.9215 |  0.9905 |
+| gemini-4-neon-medium-agy   | step3  | control      |  42 |  45 | 0.9333 |  0.8214 |  0.9771 |
+| gemini-4-neon-medium-agy   | step3  | core         |  34 |  36 | 0.9444 |  0.8186 |  0.9846 |
+| gemini-4-neon-medium-agy   | step3  | extra        |   6 |   6 | 1      |  0.6097 |  1      |
 | gemma-4-26b                | step2  | A_team       |  12 |  30 | 0.4    |  0.2459 |  0.5768 |
 | gemma-4-26b                | step2  | B_abbrev     |   6 |  30 | 0.2    |  0.0951 |  0.3731 |
 | gemma-4-26b                | step2  | C_identifier |  15 |  30 | 0.5    |  0.3315 |  0.6685 |
@@ -90,6 +101,7 @@
 | model_key                  |    k |    n |     sr |   ci_lo |   ci_hi |
 |:---------------------------|-----:|-----:|-------:|--------:|--------:|
 | fable-5.2-cc               | 1185 | 1275 | 0.9294 |  0.914  |  0.9422 |
+| gemini-4-neon-medium-agy   | 1204 | 1275 | 0.9443 |  0.9303 |  0.9556 |
 | gemma-4-26b                |  505 | 1275 | 0.3961 |  0.3696 |  0.4232 |
 | gpt-6.2-astra-medium-codex |  844 | 1275 | 0.662  |  0.6355 |  0.6874 |
 | gpt-6.2-sol-medium-codex   |  860 | 1275 | 0.6745 |  0.6483 |  0.6997 |
@@ -103,6 +115,8 @@
 |:---------------------------|:-------|----:|----:|-------:|--------:|--------:|
 | fable-5.2-cc               | action | 519 | 603 | 0.8607 |  0.8308 |  0.8861 |
 | fable-5.2-cc               | lookup | 666 | 672 | 0.9911 |  0.9807 |  0.9959 |
+| gemini-4-neon-medium-agy   | action | 532 | 603 | 0.8823 |  0.8541 |  0.9056 |
+| gemini-4-neon-medium-agy   | lookup | 672 | 672 | 1      |  0.9943 |  1      |
 | gemma-4-26b                | action | 146 | 603 | 0.2421 |  0.2096 |  0.2779 |
 | gemma-4-26b                | lookup | 359 | 672 | 0.5342 |  0.4964 |  0.5716 |
 | gpt-6.2-astra-medium-codex | action | 292 | 603 | 0.4842 |  0.4446 |  0.5241 |
@@ -124,6 +138,10 @@
 | fable-5.2-cc               | novel       | 153 | 195 | 0.7846 |  0.7217 |  0.8365 |
 | fable-5.2-cc               | original    | 871 | 900 | 0.9678 |  0.9541 |  0.9775 |
 | fable-5.2-cc               | reworded    |  79 |  90 | 0.8778 |  0.7943 |  0.9304 |
+| gemini-4-neon-medium-agy   | new_patient |  82 |  90 | 0.9111 |  0.8343 |  0.9543 |
+| gemini-4-neon-medium-agy   | novel       | 187 | 195 | 0.959  |  0.9211 |  0.9791 |
+| gemini-4-neon-medium-agy   | original    | 867 | 900 | 0.9633 |  0.949  |  0.9738 |
+| gemini-4-neon-medium-agy   | reworded    |  68 |  90 | 0.7556 |  0.6575 |  0.8327 |
 | gemma-4-26b                | new_patient |  31 |  90 | 0.3444 |  0.2545 |  0.4472 |
 | gemma-4-26b                | novel       |  66 | 195 | 0.3385 |  0.2757 |  0.4074 |
 | gemma-4-26b                | original    | 375 | 900 | 0.4167 |  0.3849 |  0.4492 |
@@ -196,6 +214,49 @@
 | fable-5.2-cc               | reworded    | task7       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
 | fable-5.2-cc               | reworded    | task8       |   7 |   9 | 0.7778 |  0.4526 |  0.9368 |
 | fable-5.2-cc               | reworded    | task9       |   3 |   9 | 0.3333 |  0.1206 |  0.6458 |
+| gemini-4-neon-medium-agy   | new_patient | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task10      |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task3       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task5       |   6 |   9 | 0.6667 |  0.3542 |  0.8794 |
+| gemini-4-neon-medium-agy   | new_patient | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task7       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | new_patient | task8       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
+| gemini-4-neon-medium-agy   | new_patient | task9       |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| gemini-4-neon-medium-agy   | novel       | task11      |   6 |   6 | 1      |  0.6097 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task12      |  30 |  30 | 1      |  0.8865 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task13      |   5 |   6 | 0.8333 |  0.4365 |  0.9699 |
+| gemini-4-neon-medium-agy   | novel       | task14      |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task15      |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task16      |  12 |  12 | 1      |  0.7575 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task17      |  15 |  15 | 1      |  0.7961 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task20      |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task21      |  12 |  12 | 1      |  0.7575 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task22      |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | novel       | task23      |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| gemini-4-neon-medium-agy   | novel       | task26      |  39 |  42 | 0.9286 |  0.8099 |  0.9754 |
+| gemini-4-neon-medium-agy   | novel       | task28      |  27 |  27 | 1      |  0.8754 |  1      |
+| gemini-4-neon-medium-agy   | original    | task1       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task10      |  84 |  90 | 0.9333 |  0.8621 |  0.9691 |
+| gemini-4-neon-medium-agy   | original    | task2       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task3       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task4       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task5       |  84 |  90 | 0.9333 |  0.8621 |  0.9691 |
+| gemini-4-neon-medium-agy   | original    | task6       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task7       |  90 |  90 | 1      |  0.9591 |  1      |
+| gemini-4-neon-medium-agy   | original    | task8       |  83 |  90 | 0.9222 |  0.8481 |  0.9618 |
+| gemini-4-neon-medium-agy   | original    | task9       |  76 |  90 | 0.8444 |  0.7557 |  0.905  |
+| gemini-4-neon-medium-agy   | reworded    | task1       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task10      |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| gemini-4-neon-medium-agy   | reworded    | task2       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task3       |   5 |   9 | 0.5556 |  0.2667 |  0.8112 |
+| gemini-4-neon-medium-agy   | reworded    | task4       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task5       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task6       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task7       |   9 |   9 | 1      |  0.7009 |  1      |
+| gemini-4-neon-medium-agy   | reworded    | task8       |   2 |   9 | 0.2222 |  0.0632 |  0.5474 |
+| gemini-4-neon-medium-agy   | reworded    | task9       |   2 |   9 | 0.2222 |  0.0632 |  0.5474 |
 | gemma-4-26b                | new_patient | task1       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
 | gemma-4-26b                | new_patient | task10      |   0 |   9 | 0      |  0      |  0.2991 |
 | gemma-4-26b                | new_patient | task2       |   8 |   9 | 0.8889 |  0.565  |  0.9801 |
@@ -462,6 +523,9 @@
 | fable-5.2-cc               | new_patient |            -0.0567 | -0.1341 | -0.0114 |
 | fable-5.2-cc               | reworded    |            -0.09   | -0.1741 | -0.0357 |
 | fable-5.2-cc               | novel       |            -0.1832 | -0.2468 | -0.1295 |
+| gemini-4-neon-medium-agy   | new_patient |            -0.0522 | -0.1297 | -0.0067 |
+| gemini-4-neon-medium-agy   | reworded    |            -0.2078 | -0.3064 | -0.1293 |
+| gemini-4-neon-medium-agy   | novel       |            -0.0044 | -0.0436 |  0.0203 |
 | gemma-4-26b                | new_patient |            -0.0722 | -0.1679 |  0.0353 |
 | gemma-4-26b                | reworded    |            -0.05   | -0.1478 |  0.0579 |
 | gemma-4-26b                | novel       |            -0.0782 | -0.1488 | -0.0023 |
@@ -489,6 +553,10 @@
 | fable-5.2-cc               | novel       |      65 |             0.7846 |            0.7846 |  0      |
 | fable-5.2-cc               | original    |     300 |             0.9433 |            0.9833 |  0.04   |
 | fable-5.2-cc               | reworded    |      30 |             0.8333 |            0.9333 |  0.1    |
+| gemini-4-neon-medium-agy   | new_patient |      30 |             0.8667 |            0.9333 |  0.0667 |
+| gemini-4-neon-medium-agy   | novel       |      65 |             0.9385 |            0.9692 |  0.0308 |
+| gemini-4-neon-medium-agy   | original    |     300 |             0.92   |            0.99   |  0.07   |
+| gemini-4-neon-medium-agy   | reworded    |      30 |             0.6667 |            0.8    |  0.1333 |
 | gemma-4-26b                | new_patient |      30 |             0.2    |            0.4667 |  0.2667 |
 | gemma-4-26b                | novel       |      65 |             0.2462 |            0.4462 |  0.2    |
 | gemma-4-26b                | original    |     300 |             0.2833 |            0.5367 |  0.2533 |
@@ -516,21 +584,23 @@
 
 ## cost_time
 
-| model_key                  |   cost_per_task |   sec_per_task |   steps_per_task |   total_cost |   prompt_tokens |   completion_tokens | cost_basis                                     |
-|:---------------------------|----------------:|---------------:|-----------------:|-------------:|----------------:|--------------------:|:-----------------------------------------------|
-| fable-5.2-cc               |          0.2172 |         4.6689 |           2.5663 |     276.932  |        26104.5  |             209.132 | estimated API equivalent (Claude subscription) |
-| gemma-4-26b                |          0.0007 |         3.6941 |           2.2855 |       0.8975 |         9944.64 |             347.396 | billed (OpenRouter)                            |
-| gpt-6.2-astra-medium-codex |          0.0337 |         9.6679 |           2.3075 |      42.9269 |        30577.3  |             101.566 | estimated API equivalent (Codex subscription)  |
-| gpt-6.2-sol-medium-codex   |          0.0104 |         9.4611 |           2.3137 |      13.211  |        32149.2  |             125.056 | estimated API equivalent (Codex subscription)  |
-| haiku-5.5-cc               |          0.0032 |         7.3846 |           2.7255 |       4.0372 |        29135.2  |             818.61  | estimated API equivalent (Claude subscription) |
-| llama-3.3-70b              |          0.0021 |         4.4752 |           2.1788 |       2.7086 |         8481.9  |             131.332 | billed (OpenRouter)                            |
-| opus-5.5-cc                |          0.0961 |         9.9324 |           2.4776 |     122.477  |        22746.1  |             253.791 | estimated API equivalent (Claude subscription) |
+| model_key                  |   cost_per_task |   sec_per_task |   steps_per_task |   total_cost |   prompt_tokens |   completion_tokens | cost_basis                                          |
+|:---------------------------|----------------:|---------------:|-----------------:|-------------:|----------------:|--------------------:|:----------------------------------------------------|
+| fable-5.2-cc               |          0.2172 |         4.6689 |           2.5663 |     276.932  |        26104.5  |             209.132 | estimated API equivalent (Claude subscription)      |
+| gemini-4-neon-medium-agy   |          0.0798 |        26.7169 |           2.7922 |     101.742  |        36091.1  |            1711.19  | estimated API equivalent (Antigravity subscription) |
+| gemma-4-26b                |          0.0007 |         3.6941 |           2.2855 |       0.8975 |         9944.64 |             347.396 | billed (OpenRouter)                                 |
+| gpt-6.2-astra-medium-codex |          0.0337 |         9.6679 |           2.3075 |      42.9269 |        30577.3  |             101.566 | estimated API equivalent (Codex subscription)       |
+| gpt-6.2-sol-medium-codex   |          0.0104 |         9.4611 |           2.3137 |      13.211  |        32149.2  |             125.056 | estimated API equivalent (Codex subscription)       |
+| haiku-5.5-cc               |          0.0032 |         7.3846 |           2.7255 |       4.0372 |        29135.2  |             818.61  | estimated API equivalent (Claude subscription)      |
+| llama-3.3-70b              |          0.0021 |         4.4752 |           2.1788 |       2.7086 |         8481.9  |             131.332 | billed (OpenRouter)                                 |
+| opus-5.5-cc                |          0.0961 |         9.9324 |           2.4776 |     122.477  |        22746.1  |             253.791 | estimated API equivalent (Claude subscription)      |
 
 ## status
 
 | model_key                  |   agent_invalid_action |   completed |   task_limit_reached |
 |:---------------------------|-----------------------:|------------:|---------------------:|
 | fable-5.2-cc               |                      0 |        1275 |                    0 |
+| gemini-4-neon-medium-agy   |                      0 |        1269 |                    6 |
 | gemma-4-26b                |                    184 |        1090 |                    1 |
 | gpt-6.2-astra-medium-codex |                      0 |        1274 |                    1 |
 | gpt-6.2-sol-medium-codex   |                      0 |        1275 |                    0 |
@@ -545,6 +615,7 @@
 | fable-5.2                  |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
 | fable-5.2-cc               |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | gemini-4-neon              |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |
+| gemini-4-neon-medium-agy   |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | gemini-4-neon-xhigh-agy    |              96 |                    nan |                1 |                   1 |                 nan |           425 | False      |
 | gemma-4-26b                |             425 |                      3 |                3 |                   3 |                   3 |           425 | True       |
 | gpt-4o                     |              60 |                      3 |              nan |                 nan |                   3 |           425 | False      |

@@ -37,6 +37,42 @@
    "ci_hi": 0.8365195008876546
   },
   {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "original",
+   "k": 867,
+   "n": 900,
+   "sr": 0.9633333333333334,
+   "ci_lo": 0.9489543236782648,
+   "ci_hi": 0.9737738736233502
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step1",
+   "k": 82,
+   "n": 90,
+   "sr": 0.9111111111111111,
+   "ci_lo": 0.8342945329953153,
+   "ci_hi": 0.9542695076981025
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step2",
+   "k": 68,
+   "n": 90,
+   "sr": 0.7555555555555555,
+   "ci_lo": 0.6575162878767332,
+   "ci_hi": 0.8326721698516076
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step3",
+   "k": 187,
+   "n": 195,
+   "sr": 0.958974358974359,
+   "ci_lo": 0.9211471841589285,
+   "ci_hi": 0.9790674944451905
+  },
+  {
    "model_key": "gemma-4-26b",
    "step": "original",
    "k": 375,
@@ -323,6 +359,76 @@
    "sr": 0.5,
    "ci_lo": 0.18761630498040816,
    "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 24,
+   "n": 30,
+   "sr": 0.8,
+   "ci_lo": 0.6269430343619583,
+   "ci_hi": 0.9049489287811706
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 23,
+   "n": 30,
+   "sr": 0.7666666666666667,
+   "ci_lo": 0.5907167369328042,
+   "ci_hi": 0.8820761191944214
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step3",
+   "variant": "case",
+   "k": 105,
+   "n": 108,
+   "sr": 0.9722222222222222,
+   "ci_lo": 0.9214966106817739,
+   "ci_hi": 0.9905086601745252
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step3",
+   "variant": "control",
+   "k": 42,
+   "n": 45,
+   "sr": 0.9333333333333333,
+   "ci_lo": 0.8214339791946774,
+   "ci_hi": 0.9770679675793814
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step3",
+   "variant": "core",
+   "k": 34,
+   "n": 36,
+   "sr": 0.9444444444444444,
+   "ci_lo": 0.8185534265532164,
+   "ci_hi": 0.9846300134744463
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "step": "step3",
+   "variant": "extra",
+   "k": 6,
+   "n": 6,
+   "sr": 1.0,
+   "ci_lo": 0.6096657083436265,
+   "ci_hi": 1.0
   },
   {
    "model_key": "gemma-4-26b",
@@ -757,6 +863,14 @@
    "ci_hi": 0.9422191621186038
   },
   {
+   "model_key": "gemini-4-neon-medium-agy",
+   "k": 1204,
+   "n": 1275,
+   "sr": 0.9443137254901961,
+   "ci_lo": 0.9303402349060071,
+   "ci_hi": 0.9556179048864929
+  },
+  {
    "model_key": "gemma-4-26b",
    "k": 505,
    "n": 1275,
@@ -823,6 +937,24 @@
    "sr": 0.9910714285714286,
    "ci_lo": 0.9806586777362798,
    "ci_hi": 0.9959017142415696
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "kind": "action",
+   "k": 532,
+   "n": 603,
+   "sr": 0.8822553897180763,
+   "ci_lo": 0.8540781527633585,
+   "ci_hi": 0.9055930813837731
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "kind": "lookup",
+   "k": 672,
+   "n": 672,
+   "sr": 1.0,
+   "ci_lo": 0.9943160354683559,
+   "ci_hi": 1.0
   },
   {
    "model_key": "gemma-4-26b",
@@ -969,6 +1101,42 @@
    "sr": 0.8777777777777778,
    "ci_lo": 0.7942625751197446,
    "ci_hi": 0.9303638406525853
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "k": 82,
+   "n": 90,
+   "sr": 0.9111111111111111,
+   "ci_lo": 0.8342945329953153,
+   "ci_hi": 0.9542695076981025
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "k": 187,
+   "n": 195,
+   "sr": 0.958974358974359,
+   "ci_lo": 0.9211471841589285,
+   "ci_hi": 0.9790674944451905
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "k": 867,
+   "n": 900,
+   "sr": 0.9633333333333334,
+   "ci_lo": 0.9489543236782648,
+   "ci_hi": 0.9737738736233502
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "k": 68,
+   "n": 90,
+   "sr": 0.7555555555555555,
+   "ci_lo": 0.6575162878767332,
+   "ci_hi": 0.8326721698516076
   },
   {
    "model_key": "gemma-4-26b",
@@ -1617,6 +1785,436 @@
    "sr": 0.3333333333333333,
    "ci_lo": 0.12058381743407343,
    "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task1",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task10",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task3",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task5",
+   "k": 6,
+   "n": 9,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.35420213352505864,
+   "ci_hi": 0.8794161825659264
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task7",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task8",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "base_type": "task9",
+   "k": 5,
+   "n": 9,
+   "sr": 0.5555555555555556,
+   "ci_lo": 0.26665129180087416,
+   "ci_hi": 0.8112214802294544
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task11",
+   "k": 6,
+   "n": 6,
+   "sr": 1.0,
+   "ci_lo": 0.6096657083436265,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task12",
+   "k": 30,
+   "n": 30,
+   "sr": 1.0,
+   "ci_lo": 0.886486605238548,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task13",
+   "k": 5,
+   "n": 6,
+   "sr": 0.8333333333333334,
+   "ci_lo": 0.4364971749742326,
+   "ci_hi": 0.969946630588185
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task14",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task15",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task16",
+   "k": 12,
+   "n": 12,
+   "sr": 1.0,
+   "ci_lo": 0.7575059904469021,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task17",
+   "k": 15,
+   "n": 15,
+   "sr": 1.0,
+   "ci_lo": 0.7961166964035129,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 12,
+   "n": 12,
+   "sr": 1.0,
+   "ci_lo": 0.7575059904469021,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 5,
+   "n": 9,
+   "sr": 0.5555555555555556,
+   "ci_lo": 0.26665129180087416,
+   "ci_hi": 0.8112214802294544
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task26",
+   "k": 39,
+   "n": 42,
+   "sr": 0.9285714285714286,
+   "ci_lo": 0.8099057307586495,
+   "ci_hi": 0.9754095903182838
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "base_type": "task28",
+   "k": 27,
+   "n": 27,
+   "sr": 1.0,
+   "ci_lo": 0.8754449685379289,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task1",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task10",
+   "k": 84,
+   "n": 90,
+   "sr": 0.9333333333333333,
+   "ci_lo": 0.8620990515391679,
+   "ci_hi": 0.9690900724349752
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task2",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task3",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task4",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task5",
+   "k": 84,
+   "n": 90,
+   "sr": 0.9333333333333333,
+   "ci_lo": 0.8620990515391679,
+   "ci_hi": 0.9690900724349752
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task6",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task7",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task8",
+   "k": 83,
+   "n": 90,
+   "sr": 0.9222222222222223,
+   "ci_lo": 0.8480613974425688,
+   "ci_hi": 0.9618151848912118
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "base_type": "task9",
+   "k": 76,
+   "n": 90,
+   "sr": 0.8444444444444444,
+   "ci_lo": 0.7556715464286436,
+   "ci_hi": 0.9050172444225983
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task1",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task10",
+   "k": 5,
+   "n": 9,
+   "sr": 0.5555555555555556,
+   "ci_lo": 0.26665129180087416,
+   "ci_hi": 0.8112214802294544
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task3",
+   "k": 5,
+   "n": 9,
+   "sr": 0.5555555555555556,
+   "ci_lo": 0.26665129180087416,
+   "ci_hi": 0.8112214802294544
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task5",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task7",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task8",
+   "k": 2,
+   "n": 9,
+   "sr": 0.2222222222222222,
+   "ci_lo": 0.06322510654056959,
+   "ci_hi": 0.5474110333077882
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "base_type": "task9",
+   "k": 2,
+   "n": 9,
+   "sr": 0.2222222222222222,
+   "ci_lo": 0.06322510654056959,
+   "ci_hi": 0.5474110333077882
   },
   {
    "model_key": "gemma-4-26b",
@@ -4222,6 +4820,27 @@
    "ci_hi": -0.12948807111216845
   },
   {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "diff_vs_original": -0.05222222222222228,
+   "ci_lo": -0.12974506759678023,
+   "ci_hi": -0.006731529606912666
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "diff_vs_original": -0.20777777777777784,
+   "ci_lo": -0.30637140276716157,
+   "ci_hi": -0.12933207605265704
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "diff_vs_original": -0.004358974358974366,
+   "ci_lo": -0.04360053442052908,
+   "ci_hi": 0.020349121717205612
+  },
+  {
    "model_key": "gemma-4-26b",
    "split": "new_patient",
    "diff_vs_original": -0.07222222222222224,
@@ -4380,6 +4999,38 @@
    "all_runs_correct": 0.8333333333333334,
    "any_run_correct": 0.9333333333333333,
    "flaky": 0.1
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "new_patient",
+   "tasks": 30,
+   "all_runs_correct": 0.8666666666666667,
+   "any_run_correct": 0.9333333333333333,
+   "flaky": 0.06666666666666667
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "novel",
+   "tasks": 65,
+   "all_runs_correct": 0.9384615384615385,
+   "any_run_correct": 0.9692307692307692,
+   "flaky": 0.03076923076923077
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "original",
+   "tasks": 300,
+   "all_runs_correct": 0.92,
+   "any_run_correct": 0.99,
+   "flaky": 0.07
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "split": "reworded",
+   "tasks": 30,
+   "all_runs_correct": 0.6666666666666666,
+   "any_run_correct": 0.8,
+   "flaky": 0.13333333333333333
   },
   {
    "model_key": "gemma-4-26b",
@@ -4587,6 +5238,16 @@
    "cost_basis": "estimated API equivalent (Claude subscription)"
   },
   {
+   "model_key": "gemini-4-neon-medium-agy",
+   "cost_per_task": 0.07979724470588236,
+   "sec_per_task": 26.716893393385643,
+   "steps_per_task": 2.792156862745098,
+   "total_cost": 101.741487,
+   "prompt_tokens": 36091.14431372549,
+   "completion_tokens": 1711.1937254901961,
+   "cost_basis": "estimated API equivalent (Antigravity subscription)"
+  },
+  {
    "model_key": "gemma-4-26b",
    "cost_per_task": 0.000703913725490196,
    "sec_per_task": 3.694105494443108,
@@ -4655,6 +5316,12 @@
    "task_limit_reached": 0
   },
   {
+   "model_key": "gemini-4-neon-medium-agy",
+   "agent_invalid_action": 0,
+   "completed": 1269,
+   "task_limit_reached": 6
+  },
+  {
    "model_key": "gemma-4-26b",
    "agent_invalid_action": 184,
    "completed": 1090,
@@ -4721,6 +5388,16 @@
    "min_runs_reworded": 3.0,
    "tasks_total": 425,
    "complete": false
+  },
+  {
+   "model_key": "gemini-4-neon-medium-agy",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 3.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
   },
   {
    "model_key": "gemini-4-neon-xhigh-agy",

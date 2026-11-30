@@ -7,6 +7,32 @@
   },
   "models": [
     {
+      "key": "gemini-4-neon-medium-agy",
+      "label": "Gemini 4 Neon (Antigravity, medium)",
+      "complete": true,
+      "n": 1275,
+      "passed": 1204,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 867
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 82
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 68
+        },
+        "novel": {
+          "n": 195,
+          "passed": 187
+        }
+      }
+    },
+    {
       "key": "fable-5.2-cc",
       "label": "Claude Fable 5.2 (Claude Code)",
       "complete": true,

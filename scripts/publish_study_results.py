@@ -8,17 +8,21 @@ from psycopg.types.json import Jsonb
 
 from scripts.publish_runs import MODEL_SQL, SCHEMA, STANFORD_MRN, api, local_cursor, token
 from scripts.steps12_release import project
-from scripts.study_results import ROOT, inputs, load_series
+from scripts.study_results import NEON_MEDIUM, ROOT, inputs, load_series
 from scripts.synth_patients import ranges, resources
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--model", help="Publish only this configuration from the score snapshot")
     args = parser.parse_args()
     tasks, labels = inputs()
     registry = json.loads((ROOT / "ucla/models.json").read_bytes())
     snapshot = json.loads((ROOT / "webapp/src/data/study-results.json").read_bytes())
+    models = [m for m in snapshot["models"] if not args.model or m["key"] == args.model]
+    if not models:
+        parser.error("Model is absent from the study snapshot")
     manifest = defaultdict(dict)
     for key, tid, rep_split, rep, correct, status, _exception in json.loads((ROOT / "webapp/src/data/study-scores.json").read_bytes())[1:]:
         if (tid, rep) in manifest[key]:
@@ -31,7 +35,7 @@ def main():
     hosted = {r["id"]: r["eval_mrn"] for r in api(f"SELECT t.id,t.eval_mrn FROM {SCHEMA}.tasks t JOIN {SCHEMA}.synthetic_cohort c ON c.mrn=t.eval_mrn", tok, True)}
     if any(mrn not in charts or tasks[tid]["eval_MRN"] != mrn for tid, mrn in hosted.items()):
         raise ValueError("Hosted synthetic chart membership differs from local tasks")
-    for model in snapshot["models"]:
+    for model in models:
         key = model["key"]
         available = load_series(key, tasks)
         records = {pair: available[pair] for pair in manifest[key]}
@@ -53,7 +57,9 @@ def main():
             for rid in additions[start:start + 50]:
                 r = desired[rid]
                 mrn = hosted[r["task_id"]]
-                p = project(r, mrn, charts[mrn])
+                # The UCLA no-lesson runs also belong to the memory experiment, outside clinical review.
+                p = (dict(evidence="score_only", steps=[], result=None) if key == NEON_MEDIUM
+                     else project(r, mrn, charts[mrn]))
                 if STANFORD_MRN.search(json.dumps(p)):
                     p.update(evidence="score_only", steps=[], result=None)
                 counts[p["evidence"]] += 1

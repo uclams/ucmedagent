@@ -5,8 +5,10 @@ import json
 from datetime import datetime, timezone
 from statistics import median
 
+import numpy as np
+
 from scripts.astra_findings import glucose_value_matches
-from scripts.study_results import DIRECTORIES, ROOT, inputs, load_series
+from scripts.study_results import DIRECTORIES, ROOT, SPLITS, inputs, load_series
 
 DATA = ROOT / "webapp/src/data"
 METRICS = ROOT / "outputs/metrics"
@@ -16,6 +18,41 @@ NEON = "gemini-4-neon-xhigh-agy"
 def csv_rows(name):
     with (METRICS / name).open() as f:
         return list(csv.DictReader(f))
+
+
+def compare_leaders(models, by_model, tasks):
+    """Exploratory paired task bootstrap comparing the two highest complete strict scores."""
+    leader, runner_up = sorted((m for m in models if m["complete"]), key=lambda m: -m["passed"])[:2]
+    a, b = by_model[leader["key"]], by_model[runner_up["key"]]
+    rng = np.random.default_rng(20261130)
+    draws = 50_000
+    total_draws = np.zeros(draws)
+    total_runs = 0
+    total_gain = 0
+
+    def interval(gain, n, samples):
+        return dict(delta_pp=round(100 * gain / n, 2),
+                    ci_pp=np.round(np.quantile(100 * samples / n, [0.025, 0.975]), 2).tolist())
+
+    strata = {}
+    for split in SPLITS:
+        tids = sorted(tid for tid, t in tasks.items() if t["split"] == split)
+        diffs = np.array([sum(int(a[tid, i]) - int(b[tid, i]) for i in (1, 2, 3)) for tid in tids])
+        samples = np.concatenate([rng.choice(diffs, size=(1000, len(tids))).sum(axis=1)
+                                  for _ in range(draws // 1000)])
+        n, gain = 3 * len(tids), int(diffs.sum())
+        strata[split] = interval(gain, n, samples)
+        total_draws += samples
+        total_runs += n
+        total_gain += gain
+    orders = [(tid, i) for tid, t in tasks.items() if t["split"] == "novel" and t["base_type"] == "task26"
+              for i in (1, 2, 3)]
+    repeatable = {k: sum(all(series[tid, i] for i in (1, 2, 3)) for tid in tasks)
+                  for k, series in (("leader", a), ("runner_up", b))}
+    return dict(leader=leader["label"], runner_up=runner_up["label"],
+                all=interval(total_gain, total_runs, total_draws), splits=strata,
+                repeatable=dict(tasks=len(tasks), **repeatable),
+                drug_orders=dict(n=len(orders), leader=sum(a[k] for k in orders), runner_up=sum(b[k] for k in orders)))
 
 
 def review_snapshot():
@@ -143,6 +180,7 @@ def main():
                 raise ValueError(f"Sensitivity denominator differs for {key}/{split}")
             sensitivity.append(dict(key=key, split=split, **row))
     result = {"sensitivity": sensitivity, "glucose": glucose, "full": full, "neon": sample,
+              "leaders": compare_leaders(study["models"], by_model, tasks),
               "weight": weights, "review": {**reviews, **totals, "as_of": review["as_of"]}}
     (DATA / "study-analysis.json").write_text(json.dumps(result, indent=2) + "\n")
 

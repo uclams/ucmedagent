@@ -57,6 +57,22 @@
   ],
   "full": [
     {
+      "key": "gemini-4-neon-medium-agy",
+      "label": "Gemini 4 Neon (Antigravity, medium)",
+      "matched": 91,
+      "step3_all_three": 61,
+      "step3_tasks": 65,
+      "step3_lo": 0.912821,
+      "step3_hi": 0.994872,
+      "mean_s": 26.7,
+      "cost_usd": 101.74,
+      "cost_basis": "estimated API equivalent (Antigravity subscription)",
+      "paged": 250,
+      "passed_paged": 238,
+      "other": 650,
+      "passed_other": 629
+    },
+    {
       "key": "fable-5.2-cc",
       "label": "Claude Fable 5.2 (Claude Code)",
       "matched": 83,
@@ -179,16 +195,67 @@
     "latest_finish": "2026-11-30T02:07:23+00:00",
     "estimated_api_usd": 21.76
   },
+  "leaders": {
+    "leader": "Gemini 4 Neon (Antigravity, medium)",
+    "runner_up": "Claude Fable 5.2 (Claude Code)",
+    "all": {
+      "delta_pp": 1.49,
+      "ci_pp": [
+        -0.55,
+        3.61
+      ]
+    },
+    "splits": {
+      "original": {
+        "delta_pp": -0.44,
+        "ci_pp": [
+          -2.0,
+          1.11
+        ]
+      },
+      "new_patient": {
+        "delta_pp": 0.0,
+        "ci_pp": [
+          -3.33,
+          3.33
+        ]
+      },
+      "reworded": {
+        "delta_pp": -12.22,
+        "ci_pp": [
+          -25.56,
+          1.11
+        ]
+      },
+      "novel": {
+        "delta_pp": 17.44,
+        "ci_pp": [
+          7.69,
+          27.69
+        ]
+      }
+    },
+    "repeatable": {
+      "tasks": 425,
+      "leader": 383,
+      "runner_up": 386
+    },
+    "drug_orders": {
+      "n": 42,
+      "leader": 39,
+      "runner_up": 15
+    }
+  },
   "weight": {
-    "unitless": 42,
-    "bare_posts": 42,
-    "unitless_passed": 0,
-    "explicit": 21,
-    "explicit_passed": 17
+    "unitless": 48,
+    "bare_posts": 46,
+    "unitless_passed": 2,
+    "explicit": 24,
+    "explicit_passed": 20
   },
   "review": {
     "reviewed": 288,
-    "hosted": 1365,
+    "hosted": 1560,
     "reviewable": 1078,
     "needs_second": 51,
     "reviewed_models": 3,
@@ -198,6 +265,6 @@
     "harmless": 37,
     "needs_correction": 70,
     "potentially_harmful": 60,
-    "as_of": "2026-11-30T02:09:38+00:00"
+    "as_of": "2026-11-30T21:29:42+00:00"
   }
 }

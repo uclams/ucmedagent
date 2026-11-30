@@ -12,6 +12,7 @@ import numpy as np
 from scripts.memory_experiment import (ARMS, MODELS, PRIVATE, REPS, ROOT, SEED, STUDY,
                                       bank_for, checked_plan, digest, jobs, read, run_file,
                                       save, system_prompt, tasks, verify_receipt)
+from scripts.study_results import NEON_MEDIUM
 from ucla.agent_loop import FHIR_API_BASE, build_prompt
 from ucla.refsol_loader import grade, refsol, results_from_history, ucla_graders
 
@@ -93,10 +94,47 @@ def audit(cases, plan, banks):
     return checked
 
 
+def save_hosted_memory(summary, public_rows):
+    """Join the separate Neon replication to its frozen held-out pairs for the website."""
+    metrics = ROOT / "outputs/metrics"
+    neon = read(metrics / "memory_study_neon_medium.json")
+    same_protocol = ("plan_hash", "training_tasks", "held_out_tasks", "training_patients",
+                     "held_out_patients", "repetitions", "bootstrap_draws")
+    if neon["model"] != NEON_MEDIUM or neon["effort"] != "medium" or any(neon[k] != summary[k] for k in same_protocol):
+        raise ValueError("Neon replication does not match the primary held-out protocol")
+
+    expected = {(tid, split, rep) for m, tid, split, rep, _, _ in public_rows[1:] if m == summary["primary"]}
+    cases = tasks()
+    seen, pairs, observations = set(), [], []
+    with (metrics / "memory_pairs_neon_medium.csv").open() as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != public_rows[0]:
+            raise ValueError("Unexpected columns in the Neon pairs export")
+        for r in reader:
+            tid, split, rep = key = (r["task_id"], r["split"], int(r["repetition"]))
+            if r["model"] != NEON_MEDIUM or key not in expected or key in seen:
+                raise ValueError(f"Unexpected Neon pair {key}")
+            seen.add(key)
+            a, b = ({"true": True, "false": False}[r[field]] for field in ("baseline_correct", "memory_correct"))
+            observations.append(dict(task=tid, patient=cases[tid]["eval_MRN"], split=split, baseline=a, memory=b))
+            pairs.append([NEON_MEDIUM, tid, split, rep, a, b])
+    if seen != expected or len(seen) * 2 != neon["verified"]:
+        raise ValueError("Missing Neon held-out pairs")
+    for split in SPLITS:
+        rows = [r for r in observations if split == "all" or r["split"] == split]
+        if paired_summary(rows) != neon["strata"][split]:
+            raise ValueError(f"Neon paired summary differs from exported scores for {split}")
+    models = {**summary["models"], NEON_MEDIUM: dict(label=neon["label"], strata=neon["strata"],
+                                                     arms=neon["arms"], training=neon["lesson_generation"])}
+    hosted = dict(summary, models=models, verified=summary["verified"] + neon["verified"],
+                  finished_at=max(summary["finished_at"], neon["finished_at"]))
+    save(ROOT / "webapp/src/data/memory-study.json", hosted)
+    save(ROOT / "webapp/src/data/memory-pairs.json", public_rows + pairs)
+
+
 def save_report(summary, public_rows):
     output = ROOT / "outputs/metrics"
-    save(ROOT / "webapp/src/data/memory-study.json", summary)
-    save(ROOT / "webapp/src/data/memory-pairs.json", public_rows)
+    save_hosted_memory(summary, public_rows)
     buf = io.StringIO()
     csv.writer(buf, lineterminator="\n").writerows(
         [[str(x).lower() if isinstance(x, bool) else x for x in row] for row in public_rows])

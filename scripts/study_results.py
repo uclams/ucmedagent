@@ -6,19 +6,49 @@ import csv
 import json
 import os
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = ("original", "new_patient", "reworded", "novel")
+NEON_MEDIUM = "gemini-4-neon-medium-agy"
 DIRECTORIES = {
     "gpt-6.2-astra-medium-codex": ("astra-medium", "GPT-6.2 Astra (Codex, medium)"),
     "gpt-6.2-sol-medium-codex": ("sol-medium", "GPT-6.2 Sol (Codex, medium)"),
     "gemini-4-neon-xhigh-agy": ("neon-xhigh", "Gemini 4 Neon (Antigravity, extra high)"),
+    NEON_MEDIUM: ("neon-medium", "Gemini 4 Neon (Antigravity, medium)"),
 }
 
 
+@lru_cache(maxsize=1)
+def manifest_membership(path):
+    """Pin downstream tables to the same score export while other experiments continue running."""
+    return {(key, tid, rep) for key, tid, _, rep, *_ in json.loads(Path(path).read_bytes())[1:]}
+
+
+def neon_medium_baseline():
+    raw = ROOT / "outputs/raw"
+    experiment = raw / "ucla-memory-v1-neon-medium"
+    sources = (("original", raw / "neon-medium/runs"), ("training", experiment / "training/runs"),
+               ("baseline", experiment / "evaluation/baseline"))
+    for phase, folder in sources:
+        for path in sorted(folder.glob("*.json")):
+            row = json.loads(path.read_bytes())
+            meta = row.get("experiment", {})
+            params = row["model_params"]
+            if (params.get("effort") != "medium" or params.get("model_slug") != "gemini-4-neon-medium"
+                    or (phase == "original" and (meta or row["split"] != "original"))
+                    or (phase != "original" and (meta.get("study") != experiment.name or row["split"] == "original"))
+                    or (phase == "training" and (meta.get("phase") != "training" or "arm" in meta))
+                    or (phase == "baseline" and meta.get("arm") != "baseline")):
+                raise ValueError(f"Unexpected Neon medium baseline provenance in {path.name}")
+            yield row
+
+
 def load_series(model, tasks, source_file=None):
-    if model in DIRECTORIES and source_file is None:
+    if model == NEON_MEDIUM and source_file is None:
+        records = neon_medium_baseline()
+    elif model in DIRECTORIES and source_file is None:
         folder = ROOT / "outputs/raw" / DIRECTORIES[model][0] / "runs"
         records = (json.loads(p.read_bytes()) for p in sorted(folder.glob("*.json")))
     else:
@@ -27,8 +57,12 @@ def load_series(model, tasks, source_file=None):
             return {}
         records = (json.loads(line) for line in path.open() if line.strip())
     latest = {}
+    manifest = os.environ.get("STUDY_SCORE_MANIFEST")
+    membership = manifest_membership(manifest) if manifest else None
     cutoff = float(os.environ.get("STUDY_CUTOFF", "inf"))
     for r in records:
+        if membership is not None and (model, r["task_id"], r["run"]) not in membership:
+            continue
         if isinstance(r.get("finished_at"), (int, float)) and r["finished_at"] > cutoff:
             continue
         task = tasks.get(r["task_id"])
@@ -38,7 +72,10 @@ def load_series(model, tasks, source_file=None):
             continue  # Retired task wording can share a task ID with its successor.
         if r["model_key"] != model or r["split"] != task["split"] or not isinstance(r["correct"], bool):
             raise ValueError(f"Unexpected record for {model}, {task['id']}")
-        latest[r["task_id"], r["run"]] = r
+        pair = r["task_id"], r["run"]
+        if model == NEON_MEDIUM and pair in latest:
+            raise ValueError(f"Duplicate Neon medium baseline for {pair}")
+        latest[pair] = r
     return latest
 
 
@@ -48,7 +85,7 @@ def reporting_models():
         codex = key.endswith("-codex")
         registry[key] = dict(label=label, group="frontier", openrouter_id=None,
                              backend="codex" if codex else "antigravity",
-                             params={"effort": "medium" if codex else "xhigh"})
+                             params={"effort": "xhigh" if key == "gemini-4-neon-xhigh-agy" else "medium"})
     return registry
 
 

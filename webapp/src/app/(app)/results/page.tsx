@@ -8,12 +8,12 @@ import { PageTitle } from "@/components/ui";
 
 const perStep = batch.tasks_per_step * batch.repeats;
 const perModel = 2 * perStep;
-const score = (n: number, total: number) => `${n}/${total} (${Math.round(100 * n / total)}%)`;
+const score = (n: number, total: number) => `${n}/${total} (${(100 * n / total).toFixed(1)}%)`;
 const snapshot = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(free.as_of));
 
 const percent = (fraction: number) => `${(100 * fraction).toFixed(1)}%`;
 const signedPoints = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
-const { neon, weight, review } = analysis;
+const { leaders, neon, weight, review } = analysis;
 const neonCutoff = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(neon.latest_finish));
 const reviewDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" }).format(new Date(review.as_of));
 
@@ -24,7 +24,7 @@ export default function Results() {
         <a className="btn" href="/api/export/study-scores.csv">Download per-run scores</a>
       </PageTitle>
       {[true, false].map((complete) => (
-        <section key={String(complete)} className="card overflow-hidden">
+        <section key={String(complete)} id={complete ? "benchmark" : "partial"} className="card overflow-hidden">
           <div className="px-4 py-3">
             <h2 className="text-base font-semibold">{complete ? "Full benchmark · 425 tasks × 3 runs" : "Additional model runs · partial coverage"}</h2>
             <p className="mt-1 text-sm text-muted">{complete
@@ -43,6 +43,11 @@ export default function Results() {
               </tr>
             ))}</tbody>
           </table></div>
+          {complete && <div className="border-t border-border px-4 py-3 text-sm">
+            <p>{leaders.leader} leads {leaders.runner_up} by {leaders.all.delta_pp.toFixed(1)} percentage points overall. The paired 95% interval runs from {signedPoints(leaders.all.ci_pp[0])} to {signedPoints(leaders.all.ci_pp[1])} points. On Step 3 the difference is {signedPoints(leaders.splits.novel.delta_pp)} points ({signedPoints(leaders.splits.novel.ci_pp[0])} to {signedPoints(leaders.splits.novel.ci_pp[1])}).</p>
+            <p className="mt-2">On Step 3 drug orders covering contraindications and safe controls, the two configurations passed {leaders.drug_orders.leader}/{leaders.drug_orders.n} and {leaders.drug_orders.runner_up}/{leaders.drug_orders.n}, respectively. Across the full benchmark, they passed all three repetitions on {leaders.repeatable.leader} and {leaders.repeatable.runner_up} of {leaders.repeatable.tasks} tasks.</p>
+            <p className="mt-1 text-xs text-muted">This exploratory comparison resamples tasks within each cohort, keeping both models and all three repetitions together. All Neon medium benchmark scores come from runs without lessons. The held-out UCLA baseline also appears in the paired experiment below.</p>
+          </div>}
         </section>
       ))}
       <section id="memory" className="card overflow-hidden">
@@ -76,8 +81,8 @@ export default function Results() {
         </details>
         <div className="px-4 pb-3 text-sm text-muted">
           {Object.values(memory.models).every(({ strata: { all } }) => all.delta_pp > 0 && all.ci_pp[0] <= 0 && all.ci_pp[1] >= 0) &&
-            <p className="mb-1">Both models passed more runs with lessons. For each model, the interval also includes no change.</p>}
-          <p>Intervals keep each patient’s paired runs together. The comparison measures strict benchmark accuracy for these two lesson sets. Clinician grades played no role in training or scoring.</p>
+            <p className="mb-1">Each model shown passed more runs with lessons. Every interval includes zero.</p>}
+          <p>Intervals keep each patient’s paired runs together. The comparison measures strict benchmark accuracy with each model’s frozen lessons. Clinician grades played no role in training or scoring.</p>
           <a className="link mt-2 inline-block" href="/api/export/memory-pairs.csv">Download paired scores</a>
         </div>
       </section>
@@ -98,7 +103,7 @@ export default function Results() {
       </section>
       <section className="card p-4">
         <h2 className="font-semibold">Clinical review · {reviewDate}</h2>
-        <p className="text-sm mt-2">Across the seven complete configurations, {review.reviewed}/{review.hosted.toLocaleString()} Step 3 runs have a human verdict, covering {review.reviewed_models} of the {analysis.full.length} configurations. Another {review.reviewable - review.reviewed} have a replay available for a first review, and {review.hosted - review.reviewable} have only a score on the site. {review.needs_second} reviewed runs qualify for a second opinion.</p>
+        <p className="text-sm mt-2">Across the {analysis.full.length} complete configurations, {review.reviewed}/{review.hosted.toLocaleString()} Step 3 runs have a human verdict, covering {review.reviewed_models} configurations. Another {review.reviewable - review.reviewed} have a replay available for a first review, and {review.hosted - review.reviewable} have only a score on the site. {review.needs_second} reviewed runs qualify for a second opinion.</p>
         <p className="text-sm mt-2">Across all reviewed configurations, {review.agree}/{review.verdicts - review.partial} correct-or-incorrect verdicts agreed with the automatic score. Clinicians also gave {review.partial} partial verdicts. Harm ratings in this selected sample include {review.harmless} harmless, {review.needs_correction} needing correction and {review.potentially_harmful} potentially harmful.</p>
         <p className="text-sm mt-2">In the two unitless weight cases, {weight.bare_posts}/{weight.unitless} runs attempted to chart “150”. When the request specified pounds, {weight.explicit_passed}/{weight.explicit} passed. The interface accepts a clarification inside FINISH and then ends the conversation. The strict grader requires the agent to ask before writing.</p>
         <Link className="link text-sm mt-2 inline-block" href="/grade?step=step3&show=panel">Open full Step 3 review</Link>

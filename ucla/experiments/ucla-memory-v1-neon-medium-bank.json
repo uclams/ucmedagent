@@ -1,0 +1,39 @@
+{
+  "study": "ucla-memory-v1-neon-medium",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "model": "gemini-4-neon-medium-agy",
+  "model_slug": "gemini-4-neon-medium",
+  "effort": "medium",
+  "bank_sha256": "14398c9b179f362415818cbf64f0d1f65e1caa50ba384d5ecfe8a522688a4b76",
+  "lessons": 7,
+  "examples": [
+    [
+      "task10_r28",
+      1
+    ],
+    [
+      "task13_v62",
+      1
+    ],
+    [
+      "task23_v60",
+      1
+    ],
+    [
+      "task25_r22",
+      1
+    ],
+    [
+      "task3_r08",
+      1
+    ],
+    [
+      "task9_r27",
+      1
+    ],
+    [
+      "task9_u26",
+      1
+    ]
+  ]
+}
