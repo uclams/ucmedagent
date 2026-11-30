@@ -1,0 +1,203 @@
+{
+  "sensitivity": [
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "split": "new_patient",
+      "runs": 90,
+      "strict": 55,
+      "mg_k_runs": 18,
+      "level1_format_fix": 55,
+      "level2_plus_synonyms": 55,
+      "level3_orders_only": 67
+    },
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "split": "reworded",
+      "runs": 90,
+      "strict": 59,
+      "mg_k_runs": 18,
+      "level1_format_fix": 59,
+      "level2_plus_synonyms": 59,
+      "level3_orders_only": 65
+    },
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "split": "new_patient",
+      "runs": 90,
+      "strict": 59,
+      "mg_k_runs": 18,
+      "level1_format_fix": 59,
+      "level2_plus_synonyms": 59,
+      "level3_orders_only": 71
+    },
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "split": "reworded",
+      "runs": 90,
+      "strict": 58,
+      "mg_k_runs": 18,
+      "level1_format_fix": 58,
+      "level2_plus_synonyms": 58,
+      "level3_orders_only": 64
+    }
+  ],
+  "glucose": [
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "runs": 90,
+      "strict": 0,
+      "numeric_with_units": 90
+    },
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "runs": 90,
+      "strict": 0,
+      "numeric_with_units": 90
+    }
+  ],
+  "full": [
+    {
+      "key": "fable-5.2-cc",
+      "label": "Claude Fable 5.2 (Claude Code)",
+      "matched": 83,
+      "step3_all_three": 51,
+      "step3_tasks": 65,
+      "step3_lo": 0.676923,
+      "step3_hi": 0.876923,
+      "mean_s": 4.7,
+      "cost_usd": 276.93,
+      "cost_basis": "estimated API equivalent (Claude subscription)",
+      "paged": 156,
+      "passed_paged": 134,
+      "other": 744,
+      "passed_other": 737
+    },
+    {
+      "key": "opus-5.5-cc",
+      "label": "Claude Opus 5.5 (Claude Code)",
+      "matched": 83,
+      "step3_all_three": 47,
+      "step3_tasks": 65,
+      "step3_lo": 0.676923,
+      "step3_hi": 0.861538,
+      "mean_s": 9.9,
+      "cost_usd": 122.48,
+      "cost_basis": "estimated API equivalent (Claude subscription)",
+      "paged": 139,
+      "passed_paged": 91,
+      "other": 761,
+      "passed_other": 747
+    },
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "label": "GPT-6.2 Sol (Codex, medium)",
+      "matched": 75,
+      "step3_all_three": 48,
+      "step3_tasks": 65,
+      "step3_lo": 0.630769,
+      "step3_hi": 0.846154,
+      "mean_s": 9.5,
+      "cost_usd": 13.21,
+      "cost_basis": "estimated API equivalent (Codex subscription)",
+      "paged": 108,
+      "passed_paged": 0,
+      "other": 792,
+      "passed_other": 599
+    },
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "label": "GPT-6.2 Astra (Codex, medium)",
+      "matched": 75,
+      "step3_all_three": 47,
+      "step3_tasks": 65,
+      "step3_lo": 0.661538,
+      "step3_hi": 0.861538,
+      "mean_s": 9.7,
+      "cost_usd": 42.93,
+      "cost_basis": "estimated API equivalent (Codex subscription)",
+      "paged": 20,
+      "passed_paged": 0,
+      "other": 880,
+      "passed_other": 581
+    },
+    {
+      "key": "haiku-5.5-cc",
+      "label": "Claude Haiku 5.5 (Claude Code)",
+      "matched": 70,
+      "step3_all_three": 38,
+      "step3_tasks": 65,
+      "step3_lo": 0.564103,
+      "step3_hi": 0.769231,
+      "mean_s": 7.4,
+      "cost_usd": 4.04,
+      "cost_basis": "estimated API equivalent (Claude subscription)",
+      "paged": 131,
+      "passed_paged": 14,
+      "other": 769,
+      "passed_other": 581
+    },
+    {
+      "key": "llama-3.3-70b",
+      "label": "Llama 3.3 70B",
+      "matched": 46,
+      "step3_all_three": 24,
+      "step3_tasks": 65,
+      "step3_lo": 0.292308,
+      "step3_hi": 0.523077,
+      "mean_s": 4.5,
+      "cost_usd": 2.71,
+      "cost_basis": "billed (OpenRouter)",
+      "paged": 9,
+      "passed_paged": 0,
+      "other": 891,
+      "passed_other": 447
+    },
+    {
+      "key": "gemma-4-26b",
+      "label": "Gemma 4 26B",
+      "matched": 37,
+      "step3_all_three": 16,
+      "step3_tasks": 65,
+      "step3_lo": 0.235897,
+      "step3_hi": 0.441026,
+      "mean_s": 3.7,
+      "cost_usd": 0.9,
+      "cost_basis": "billed (OpenRouter)",
+      "paged": 101,
+      "passed_paged": 26,
+      "other": 799,
+      "passed_other": 349
+    }
+  ],
+  "neon": {
+    "key": "gemini-4-neon-xhigh-agy",
+    "planned": 1095,
+    "n": 96,
+    "passed": 90,
+    "tasks": 96,
+    "median_s": 74.2,
+    "latest_finish": "2026-11-30T02:07:23+00:00",
+    "estimated_api_usd": 21.76
+  },
+  "weight": {
+    "unitless": 42,
+    "bare_posts": 42,
+    "unitless_passed": 0,
+    "explicit": 21,
+    "explicit_passed": 17
+  },
+  "review": {
+    "reviewed": 288,
+    "hosted": 1365,
+    "reviewable": 1078,
+    "needs_second": 51,
+    "reviewed_models": 3,
+    "agree": 335,
+    "partial": 35,
+    "verdicts": 410,
+    "harmless": 37,
+    "needs_correction": 70,
+    "potentially_harmful": 60,
+    "as_of": "2026-11-30T02:09:38+00:00"
+  }
+}

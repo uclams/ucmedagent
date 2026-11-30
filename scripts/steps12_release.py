@@ -160,16 +160,21 @@ def merge_local(groups):
 def scheduler_snapshot():
     files = sorted((ROOT / "outputs/free-scheduler/runs").glob("*/*.json"))
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    splits, models, patients = Counter(), set(), set()
+    splits, passed, models, patients = Counter(), Counter(), set(), set()
+    seen = set()
     total = Decimal(0)
     for f in files:
         r = json.loads(f.read_text())
+        identity = (r["model"], r["task_id"], r["run"])
+        need(identity not in seen and isinstance(r.get("correct"), bool) and r["status"] != "model_error", "Invalid free-series outcome")
+        seen.add(identity)
         splits[r["split"]] += 1
+        passed[r["split"]] += int(r["correct"])
         models.add(r["model"])
         patients.add(r["eval_MRN"])
         total += cost([r])
     need(set(splits) <= {"new_patient", "novel", "supplemental_glucose"} and files, "Unrecognized free-run cohort")
-    return dict(as_of=stamp, splits=dict(splits), total=len(files), models=len(models), patients=len(patients), cost_usd=float(total))
+    return dict(as_of=stamp, splits=dict(splits), passed=dict(passed), total=len(files), models=len(models), patients=len(patients), cost_usd=float(total))
 
 
 def build():

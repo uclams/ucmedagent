@@ -22,6 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.io_formats import kind_of  # noqa: E402
+from scripts.study_results import DIRECTORIES, inputs, load_series, reporting_models  # noqa: E402
 
 OUT = ROOT / "outputs" / "metrics"
 SPLITS = ["original", "new_patient", "reworded", "novel"]
@@ -48,52 +49,30 @@ def newcombe(k1, n1, k2, n2):
 
 
 def load_runs(include_reference: bool) -> pd.DataFrame:
-    tasks = {t["id"]: t for t in json.loads((ROOT / "ucla/tasks/combined_340.json").read_text())}
-    rows, retired, ungraded = [], 0, {}
-    for p in sorted((ROOT / "outputs/runs").glob("*.jsonl")):
-        if any(t in p.name for t in (".smoke", ".dbg", ".test")):
-            continue
-        for line in p.read_text().splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            if r["model_key"] == "reference" and not include_reference:
-                continue
-            if r["task_id"] not in tasks:  # run of a task that is no longer in the task set (e.g. Step 3 v1)
-                retired += 1
-                continue
-            if r.get("graded") is False:  # recorded with run.py --no-grade; scripts/regrade.py grades it
-                ungraded[p.name] = ungraded.get(p.name, 0) + 1
-                continue
-            t = tasks[r["task_id"]]
-            tags = t.get("variant_tags", [])
-            step = next((g for g in tags if g in ("step1", "step2", "step3")), "original" if t.get("split", "original") == "original" else "")
+    tasks, labels = inputs()
+    sources = [(key, None) for key in labels]
+    if include_reference:
+        sources.append(("reference", None))
+    for path in sorted((ROOT / "outputs/runs").glob("*.pilot.jsonl")):
+        sources.append((path.name.removesuffix(".pilot.jsonl"), path))
+    rows = []
+    for key, path in sources:
+        for (tid, rep), r in load_series(key, tasks, path).items():
+            task = tasks[tid]
+            tags = task.get("variant_tags", [])
+            step = next((g for g in tags if g in ("step1", "step2", "step3")), "original" if task["split"] == "original" else "")
             variant = next((g for g in tags if g in ("A_team", "B_abbrev", "C_identifier", "core", "control", "case", "extra")), "")
-            rows.append({"step": step, "variant": variant,
-                "file": p.name, "model_key": r["model_key"], "task_id": r["task_id"], "run": r["run"],
-                "split": t.get("split", r.get("split", "original")), "base_type": r["task_id"].split("_")[0],
-                "kind": kind_of(r["task_id"]), "correct": bool(r["correct"]), "status": r["status"],
-                "cost_usd": r["totals"]["cost_usd"], "wall_s": r.get("wall_s", 0.0), "n_steps": r["totals"]["n_steps"],
-                "prompt_tokens": r["totals"]["prompt_tokens"], "completion_tokens": r["totals"]["completion_tokens"],
-                "pilot": ".pilot" in p.name,
-            })
-    if retired:
-        print(f"skipped {retired} run records of tasks no longer in the task set")
-    if ungraded:
-        print("skipped ungraded runs (grade them with scripts/regrade.py):", ", ".join(f"{k} {v}" for k, v in ungraded.items()))
-    df = pd.DataFrame(rows)
-    if df.empty:
-        return df
-    # One record per (file, task, run): a retried run appends a new line, so keep the latest non-error attempt.
-    # Runs that only ever hit an API error (model_error: credits, rate limits) are infrastructure failures, not model
-    # answers; they are dropped here and listed in the status table instead.
-    df["_err"] = df.status == "model_error"
-    df = df.reset_index().sort_values(["_err", "index"], ascending=[False, True])
-    df = df.drop_duplicates(["file", "model_key", "task_id", "run"], keep="last").sort_values("index").drop(columns=["index"])
-    errors = int(df._err.sum())
-    if errors:
-        print(f"excluded {errors} runs that only hit API errors (model_error)")
-    return df[~df._err].drop(columns=["_err"])
+            totals = r["totals"]
+            cost = totals["cost_usd"]
+            if key in DIRECTORIES and key.endswith("-codex"):
+                cost = sum(s["meta"]["api_estimate_usd"] for s in r["steps"])
+            rows.append({"step": step, "variant": variant, "file": path.name if path else key + ".jsonl",
+                         "model_key": key, "task_id": tid, "run": rep, "split": task["split"],
+                         "base_type": task["base_type"], "kind": kind_of(tid), "correct": r["correct"],
+                         "status": r["status"], "cost_usd": cost, "wall_s": r.get("wall_s", 0.0),
+                         "n_steps": totals["n_steps"], "prompt_tokens": totals["prompt_tokens"],
+                         "completion_tokens": totals["completion_tokens"], "pilot": path is not None})
+    return pd.DataFrame(rows)
 
 
 def sr_table(df, by):
@@ -214,13 +193,13 @@ def main():
         return
     if not a.include_pilot:
         df = df[~df.pilot]
-    # Cross-model tables use only models with at least one run of every task; partial models are reported separately.
+    # Cross-model tables use only models with all three repetitions of every frozen task; partial models are reported separately.
     n_tasks = len(json.loads((ROOT / "ucla/tasks/combined_340.json").read_text()))
     runs_per = df.groupby(["model_key", "split", "task_id"]).run.nunique().reset_index()
     cov = (runs_per.groupby("model_key").agg(tasks_covered=("task_id", "nunique")).reset_index()
            .merge(runs_per.pivot_table(index="model_key", columns="split", values="run", aggfunc="min").add_prefix("min_runs_").reset_index(), on="model_key"))
     cov["tasks_total"] = n_tasks
-    cov["complete"] = cov.tasks_covered == n_tasks
+    cov["complete"] = (cov.tasks_covered == n_tasks) & cov.filter(like="min_runs_").eq(3).all(axis=1)
     agree, disagree = manual_agreement(df, a.manual)
     partial = df[df.model_key.isin(cov[~cov.complete].model_key)]
     df = df[df.model_key.isin(cov[cov.complete].model_key)]
@@ -243,10 +222,14 @@ def main():
     t5 = df.groupby("model_key").agg(cost_per_task=("cost_usd", "mean"), sec_per_task=("wall_s", "mean"),
                                      steps_per_task=("n_steps", "mean"), total_cost=("cost_usd", "sum"),
                                      prompt_tokens=("prompt_tokens", "mean"), completion_tokens=("completion_tokens", "mean")).reset_index()
-    # Claude Code runs on a Claude subscription are not billed per token; their cost_usd is an API list-price estimate.
-    backends = {k: v.get("backend") for k, v in json.loads((ROOT / "ucla/models.json").read_text()).items()}
-    t5["cost_basis"] = t5.model_key.map(lambda k: "estimated at API list price (Claude subscription)"
-                                        if backends.get(k) == "claude-code" else "billed (OpenRouter)")
+    registry = reporting_models()
+    cost_basis = {
+        "claude-code": "estimated API equivalent (Claude subscription)",
+        "codex": "estimated API equivalent (Codex subscription)",
+        "antigravity": "estimated API equivalent (Antigravity subscription)",
+        "local": "local inference; API charges do not apply",
+    }
+    t5["cost_basis"] = [cost_basis.get(registry.get(k, {}).get("backend"), "billed (OpenRouter)") for k in t5.model_key]
     status = df.pivot_table(index="model_key", columns="status", values="task_id", aggfunc="count", fill_value=0).reset_index()
     t_step = sr_table(df[df.step != ""], ["model_key", "step"])
     t_var = sr_table(df[df.variant != ""], ["model_key", "step", "variant"])

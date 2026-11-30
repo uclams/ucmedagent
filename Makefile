@@ -28,10 +28,15 @@ validate-all: ## Validate all 425 tasks (300 original + 125 UCLA) against local 
 reference-runs: ## Rebuild grader-expected reference trajectories (outputs/runs/reference.jsonl)
 	$(PY) scripts/reference_runs.py
 
+analyze: export STUDY_CUTOFF := $(shell date +%s)
 analyze: ## Recompute metrics, figures, facts.json, methods_facts.md, and PowerPoint deck
+	$(PY) -m scripts.study_results
 	$(PY) scripts/metrics.py
+	$(PY) scripts/robustness.py
+	$(PY) -m scripts.study_synthesis
 	$(PY) scripts/figures.py
 	$(PY) scripts/facts.py
+	$(PY) scripts/paper_results.py
 	node slides/build_deck.js
 
 web-sync: ## Fast reload of models, tasks, cohort, and runs into webapp Postgres (--skip-charts; keeps runs from other machines)

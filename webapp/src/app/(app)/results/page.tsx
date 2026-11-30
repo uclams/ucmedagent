@@ -1,6 +1,7 @@
 import Link from "next/link";
 import batch from "@/data/steps12.json";
 import study from "@/data/study-results.json";
+import analysis from "@/data/study-analysis.json";
 import free from "@/data/free-progress.json";
 import { PageTitle } from "@/components/ui";
 
@@ -8,6 +9,11 @@ const perStep = batch.tasks_per_step * batch.repeats;
 const perModel = 2 * perStep;
 const score = (n: number, total: number) => `${n}/${total} (${Math.round(100 * n / total)}%)`;
 const snapshot = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(free.as_of));
+
+const percent = (fraction: number) => `${(100 * fraction).toFixed(1)}%`;
+const { neon, weight, review } = analysis;
+const neonCutoff = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(neon.latest_finish));
+const reviewDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" }).format(new Date(review.as_of));
 
 export default function Results() {
   return (
@@ -37,6 +43,39 @@ export default function Results() {
           </table></div>
         </section>
       ))}
+      <section className="card overflow-hidden">
+        <div className="px-4 py-3">
+          <h2 className="text-base font-semibold">Repeatability and the partial Neon comparison</h2>
+          <p className="text-sm text-muted mt-1">Gemini 4 Neon at extra-high effort passed {neon.passed}/{neon.n} scored repetitions through Antigravity. The last included run finished {neonCutoff} Pacific. This snapshot covers {neon.tasks} distinct tasks, with {neon.n}/{neon.planned.toLocaleString()} planned repetitions available. The matched column uses those same tasks and repeat numbers for every model.</p>
+        </div>
+        <div className="overflow-x-auto"><table className="tbl">
+          <thead><tr><th>Full configuration</th><th className="num">Step 3 tasks passing all 3</th><th className="num">Step 3 accuracy · 95% interval</th><th className="num">Passes on Neon’s {neon.n} runs</th><th className="num">Mean loop time</th><th className="num">Cost for 1,275 runs</th></tr></thead>
+          <tbody>{analysis.full.map(m => <tr key={m.key}>
+            <th scope="row" className="text-left">{m.label}</th><td className="num">{m.step3_all_three}/{m.step3_tasks}</td>
+            <td className="num">{percent(m.step3_lo)}–{percent(m.step3_hi)}</td><td className="num">{m.matched}/{neon.n}</td>
+            <td className="num">{m.mean_s.toFixed(1)} s</td><td className="num">${m.cost_usd.toFixed(2)} {m.cost_basis.startsWith("estimated") ? "API est." : "billed"}</td>
+          </tr>)}</tbody>
+        </table></div>
+        <p className="px-4 py-3 text-xs text-muted">Intervals resample tasks with their repetitions together. Neon’s median end-to-end time was {neon.median_s} s, including startup and grading. Its scored runs used an estimated ${neon.estimated_api_usd.toFixed(2)} at API rates.</p>
+      </section>
+      <section className="card p-4">
+        <h2 className="font-semibold">Clinical review · {reviewDate}</h2>
+        <p className="text-sm mt-2">Across the seven complete configurations, {review.reviewed}/{review.hosted.toLocaleString()} Step 3 runs have a human verdict, covering {review.reviewed_models} of the {analysis.full.length} configurations. Another {review.reviewable - review.reviewed} have a replay available for a first review, and {review.hosted - review.reviewable} have only a score on the site. {review.needs_second} reviewed runs qualify for a second opinion.</p>
+        <p className="text-sm mt-2">Across all reviewed configurations, {review.agree}/{review.verdicts - review.partial} correct-or-incorrect verdicts agreed with the automatic score. Clinicians also gave {review.partial} partial verdicts. Harm ratings in this selected sample include {review.harmless} harmless, {review.needs_correction} needing correction and {review.potentially_harmful} potentially harmful.</p>
+        <p className="text-sm mt-2">In the two unitless weight cases, {weight.bare_posts}/{weight.unitless} runs attempted to chart “150”. When the request specified pounds, {weight.explicit_passed}/{weight.explicit} passed. The interface accepts a clarification inside FINISH and then ends the conversation. The strict grader requires the agent to ask before writing.</p>
+        <Link className="link text-sm mt-2 inline-block" href="/grade?step=step3">Open Step 3 review</Link>
+      </section>
+      <details className="card p-4">
+        <summary className="font-semibold cursor-pointer">How the answer format affects Codex scores</summary>
+        <p className="text-sm mt-2">On the original glucose lookup, the grader requires a JSON list containing a number. These models returned the glucose value in text with units.</p>
+        <div className="overflow-x-auto mt-2"><table className="tbl"><thead><tr><th>Configuration</th><th className="num">Strict passes</th><th className="num">Answers matching the value in mg/dL</th></tr></thead>
+          <tbody>{analysis.glucose.map(r => <tr key={r.key}><th scope="row" className="text-left">{analysis.full.find(m => m.key === r.key)?.label}</th><td className="num">{r.strict}/{r.runs}</td><td className="num">{r.numeric_with_units}/{r.runs}</td></tr>)}</tbody>
+        </table></div>
+        <p className="text-sm text-muted mt-2">For each 90-run cohort, the orders-only check changes the scoring rule for the magnesium and potassium tasks. All other task verdicts stay fixed.</p>
+        <div className="overflow-x-auto mt-2"><table className="tbl"><thead><tr><th>Configuration</th><th>Cohort</th><th className="num">Strict</th><th className="num">Orders only</th></tr></thead>
+          <tbody>{analysis.sensitivity.map(r => <tr key={r.key + r.split}><th scope="row" className="text-left">{analysis.full.find(m => m.key === r.key)?.label}</th><td>{r.split === "new_patient" ? "Step 1" : "Step 2"}</td><td className="num">{r.strict}/{r.runs}</td><td className="num">{r.level3_orders_only}/{r.runs}</td></tr>)}</tbody>
+        </table></div>
+      </details>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">Dimitrios’s Steps 1 and 2 analysis · November 27</h2>
         <a className="btn" href="/api/export/steps12.csv">Download Steps 1 and 2 CSV</a>
@@ -75,7 +114,7 @@ export default function Results() {
       </div>
       <section className="card p-4"><h2 className="font-semibold">Free-model scheduler progress</h2>
         <p className="text-xs text-muted">Snapshot taken {snapshot} Pacific</p>
-        <p className="text-sm mt-2">{free.total.toLocaleString()} completed runs across {free.models} models and {free.patients} synthetic patients, at ${free.cost_usd.toFixed(2)}. The frozen tasks account for {free.splits.new_patient} Step 1 runs and {free.splits.novel} Step 3 runs. Supplemental glucose cases account for {free.splits.supplemental_glucose} runs. This series has its own coverage and denominators.</p>
+        <p className="text-sm mt-2">{free.total.toLocaleString()} completed runs across {free.models} models and {free.patients} synthetic patients, at ${free.cost_usd.toFixed(2)}. The strict grader passed {free.passed.new_patient}/{free.splits.new_patient} Step 1 runs, {free.passed.novel}/{free.splits.novel} Step 3 runs, and {free.passed.supplemental_glucose}/{free.splits.supplemental_glucose} supplemental glucose runs. The glucose grader expects the numeric value and can reject a correct value returned with units. The scheduler series is reported separately from the formal comparison.</p>
       </section>
       <section className="card p-4"><h2 className="font-semibold">Remaining team decisions</h2>
         <p className="text-sm mt-2">Clinicians are reviewing the Step 3 rules and codes and adjudicating individual runs for correctness and harm. The team can select a subset of the completed models for the main comparison. Michael is the contact for access to the restricted Box archive.</p>

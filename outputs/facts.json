@@ -138,6 +138,26 @@
     "max_tokens": 8192
    }
   },
+  "haiku-5.5-cc": {
+   "label": "Claude Haiku 5.5 (Claude Code)",
+   "openrouter_id": null,
+   "group": "small",
+   "published_sr": null,
+   "params": {
+    "effort": "high",
+    "max_tokens": 8192
+   }
+  },
+  "fable-5.2-cc": {
+   "label": "Claude Fable 5.2 (Claude Code)",
+   "openrouter_id": null,
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "effort": "medium",
+    "max_tokens": 8192
+   }
+  },
   "gpt-6-astra": {
    "label": "GPT-6 Astra",
    "openrouter_id": "openai/gpt-6-astra",
@@ -219,6 +239,33 @@
    "params": {
     "temperature": 0,
     "max_tokens": 4096
+   }
+  },
+  "gpt-6.2-astra-medium-codex": {
+   "label": "GPT-6.2 Astra (Codex, medium)",
+   "openrouter_id": null,
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "effort": "medium"
+   }
+  },
+  "gpt-6.2-sol-medium-codex": {
+   "label": "GPT-6.2 Sol (Codex, medium)",
+   "openrouter_id": null,
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "effort": "medium"
+   }
+  },
+  "gemini-4-neon-xhigh-agy": {
+   "label": "Gemini 4 Neon (Antigravity, extra high)",
+   "openrouter_id": null,
+   "group": "frontier",
+   "published_sr": null,
+   "params": {
+    "effort": "xhigh"
    }
   }
  },

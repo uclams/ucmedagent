@@ -1,7 +1,7 @@
 """Append missing synthetic scores from the study snapshot. Default is a rollback rehearsal."""
 import argparse
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 from psycopg.types.json import Jsonb
@@ -19,6 +19,11 @@ def main():
     tasks, labels = inputs()
     registry = json.loads((ROOT / "ucla/models.json").read_bytes())
     snapshot = json.loads((ROOT / "webapp/src/data/study-results.json").read_bytes())
+    manifest = defaultdict(dict)
+    for key, tid, rep_split, rep, correct, status, _exception in json.loads((ROOT / "webapp/src/data/study-scores.json").read_bytes())[1:]:
+        if (tid, rep) in manifest[key]:
+            raise ValueError(f"Duplicate score in manifest for {key}/{tid}/{rep}")
+        manifest[key][tid, rep] = (rep_split, correct, status)
     patients = json.loads((ROOT / "data/synthetic/cohort.json").read_bytes())["patients"]
     rr = ranges()
     charts = {p["mrn"]: {r["id"]: r for r in resources(p, rr)} for p in patients}
@@ -28,7 +33,10 @@ def main():
         raise ValueError("Hosted synthetic chart membership differs from local tasks")
     for model in snapshot["models"]:
         key = model["key"]
-        records = load_series(key, tasks)
+        available = load_series(key, tasks)
+        records = {pair: available[pair] for pair in manifest[key]}
+        if any((r["split"], r["correct"], r["status"]) != manifest[key][pair] for pair, r in records.items()):
+            raise ValueError(f"Archived trajectories differ from the per-run score export for {key}")
         if len(records) != model["n"] or sum(r["correct"] for r in records.values()) != model["passed"]:
             raise ValueError(f"Regenerate snapshot for {key}")
         desired = {f"{key}:{tid}:{rep}": r for (tid, rep), r in records.items() if tid in hosted}

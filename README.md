@@ -77,6 +77,8 @@ cp webapp/.env.example webapp/.env.local  # set DATABASE_URL, DEV_USER_EMAIL, AL
 | Export clinician grades & harm | `make dump-grades` | `data/manual_grades.csv` + `data/harm_ratings.csv` → re-runs `make analyze` |
 | Cohort physiology audit | `.venv/bin/python scripts/mab.py audit-cohort` | Audits synthetic normal AG and corrected-Ca consistency |
 
+The [study results](https://ucmedagent.com/results) and [paper tables](paper/results_facts.md) use distinct task/repetition pairs from the same frozen archive. `make analyze` regenerates both snapshots and the figures. Set `DECK_OUT=MedAgentBench_UCLA_Draft.pptx` to regenerate the working presentation. On the study machine, `.venv/bin/python -m scripts.study_synthesis --refresh-review` reads aggregate review counts from the hosted workspace. The [run worklist](outputs/metrics/model_run_worklist.csv) distinguishes planned Neon repetitions, optional same-configuration extensions, and existing scores with grader exceptions.
+
 ## Clinical & Methodological Notes
 
 - **Course rule:** `paper/outline.md` and `paper/methods_facts.md` hold structure, facts, tables, and figures only — all report prose is written by the team.

@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.study_results import reporting_models  # noqa: E402
 
 
 def sha(p):
@@ -31,7 +33,7 @@ def main():
     vo = json.loads((ROOT / "data/derived/validate_original.json").read_text())
     vu_path = ROOT / "data/derived/validate_ucla.json"
     mix = Counter((x["id"].split("_")[0], x["expected"]["class"]) for x in vo)
-    models = json.loads((ROOT / "ucla/models.json").read_text())
+    models = reporting_models()
     f = {
         "upstream_commit": subprocess.run(["git", "-C", str(ROOT / "benchmark"), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
         "fhir_image": "jyxsu6/medagentbench:latest (HAPI FHIR, R4)",

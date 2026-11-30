@@ -73,40 +73,76 @@
    "ci_hi": 0.40742618028996525
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "original",
-   "k": 549,
+   "k": 581,
    "n": 900,
-   "sr": 0.61,
-   "ci_lo": 0.577731092462799,
-   "ci_hi": 0.6413338752419009
+   "sr": 0.6455555555555555,
+   "ci_lo": 0.6137459947279416,
+   "ci_hi": 0.6761278514267623
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step1",
-   "k": 56,
+   "k": 55,
    "n": 90,
-   "sr": 0.6222222222222222,
-   "ci_lo": 0.5189976397611658,
-   "ci_hi": 0.7154403182828233
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.5078245878332724,
+   "ci_hi": 0.705300828570354
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step2",
-   "k": 52,
+   "k": 59,
    "n": 90,
-   "sr": 0.5777777777777777,
-   "ci_lo": 0.4746118554478424,
-   "ci_hi": 0.674575936034696
+   "sr": 0.6555555555555556,
+   "ci_lo": 0.5528347225787149,
+   "ci_hi": 0.745540860386362
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step3",
-   "k": 41,
-   "n": 65,
-   "sr": 0.6307692307692307,
-   "ci_lo": 0.5092381726625529,
-   "ci_hi": 0.7377060420048508
+   "k": 149,
+   "n": 195,
+   "sr": 0.764102564102564,
+   "ci_lo": 0.6997692694004255,
+   "ci_hi": 0.8182313557181456
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "original",
+   "k": 599,
+   "n": 900,
+   "sr": 0.6655555555555556,
+   "ci_lo": 0.6340860128721001,
+   "ci_hi": 0.6956178274107313
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step1",
+   "k": 59,
+   "n": 90,
+   "sr": 0.6555555555555556,
+   "ci_lo": 0.5528347225787149,
+   "ci_hi": 0.745540860386362
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step2",
+   "k": 58,
+   "n": 90,
+   "sr": 0.6444444444444445,
+   "ci_lo": 0.5415017302739045,
+   "ci_hi": 0.7355613110508099
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step3",
+   "k": 144,
+   "n": 195,
+   "sr": 0.7384615384615385,
+   "ci_lo": 0.6725973316479803,
+   "ci_hi": 0.7951119706435452
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -359,29 +395,79 @@
    "ci_hi": 0.39033429165637346
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step2",
    "variant": "A_team",
-   "k": 19,
+   "k": 21,
    "n": 30,
-   "sr": 0.6333333333333333,
-   "ci_lo": 0.4551356351862472,
-   "ci_hi": 0.7812607928773656
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step2",
    "variant": "B_abbrev",
-   "k": 13,
+   "k": 17,
    "n": 30,
-   "sr": 0.43333333333333335,
-   "ci_lo": 0.27377485469947366,
-   "ci_hi": 0.6080269312687199
+   "sr": 0.5666666666666667,
+   "ci_lo": 0.39197306873128,
+   "ci_hi": 0.7262251453005263
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "step": "step2",
    "variant": "C_identifier",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "step": "step3",
+   "variant": "case",
+   "k": 76,
+   "n": 108,
+   "sr": 0.7037037037037037,
+   "ci_lo": 0.6117921022858951,
+   "ci_hi": 0.7816219361227045
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "step": "step3",
+   "variant": "control",
+   "k": 44,
+   "n": 45,
+   "sr": 0.9777777777777777,
+   "ci_lo": 0.8843331811799517,
+   "ci_hi": 0.9960664011606768
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "step": "step3",
+   "variant": "core",
+   "k": 26,
+   "n": 36,
+   "sr": 0.7222222222222222,
+   "ci_lo": 0.560075098694387,
+   "ci_hi": 0.8415166213194445
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "step": "step3",
+   "variant": "extra",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step2",
+   "variant": "A_team",
    "k": 20,
    "n": 30,
    "sr": 0.6666666666666666,
@@ -389,44 +475,64 @@
    "ci_hi": 0.8076950200327357
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 17,
+   "n": 30,
+   "sr": 0.5666666666666667,
+   "ci_lo": 0.39197306873128,
+   "ci_hi": 0.7262251453005263
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 21,
+   "n": 30,
+   "sr": 0.7,
+   "ci_lo": 0.5212421239810444,
+   "ci_hi": 0.8333525181143747
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
    "step": "step3",
    "variant": "case",
-   "k": 22,
-   "n": 36,
-   "sr": 0.6111111111111112,
-   "ci_lo": 0.4486445897263513,
-   "ci_hi": 0.7521512702805644
+   "k": 72,
+   "n": 108,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.5733891665549559,
+   "ci_hi": 0.7484950466884438
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-sol-medium-codex",
    "step": "step3",
    "variant": "control",
-   "k": 11,
-   "n": 15,
-   "sr": 0.7333333333333333,
-   "ci_lo": 0.48049565748447975,
-   "ci_hi": 0.8910254675038264
+   "k": 45,
+   "n": 45,
+   "sr": 1.0,
+   "ci_lo": 0.921348400123914,
+   "ci_hi": 0.9999999999999999
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-sol-medium-codex",
    "step": "step3",
    "variant": "core",
-   "k": 8,
-   "n": 12,
+   "k": 24,
+   "n": 36,
    "sr": 0.6666666666666666,
-   "ci_lo": 0.3906220869404939,
-   "ci_hi": 0.86187990987514
+   "ci_lo": 0.5033399774204477,
+   "ci_hi": 0.7978538125899257
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-sol-medium-codex",
    "step": "step3",
    "variant": "extra",
-   "k": 0,
-   "n": 2,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.6576197760453506
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -659,12 +765,20 @@
    "ci_hi": 0.4231977107181345
   },
   {
-   "model_key": "haiku-5.5",
-   "k": 698,
-   "n": 1145,
-   "sr": 0.6096069868995633,
-   "ci_lo": 0.5810286940924072,
-   "ci_hi": 0.6374522791172603
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "k": 844,
+   "n": 1275,
+   "sr": 0.6619607843137255,
+   "ci_lo": 0.6355434800718611,
+   "ci_hi": 0.6874050739743018
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "k": 860,
+   "n": 1275,
+   "sr": 0.6745098039215687,
+   "ci_lo": 0.6482997897104577,
+   "ci_hi": 0.6996714125910981
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -729,22 +843,40 @@
    "ci_hi": 0.5716397688318966
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "kind": "action",
-   "k": 228,
-   "n": 561,
-   "sr": 0.40641711229946526,
-   "ci_lo": 0.3665432987965713,
-   "ci_hi": 0.4475638310023654
+   "k": 292,
+   "n": 603,
+   "sr": 0.4842454394693201,
+   "ci_lo": 0.44458335970089047,
+   "ci_hi": 0.5241069798895749
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "kind": "lookup",
-   "k": 470,
-   "n": 584,
-   "sr": 0.8047945205479452,
-   "ci_lo": 0.7706998517178651,
-   "ci_hi": 0.83490561319353
+   "k": 552,
+   "n": 672,
+   "sr": 0.8214285714285714,
+   "ci_lo": 0.7906692015805231,
+   "ci_hi": 0.8485339640777055
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "kind": "action",
+   "k": 305,
+   "n": 603,
+   "sr": 0.5058043117744611,
+   "ci_lo": 0.46598879469603127,
+   "ci_hi": 0.5455463433495868
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "kind": "lookup",
+   "k": 555,
+   "n": 672,
+   "sr": 0.8258928571428571,
+   "ci_lo": 0.7953917525612176,
+   "ci_hi": 0.8526892348422642
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -875,40 +1007,76 @@
    "ci_hi": 0.4697769531838133
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
-   "k": 56,
+   "k": 55,
    "n": 90,
-   "sr": 0.6222222222222222,
-   "ci_lo": 0.5189976397611658,
-   "ci_hi": 0.7154403182828233
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.5078245878332724,
+   "ci_hi": 0.705300828570354
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
-   "k": 41,
-   "n": 65,
-   "sr": 0.6307692307692307,
-   "ci_lo": 0.5092381726625529,
-   "ci_hi": 0.7377060420048508
+   "k": 149,
+   "n": 195,
+   "sr": 0.764102564102564,
+   "ci_lo": 0.6997692694004255,
+   "ci_hi": 0.8182313557181456
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
-   "k": 549,
+   "k": 581,
    "n": 900,
-   "sr": 0.61,
-   "ci_lo": 0.577731092462799,
-   "ci_hi": 0.6413338752419009
+   "sr": 0.6455555555555555,
+   "ci_lo": 0.6137459947279416,
+   "ci_hi": 0.6761278514267623
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
-   "k": 52,
+   "k": 59,
    "n": 90,
-   "sr": 0.5777777777777777,
-   "ci_lo": 0.4746118554478424,
-   "ci_hi": 0.674575936034696
+   "sr": 0.6555555555555556,
+   "ci_lo": 0.5528347225787149,
+   "ci_hi": 0.745540860386362
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "k": 59,
+   "n": 90,
+   "sr": 0.6555555555555556,
+   "ci_lo": 0.5528347225787149,
+   "ci_hi": 0.745540860386362
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "k": 144,
+   "n": 195,
+   "sr": 0.7384615384615385,
+   "ci_lo": 0.6725973316479803,
+   "ci_hi": 0.7951119706435452
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "k": 599,
+   "n": 900,
+   "sr": 0.6655555555555556,
+   "ci_lo": 0.6340860128721001,
+   "ci_hi": 0.6956178274107313
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "k": 58,
+   "n": 90,
+   "sr": 0.6444444444444445,
+   "ci_lo": 0.5415017302739045,
+   "ci_hi": 0.7355613110508099
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -1383,16 +1551,6 @@
   {
    "model_key": "fable-5.2-cc",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 1,
-   "n": 3,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.06149194402093078,
-   "ci_hi": 0.7923404011921757
-  },
-  {
-   "model_key": "fable-5.2-cc",
-   "split": "reworded",
    "base_type": "task3",
    "k": 9,
    "n": 9,
@@ -1444,11 +1602,11 @@
    "model_key": "fable-5.2-cc",
    "split": "reworded",
    "base_type": "task8",
-   "k": 6,
-   "n": 6,
-   "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
-   "ci_hi": 1.0
+   "k": 7,
+   "n": 9,
+   "sr": 0.7777777777777778,
+   "ci_lo": 0.4525889666922117,
+   "ci_hi": 0.9367748934594303
   },
   {
    "model_key": "fable-5.2-cc",
@@ -1823,16 +1981,6 @@
   {
    "model_key": "gemma-4-26b",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 0,
-   "n": 3,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.5614970356393196
-  },
-  {
-   "model_key": "gemma-4-26b",
-   "split": "reworded",
    "base_type": "task3",
    "k": 3,
    "n": 9,
@@ -1885,10 +2033,10 @@
    "split": "reworded",
    "base_type": "task8",
    "k": 3,
-   "n": 6,
-   "sr": 0.5,
-   "ci_lo": 0.18761630498040816,
-   "ci_hi": 0.8123836950195918
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
   },
   {
    "model_key": "gemma-4-26b",
@@ -1901,27 +2049,27 @@
    "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task1",
-   "k": 9,
+   "k": 7,
    "n": 9,
-   "sr": 1.0,
-   "ci_lo": 0.700854948272956,
-   "ci_hi": 1.0
+   "sr": 0.7777777777777778,
+   "ci_lo": 0.4525889666922117,
+   "ci_hi": 0.9367748934594303
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task10",
-   "k": 5,
+   "k": 0,
    "n": 9,
-   "sr": 0.5555555555555556,
-   "ci_lo": 0.26665129180087416,
-   "ci_hi": 0.8112214802294544
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task2",
    "k": 9,
@@ -1931,7 +2079,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task3",
    "k": 9,
@@ -1941,7 +2089,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task4",
    "k": 9,
@@ -1951,7 +2099,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task5",
    "k": 3,
@@ -1961,7 +2109,7 @@
    "ci_hi": 0.6457978664749412
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task6",
    "k": 9,
@@ -1971,27 +2119,27 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task7",
-   "k": 1,
+   "k": 0,
    "n": 9,
-   "sr": 0.1111111111111111,
-   "ci_lo": 0.01989088741690992,
-   "ci_hi": 0.4349997083707909
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task8",
-   "k": 2,
+   "k": 9,
    "n": 9,
-   "sr": 0.2222222222222222,
-   "ci_lo": 0.06322510654056959,
-   "ci_hi": 0.5474110333077882
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "base_type": "task9",
    "k": 0,
@@ -2001,137 +2149,137 @@
    "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task11",
-   "k": 0,
-   "n": 2,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.6576197760453506
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task12",
-   "k": 10,
-   "n": 10,
+   "k": 30,
+   "n": 30,
    "sr": 1.0,
-   "ci_lo": 0.7224671969739421,
-   "ci_hi": 0.9999999999999999
+   "ci_lo": 0.886486605238548,
+   "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task13",
-   "k": 0,
-   "n": 2,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.6576197760453506
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task14",
-   "k": 3,
-   "n": 3,
+   "k": 9,
+   "n": 9,
    "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
+   "ci_lo": 0.700854948272956,
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task15",
-   "k": 3,
-   "n": 3,
+   "k": 9,
+   "n": 9,
    "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
+   "ci_lo": 0.700854948272956,
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task16",
-   "k": 1,
-   "n": 4,
-   "sr": 0.25,
-   "ci_lo": 0.04558726029536886,
-   "ci_hi": 0.6993581599030918
+   "k": 11,
+   "n": 12,
+   "sr": 0.9166666666666666,
+   "ci_lo": 0.6461200862787544,
+   "ci_hi": 0.9851349057603305
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task17",
-   "k": 4,
-   "n": 5,
+   "k": 12,
+   "n": 15,
    "sr": 0.8,
-   "ci_lo": 0.375534627029995,
-   "ci_hi": 0.9637758917743693
+   "ci_lo": 0.5481455107594471,
+   "ci_hi": 0.9295245070826608
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task20",
-   "k": 3,
-   "n": 3,
+   "k": 9,
+   "n": 9,
    "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
+   "ci_lo": 0.700854948272956,
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task21",
-   "k": 4,
-   "n": 4,
+   "k": 12,
+   "n": 12,
    "sr": 1.0,
-   "ci_lo": 0.5101091596030786,
-   "ci_hi": 0.9999999999999999
-  },
-  {
-   "model_key": "haiku-5.5",
-   "split": "novel",
-   "base_type": "task22",
-   "k": 3,
-   "n": 3,
-   "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
+   "ci_lo": 0.7575059904469021,
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task23",
-   "k": 1,
-   "n": 3,
+   "k": 3,
+   "n": 9,
    "sr": 0.3333333333333333,
-   "ci_lo": 0.06149194402093078,
-   "ci_hi": 0.7923404011921757
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task26",
-   "k": 1,
-   "n": 14,
-   "sr": 0.07142857142857142,
-   "ci_lo": 0.012722215106604151,
-   "ci_hi": 0.31468704666737907
+   "k": 18,
+   "n": 42,
+   "sr": 0.42857142857142855,
+   "ci_lo": 0.2911765108103758,
+   "ci_hi": 0.5779376023434686
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
    "base_type": "task28",
-   "k": 8,
-   "n": 9,
-   "sr": 0.8888888888888888,
-   "ci_lo": 0.565000291629209,
-   "ci_hi": 0.9801091125830901
+   "k": 21,
+   "n": 27,
+   "sr": 0.7777777777777778,
+   "ci_lo": 0.5924307097600273,
+   "ci_hi": 0.8939276060943778
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task1",
    "k": 90,
@@ -2141,37 +2289,37 @@
    "ci_hi": 0.9999999999999998
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task10",
-   "k": 44,
+   "k": 0,
    "n": 90,
-   "sr": 0.4888888888888889,
-   "ci_lo": 0.38820491544048236,
-   "ci_hi": 0.5904825429191549
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.04093562618368095
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task2",
-   "k": 88,
+   "k": 90,
    "n": 90,
-   "sr": 0.9777777777777777,
-   "ci_lo": 0.9225547324668908,
-   "ci_hi": 0.9938845580687028
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task3",
-   "k": 83,
+   "k": 90,
    "n": 90,
-   "sr": 0.9222222222222223,
-   "ci_lo": 0.8480613974425688,
-   "ci_hi": 0.9618151848912118
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task4",
    "k": 90,
@@ -2181,7 +2329,7 @@
    "ci_hi": 0.9999999999999998
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task5",
    "k": 48,
@@ -2191,7 +2339,7 @@
    "ci_hi": 0.6329157511661805
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task6",
    "k": 90,
@@ -2201,7 +2349,7 @@
    "ci_hi": 0.9999999999999998
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task7",
    "k": 0,
@@ -2211,17 +2359,17 @@
    "ci_hi": 0.04093562618368095
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task8",
-   "k": 16,
+   "k": 83,
    "n": 90,
-   "sr": 0.17777777777777778,
-   "ci_lo": 0.11249737117247044,
-   "ci_hi": 0.26943892125701285
+   "sr": 0.9222222222222223,
+   "ci_lo": 0.8480613974425688,
+   "ci_hi": 0.9618151848912118
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "base_type": "task9",
    "k": 0,
@@ -2231,7 +2379,7 @@
    "ci_hi": 0.04093562618368095
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task1",
    "k": 9,
@@ -2241,7 +2389,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task10",
    "k": 0,
@@ -2251,7 +2399,7 @@
    "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task2",
    "k": 9,
@@ -2261,27 +2409,17 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 3,
-   "n": 3,
+   "base_type": "task3",
+   "k": 9,
+   "n": 9,
    "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
+   "ci_lo": 0.700854948272956,
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
-   "split": "reworded",
-   "base_type": "task3",
-   "k": 5,
-   "n": 9,
-   "sr": 0.5555555555555556,
-   "ci_lo": 0.26665129180087416,
-   "ci_hi": 0.8112214802294544
-  },
-  {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task4",
    "k": 9,
@@ -2291,7 +2429,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task5",
    "k": 6,
@@ -2301,7 +2439,7 @@
    "ci_hi": 0.8794161825659264
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task6",
    "k": 9,
@@ -2311,7 +2449,7 @@
    "ci_hi": 1.0
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task7",
    "k": 0,
@@ -2321,17 +2459,447 @@
    "ci_hi": 0.299145051727044
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "base_type": "task8",
-   "k": 2,
-   "n": 6,
-   "sr": 0.3333333333333333,
-   "ci_lo": 0.09677141021353453,
-   "ci_hi": 0.7000066870052566
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "split": "reworded",
+   "base_type": "task9",
+   "k": 0,
+   "n": 9,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task1",
+   "k": 6,
+   "n": 9,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.35420213352505864,
+   "ci_hi": 0.8794161825659264
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task10",
+   "k": 2,
+   "n": 9,
+   "sr": 0.2222222222222222,
+   "ci_lo": 0.06322510654056959,
+   "ci_hi": 0.5474110333077882
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task3",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task5",
+   "k": 3,
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task7",
+   "k": 3,
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task8",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "base_type": "task9",
+   "k": 0,
+   "n": 9,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task11",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task12",
+   "k": 30,
+   "n": 30,
+   "sr": 1.0,
+   "ci_lo": 0.886486605238548,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task13",
+   "k": 3,
+   "n": 6,
+   "sr": 0.5,
+   "ci_lo": 0.18761630498040816,
+   "ci_hi": 0.8123836950195918
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task14",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task15",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task16",
+   "k": 9,
+   "n": 12,
+   "sr": 0.75,
+   "ci_lo": 0.4676946629183366,
+   "ci_hi": 0.9110583323051143
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task17",
+   "k": 12,
+   "n": 15,
+   "sr": 0.8,
+   "ci_lo": 0.5481455107594471,
+   "ci_hi": 0.9295245070826608
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task20",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task21",
+   "k": 12,
+   "n": 12,
+   "sr": 1.0,
+   "ci_lo": 0.7575059904469021,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task22",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task23",
+   "k": 3,
+   "n": 9,
+   "sr": 0.3333333333333333,
+   "ci_lo": 0.12058381743407343,
+   "ci_hi": 0.6457978664749412
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task26",
+   "k": 12,
+   "n": 42,
+   "sr": 0.2857142857142857,
+   "ci_lo": 0.1716702455484269,
+   "ci_hi": 0.43567209391310635
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "base_type": "task28",
+   "k": 24,
+   "n": 27,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.7194219901786143,
+   "ci_hi": 0.9614796520175526
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task1",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task10",
+   "k": 13,
+   "n": 90,
+   "sr": 0.14444444444444443,
+   "ci_lo": 0.0863998875155349,
+   "ci_hi": 0.23159877999286038
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task2",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task3",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task4",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task5",
+   "k": 48,
+   "n": 90,
+   "sr": 0.5333333333333333,
+   "ci_lo": 0.4310218737549074,
+   "ci_hi": 0.6329157511661805
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task6",
+   "k": 90,
+   "n": 90,
+   "sr": 1.0,
+   "ci_lo": 0.9590643738163189,
+   "ci_hi": 0.9999999999999998
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task7",
+   "k": 0,
+   "n": 90,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.04093562618368095
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task8",
+   "k": 88,
+   "n": 90,
+   "sr": 0.9777777777777777,
+   "ci_lo": 0.9225547324668908,
+   "ci_hi": 0.9938845580687028
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "base_type": "task9",
+   "k": 0,
+   "n": 90,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.04093562618368095
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task1",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task10",
+   "k": 0,
+   "n": 9,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task2",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task3",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task4",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task5",
+   "k": 6,
+   "n": 9,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.35420213352505864,
+   "ci_hi": 0.8794161825659264
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task6",
+   "k": 9,
+   "n": 9,
+   "sr": 1.0,
+   "ci_lo": 0.700854948272956,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task7",
+   "k": 0,
+   "n": 9,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.299145051727044
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "base_type": "task8",
+   "k": 8,
+   "n": 9,
+   "sr": 0.8888888888888888,
+   "ci_lo": 0.565000291629209,
+   "ci_hi": 0.9801091125830901
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
    "split": "reworded",
    "base_type": "task9",
    "k": 0,
@@ -2703,16 +3271,6 @@
   {
    "model_key": "haiku-5.5-cc",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 3,
-   "n": 3,
-   "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "haiku-5.5-cc",
-   "split": "reworded",
    "base_type": "task3",
    "k": 5,
    "n": 9,
@@ -2764,11 +3322,11 @@
    "model_key": "haiku-5.5-cc",
    "split": "reworded",
    "base_type": "task8",
-   "k": 4,
-   "n": 6,
-   "sr": 0.6666666666666666,
-   "ci_lo": 0.29999331299474324,
-   "ci_hi": 0.9032285897864654
+   "k": 7,
+   "n": 9,
+   "sr": 0.7777777777777778,
+   "ci_lo": 0.4525889666922117,
+   "ci_hi": 0.9367748934594303
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -3143,16 +3701,6 @@
   {
    "model_key": "llama-3.3-70b",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 0,
-   "n": 3,
-   "sr": 0.0,
-   "ci_lo": 0.0,
-   "ci_hi": 0.5614970356393196
-  },
-  {
-   "model_key": "llama-3.3-70b",
-   "split": "reworded",
    "base_type": "task3",
    "k": 8,
    "n": 9,
@@ -3205,10 +3753,10 @@
    "split": "reworded",
    "base_type": "task8",
    "k": 0,
-   "n": 6,
+   "n": 9,
    "sr": 0.0,
    "ci_lo": 0.0,
-   "ci_hi": 0.39033429165637346
+   "ci_hi": 0.299145051727044
   },
   {
    "model_key": "llama-3.3-70b",
@@ -3583,16 +4131,6 @@
   {
    "model_key": "opus-5.5-cc",
    "split": "reworded",
-   "base_type": "task25",
-   "k": 3,
-   "n": 3,
-   "sr": 1.0,
-   "ci_lo": 0.43850296436068037,
-   "ci_hi": 1.0
-  },
-  {
-   "model_key": "opus-5.5-cc",
-   "split": "reworded",
    "base_type": "task3",
    "k": 9,
    "n": 9,
@@ -3644,10 +4182,10 @@
    "model_key": "opus-5.5-cc",
    "split": "reworded",
    "base_type": "task8",
-   "k": 6,
-   "n": 6,
+   "k": 9,
+   "n": 9,
    "sr": 1.0,
-   "ci_lo": 0.6096657083436265,
+   "ci_lo": 0.700854948272956,
    "ci_hi": 1.0
   },
   {
@@ -3705,25 +4243,46 @@
    "ci_hi": -0.002266824089874331
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
-   "diff_vs_original": 0.012222222222222245,
-   "ci_lo": -0.09565329011461192,
-   "ci_hi": 0.1108675253380213
+   "diff_vs_original": -0.03444444444444439,
+   "ci_lo": -0.1421606046325059,
+   "ci_hi": 0.06497160574413269
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
-   "diff_vs_original": -0.03222222222222226,
-   "ci_lo": -0.1400416048389914,
-   "ci_hi": 0.06981289837640214
+   "diff_vs_original": 0.010000000000000009,
+   "ci_lo": -0.09717385316527813,
+   "ci_hi": 0.1054421460652412
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "novel",
-   "diff_vs_original": 0.020769230769230762,
-   "ci_lo": -0.10473618673218119,
-   "ci_hi": 0.13246866671627153
+   "diff_vs_original": 0.1185470085470085,
+   "ci_lo": 0.04731893766151549,
+   "ci_hi": 0.181330559273363
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "diff_vs_original": -0.010000000000000009,
+   "ci_lo": -0.11702948059553725,
+   "ci_hi": 0.08532936170036483
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "diff_vs_original": -0.02111111111111108,
+   "ci_lo": -0.12835355881672805,
+   "ci_hi": 0.07528710203035756
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "diff_vs_original": 0.07290598290598294,
+   "ci_lo": 0.0005054723534070049,
+   "ci_hi": 0.13771033139521605
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -3855,28 +4414,68 @@
    "flaky": 0.06666666666666667
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "new_patient",
    "tasks": 30,
-   "all_runs_correct": 0.5666666666666667,
-   "any_run_correct": 0.6666666666666666,
-   "flaky": 0.1
+   "all_runs_correct": 0.6,
+   "any_run_correct": 0.6333333333333333,
+   "flaky": 0.03333333333333333
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "split": "novel",
+   "tasks": 65,
+   "all_runs_correct": 0.7230769230769231,
+   "any_run_correct": 0.8,
+   "flaky": 0.07692307692307693
+  },
+  {
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "original",
    "tasks": 300,
-   "all_runs_correct": 0.5533333333333333,
-   "any_run_correct": 0.6666666666666666,
-   "flaky": 0.11333333333333333
+   "all_runs_correct": 0.63,
+   "any_run_correct": 0.6533333333333333,
+   "flaky": 0.023333333333333334
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "split": "reworded",
    "tasks": 30,
-   "all_runs_correct": 0.5333333333333333,
-   "any_run_correct": 0.6333333333333333,
-   "flaky": 0.1
+   "all_runs_correct": 0.6333333333333333,
+   "any_run_correct": 0.6666666666666666,
+   "flaky": 0.03333333333333333
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "new_patient",
+   "tasks": 30,
+   "all_runs_correct": 0.6333333333333333,
+   "any_run_correct": 0.7,
+   "flaky": 0.06666666666666667
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "novel",
+   "tasks": 65,
+   "all_runs_correct": 0.7384615384615385,
+   "any_run_correct": 0.7384615384615385,
+   "flaky": 0.0
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "original",
+   "tasks": 300,
+   "all_runs_correct": 0.65,
+   "any_run_correct": 0.68,
+   "flaky": 0.03
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "split": "reworded",
+   "tasks": 30,
+   "all_runs_correct": 0.6,
+   "any_run_correct": 0.6666666666666666,
+   "flaky": 0.06666666666666667
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -3985,7 +4584,7 @@
    "total_cost": 276.932008,
    "prompt_tokens": 26104.538039215688,
    "completion_tokens": 209.13176470588235,
-   "cost_basis": "estimated at API list price (Claude subscription)"
+   "cost_basis": "estimated API equivalent (Claude subscription)"
   },
   {
    "model_key": "gemma-4-26b",
@@ -3998,14 +4597,24 @@
    "cost_basis": "billed (OpenRouter)"
   },
   {
-   "model_key": "haiku-5.5",
-   "cost_per_task": 0.002999414847161572,
-   "sec_per_task": 5.2309887436279565,
-   "steps_per_task": 3.1641921397379913,
-   "total_cost": 3.43433,
-   "prompt_tokens": 25738.531877729256,
-   "completion_tokens": 682.7615720524018,
-   "cost_basis": "billed (OpenRouter)"
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "cost_per_task": 0.03366816878431373,
+   "sec_per_task": 9.667855749130249,
+   "steps_per_task": 2.307450980392157,
+   "total_cost": 42.9269152,
+   "prompt_tokens": 30577.250196078432,
+   "completion_tokens": 101.56549019607843,
+   "cost_basis": "estimated API equivalent (Codex subscription)"
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "cost_per_task": 0.010361531607843139,
+   "sec_per_task": 9.461072585535984,
+   "steps_per_task": 2.3137254901960786,
+   "total_cost": 13.210952800000001,
+   "prompt_tokens": 32149.24156862745,
+   "completion_tokens": 125.0564705882353,
+   "cost_basis": "estimated API equivalent (Codex subscription)"
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -4015,7 +4624,7 @@
    "total_cost": 4.037208,
    "prompt_tokens": 29135.196078431374,
    "completion_tokens": 818.6101960784314,
-   "cost_basis": "estimated at API list price (Claude subscription)"
+   "cost_basis": "estimated API equivalent (Claude subscription)"
   },
   {
    "model_key": "llama-3.3-70b",
@@ -4035,7 +4644,7 @@
    "total_cost": 122.477036,
    "prompt_tokens": 22746.148235294117,
    "completion_tokens": 253.7913725490196,
-   "cost_basis": "estimated at API list price (Claude subscription)"
+   "cost_basis": "estimated API equivalent (Claude subscription)"
   }
  ],
  "status": [
@@ -4052,10 +4661,16 @@
    "task_limit_reached": 1
   },
   {
-   "model_key": "haiku-5.5",
+   "model_key": "gpt-6.2-astra-medium-codex",
    "agent_invalid_action": 0,
-   "completed": 1130,
-   "task_limit_reached": 15
+   "completed": 1274,
+   "task_limit_reached": 1
+  },
+  {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "agent_invalid_action": 0,
+   "completed": 1275,
+   "task_limit_reached": 0
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -4108,6 +4723,16 @@
    "complete": false
   },
   {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "tasks_covered": 96,
+   "min_runs_new_patient": NaN,
+   "min_runs_novel": 1.0,
+   "min_runs_original": 1.0,
+   "min_runs_reworded": NaN,
+   "tasks_total": 425,
+   "complete": false
+  },
+  {
    "model_key": "gemma-4-26b",
    "tasks_covered": 425,
    "min_runs_new_patient": 3.0,
@@ -4138,6 +4763,16 @@
    "complete": false
   },
   {
+   "model_key": "gpt-6.2-astra-medium-codex",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 3.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
+  },
+  {
    "model_key": "gpt-6.2-sol",
    "tasks_covered": 60,
    "min_runs_new_patient": 3.0,
@@ -4148,6 +4783,16 @@
    "complete": false
   },
   {
+   "model_key": "gpt-6.2-sol-medium-codex",
+   "tasks_covered": 425,
+   "min_runs_new_patient": 3.0,
+   "min_runs_novel": 3.0,
+   "min_runs_original": 3.0,
+   "min_runs_reworded": 3.0,
+   "tasks_total": 425,
+   "complete": true
+  },
+  {
    "model_key": "haiku-5.5",
    "tasks_covered": 425,
    "min_runs_new_patient": 3.0,
@@ -4155,7 +4800,7 @@
    "min_runs_original": 3.0,
    "min_runs_reworded": 3.0,
    "tasks_total": 425,
-   "complete": true
+   "complete": false
   },
   {
    "model_key": "haiku-5.5-cc",
@@ -4246,6 +4891,24 @@
    "ci_hi": 0.674575936034696
   },
   {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "original",
+   "k": 43,
+   "n": 47,
+   "sr": 0.9148936170212766,
+   "ci_lo": 0.8006846209824856,
+   "ci_hi": 0.9664058767755883
+  },
+  {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "step3",
+   "k": 47,
+   "n": 49,
+   "sr": 0.9591836734693877,
+   "ci_lo": 0.8628696758610322,
+   "ci_hi": 0.9887343667353087
+  },
+  {
    "model_key": "gpt-4o",
    "step": "step1",
    "k": 57,
@@ -4298,6 +4961,42 @@
    "sr": 0.6111111111111112,
    "ci_lo": 0.5078245878332724,
    "ci_hi": 0.705300828570354
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "original",
+   "k": 549,
+   "n": 900,
+   "sr": 0.61,
+   "ci_lo": 0.577731092462799,
+   "ci_hi": 0.6413338752419009
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step1",
+   "k": 56,
+   "n": 90,
+   "sr": 0.6222222222222222,
+   "ci_lo": 0.5189976397611658,
+   "ci_hi": 0.7154403182828233
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step2",
+   "k": 52,
+   "n": 90,
+   "sr": 0.5777777777777777,
+   "ci_lo": 0.4746118554478424,
+   "ci_hi": 0.674575936034696
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
+   "k": 41,
+   "n": 65,
+   "sr": 0.6307692307692307,
+   "ci_lo": 0.5092381726625529,
+   "ci_hi": 0.7377060420048508
   },
   {
    "model_key": "nemotron-3-super",
@@ -4407,6 +5106,46 @@
    "ci_hi": 0.8076950200327357
   },
   {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "step3",
+   "variant": "case",
+   "k": 21,
+   "n": 22,
+   "sr": 0.9545454545454546,
+   "ci_lo": 0.7820195397089796,
+   "ci_hi": 0.991930572468161
+  },
+  {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "step3",
+   "variant": "control",
+   "k": 12,
+   "n": 13,
+   "sr": 0.9230769230769231,
+   "ci_lo": 0.666860488286395,
+   "ci_hi": 0.986289578909774
+  },
+  {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "step3",
+   "variant": "core",
+   "k": 12,
+   "n": 12,
+   "sr": 1.0,
+   "ci_lo": 0.7575059904469021,
+   "ci_hi": 1.0
+  },
+  {
+   "model_key": "gemini-4-neon-xhigh-agy",
+   "step": "step3",
+   "variant": "extra",
+   "k": 2,
+   "n": 2,
+   "sr": 1.0,
+   "ci_lo": 0.3423802239546494,
+   "ci_hi": 1.0
+  },
+  {
    "model_key": "gpt-4o",
    "step": "step2",
    "variant": "A_team",
@@ -4495,6 +5234,76 @@
    "sr": 0.6,
    "ci_lo": 0.42320360121215705,
    "ci_hi": 0.7540937198355525
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step2",
+   "variant": "A_team",
+   "k": 19,
+   "n": 30,
+   "sr": 0.6333333333333333,
+   "ci_lo": 0.4551356351862472,
+   "ci_hi": 0.7812607928773656
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step2",
+   "variant": "B_abbrev",
+   "k": 13,
+   "n": 30,
+   "sr": 0.43333333333333335,
+   "ci_lo": 0.27377485469947366,
+   "ci_hi": 0.6080269312687199
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step2",
+   "variant": "C_identifier",
+   "k": 20,
+   "n": 30,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.4878005150467802,
+   "ci_hi": 0.8076950200327357
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
+   "variant": "case",
+   "k": 22,
+   "n": 36,
+   "sr": 0.6111111111111112,
+   "ci_lo": 0.4486445897263513,
+   "ci_hi": 0.7521512702805644
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
+   "variant": "control",
+   "k": 11,
+   "n": 15,
+   "sr": 0.7333333333333333,
+   "ci_lo": 0.48049565748447975,
+   "ci_hi": 0.8910254675038264
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
+   "variant": "core",
+   "k": 8,
+   "n": 12,
+   "sr": 0.6666666666666666,
+   "ci_lo": 0.3906220869404939,
+   "ci_hi": 0.86187990987514
+  },
+  {
+   "model_key": "haiku-5.5",
+   "step": "step3",
+   "variant": "extra",
+   "k": 0,
+   "n": 2,
+   "sr": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.6576197760453506
   },
   {
    "model_key": "nemotron-3-super",

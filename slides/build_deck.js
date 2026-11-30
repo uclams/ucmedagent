@@ -8,6 +8,8 @@ const ROOT = path.resolve(__dirname, "..");
 const facts = JSON.parse(fs.readFileSync(path.join(ROOT, "outputs/facts.json"), "utf8"));
 const batch = require("../webapp/src/data/steps12.json");
 const free = require("../webapp/src/data/free-progress.json");
+const analysis = require("../webapp/src/data/study-analysis.json");
+const shortName = key => (facts.models[key]?.label || key).split(" (")[0].replace(/^Claude /, "");
 const FIG = path.join(__dirname, "figures");
 const has = (f) => fs.existsSync(path.join(FIG, f));
 const readCsv = (f) => {
@@ -19,6 +21,7 @@ const readCsv = (f) => {
 };
 const modelRuns = readCsv("sr_overall.csv").filter((r) => r.model_key !== "reference");
 const RESULTS = modelRuns.length > 0;
+const robust = (() => { const p = path.join(ROOT, "outputs/metrics/robustness.json"); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null; })();
 
 const C = { ink: "0F172A", ink2: "475569", muted: "94A3B8", line: "E2E8F0", bg: "F8FAFC", white: "FFFFFF",
   blue: "2A78D6", orange: "EB6834", aqua: "1BAF7A", yellow: "EDA100", red: "E34948" };
@@ -115,6 +118,38 @@ const splits = f.ucla_by_split;
   card(s, 9.4, 5.1, 3.3, 1.5, null, ">95%", null, "accuracy the v2 authors say clinical use needs");
 }
 
+// 4b Follow-up work (Dimitrios)
+{
+  const s = base("Background · follow-up", "A redesigned agent reached 91–98%", "Dimitrios",
+    "Chen et al., PSB 2026. Base model GPT-4.1 (p. 354). Plan-first prompt and tool changes (pp. 355–356). Memory added (pp. 357–360). Redesigned agent 91.0% without memory (p. 359) and 98.0% with memory (p. 360). 88.67% (266/300) on 300 new tasks (p. 362). Best original score: Claude 3.5 Sonnet v2, 69.67% (Jiang et al., Table 3). Different agent and base model, so not comparable with our baseline.");
+  stat(s, 0.6, 1.7, 3, "69.7%", "best published score, original agent (Claude 3.5 Sonnet v2)", C.ink2);
+  stat(s, 4.6, 1.7, 3, "91.0%", "redesigned agent with GPT-4.1, no memory", C.blue);
+  stat(s, 8.6, 1.7, 3, "98.0%", "same agent with memory added", C.aqua);
+  card(s, 0.6, 3.9, 6.0, 2.7, C.blue, "What changed", null,
+    "• A system prompt that asks for a plan, paraphrases the instruction and identifies conditions before acting\n• Structured FHIR tools, a calculator and a finish tool that checks answer types\n• Few-shot examples of good and bad answer formats\n• Memory entries from failed tasks, added to the system prompt");
+  card(s, 6.9, 3.9, 5.8, 2.7, C.orange, "Why it matters for us", null,
+    "Our baseline keeps the original prompt and tools, so our scores are not comparable with these numbers. The authors say clinical use needs more than 95% accuracy (p. 360).");
+}
+
+// 4c Related work (Dimitrios)
+{
+  const s = base("Background · related work", "Three studies, three different questions", "Dimitrios",
+    "MedAgentBench: Jiang et al., arXiv:2501.14654v2 (§2.1, §2.2.1, §2.4.1, §2.4.2, §3, Table 3). MedAgentBench v2: Chen et al., PSB 2026 (§2, §3.5, Table A2). This study is the UCLA extension. Do not call our task set 'v2': that name belongs to the PSB paper.");
+  const header = ["", "MedAgentBench (Jiang et al.)", "MedAgentBench v2 (Chen et al.)", "This study (UCLA extension)"];
+  const rows = [
+    ["Tasks", "300 physician-written tasks in 10 types", "300 original + 300 new (10 types × 30)", "425: 300 original + 125 new (Steps 1–3)"],
+    ["Patients", "100 Stanford-derived charts, de-identified", "Same environment; new tasks use two patients' records", "Stanford charts for the original 300; 98 fictional charts for new tasks"],
+    ["Agent", "Original prompt, nine FHIR functions, 8 rounds", "Redesigned prompt, structured tools, calculator, memory", "Original prompt, functions and 8 rounds"],
+    ["Models", "12 LLMs, one attempt per task", "GPT-4.1 (agent design study)", "Open and Claude models, 3 runs per task"],
+    ["Reliability", "Repeat-run reliability named as future work", "Not reported", "Consistency across runs; clinician harm ratings"],
+    ["Cost and time", "Not reported", "Tokens, latency and cost for 10 tasks", "Cost and latency per task, by access path"],
+  ];
+  s.addTable([header.map((text) => ({ text, options: { bold: true, color: C.white, fill: C.blue } })),
+    ...rows.map((r) => r.map((text, i) => (i === 0 ? { text, options: { bold: true, color: C.ink } } : text)))], {
+    x: 0.6, y: 1.65, w: 12.1, colW: [1.7, 3.4, 3.5, 3.5], rowH: 0.62, fontFace: FONT, fontSize: 13,
+    color: C.ink2, border: { type: "solid", pt: 0.5, color: C.line }, fill: C.white, margin: 0.08, autoPage: false });
+}
+
 // 5 Our additions (Sarah)
 {
   const s = base("Our additions", "Extending MedAgentBench", "Sarah",
@@ -138,7 +173,34 @@ const splits = f.ucla_by_split;
   stat(s, 6.8, 1.8, 3, String(f.patients_used_by_original), "already used by the 300 tasks", C.orange);
   stat(s, 9.9, 1.8, 3, String(f.held_out_with_chart_data), "unseen real patients with a chart", C.red);
   card(s, 0.6, 3.7, 6, 2.8, C.orange, `So we built ${synN + synCases} synthetic patients`, null, `• Fictional charts in the EHR’s exact FHIR format: a ${synN}-patient cohort (${synNorm} normal : ${synAb} abnormal) + ${synCases} Step 3 case patients\n• Each new task gets a case that needs action AND a normal control\n• Every task checked: gold run passes (${f.original_validation_pass + (f.ucla_validation_pass || 0)}/${f.original_tasks + f.ucla_tasks}), perturbations fail`);
-  card(s, 6.8, 3.7, 5.9, 2.8, C.aqua, "Reworded tasks", null, "Same patients as original tasks, so wording is the only difference. Includes 3 variants (team phrasing, clinician shorthand, open-chart context) plus a real name clash: two patients named Brandon Williams.");
+  card(s, 6.8, 3.7, 5.9, 2.8, C.aqua, "Reworded tasks", null, "Uses the same patients as the original tasks. Variants use team phrasing, clinician shorthand and open-chart context. In one referral, two patient records match the requested name.");
+}
+
+// 6b Paging (Sarah)
+{
+  const pg = robust?.paging;
+  const mk = pg?.models || {};
+  const pc = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "—");
+  const rowsP = analysis.full.map(({key: k}) => {
+      const label = shortName(k);
+      const m = mk[k];
+      return [label, `${m.paged_runs} of ${m.runs}`, `${pc(m.correct_paged, m.paged_n)} (${m.correct_paged}/${m.paged_n})`,
+        `${pc(m.correct_not_paged, m.not_paged_n)} (${m.correct_not_paged}/${m.not_paged_n})`, `${m.failures_in_paged} of ${m.failures}`, String(m.page_follow_requests)];
+    });
+  const s = base("What we found in the data", "The server pages results at 20", "Sarah",
+    `Original 300, latest attempt per task and run. A run is paged when a GET without _count=1 returned a next-page link. Page size observed: ${pg?.page_size_observed ?? "—"} entries. The answer key's own queries use up to 5,000 results (six places in the grader; not reproduced here). PSB v2 reports the same mismatch: a 200-item cap in the agent against a 5,000-count evaluation (pp. 356–357). Within-task comparison is inconclusive (see caveat). Refresh with scripts/robustness.py.`);
+  if (rowsP.length) {
+    const op = mk["opus-5.5-cc"];
+    stat(s, 0.6, 1.7, 3, String(pg.page_size_observed ?? "—"), "results per page: the server default", C.orange);
+    stat(s, 3.9, 1.7, 4, op ? `${pc(op.correct_paged, op.paged_n)} vs ${pc(op.correct_not_paged, op.not_paged_n)}` : "—", "Opus success when results were paged, vs not", C.red);
+    stat(s, 8.4, 1.7, 4, op ? `${op.failures_in_paged} of ${op.failures}` : "—", "Opus failures that happened in paged runs", C.blue);
+    const header = ["Model (original 300)", "Paged runs", "Success if paged", "Success if not paged", "Failures in paged runs", "Next-page requests"];
+    s.addTable([header.map((text) => ({ text, options: { bold: true, color: C.white, fill: C.blue } })), ...rowsP], {
+      x: 0.6, y: 2.95, w: 12.1, colW: [3.6, 1.5, 2.0, 2.0, 1.9, 1.1], rowH: 0.30, fontFace: FONT, fontSize: 11,
+      color: C.ink, border: { type: "solid", pt: 0.5, color: C.line }, fill: C.white, margin: 0.08, autoPage: false });
+    card(s, 0.6, 5.95, 12.1, 1.2, C.yellow, null, null,
+      "Caveat: within the same task the evidence is mixed. Tasks with both kinds of run: Opus 3, Haiku (Claude Code) 14, Gemma 18, and Gemma reverses. Paging may stand in for hard tasks. Proposed test: rerun the paged tasks with a page size of 5,000, the answer key's own query size.");
+  } else pending(s, "Paging needs the robustness check (scripts/robustness.py).");
 }
 
 // 7 Example tasks (Sarah)
@@ -154,7 +216,7 @@ const splits = f.ucla_by_split;
   const s = base("Methodology", "Which tasks did each group of models run?", "Michael",
     "Each group is compared on tasks it actually completed. Each repeat is a fresh attempt on the same task and patient.");
   card(s, 0.6, 1.7, 3.9, 3.0, C.blue, "Original benchmark and UCLA extension", null,
-    `${modelRuns.length} models covered all ${f.original_tasks + f.ucla_tasks} tasks. The first Step 3 pass has one attempt per case.`);
+    `${modelRuns.length} models covered all ${f.original_tasks + f.ucla_tasks} tasks. Each model has three attempts per case, including all 65 Step 3 cases.`);
   card(s, 4.7, 1.7, 3.9, 3.0, C.aqua, "November 27 batch", null,
     `${batch.models.length} models × ${2 * batch.tasks_per_step} Step 1 and 2 tasks × ${batch.repeats} independent attempts. All ${batch.scored.toLocaleString()} have strict scores.`);
   card(s, 8.8, 1.7, 3.9, 3.0, C.yellow, "Free-model series", null,
@@ -174,54 +236,55 @@ const splits = f.ucla_by_split;
   card(s, 9.1, 4.2, 3.6, 2.3, C.orange, `${ao.task9} of 30`, null, `potassium tasks actually need an order (Mg: ${ao.task5}, A1c: ${ao.task10})`);
 }
 
+// 9b Protocol (Michael)
+{
+  const s = base("Methodology", "What matches the published protocol", "Michael",
+    "MedAgentBench §2.4: temperature zero for all models except o3-mini (§2.4.2); nine functions and eight rounds (§2.4.3); success rate at pass@1 (§2.4.1). Our settings are in ucla/models.json. Claude runs use the Claude Code CLI on a Claude subscription (ucla/agent_loop.py, ClaudeCodeClient). Step 3 graders are in ucla/graders/refsol_ucla.py.");
+  card(s, 0.6, 1.7, 5.9, 4.8, C.aqua, "Same as MedAgentBench", null,
+    "• Prompt text and nine FHIR functions, read from the upstream file\n• Eight rounds; GET results returned raw; POST payload checked as JSON\n• Original 300 scored with the Stanford answer key, unchanged\n• Task clock 2023-11-13 10:15 UTC, as in the task contexts");
+  card(s, 6.8, 1.7, 5.9, 4.8, C.orange, "Different from the published setup", null,
+    "• Temperature 0 for GPT-4o, Llama, Gemma and Nemotron; the provider default for Claude and other models (the paper used 0 for all but o3-mini)\n• Claude Code runs: CLI on a Claude subscription, no tools or memory, Fable medium and Opus/Haiku high\n• Step 3 tasks are scored by UCLA graders, which accept one nested answer list\n• Step 3 and six Step 1 tasks use fictional charts (98 in total); the rest use Stanford charts");
+  s.addText("Scores from different agents or protocols should not be compared directly.", { x: 0.6, y: 6.7, w: 12.1, h: 0.4, fontFace: FONT, fontSize: 16, bold: true, color: C.ink, margin: 0 });
+}
+
+// 9c Reproduction (Michael)
+{
+  const rep = robust?.reproduction;
+  const s = base("Methodology · check", "Our Llama baseline matches the paper", "Michael",
+    "Ours: 447 of 900 runs (300 tasks × 3), Stanford key, OpenRouter. Published: 46.33% (Table 3, one attempt per task; the paper served Llama through Together AI, §2.4.2). Our interval resamples tasks (scripts/robustness.py); the published interval is Wilson on n = 300. GPT-4o is not reproduced here: it was not run on the original 300.");
+  if (rep) {
+    stat(s, 0.6, 1.8, 3.8, `${(rep.ours.sr * 100).toFixed(1)}%`, `ours, 3 runs × 300 tasks · task-level 95% CI ${(rep.ours.ci_task[0] * 100).toFixed(1)}–${(rep.ours.ci_task[1] * 100).toFixed(1)}%`, C.blue);
+    stat(s, 4.7, 1.8, 3.8, `${(rep.published.sr * 100).toFixed(1)}%`, `published, one attempt per task · 95% CI ${(rep.published.ci_wilson[0] * 100).toFixed(1)}–${(rep.published.ci_wilson[1] * 100).toFixed(1)}%`, C.ink2);
+    card(s, 8.8, 1.8, 3.9, 2.6, C.aqua, rep.overlap ? "Intervals overlap" : "Intervals do not overlap", null,
+      `Difference ${((rep.ours.sr - rep.published.sr) * 100).toFixed(1)} points (ours higher). Consistent with the published score.`);
+  } else pending(s, "The reproduction check needs scripts/robustness.py.");
+  card(s, 0.6, 4.7, 12.1, 1.9, C.orange, "Caveats", null,
+    "• The published run used a different host (Together AI) and possibly different weights; ours used OpenRouter.\n• GPT-4o is not reproduced: its full run on the original 300 was not approved.\n• Runs of the same task are correlated, so the run-level intervals in the other results slides are narrower than these.");
+}
+
 // 10–13 Results (Michael) — takeaways auto-computed from outputs/metrics/*.csv
 {
   const fmtPct = (v) => `${(Number(v) * 100).toFixed(1)}%`;
   const sortedOv = [...modelRuns].sort((a, b) => Number(b.sr) - Number(a.sr));
   const bySplit = readCsv("sr_by_split.csv");
-  const byVar = readCsv("sr_by_variant.csv");
   const byKind = readCsv("sr_by_kind.csv");
   const cons = readCsv("consistency.csv");
-  const cost = readCsv("cost_time.csv");
 
-  // Reproduction check against the published score, computed from the data (no hard-coded results).
-  const llamaOrig = bySplit.find((r) => r.model_key === "llama-3.3-70b" && r.split === "original");
-  const llamaPub = Number(f.models["llama-3.3-70b"]?.published_sr ?? 0.4633);
-  const reproLine = llamaOrig
-    ? `\n\nLlama 3.3 70B on the original 300: ${fmtPct(llamaOrig.sr)} (95% CI ${fmtPct(llamaOrig.ci_lo)}–${fmtPct(llamaOrig.ci_hi)}) vs ${fmtPct(llamaPub)} published` +
-      (llamaPub >= Number(llamaOrig.ci_lo) && llamaPub <= Number(llamaOrig.ci_hi) ? ", inside our CI." : ", just outside our CI.")
-    : "";
+  // Reproduction check against the published score; the interval resamples tasks (scripts/robustness.py).
+  const rep = robust?.reproduction;
   const ovTakeaway = sortedOv.length
-    ? sortedOv.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${fmtPct(r.sr)} (${r.k}/${r.n})`).join("\n") + reproLine
+    ? sortedOv.map((r) => `${shortName(r.model_key)}: ${fmtPct(r.sr)}`).join("\n") + "\n\n1,275 runs per configuration"
     : null;
   figSlide("Results", "Can agents do the work?", "Michael", "fig_sr_overall.png", ovTakeaway,
-    `Success rate across all ${f.original_tasks + f.ucla_tasks} tasks (3 runs each; Step 3 has 1 run so far) with 95% Wilson CIs; diamonds = published NEJM AI 2025 score.`);
+    `Success rate across all ${f.original_tasks + f.ucla_tasks} tasks (3 runs per task and configuration) with run-level 95% Wilson intervals. The paper tables also report task-level bootstrap intervals.`);
 
-  const diffs = readCsv("split_diff.csv");
   const label = (k) => f.models[k]?.label || k;
-  const pts = (v) => `${(Math.abs(Number(v)) * 100).toFixed(0)} pts`;
-  const sig = (r) => Number(r.ci_hi) < 0 || Number(r.ci_lo) > 0;
-  const stepLine = (split, name) => {
-    const rows = diffs.filter((r) => r.split === split);
-    if (!rows.length) return "";
-    const drops = rows.filter((r) => sig(r) && Number(r.diff_vs_original) < 0);
-    if (!drops.length) return `• ${name}: no significant change vs original for any model.`;
-    const rest = rows.filter((r) => !drops.includes(r)).map((r) => label(r.model_key));
-    return `• ${name}: ${drops.map((r) => `${label(r.model_key)} −${pts(r.diff_vs_original)}`).join(", ")} vs original (95% CI excludes 0)` +
-      (rest.length ? `; ${rest.join(", ")}: no significant change.` : ".");
-  };
-  const aTeam = Object.fromEntries(byVar.filter((r) => r.variant === "A_team").map((r) => [r.model_key, Number(r.sr)]));
-  const bRows = byVar.filter((r) => r.variant === "B_abbrev");
-  const allLower = bRows.length > 0 && bRows.every((r) => aTeam[r.model_key] !== undefined && Number(r.sr) < aTeam[r.model_key]);
-  const abbrevLine = bRows.length
-    ? `• Abbreviated wording (Step 2B) ${allLower ? "scored below the team wording for every model" : "vs team wording"}: ` +
-      `${bRows.map((r) => `${label(r.model_key)} ${fmtPct(r.sr)} vs ${fmtPct(aTeam[r.model_key] ?? 0)}`).join(", ")} (n = 30 each; not significant on its own).`
-    : "";
-  const splitTakeaway = bySplit.length
-    ? [stepLine("new_patient", "New patients"), stepLine("reworded", "Reworded"), abbrevLine, stepLine("novel", "Novel tasks")].filter(Boolean).join("\n")
-    : null;
+  const splitTakeaway = sortedOv.map(r => {
+    const cohort = bySplit.find(row => row.model_key === r.model_key && row.split === "novel");
+    return `${shortName(r.model_key)}: ${fmtPct(cohort.sr)}`;
+  }).join("\n") + "\n\n195 runs per model on Step 3";
   figSlide("Results", "Do public scores hold up on new tasks?", "Michael", "fig_sr_by_split.png", splitTakeaway,
-    "Original 300 vs new patients vs reworded vs novel. Small n for new splits (~30 tasks each): read 95% Wilson CIs.");
+    "Original 300 vs new patients vs reworded vs novel. The UCLA cohorts have 30, 30 and 65 tasks respectively. The bars use run-level Wilson intervals.");
 
   // Slide 12: Look-ups vs actions + Consistency side by side
   {
@@ -246,19 +309,16 @@ const splits = f.ucla_by_split;
 
   // Slide 13: Cost & Time + Harm Rating status
   {
-    const isEst = (r) => String(r.cost_basis || "").startsWith("estimated");
-    const spend = cost.filter((r) => !isEst(r)).reduce((t, r) => t + Number(r.total_cost || 0), 0);
-    const estSpend = cost.filter(isEst).reduce((t, r) => t + Number(r.total_cost || 0), 0);
+    const h = analysis.review;
     const s = base("Results", "Cost, latency, and clinical harm review", "Michael",
-      `Total spend for ${cost.length} full model${cost.length === 1 ? "" : "s"} × ${f.original_tasks + f.ucla_tasks} tasks = $${spend.toFixed(2)}${estSpend ? ` billed, plus ≈$${estSpend.toFixed(2)} estimated at API prices for runs on a Claude subscription` : ""}. Harm ratings are collected in the webapp (/harm) and merged automatically.`);
+      "OpenRouter costs are recorded API charges. Subscription configurations show estimated API equivalents at the observed token mix. Loop time excludes setup and grading.");
     if (RESULTS && has("fig_harm.png")) {
       s.addImage({ path: path.join(FIG, "fig_harm.png"), altText: "Bar chart: failed runs by harm rating for each model", x: 0.5, y: 1.55, w: 6.2, h: 4.9, sizing: { type: "contain", w: 6.2, h: 4.9 } });
       if (has("fig_cost_time.png")) s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 6.8, y: 1.55, w: 6.0, h: 4.9, sizing: { type: "contain", w: 6.0, h: 4.9 } });
     } else if (RESULTS && has("fig_cost_time.png")) {
       s.addImage({ path: path.join(FIG, "fig_cost_time.png"), altText: "Chart: cost and time per task for each model", x: 0.55, y: 1.65, w: 8.3, h: 4.8, sizing: { type: "contain", w: 8.3, h: 4.8 } });
-      const costLines = cost.map((r) => `• ${f.models[r.model_key]?.label || r.model_key}: ${isEst(r) ? "≈" : ""}$${Number(r.cost_per_task).toFixed(4)}/task${isEst(r) ? " (est.)" : ""} · ${Number(r.sec_per_task).toFixed(1)}s ($${Number(r.total_cost).toFixed(2)} total)`).join("\n");
-      card(s, 9.05, 1.65, 3.7, 4.8, C.yellow, "Cost & Harm", null,
-        `${costLines}\n\nHarm ratings pending physician review in /harm (prioritized by Step 3 & action errors).`);
+      card(s, 9.05, 1.65, 3.7, 4.8, C.yellow, "Step 3 review", null,
+        `${h.reviewed} of ${h.hosted.toLocaleString()} runs have a clinician verdict.\n\n${h.reviewable - h.reviewed} replays await first review; ${h.hosted - h.reviewable} runs have scores only on the site.\n\n${h.needs_second} reviewed runs qualify for a second opinion.`);
     } else pending(s, "Cost/time and harm figures pending.");
   }
 }
@@ -289,6 +349,18 @@ const splits = f.ucla_by_split;
     `The FHIR function expects a route object. The Mg and K keys expect plain text. We regraded ${batch.sensitivity_runs} runs, leaving other tasks at their strict scores.\n\nThe orders-only check can reward missing a K result and placing no order. That explains 10 added passes for GPT-4o and four for Nemotron.`);
   s.addText(`Each column is out of ${2*batch.tasks_per_step*batch.repeats}. Model ranking was the same under strict and orders-only scoring.`, {
     x:0.6,y:6.35,w:12.0,h:0.45,fontFace:FONT,fontSize:16,color:C.ink2,margin:0 });
+}
+{
+  const n = analysis.neon;
+  const s = base("Partial comparison", "Neon on the same task repetitions", "Michael",
+    "These rows compare only completed Gemini extra-high repetitions. The full benchmark standings use a different denominator.");
+  stat(s, 0.6, 1.75, 3.8, `${n.passed}/${n.n}`, "Neon extra-high strict passes", C.blue);
+  stat(s, 4.65, 1.75, 3.8, `${n.n}/${n.planned.toLocaleString()}`, "planned repetitions scored", C.ink);
+  stat(s, 8.65, 1.75, 3.8, `${n.median_s} s`, "median end-to-end time", C.orange);
+  const pairs = analysis.full.map(m => [shortName(m.key), `${m.matched}/${n.n}`]);
+  s.addTable([["Configuration", "Passes on the same task and repetition"], ...pairs], {
+    x: 0.65, y: 3.15, w: 12, colW: [5, 7], rowH: 0.39, margin: 0.07, border: {pt: 0.4, color: C.line},
+    fontFace: FONT, fontSize: 14, color: C.ink, fill: C.white, autoPage: false });
 }
 {
   const s = base("Study progress", "What the team can review now", "Dimitrios",
@@ -324,8 +396,21 @@ const splits = f.ucla_by_split;
   const s = base("Limitations", "What this study cannot show", "Shiker",
     "Be explicit: tiny unseen real-patient pool, synthetic cohort caveats, grader strictness, single site, simple baseline agent.");
   card(s, 0.6, 1.7, 6, 4.8, C.red, "Limits", null, `• Only ${f.held_out_with_chart_data} unseen real patients have charts → most Step 3 tasks rely on synthetic patients\n• ${f.ucla_tasks} new tasks across 3 splits: moderate effect sizes have wide CIs\n• Original answer key is strict on format (exact “mmHg”, STAT priority, bare values)\n• Baseline 8-step agent loop only; single source hospital (Stanford)`);
-  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on the Step 3 rules, LOINC codes and NDCs\n• Decide which paid Step 3 models and repeat runs to fund. The seven-model Steps 1–2 batch is complete.\n• Compare improved tool-calling agents");
+  card(s, 6.8, 1.7, 5.9, 4.8, C.blue, "Next steps", null, "• Complete physician harm ratings (/harm) and blind A/B grading (/grade)\n• Physician sign-off on the Step 3 rules, LOINC codes and NDCs\n• Choose the scope of clinician review across the seven complete configurations.\n• Compare improved tool-calling agents");
 }
 
-const out = path.join(__dirname, "MedAgentBench_UCLA_Final.pptx");
+// References
+{
+  const s = base(null, "References", null,
+    "Check the NEJM AI citation (title, DOI, pages) against the journal page before the report. The arXiv version is the one checked here.");
+  const refs = [
+    "Jiang Y, Black KC, Geng G, Park D, Zou J, Ng AY, Chen JH. MedAgentBench: A Realistic Virtual EHR Environment to Benchmark Medical LLM Agents. arXiv:2501.14654v2, 2025. (NEJM AI version: details to verify.)",
+    "Chen E, Postelnik S, Black K, Jiang Y, Chen JH. MedAgentBench v2: Improving Medical LLM Agent Design. Pacific Symposium on Biocomputing 2026, pp. 354–371.",
+    "Code: github.com/stanfordmlgroup/MedAgentBench (upstream commit 9926011); github.com/ericoericochen/medagentbenchv2 (MedAgentBench v2).",
+  ];
+  s.addText(refs.map((t, i) => ({ text: `${i + 1}. ${t}`, options: { breakLine: true } })),
+    { x: 0.6, y: 1.8, w: 12.1, h: 4.6, fontFace: FONT, fontSize: 16, color: C.ink2, valign: "top", paraSpaceAfter: 14 });
+}
+
+const out = path.join(__dirname, process.env.DECK_OUT || "MedAgentBench_UCLA_Final.pptx");
 pptx.writeFile({ fileName: out }).then(() => console.log("wrote", out, RESULTS ? "(with results)" : "(results pending)"));

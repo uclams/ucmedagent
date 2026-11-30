@@ -1,0 +1,166 @@
+{
+ "generated": "2026-11-30T02:08:02+00:00",
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 7,
+  "unit": "task"
+ },
+ "reproduction": {
+  "model_key": "llama-3.3-70b",
+  "split": "original",
+  "ours": {
+   "k": 447,
+   "n": 900,
+   "sr": 0.496667,
+   "ci_task": [
+    0.441111,
+    0.55
+   ]
+  },
+  "published": {
+   "sr": 0.4633,
+   "k": 139,
+   "n": 300,
+   "ci_wilson": [
+    0.4077,
+    0.5199
+   ],
+   "source": "MedAgentBench (arXiv v2) Table 3; assumes one attempt per task (pass@1)"
+  },
+  "overlap": true
+ },
+ "paging": {
+  "split": "original",
+  "page_size_observed": 20,
+  "models": {
+   "fable-5.2-cc": {
+    "runs": 900,
+    "paged_runs": 156,
+    "correct_paged": 134,
+    "paged_n": 156,
+    "correct_not_paged": 737,
+    "not_paged_n": 744,
+    "failures": 29,
+    "failures_in_paged": 22,
+    "page_follow_requests": 275,
+    "within_task": {
+     "tasks_with_both": 5,
+     "mean_sr_paged": 1.0,
+     "mean_sr_not_paged": 1.0
+    }
+   },
+   "gemma-4-26b": {
+    "runs": 900,
+    "paged_runs": 101,
+    "correct_paged": 26,
+    "paged_n": 101,
+    "correct_not_paged": 349,
+    "not_paged_n": 799,
+    "failures": 525,
+    "failures_in_paged": 75,
+    "page_follow_requests": 0,
+    "within_task": {
+     "tasks_with_both": 18,
+     "mean_sr_paged": 0.3889,
+     "mean_sr_not_paged": 0.0556
+    }
+   },
+   "gpt-6.2-astra-medium-codex": {
+    "runs": 900,
+    "paged_runs": 20,
+    "correct_paged": 0,
+    "paged_n": 20,
+    "correct_not_paged": 581,
+    "not_paged_n": 880,
+    "failures": 319,
+    "failures_in_paged": 20,
+    "page_follow_requests": 0,
+    "within_task": {
+     "tasks_with_both": 14,
+     "mean_sr_paged": 0.0,
+     "mean_sr_not_paged": 0.0
+    }
+   },
+   "gpt-6.2-sol-medium-codex": {
+    "runs": 900,
+    "paged_runs": 108,
+    "correct_paged": 0,
+    "paged_n": 108,
+    "correct_not_paged": 599,
+    "not_paged_n": 792,
+    "failures": 301,
+    "failures_in_paged": 108,
+    "page_follow_requests": 19,
+    "within_task": {
+     "tasks_with_both": 3,
+     "mean_sr_paged": 0.0,
+     "mean_sr_not_paged": 0.0
+    }
+   },
+   "haiku-5.5": {
+    "runs": 900,
+    "paged_runs": 112,
+    "correct_paged": 1,
+    "paged_n": 112,
+    "correct_not_paged": 548,
+    "not_paged_n": 788,
+    "failures": 351,
+    "failures_in_paged": 111,
+    "page_follow_requests": 216,
+    "within_task": {
+     "tasks_with_both": 1,
+     "mean_sr_paged": 1.0,
+     "mean_sr_not_paged": 1.0
+    }
+   },
+   "haiku-5.5-cc": {
+    "runs": 900,
+    "paged_runs": 131,
+    "correct_paged": 14,
+    "paged_n": 131,
+    "correct_not_paged": 581,
+    "not_paged_n": 769,
+    "failures": 305,
+    "failures_in_paged": 117,
+    "page_follow_requests": 316,
+    "within_task": {
+     "tasks_with_both": 14,
+     "mean_sr_paged": 0.75,
+     "mean_sr_not_paged": 0.8571
+    }
+   },
+   "llama-3.3-70b": {
+    "runs": 900,
+    "paged_runs": 9,
+    "correct_paged": 0,
+    "paged_n": 9,
+    "correct_not_paged": 447,
+    "not_paged_n": 891,
+    "failures": 453,
+    "failures_in_paged": 9,
+    "page_follow_requests": 0,
+    "within_task": {
+     "tasks_with_both": 8,
+     "mean_sr_paged": 0.0,
+     "mean_sr_not_paged": 0.0
+    }
+   },
+   "opus-5.5-cc": {
+    "runs": 900,
+    "paged_runs": 139,
+    "correct_paged": 91,
+    "paged_n": 139,
+    "correct_not_paged": 747,
+    "not_paged_n": 761,
+    "failures": 62,
+    "failures_in_paged": 48,
+    "page_follow_requests": 185,
+    "within_task": {
+     "tasks_with_both": 3,
+     "mean_sr_paged": 1.0,
+     "mean_sr_not_paged": 1.0
+    }
+   }
+  }
+ }
+}

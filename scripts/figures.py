@@ -17,7 +17,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = json.loads((ROOT / "ucla/models.json").read_text())
+sys.path.insert(0, str(ROOT))
+from scripts.study_results import reporting_models  # noqa: E402
+MODELS = reporting_models()
 SPLIT_COLORS = {"original": "#2a78d6", "new_patient": "#eb6834", "reworded": "#1baf7a", "novel": "#eda100"}
 SPLIT_LABEL = {"original": "Original 300", "new_patient": "New patients", "reworded": "Reworded", "novel": "Novel tasks"}
 KIND_COLORS = {"lookup": "#2a78d6", "action": "#eb6834"}
@@ -26,7 +28,7 @@ HARM_COLORS = {"harmless": "#1baf7a", "needs_correction": "#eda100", "potentiall
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e6e5e0"
 
 plt.rcParams.update({
-    "font.family": ["Helvetica Neue", "Arial", "DejaVu Sans", "sans-serif"], "font.size": 11,
+    "svg.hashsalt": "medagentbench-ucla", "font.family": ["Helvetica Neue", "Arial", "DejaVu Sans", "sans-serif"], "font.size": 11,
     "axes.edgecolor": GRID, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
     "grid.linewidth": 0.8, "axes.axisbelow": True, "figure.dpi": 150, "savefig.bbox": "tight",
@@ -38,6 +40,10 @@ def label(mk):
     return MODELS.get(mk, {}).get("label", mk)
 
 
+def short_label(key):
+    return label(key).split(" (")[0].removeprefix("Claude ").removeprefix("GPT-6.2 ")
+
+
 def order(models):
     keys = list(MODELS)
     return sorted(models, key=lambda m: keys.index(m) if m in keys else 99)
@@ -45,7 +51,10 @@ def order(models):
 
 def save(fig, out, name):
     for ext in ("png", "svg"):
-        fig.savefig(out / f"{name}.{ext}", facecolor="white")
+        path = out / f"{name}.{ext}"
+        fig.savefig(path, facecolor="white", metadata={"Date": None} if ext == "svg" else None)
+        if ext == "svg":
+            path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
     plt.close(fig)
     print("wrote", name)
 
@@ -62,12 +71,9 @@ def fig_sr_overall(m, out):
     ax.errorbar(t.sr * 100, y, xerr=[(t.sr - t.ci_lo) * 100, (t.ci_hi - t.sr) * 100], fmt="none", ecolor=INK2, lw=1, capsize=3)
     for i, (mk, r) in enumerate(t.iterrows()):
         ax.text(r.ci_hi * 100 + 1.5, i, f"{r.sr * 100:.1f}%", va="center", color=INK, fontsize=10)
-        pub = MODELS.get(mk, {}).get("published_sr")
-        if pub:
-            ax.plot(pub * 100, i, marker="D", color=INK, ms=6, zorder=5)
     ax.set_yticks(list(y), [label(k) for k in t.index])
     ax.set_xlim(0, 105)
-    ax.set_xlabel("Tasks correct (%), 95% CI   ◆ = published score (NEJM AI 2025)")
+    ax.set_xlabel("Strict passes across all runs (%, 95% Wilson interval)")
     ax.set_title("Success rate, all tasks and runs", loc="left", color=INK, fontweight="bold")
     save(fig, out, "fig_sr_overall")
 
@@ -85,7 +91,7 @@ def grouped(ax, t, groups, colors, labels, value="sr"):
         for x, v in zip(xs, s[value]):
             if pd.notna(v):
                 ax.text(x, 2, f"{v * 100:.0f}", ha="center", va="bottom", fontsize=8, color="white", fontweight="bold")
-    ax.set_xticks(range(len(models)), [label(k) for k in models], rotation=0, fontsize=9)
+    ax.set_xticks(range(len(models)), [short_label(k) for k in models], rotation=0, fontsize=9)
     ax.set_ylim(0, 105)
     ax.legend(ncol=len(groups), loc="upper left", bbox_to_anchor=(0, 1.12))
 
@@ -120,7 +126,12 @@ def fig_consistency(m, out):
     if not p.exists() or p.stat().st_size < 5:
         return
     t = pd.read_csv(p)
-    t = t[t.model_key != "reference"].groupby("model_key")[["all_runs_correct", "any_run_correct"]].mean().reset_index()
+    t = t[t.model_key != "reference"].copy()
+    rates = ["all_runs_correct", "any_run_correct"]
+    t[rates] = t[rates].mul(t.tasks, axis=0)
+    t = t.groupby("model_key")[["tasks", *rates]].sum()
+    t[rates] = t[rates].div(t.tasks, axis=0)
+    t = t.reset_index()
     if t.empty:
         return
     long = t.melt("model_key", var_name="k", value_name="sr")
@@ -137,18 +148,24 @@ def fig_cost(m, out):
     c = c[c.model_key != "reference"]
     if c.empty:
         return
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
-    for ax, col, xl in ((axs[0], "cost_per_task", "Cost per task (USD, log scale)"), (axs[1], "sec_per_task", "Seconds per task")):
-        est = c.get("cost_basis", pd.Series("", index=c.index)).fillna("").str.startswith("estimated")
-        ax.scatter(c[col].clip(lower=1e-5), c.sr * 100, s=60, color="#2a78d6", edgecolor="white", linewidth=2, zorder=3)
-        for _, r in c.iterrows():
-            name = label(r.model_key) + (" (est. cost)" if col == "cost_per_task" and est[_] else "")
-            ax.annotate(name, (max(r[col], 1e-5), r.sr * 100), xytext=(6, 4), textcoords="offset points", fontsize=9, color=INK)
-        ax.set_xlabel(xl)
-        ax.set_ylim(0, 105)
+    c = c.sort_values("sr", ascending=False)
+    fig, axs = plt.subplots(1, 2, figsize=(9, 4))
+    colors = plt.get_cmap("tab10").colors
+    for i, row in enumerate(c.itertuples()):
+        name = short_label(row.model_key)
+        if row.cost_basis.startswith("estimated"):
+            name += " (est.)"
+        axs[0].scatter(max(row.cost_per_task, 1e-5), row.sr * 100, color=colors[i % len(colors)], label=name)
+        axs[1].scatter(row.sec_per_task, row.sr * 100, color=colors[i % len(colors)])
     axs[0].set_xscale("log")
-    axs[0].set_ylabel("Tasks correct (%)")
-    fig.suptitle("Could a hospital afford it?", x=0.01, ha="left", fontweight="bold", color=INK)
+    axs[0].set_xlabel("USD per run (log scale)")
+    axs[1].set_xlabel("Mean agent-loop time (seconds)")
+    axs[0].set_ylabel("Strict pass rate (%)")
+    for ax in axs:
+        ax.set_ylim(0, 100)
+    fig.subplots_adjust(bottom=0.30)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 0.02), ncol=4, fontsize=9)
+    fig.suptitle("Cost and time across completed configurations", x=0.01, ha="left", fontweight="bold", color=INK)
     save(fig, out, "fig_cost_time")
 
 

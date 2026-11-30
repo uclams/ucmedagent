@@ -374,13 +374,13 @@
       "key": "gemini-4-neon-xhigh-agy",
       "label": "Gemini 4 Neon (Antigravity, extra high)",
       "complete": false,
-      "n": 90,
-      "passed": 84,
+      "n": 96,
+      "passed": 90,
       "graderExceptions": 0,
       "splits": {
         "original": {
-          "n": 44,
-          "passed": 40
+          "n": 47,
+          "passed": 43
         },
         "new_patient": {
           "n": 0,
@@ -391,8 +391,8 @@
           "passed": 0
         },
         "novel": {
-          "n": 46,
-          "passed": 44
+          "n": 49,
+          "passed": 47
         }
       }
     },
