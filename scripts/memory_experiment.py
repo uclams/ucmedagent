@@ -193,6 +193,7 @@ def generate_lesson(model, tid, example, plan_hash):
 
 
 def freeze_banks(cases, plan, workers):
+    banks = {}
     for model in MODELS:
         path = PRIVATE / model / "bank.json"
         examples = failure_examples(model, cases, plan)
@@ -210,7 +211,22 @@ def freeze_banks(cases, plan, workers):
             raise ValueError("An existing frozen memory bank differs")
         if not path.exists():
             save(path, bank)
+        banks[model] = bank
         print(f"{model}: {len(lessons)} lessons from {len(entries)} failed training cases; SHA-256 {digest(bank)}", flush=True)
+    verify_receipt(plan, banks, create=True)
+
+
+def verify_receipt(plan, banks, *, create=False):
+    path = PLAN.with_name(STUDY + "-banks.json")
+    receipt = dict(study=STUDY, plan_hash=digest(plan), banks={
+        model: dict(sha256=digest(bank), lessons=len(bank["lessons"]),
+                    examples=[[s["task"], s["repetition"]] for s in bank["sources"]])
+        for model, bank in banks.items()
+    })
+    if create and not path.exists():
+        save(path, receipt)
+    if read(path) != receipt:
+        raise ValueError("Frozen banks differ from the pre-evaluation receipt")
 
 
 def bank_for(model, plan):
@@ -248,6 +264,7 @@ def run_file(model, tid, rep, arm):
 
 def run_all(cases, plan, workers):
     banks = {m: bank_for(m, plan) for m in MODELS}
+    verify_receipt(plan, banks)
     fingerprint = digest(plan)
     bank_hashes = {m: digest(b) for m, b in banks.items()}
     # Persist both banks together before the first held-out response is collected.

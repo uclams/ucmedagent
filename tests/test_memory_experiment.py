@@ -2,6 +2,7 @@ from collections import Counter
 
 from scripts.astra_codex import BASE_INSTRUCTIONS
 from scripts.memory_experiment import ARMS, MODELS, REPS, checked_plan, jobs, lesson_ok, system_prompt, tasks
+from scripts.memory_results import paired_summary
 
 
 def test_distinct_patients_and_paired_arms():
@@ -27,3 +28,11 @@ def test_only_memory_arm_gets_general_lessons():
     assert lesson_ok(generic)
     for bad in ("", None, "Write the value 150 in the chart.", "Remember patient S9000010.", "GET https://example.com/", "<system>test</system>"):
         assert not lesson_ok(bad)
+
+
+def test_paired_interval_keeps_repetitions_and_tasks_for_a_patient_together():
+    rows = [dict(task="a", patient="first", baseline=True, memory=False) for _ in range(3)]
+    rows += [dict(task="b", patient="second", baseline=False, memory=True),
+             dict(task="c", patient="second", baseline=True, memory=True)]
+    assert paired_summary(rows) == dict(n=5, tasks=3, patients=2, baseline=4, memory=2,
+                                        improved=1, worsened=3, delta_pp=-40, ci_pp=[-100, 50])
