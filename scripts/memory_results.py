@@ -95,41 +95,50 @@ def audit(cases, plan, banks):
 
 
 def save_hosted_memory(summary, public_rows):
-    """Join the separate Neon replication to its frozen held-out pairs for the website."""
+    """Publish the primary experiment and verified replications as one score-only export."""
     metrics = ROOT / "outputs/metrics"
-    neon = read(metrics / "memory_study_neon_medium.json")
-    same_protocol = ("plan_hash", "training_tasks", "held_out_tasks", "training_patients",
-                     "held_out_patients", "repetitions", "bootstrap_draws")
-    if neon["model"] != NEON_MEDIUM or neon["effort"] != "medium" or any(neon[k] != summary[k] for k in same_protocol):
-        raise ValueError("Neon replication does not match the primary held-out protocol")
-
     expected = {(tid, split, rep) for m, tid, split, rep, _, _ in public_rows[1:] if m == summary["primary"]}
     cases = tasks()
-    seen, pairs, observations = set(), [], []
-    with (metrics / "memory_pairs_neon_medium.csv").open() as handle:
-        reader = csv.DictReader(handle)
-        if reader.fieldnames != public_rows[0]:
-            raise ValueError("Unexpected columns in the Neon pairs export")
-        for r in reader:
-            tid, split, rep = key = (r["task_id"], r["split"], int(r["repetition"]))
-            if r["model"] != NEON_MEDIUM or key not in expected or key in seen:
-                raise ValueError(f"Unexpected Neon pair {key}")
-            seen.add(key)
-            a, b = ({"true": True, "false": False}[r[field]] for field in ("baseline_correct", "memory_correct"))
-            observations.append(dict(task=tid, patient=cases[tid]["eval_MRN"], split=split, baseline=a, memory=b))
-            pairs.append([NEON_MEDIUM, tid, split, rep, a, b])
-    if seen != expected or len(seen) * 2 != neon["verified"]:
-        raise ValueError("Missing Neon held-out pairs")
-    for split in SPLITS:
-        rows = [r for r in observations if split == "all" or r["split"] == split]
-        if paired_summary(rows) != neon["strata"][split]:
-            raise ValueError(f"Neon paired summary differs from exported scores for {split}")
-    models = {**summary["models"], NEON_MEDIUM: dict(label=neon["label"], strata=neon["strata"],
-                                                     arms=neon["arms"], training=neon["lesson_generation"])}
-    hosted = dict(summary, models=models, verified=summary["verified"] + neon["verified"],
-                  finished_at=max(summary["finished_at"], neon["finished_at"]))
+    models = dict(summary["models"])
+    finished_at = summary["finished_at"]
+    pairs = list(public_rows)
+    boolean = {"true": True, "false": False}
+    for name, key in (("neon_medium", NEON_MEDIUM), ("opus", "opus-5.5-cc"), ("haiku", "haiku-5.5-cc"),
+                      ("openrouter", "llama-3.3-70b"), ("openrouter", "gemma-4-26b")):
+        report = read(metrics / f"memory_study_{name}.json")
+        if report.get("plan_hash", report.get("plan_sha256")) != summary["plan_hash"]:
+            raise ValueError(f"Held-out plan differs for {key}")
+        model = report["models"][key] if name == "openrouter" else report
+        if name != "openrouter" and model["model"] != key:
+            raise ValueError(f"Unexpected model in {name} replication")
+        finished_at = max(finished_at, report.get("finished_at", finished_at))
+        seen, observations = set(), []
+        with (metrics / f"memory_pairs_{name}.csv").open() as handle:
+            for row in csv.DictReader(handle):
+                if row["model"] != key:
+                    if name != "openrouter":
+                        raise ValueError(f"Unexpected model in {name} pair export")
+                    continue
+                tid = row["task"] if name == "openrouter" else row["task_id"]
+                split, rep = row["split"], int(row["repetition"])
+                pair = tid, split, rep
+                if pair not in expected or pair in seen:
+                    raise ValueError(f"Unexpected {key} pair {pair}")
+                seen.add(pair)
+                a, b = (boolean[row[f]] for f in (("baseline", "memory") if name == "openrouter"
+                                                else ("baseline_correct", "memory_correct")))
+                observations.append(dict(task=tid, patient=cases[tid]["eval_MRN"], split=split, baseline=a, memory=b))
+                pairs.append([key, tid, split, rep, a, b])
+        if seen != expected or name != "openrouter" and report["verified"] != len(seen) * 2:
+            raise ValueError(f"Missing held-out pairs for {key}")
+        for split in SPLITS:
+            rows = [r for r in observations if split == "all" or r["split"] == split]
+            if paired_summary(rows) != model["strata"][split]:
+                raise ValueError(f"{key} paired summary differs from exported scores for {split}")
+        models[key] = dict(label=model["label"], strata=model["strata"], training={"lessons": model["lessons"]})
+    hosted = dict(summary, models=models, verified=2 * (len(pairs) - 1), finished_at=finished_at)
     save(ROOT / "webapp/src/data/memory-study.json", hosted)
-    save(ROOT / "webapp/src/data/memory-pairs.json", public_rows + pairs)
+    save(ROOT / "webapp/src/data/memory-pairs.json", pairs)
 
 
 def save_report(summary, public_rows):

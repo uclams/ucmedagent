@@ -1,0 +1,45 @@
+{
+  "study": "ucla-memory-v1-opus",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "model": "opus-5.5-cc",
+  "bank_sha256": "a0568b2a4b1899624e61d53efab9d29bc0bdfb92b8418588d8f4c6986b9d3788",
+  "lessons": 9,
+  "examples": [
+    [
+      "task11_v64",
+      1
+    ],
+    [
+      "task13_v62",
+      1
+    ],
+    [
+      "task16_v17",
+      1
+    ],
+    [
+      "task23_v60",
+      1
+    ],
+    [
+      "task26_v25",
+      1
+    ],
+    [
+      "task26_v27",
+      1
+    ],
+    [
+      "task26_v34",
+      1
+    ],
+    [
+      "task26_v36",
+      1
+    ],
+    [
+      "task9_u26",
+      1
+    ]
+  ]
+}

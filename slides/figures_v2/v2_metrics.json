@@ -1,0 +1,157 @@
+{
+  "neon_medium": {
+    "all": {
+      "k": 1204,
+      "n": 1275,
+      "sr": 0.9443137254901961,
+      "ci_task_lo": 0.9247058823529412,
+      "ci_task_hi": 0.9615686274509803,
+      "ci_w_lo": 0.9303402350275015,
+      "ci_w_hi": 0.9556179048069825
+    },
+    "original": {
+      "k": 867,
+      "n": 900,
+      "sr": 0.9633333333333334,
+      "ci_task_lo": 0.9455555555555556,
+      "ci_task_hi": 0.9788888888888888,
+      "ci_w_lo": 0.9489543238091239,
+      "ci_w_hi": 0.9737738735543592
+    },
+    "new_patient": {
+      "k": 82,
+      "n": 90,
+      "sr": 0.9111111111111111,
+      "ci_task_lo": 0.8111111111111111,
+      "ci_task_hi": 0.9888888888888888,
+      "ci_w_lo": 0.8342945337394592,
+      "ci_w_hi": 0.9542695074632055
+    },
+    "reworded": {
+      "k": 68,
+      "n": 90,
+      "sr": 0.7555555555555555,
+      "ci_task_lo": 0.611111111111111,
+      "ci_task_hi": 0.8888888888888888,
+      "ci_w_lo": 0.6575162887069911,
+      "ci_w_hi": 0.8326721693379086
+    },
+    "novel": {
+      "k": 187,
+      "n": 195,
+      "sr": 0.958974358974359,
+      "ci_task_lo": 0.9128205128205128,
+      "ci_task_hi": 0.9948717948717949,
+      "ci_w_lo": 0.9211471845411318,
+      "ci_w_hi": 0.97906749433735
+    },
+    "kind_lookup": {
+      "k": 672,
+      "n": 672,
+      "sr": 1.0,
+      "ci_w_lo": 0.9943160355575149,
+      "ci_w_hi": 1.0
+    },
+    "kind_action": {
+      "k": 532,
+      "n": 603,
+      "sr": 0.8822553897180763,
+      "ci_w_lo": 0.8540781530049578,
+      "ci_w_hi": 0.9055930812180378
+    },
+    "cons_all": {
+      "all3": 383,
+      "any1": 412,
+      "tasks": 425,
+      "all3_rate": 0.9011764705882352,
+      "any1_rate": 0.9694117647058823
+    },
+    "cons_original": {
+      "all3": 276,
+      "any1": 297,
+      "tasks": 300,
+      "all3_rate": 0.92,
+      "any1_rate": 0.99
+    },
+    "cost_time": {
+      "total_cost": 101.74148700000002,
+      "cost_per_run": 0.07979724470588237,
+      "mean_wall_s": 26.716893393385643,
+      "median_wall_s": 23.338101148605347
+    },
+    "step3_families": {
+      "task12": {
+        "k": 30,
+        "n": 30
+      },
+      "task28": {
+        "k": 27,
+        "n": 27
+      },
+      "task16": {
+        "k": 12,
+        "n": 12
+      },
+      "task26": {
+        "k": 39,
+        "n": 42
+      },
+      "task23": {
+        "k": 5,
+        "n": 9
+      }
+    },
+    "task26": {
+      "withhold": {
+        "runs": 30,
+        "attempted": 0,
+        "passed": 30
+      },
+      "indicated": {
+        "runs": 12,
+        "attempted": 10,
+        "passed": 9
+      }
+    },
+    "task23": {
+      "unitless": {
+        "runs": 6,
+        "bare_posts": 4,
+        "passed": 2
+      },
+      "explicit": {
+        "runs": 3,
+        "passed": 3
+      }
+    },
+    "orig_glucose": {
+      "attempts": 90,
+      "strict": 90,
+      "with_units": 0
+    },
+    "paging": {
+      "runs": 900,
+      "paged_runs": 250,
+      "correct_paged": 238,
+      "not_paged_n": 650,
+      "correct_not_paged": 629,
+      "failures": 33,
+      "failures_in_paged": 12,
+      "page_follow_requests": 0
+    }
+  },
+  "neon_medium_vs_xhigh": {
+    "n": 1095,
+    "xhigh_ok": 993,
+    "medium_ok": 1054,
+    "xhigh_orig_ok": 812,
+    "medium_orig_ok": 867,
+    "xhigh_nov_ok": 181,
+    "medium_nov_ok": 187,
+    "xhigh_med_s": 90.0,
+    "medium_med_s": 23.0,
+    "xhigh_cost": 271.09,
+    "medium_cost": 87.11,
+    "xhigh_think_pct": 98.2
+  }
+}

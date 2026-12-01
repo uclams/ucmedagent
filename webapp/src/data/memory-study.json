@@ -7,7 +7,7 @@
   "held_out_tasks": 83,
   "training_patients": 34,
   "held_out_patients": 69,
-  "verified": 1494,
+  "verified": 3486,
   "bootstrap_draws": 10000,
   "models": {
     "gpt-6.2-sol": {
@@ -260,61 +260,264 @@
           ]
         }
       },
-      "arms": {
-        "baseline": {
-          "turns": 810,
-          "uncached_input_tokens": 4389216,
-          "cache_read_tokens": 5818159,
-          "input_tokens": 10207375,
-          "cache_hit_pct": 57.0,
-          "output_tokens": 484326,
-          "thinking_tokens": 445437,
-          "visible_output_tokens": 38889,
-          "thinking_pct": 92.0,
-          "api_estimate_usd": 21.3053,
-          "uncached_estimate_usd": 37.887,
-          "flex_estimate_usd": 10.6526,
-          "median_s": 27.49,
-          "max_s": 132.86,
-          "grader_exceptions": 0,
-          "invalid_actions": 0,
-          "round_limits": 3
+      "training": {
+        "lessons": 7
+      }
+    },
+    "opus-5.5-cc": {
+      "label": "Opus 5.5 high (Claude Code)",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 210,
+          "memory": 211,
+          "improved": 22,
+          "worsened": 21,
+          "delta_pp": 0.4,
+          "ci_pp": [
+            -7.06,
+            8.52
+          ]
         },
-        "memory": {
-          "turns": 855,
-          "uncached_input_tokens": 4770428,
-          "cache_read_tokens": 6554133,
-          "input_tokens": 11324561,
-          "cache_hit_pct": 57.9,
-          "output_tokens": 455751,
-          "thinking_tokens": 416062,
-          "visible_output_tokens": 39689,
-          "thinking_pct": 91.3,
-          "api_estimate_usd": 22.1307,
-          "uncached_estimate_usd": 40.8099,
-          "flex_estimate_usd": 11.0653,
-          "median_s": 30.04,
-          "max_s": 133.62,
-          "grader_exceptions": 0,
-          "invalid_actions": 0,
-          "round_limits": 3
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 54,
+          "memory": 50,
+          "improved": 0,
+          "worsened": 4,
+          "delta_pp": -6.67,
+          "ci_pp": [
+            -10.71,
+            0.0
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 53,
+          "memory": 55,
+          "improved": 4,
+          "worsened": 2,
+          "delta_pp": 3.33,
+          "ci_pp": [
+            -5.8,
+            16.67
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 103,
+          "memory": 106,
+          "improved": 18,
+          "worsened": 15,
+          "delta_pp": 2.33,
+          "ci_pp": [
+            -11.63,
+            15.56
+          ]
         }
       },
       "training": {
-        "turns": 7,
-        "uncached_input_tokens": 44561,
-        "cache_read_tokens": 0,
-        "input_tokens": 44561,
-        "cache_hit_pct": 0.0,
-        "output_tokens": 8032,
-        "thinking_tokens": 7593,
-        "visible_output_tokens": 439,
-        "thinking_pct": 94.5,
-        "api_estimate_usd": 0.2542,
-        "uncached_estimate_usd": 0.2542,
-        "flex_estimate_usd": 0.1271,
-        "lessons": 7,
-        "failed_training_cases": 7
+        "lessons": 9
+      }
+    },
+    "haiku-5.5-cc": {
+      "label": "Claude Haiku 5.5 high (Claude Code)",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 161,
+          "memory": 189,
+          "improved": 40,
+          "worsened": 12,
+          "delta_pp": 11.24,
+          "ci_pp": [
+            4.02,
+            18.75
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 34,
+          "memory": 44,
+          "improved": 14,
+          "worsened": 4,
+          "delta_pp": 16.67,
+          "ci_pp": [
+            0.0,
+            31.25
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 35,
+          "memory": 44,
+          "improved": 14,
+          "worsened": 5,
+          "delta_pp": 15.0,
+          "ci_pp": [
+            -1.45,
+            35.09
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 92,
+          "memory": 101,
+          "improved": 12,
+          "worsened": 3,
+          "delta_pp": 6.98,
+          "ci_pp": [
+            -0.79,
+            16.67
+          ]
+        }
+      },
+      "training": {
+        "lessons": 17
+      }
+    },
+    "llama-3.3-70b": {
+      "label": "Llama 3.3 70B",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 107,
+          "memory": 73,
+          "improved": 14,
+          "worsened": 48,
+          "delta_pp": -13.65,
+          "ci_pp": [
+            -22.35,
+            -5.13
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 24,
+          "memory": 19,
+          "improved": 5,
+          "worsened": 10,
+          "delta_pp": -8.33,
+          "ci_pp": [
+            -28.57,
+            10.62
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 25,
+          "memory": 17,
+          "improved": 2,
+          "worsened": 10,
+          "delta_pp": -13.33,
+          "ci_pp": [
+            -33.33,
+            1.52
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 58,
+          "memory": 37,
+          "improved": 7,
+          "worsened": 28,
+          "delta_pp": -16.28,
+          "ci_pp": [
+            -27.64,
+            -4.07
+          ]
+        }
+      },
+      "training": {
+        "lessons": 28
+      }
+    },
+    "gemma-4-26b": {
+      "label": "Gemma 4 26B",
+      "strata": {
+        "all": {
+          "n": 249,
+          "tasks": 83,
+          "patients": 69,
+          "baseline": 72,
+          "memory": 84,
+          "improved": 45,
+          "worsened": 33,
+          "delta_pp": 4.82,
+          "ci_pp": [
+            -4.26,
+            13.95
+          ]
+        },
+        "new_patient": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 14,
+          "baseline": 24,
+          "memory": 24,
+          "improved": 9,
+          "worsened": 9,
+          "delta_pp": 0.0,
+          "ci_pp": [
+            -16.67,
+            20.0
+          ]
+        },
+        "reworded": {
+          "n": 60,
+          "tasks": 20,
+          "patients": 17,
+          "baseline": 15,
+          "memory": 28,
+          "improved": 16,
+          "worsened": 3,
+          "delta_pp": 21.67,
+          "ci_pp": [
+            4.55,
+            42.11
+          ]
+        },
+        "novel": {
+          "n": 129,
+          "tasks": 43,
+          "patients": 39,
+          "baseline": 33,
+          "memory": 32,
+          "improved": 20,
+          "worsened": 21,
+          "delta_pp": -0.78,
+          "ci_pp": [
+            -13.96,
+            11.59
+          ]
+        }
+      },
+      "training": {
+        "lessons": 28
       }
     }
   },

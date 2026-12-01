@@ -1,0 +1,77 @@
+{
+  "study": "ucla-memory-v1-haiku",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "model": "haiku-5.5-cc",
+  "bank_sha256": "64b8dae7d984f3a11469dc94ee3590e34ab024139f9bef708176ff2e72d96d07",
+  "lessons": 17,
+  "examples": [
+    [
+      "task10_r28",
+      1
+    ],
+    [
+      "task10_u29",
+      1
+    ],
+    [
+      "task11_v64",
+      1
+    ],
+    [
+      "task13_v62",
+      1
+    ],
+    [
+      "task23_v60",
+      1
+    ],
+    [
+      "task26_v25",
+      1
+    ],
+    [
+      "task26_v27",
+      1
+    ],
+    [
+      "task26_v29",
+      1
+    ],
+    [
+      "task26_v34",
+      1
+    ],
+    [
+      "task26_v36",
+      1
+    ],
+    [
+      "task2_r06",
+      3
+    ],
+    [
+      "task3_r08",
+      1
+    ],
+    [
+      "task5_u17",
+      1
+    ],
+    [
+      "task7_r19",
+      1
+    ],
+    [
+      "task7_u23",
+      1
+    ],
+    [
+      "task9_r27",
+      1
+    ],
+    [
+      "task9_u26",
+      1
+    ]
+  ]
+}

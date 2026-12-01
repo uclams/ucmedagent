@@ -8,16 +8,42 @@ from statistics import median
 import numpy as np
 
 from scripts.astra_findings import glucose_value_matches
-from scripts.study_results import DIRECTORIES, ROOT, SPLITS, inputs, load_series
+from scripts.study_results import DIRECTORIES, NEON_EFFORTS, NEON_XHIGH, ROOT, SPLITS, inputs, load_series
 
 DATA = ROOT / "webapp/src/data"
 METRICS = ROOT / "outputs/metrics"
-NEON = "gemini-4-neon-xhigh-agy"
+NEON = NEON_XHIGH
 
 
 def csv_rows(name):
     with (METRICS / name).open() as f:
         return list(csv.DictReader(f))
+
+
+def neon_effort_comparison(by_model, tasks):
+    """Compare configurations on exactly the same Stanford and Step 3 repetitions."""
+    splits = ("original", "novel")
+    matched = {(tid, rep) for tid, task in tasks.items() if task["split"] in splits for rep in (1, 2, 3)}
+    if matched != by_model[NEON].keys():
+        raise ValueError("The Neon extra-high archive does not cover the planned matched panel")
+    result = {}
+    for key, effort in NEON_EFFORTS.items():
+        archived = load_series(key, tasks)
+        rows = {pair: archived[pair] for pair in matched}
+        if any(r["correct"] != by_model[key][pair] for pair, r in rows.items()):
+            raise ValueError(f"Archived scores differ from the published scores for {key}")
+        groups = {}
+        for split in ("all", *splits):
+            records = [r for r in rows.values() if split == "all" or r["split"] == split]
+            output = sum(r["totals"]["completion_tokens"] for r in records)
+            thinking = sum(r["totals"]["reasoning_tokens"] for r in records)
+            groups[split] = dict(n=len(records), passed=sum(r["correct"] for r in records),
+                                 median_s=round(median(r["end_to_end_s"] for r in records), 1),
+                                 median_loop_s=round(median(r["wall_s"] for r in records), 1),
+                                 cost_usd=round(sum(r["totals"]["cost_usd"] for r in records), 2),
+                                 thinking_pct=round(100 * thinking / output, 1))
+        result[effort] = groups
+    return result
 
 
 def compare_leaders(models, by_model, tasks):
@@ -119,6 +145,7 @@ def main():
               "estimated_api_usd": round(sum(r["totals"]["cost_usd"] for r in cases.values()), 2)}
     full = []
     glucose = []
+    glucose_new = {}
     weights = {"unitless": 0, "bare_posts": 0, "unitless_passed": 0, "explicit": 0, "explicit_passed": 0}
     for m in study["models"]:
         key = m["key"]
@@ -141,10 +168,14 @@ def main():
                          passed_paged=paging[key]["correct_paged"], other=paging[key]["not_paged_n"],
                          passed_other=paging[key]["correct_not_paged"]))
         records = load_series(key, tasks)
-        if key.endswith("-codex"):
+        if key.endswith("-codex") or key in ("gemini-4-neon-low-agy", "haiku-5.5-cc-medium"):
             lookups = [r for (tid, _), r in records.items() if tasks[tid]["split"] == "original" and tasks[tid]["base_type"] == "task7"]
-            glucose.append(dict(key=key, runs=len(lookups), strict=sum(r["correct"] for r in lookups),
-                                numeric_with_units=sum(glucose_value_matches(r) for r in lookups)))
+            with_units = sum(glucose_value_matches(r) for r in lookups)
+            strict = sum(r["correct"] for r in lookups)
+            if key.endswith("-codex"):
+                glucose.append(dict(key=key, runs=len(lookups), strict=strict, numeric_with_units=with_units))
+            else:
+                glucose_new[key] = dict(attempts=len(lookups), strict=strict, with_units=with_units)
         for (tid, _), r in records.items():
             if tid in ("task23_v59", "task23_v60"):
                 weights["unitless"] += 1
@@ -179,7 +210,14 @@ def main():
             if (row["strict"], row["runs"]) != (int(ref["k"]), int(ref["n_runs"])):
                 raise ValueError(f"Sensitivity denominator differs for {key}/{split}")
             sensitivity.append(dict(key=key, split=split, **row))
+    followup = json.loads((METRICS / "presentation_followup.json").read_bytes())
+    wording = followup["wording_trial"]
+    llama_replay = json.loads((METRICS / "discussion_checks.json").read_bytes())["finish_parentheses"]["llama-3.3-70b"]
     result = {"sensitivity": sensitivity, "glucose": glucose, "full": full, "neon": sample,
+              "neon_effort": neon_effort_comparison(by_model, tasks),
+              "glucose_wording": {"cases": wording["synthetic_charts"], "models": wording["models"]},
+              "glucose_format_audit": {**followup["original_glucose"], **glucose_new},
+              "llama_parentheses": {"strict": llama_replay["strict"], "replay": llama_replay["parentheses"]},
               "leaders": compare_leaders(study["models"], by_model, tasks),
               "weight": weights, "review": {**reviews, **totals, "as_of": review["as_of"]}}
     (DATA / "study-analysis.json").write_text(json.dumps(result, indent=2) + "\n")

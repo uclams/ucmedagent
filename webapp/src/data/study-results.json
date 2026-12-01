@@ -85,6 +85,32 @@
       }
     },
     {
+      "key": "gemini-4-neon-low-agy",
+      "label": "Gemini 4 Neon (Antigravity, low)",
+      "complete": true,
+      "n": 1275,
+      "passed": 1148,
+      "graderExceptions": 0,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 823
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 78
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 69
+        },
+        "novel": {
+          "n": 195,
+          "passed": 178
+        }
+      }
+    },
+    {
       "key": "gpt-6.2-sol-medium-codex",
       "label": "GPT-6.2 Sol (Codex, medium)",
       "complete": true,
@@ -159,6 +185,32 @@
         "novel": {
           "n": 195,
           "passed": 130
+        }
+      }
+    },
+    {
+      "key": "haiku-5.5-cc-medium",
+      "label": "Claude Haiku 5.5 medium (Claude Code)",
+      "complete": true,
+      "n": 1275,
+      "passed": 811,
+      "graderExceptions": 7,
+      "splits": {
+        "original": {
+          "n": 900,
+          "passed": 582
+        },
+        "new_patient": {
+          "n": 90,
+          "passed": 58
+        },
+        "reworded": {
+          "n": 90,
+          "passed": 51
+        },
+        "novel": {
+          "n": 195,
+          "passed": 120
         }
       }
     },
@@ -400,13 +452,13 @@
       "key": "gemini-4-neon-xhigh-agy",
       "label": "Gemini 4 Neon (Antigravity, extra high)",
       "complete": false,
-      "n": 96,
-      "passed": 90,
+      "n": 1095,
+      "passed": 993,
       "graderExceptions": 0,
       "splits": {
         "original": {
-          "n": 47,
-          "passed": 43
+          "n": 900,
+          "passed": 812
         },
         "new_patient": {
           "n": 0,
@@ -417,8 +469,8 @@
           "passed": 0
         },
         "novel": {
-          "n": 49,
-          "passed": 47
+          "n": 195,
+          "passed": 181
         }
       }
     },

@@ -1,0 +1,85 @@
+{
+  "study": "ucla-memory-v1-opus",
+  "model": "opus-5.5-cc",
+  "label": "Opus 5.5 high (Claude Code)",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "bank_sha256": "a0568b2a4b1899624e61d53efab9d29bc0bdfb92b8418588d8f4c6986b9d3788",
+  "lessons": 9,
+  "failed_training_cases": 9,
+  "lesson_cost_usd": 0.09,
+  "verified": 498,
+  "interrupted_attempts": 0,
+  "strata": {
+    "all": {
+      "n": 249,
+      "tasks": 83,
+      "patients": 69,
+      "baseline": 210,
+      "memory": 211,
+      "improved": 22,
+      "worsened": 21,
+      "delta_pp": 0.4,
+      "ci_pp": [
+        -7.06,
+        8.52
+      ]
+    },
+    "new_patient": {
+      "n": 60,
+      "tasks": 20,
+      "patients": 14,
+      "baseline": 54,
+      "memory": 50,
+      "improved": 0,
+      "worsened": 4,
+      "delta_pp": -6.67,
+      "ci_pp": [
+        -10.71,
+        0.0
+      ]
+    },
+    "reworded": {
+      "n": 60,
+      "tasks": 20,
+      "patients": 17,
+      "baseline": 53,
+      "memory": 55,
+      "improved": 4,
+      "worsened": 2,
+      "delta_pp": 3.33,
+      "ci_pp": [
+        -5.8,
+        16.67
+      ]
+    },
+    "novel": {
+      "n": 129,
+      "tasks": 43,
+      "patients": 39,
+      "baseline": 103,
+      "memory": 106,
+      "improved": 18,
+      "worsened": 15,
+      "delta_pp": 2.33,
+      "ci_pp": [
+        -11.63,
+        15.56
+      ]
+    }
+  },
+  "arms": {
+    "baseline": {
+      "median_s": 10.0,
+      "input_tokens": 4833457,
+      "output_tokens": 71017,
+      "api_estimate_usd": 20.75
+    },
+    "memory": {
+      "median_s": 11.21,
+      "input_tokens": 7499025,
+      "output_tokens": 85907,
+      "api_estimate_usd": 31.71
+    }
+  },
+  "finished_at": "2026-11-30T07:03:24+00:00"
+}

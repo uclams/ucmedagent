@@ -1,9 +1,11 @@
 model_key,agent_invalid_action,completed,task_limit_reached
 fable-5.2-cc,0,1275,0
+gemini-4-neon-low-agy,0,1274,1
 gemini-4-neon-medium-agy,0,1269,6
 gemma-4-26b,184,1090,1
 gpt-6.2-astra-medium-codex,0,1274,1
 gpt-6.2-sol-medium-codex,0,1275,0
 haiku-5.5-cc,0,1255,20
+haiku-5.5-cc-medium,8,1250,17
 llama-3.3-70b,117,1155,3
 opus-5.5-cc,13,1262,0

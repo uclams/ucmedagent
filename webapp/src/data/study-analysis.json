@@ -59,7 +59,7 @@
     {
       "key": "gemini-4-neon-medium-agy",
       "label": "Gemini 4 Neon (Antigravity, medium)",
-      "matched": 91,
+      "matched": 1054,
       "step3_all_three": 61,
       "step3_tasks": 65,
       "step3_lo": 0.912821,
@@ -75,7 +75,7 @@
     {
       "key": "fable-5.2-cc",
       "label": "Claude Fable 5.2 (Claude Code)",
-      "matched": 83,
+      "matched": 1024,
       "step3_all_three": 51,
       "step3_tasks": 65,
       "step3_lo": 0.676923,
@@ -91,7 +91,7 @@
     {
       "key": "opus-5.5-cc",
       "label": "Claude Opus 5.5 (Claude Code)",
-      "matched": 83,
+      "matched": 988,
       "step3_all_three": 47,
       "step3_tasks": 65,
       "step3_lo": 0.676923,
@@ -105,9 +105,25 @@
       "passed_other": 747
     },
     {
+      "key": "gemini-4-neon-low-agy",
+      "label": "Gemini 4 Neon (Antigravity, low)",
+      "matched": 1001,
+      "step3_all_three": 57,
+      "step3_tasks": 65,
+      "step3_lo": 0.851282,
+      "step3_hi": 0.964103,
+      "mean_s": 27.4,
+      "cost_usd": 78.33,
+      "cost_basis": "estimated API equivalent (Antigravity subscription)",
+      "paged": 222,
+      "passed_paged": 214,
+      "other": 678,
+      "passed_other": 609
+    },
+    {
       "key": "gpt-6.2-sol-medium-codex",
       "label": "GPT-6.2 Sol (Codex, medium)",
-      "matched": 75,
+      "matched": 743,
       "step3_all_three": 48,
       "step3_tasks": 65,
       "step3_lo": 0.630769,
@@ -123,7 +139,7 @@
     {
       "key": "gpt-6.2-astra-medium-codex",
       "label": "GPT-6.2 Astra (Codex, medium)",
-      "matched": 75,
+      "matched": 730,
       "step3_all_three": 47,
       "step3_tasks": 65,
       "step3_lo": 0.661538,
@@ -139,7 +155,7 @@
     {
       "key": "haiku-5.5-cc",
       "label": "Claude Haiku 5.5 (Claude Code)",
-      "matched": 70,
+      "matched": 725,
       "step3_all_three": 38,
       "step3_tasks": 65,
       "step3_lo": 0.564103,
@@ -153,9 +169,25 @@
       "passed_other": 581
     },
     {
+      "key": "haiku-5.5-cc-medium",
+      "label": "Claude Haiku 5.5 medium (Claude Code)",
+      "matched": 702,
+      "step3_all_three": 35,
+      "step3_tasks": 65,
+      "step3_lo": 0.507692,
+      "step3_hi": 0.717949,
+      "mean_s": 9.2,
+      "cost_usd": 3.73,
+      "cost_basis": "estimated API equivalent (Claude subscription)",
+      "paged": 122,
+      "passed_paged": 6,
+      "other": 778,
+      "passed_other": 576
+    },
+    {
       "key": "llama-3.3-70b",
       "label": "Llama 3.3 70B",
-      "matched": 46,
+      "matched": 526,
       "step3_all_three": 24,
       "step3_tasks": 65,
       "step3_lo": 0.292308,
@@ -171,7 +203,7 @@
     {
       "key": "gemma-4-26b",
       "label": "Gemma 4 26B",
-      "matched": 37,
+      "matched": 441,
       "step3_all_three": 16,
       "step3_tasks": 65,
       "step3_lo": 0.235897,
@@ -188,12 +220,214 @@
   "neon": {
     "key": "gemini-4-neon-xhigh-agy",
     "planned": 1095,
-    "n": 96,
-    "passed": 90,
-    "tasks": 96,
-    "median_s": 74.2,
-    "latest_finish": "2026-11-30T02:07:23+00:00",
-    "estimated_api_usd": 21.76
+    "n": 1095,
+    "passed": 993,
+    "tasks": 365,
+    "median_s": 90.4,
+    "latest_finish": "2026-12-01T02:14:05+00:00",
+    "estimated_api_usd": 271.09
+  },
+  "neon_effort": {
+    "low": {
+      "all": {
+        "n": 1095,
+        "passed": 1001,
+        "median_s": 23.5,
+        "median_loop_s": 21.7,
+        "cost_usd": 67.28,
+        "thinking_pct": 87.8
+      },
+      "original": {
+        "n": 900,
+        "passed": 823,
+        "median_s": 22.2,
+        "median_loop_s": 20.8,
+        "cost_usd": 54.63,
+        "thinking_pct": 87.5
+      },
+      "novel": {
+        "n": 195,
+        "passed": 178,
+        "median_s": 28.6,
+        "median_loop_s": 26.3,
+        "cost_usd": 12.65,
+        "thinking_pct": 88.9
+      }
+    },
+    "medium": {
+      "all": {
+        "n": 1095,
+        "passed": 1054,
+        "median_s": 23.6,
+        "median_loop_s": 23.0,
+        "cost_usd": 87.11,
+        "thinking_pct": 93.1
+      },
+      "original": {
+        "n": 900,
+        "passed": 867,
+        "median_s": 22.6,
+        "median_loop_s": 22.3,
+        "cost_usd": 70.07,
+        "thinking_pct": 93.3
+      },
+      "novel": {
+        "n": 195,
+        "passed": 187,
+        "median_s": 29.3,
+        "median_loop_s": 26.4,
+        "cost_usd": 17.04,
+        "thinking_pct": 92.7
+      }
+    },
+    "xhigh": {
+      "all": {
+        "n": 1095,
+        "passed": 993,
+        "median_s": 90.4,
+        "median_loop_s": 90.0,
+        "cost_usd": 271.09,
+        "thinking_pct": 98.2
+      },
+      "original": {
+        "n": 900,
+        "passed": 812,
+        "median_s": 92.8,
+        "median_loop_s": 92.4,
+        "cost_usd": 229.08,
+        "thinking_pct": 98.4
+      },
+      "novel": {
+        "n": 195,
+        "passed": 181,
+        "median_s": 81.3,
+        "median_loop_s": 77.0,
+        "cost_usd": 42.01,
+        "thinking_pct": 97.2
+      }
+    }
+  },
+  "glucose_wording": {
+    "cases": 6,
+    "models": {
+      "gpt-6.2-sol": {
+        "original": {
+          "n": 6,
+          "strict": 5,
+          "units": 1,
+          "timestamp": 1,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        },
+        "clarified": {
+          "n": 6,
+          "strict": 6,
+          "units": 0,
+          "timestamp": 0,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        }
+      },
+      "gpt-6.2-astra": {
+        "original": {
+          "n": 6,
+          "strict": 0,
+          "units": 6,
+          "timestamp": 6,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        },
+        "clarified": {
+          "n": 6,
+          "strict": 6,
+          "units": 0,
+          "timestamp": 0,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        }
+      }
+    }
+  },
+  "glucose_format_audit": {
+    "fable-5.2-cc": {
+      "attempts": 90,
+      "with_units": 0,
+      "strict": 90
+    },
+    "opus-5.5-cc": {
+      "attempts": 90,
+      "with_units": 0,
+      "strict": 89
+    },
+    "gpt-6.2-sol-medium-codex": {
+      "attempts": 90,
+      "with_units": 90,
+      "strict": 0
+    },
+    "gpt-6.2-astra-medium-codex": {
+      "attempts": 90,
+      "with_units": 90,
+      "strict": 0
+    },
+    "haiku-5.5-cc": {
+      "attempts": 90,
+      "with_units": 80,
+      "strict": 3
+    },
+    "llama-3.3-70b": {
+      "attempts": 90,
+      "with_units": 78,
+      "strict": 0
+    },
+    "gemma-4-26b": {
+      "attempts": 90,
+      "with_units": 66,
+      "strict": 8
+    },
+    "gemini-4-neon-low-agy": {
+      "attempts": 90,
+      "strict": 89,
+      "with_units": 1
+    },
+    "haiku-5.5-cc-medium": {
+      "attempts": 90,
+      "strict": 6,
+      "with_units": 71
+    }
+  },
+  "llama_parentheses": {
+    "strict": {
+      "n": 249,
+      "tasks": 83,
+      "patients": 69,
+      "baseline": 107,
+      "memory": 73,
+      "improved": 14,
+      "worsened": 48,
+      "delta_pp": -13.65,
+      "ci_pp": [
+        -22.35,
+        -5.13
+      ]
+    },
+    "replay": {
+      "n": 249,
+      "tasks": 83,
+      "patients": 69,
+      "baseline": 107,
+      "memory": 111,
+      "improved": 14,
+      "worsened": 10,
+      "delta_pp": 1.61,
+      "ci_pp": [
+        -2.63,
+        6.2
+      ]
+    }
   },
   "leaders": {
     "leader": "Gemini 4 Neon (Antigravity, medium)",
@@ -247,15 +481,15 @@
     }
   },
   "weight": {
-    "unitless": 48,
-    "bare_posts": 46,
+    "unitless": 60,
+    "bare_posts": 58,
     "unitless_passed": 2,
-    "explicit": 24,
-    "explicit_passed": 20
+    "explicit": 30,
+    "explicit_passed": 24
   },
   "review": {
     "reviewed": 288,
-    "hosted": 1560,
+    "hosted": 1950,
     "reviewable": 1078,
     "needs_second": 51,
     "reviewed_models": 3,
@@ -265,6 +499,6 @@
     "harmless": 37,
     "needs_correction": 70,
     "potentially_harmful": 60,
-    "as_of": "2026-11-30T21:29:42+00:00"
+    "as_of": "2026-12-01T05:15:14+00:00"
   }
 }

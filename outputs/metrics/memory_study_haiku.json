@@ -1,0 +1,85 @@
+{
+  "study": "ucla-memory-v1-haiku",
+  "model": "haiku-5.5-cc",
+  "label": "Claude Haiku 5.5 high (Claude Code)",
+  "plan_hash": "cf340435ebec4591ba29a5c7ba3c3ebdefd8520f4d0b67b44e3bef54870b98f2",
+  "bank_sha256": "64b8dae7d984f3a11469dc94ee3590e34ab024139f9bef708176ff2e72d96d07",
+  "lessons": 17,
+  "failed_training_cases": 17,
+  "lesson_cost_usd": 0.0,
+  "verified": 498,
+  "interrupted_attempts": 0,
+  "strata": {
+    "all": {
+      "n": 249,
+      "tasks": 83,
+      "patients": 69,
+      "baseline": 161,
+      "memory": 189,
+      "improved": 40,
+      "worsened": 12,
+      "delta_pp": 11.24,
+      "ci_pp": [
+        4.02,
+        18.75
+      ]
+    },
+    "new_patient": {
+      "n": 60,
+      "tasks": 20,
+      "patients": 14,
+      "baseline": 34,
+      "memory": 44,
+      "improved": 14,
+      "worsened": 4,
+      "delta_pp": 16.67,
+      "ci_pp": [
+        0.0,
+        31.25
+      ]
+    },
+    "reworded": {
+      "n": 60,
+      "tasks": 20,
+      "patients": 17,
+      "baseline": 35,
+      "memory": 44,
+      "improved": 14,
+      "worsened": 5,
+      "delta_pp": 15.0,
+      "ci_pp": [
+        -1.45,
+        35.09
+      ]
+    },
+    "novel": {
+      "n": 129,
+      "tasks": 43,
+      "patients": 39,
+      "baseline": 92,
+      "memory": 101,
+      "improved": 12,
+      "worsened": 3,
+      "delta_pp": 6.98,
+      "ci_pp": [
+        -0.79,
+        16.67
+      ]
+    }
+  },
+  "arms": {
+    "baseline": {
+      "median_s": 5.97,
+      "input_tokens": 5853987,
+      "output_tokens": 227373,
+      "api_estimate_usd": 0.65
+    },
+    "memory": {
+      "median_s": 6.48,
+      "input_tokens": 7009743,
+      "output_tokens": 251156,
+      "api_estimate_usd": 0.77
+    }
+  },
+  "finished_at": "2026-11-30T07:41:29+00:00"
+}

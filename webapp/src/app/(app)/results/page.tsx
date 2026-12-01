@@ -13,8 +13,7 @@ const snapshot = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angel
 
 const percent = (fraction: number) => `${(100 * fraction).toFixed(1)}%`;
 const signedPoints = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
-const { leaders, neon, weight, review } = analysis;
-const neonCutoff = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }).format(new Date(neon.latest_finish));
+const { leaders, neon, neon_effort: effort, weight, review, glucose_wording: wording, llama_parentheses: llama } = analysis;
 const reviewDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" }).format(new Date(review.as_of));
 
 export default function Results() {
@@ -29,7 +28,7 @@ export default function Results() {
             <h2 className="text-base font-semibold">{complete ? "Full benchmark · 425 tasks × 3 runs" : "Additional model runs · partial coverage"}</h2>
             <p className="mt-1 text-sm text-muted">{complete
               ? "Each cell shows strict automatic passes out of scored attempts. Each model completed the same 1,275 task repetitions. Clinician reviews are tracked separately."
-              : "Denominators show the repetitions available for each cohort at publication. Provider and effort configurations are reported separately."}</p>
+              : "Denominators show the repetitions available for each cohort at publication. Provider and effort configurations are reported separately. Neon extra-high completed its planned Stanford and Step 3 panel."}</p>
           </div>
           <div className="overflow-x-auto"><table className="tbl">
             <thead><tr><th>Model and configuration</th><th className="num">Stanford</th><th className="num">Step 1</th><th className="num">Step 2</th><th className="num">Step 3</th><th className="num">Overall</th></tr></thead>
@@ -50,10 +49,27 @@ export default function Results() {
           </div>}
         </section>
       ))}
+      <section id="neon-effort" className="card overflow-hidden">
+        <div className="px-4 py-3">
+          <h2 className="font-semibold">Gemini 4 Neon reasoning effort</h2>
+          <p className="mt-1 text-sm text-muted">All three Antigravity configurations ran the same {neon.n.toLocaleString()} Stanford and UCLA Step 3 repetitions. Low and medium also ran Steps 1 and 2, shown in the full benchmark above. API-equivalent costs use recorded token usage. The runs incurred no API charges.</p>
+        </div>
+        <div className="overflow-x-auto"><table className="tbl">
+          <thead><tr><th>Effort</th><th className="num">Stanford</th><th className="num">Step 3</th><th className="num">Matched overall</th><th className="num">Median loop</th><th className="num">Median end-to-end</th><th className="num">Thinking share of output</th><th className="num">API-equivalent cost</th></tr></thead>
+          <tbody>{([["low", "Low"], ["medium", "Medium"], ["xhigh", "Extra-high"]] as const).map(([key, label]) => {
+            const entry = effort[key];
+            return <tr key={key}><th scope="row" className="text-left">{label}</th>
+              <td className="num">{score(entry.original.passed, entry.original.n)}</td><td className="num">{score(entry.novel.passed, entry.novel.n)}</td>
+              <td className="num">{score(entry.all.passed, entry.all.n)}</td><td className="num">{entry.all.median_loop_s.toFixed(1)} s</td><td className="num">{entry.all.median_s.toFixed(1)} s</td>
+              <td className="num">{entry.all.thinking_pct.toFixed(1)}%</td><td className="num">${entry.all.cost_usd.toFixed(2)}</td></tr>;
+          })}</tbody>
+        </table></div>
+        <p className="px-4 py-3 text-sm text-muted">Medium had the highest strict pass rate in this comparison. Low had the shortest median latency and the lowest estimated API cost.</p>
+      </section>
       <section id="memory" className="card overflow-hidden">
         <div className="px-4 py-3">
           <h2 className="font-semibold">Do lessons from past mistakes help on new patients?</h2>
-          <p className="mt-1 text-sm text-muted">Each model learned short instructions from its own training failures. We froze those lessons, then ran the same {memory.held_out_tasks} UCLA tasks on {memory.held_out_patients} other patients with and without the lessons. Both conditions used {memory.repetitions} fresh repetitions per task and the same automatic grader.</p>
+          <p className="mt-1 text-sm text-muted">Each model learned short instructions from its own training failures. We froze those lessons, then ran the same {memory.held_out_tasks} UCLA tasks on {memory.held_out_patients} other patients with and without the lessons. Both conditions used {memory.repetitions} fresh repetitions per task and the same automatic grader, for {memory.verified.toLocaleString()} verified runs across {Object.keys(memory.models).length} configurations.</p>
         </div>
         <div className="overflow-x-auto"><table className="tbl">
           <thead><tr><th scope="col">Model</th><th scope="col" className="num">Without lessons</th><th scope="col" className="num">With lessons</th><th scope="col" className="num">Change in percentage points (95% interval)</th></tr></thead>
@@ -80,26 +96,26 @@ export default function Results() {
           </table></div>
         </details>
         <div className="px-4 pb-3 text-sm text-muted">
-          {Object.values(memory.models).every(({ strata: { all } }) => all.delta_pp > 0 && all.ci_pp[0] <= 0 && all.ci_pp[1] >= 0) &&
-            <p className="mb-1">Each model shown passed more runs with lessons. Every interval includes zero.</p>}
           <p>Intervals keep each patient’s paired runs together. The comparison measures strict benchmark accuracy with each model’s frozen lessons. Clinician grades played no role in training or scoring.</p>
+          <p className="mt-1">Haiku high gained {signedPoints(memory.models["haiku-5.5-cc"].strata.all.delta_pp)} points. Llama changed by {signedPoints(memory.models["llama-3.3-70b"].strata.all.delta_pp)} points. The intervals for the other five configurations include zero.</p>
+          <p className="mt-1">In an exploratory replay, restoring missing FINISH parentheses changed Llama’s estimated memory effect from {signedPoints(llama.strict.delta_pp)} to {signedPoints(llama.replay.delta_pp)} percentage points. The table uses the original strict scores.</p>
           <a className="link mt-2 inline-block" href="/api/export/memory-pairs.csv">Download paired scores</a>
         </div>
       </section>
       <section className="card overflow-hidden">
         <div className="px-4 py-3">
-          <h2 className="text-base font-semibold">Repeatability and the partial Neon comparison</h2>
-          <p className="text-sm text-muted mt-1">Gemini 4 Neon at extra-high effort passed {neon.passed}/{neon.n} scored repetitions through Antigravity. The last included run finished {neonCutoff} Pacific. This snapshot covers {neon.tasks} distinct tasks, with {neon.n}/{neon.planned.toLocaleString()} planned repetitions available. The matched column uses those same tasks and repeat numbers for every model.</p>
+          <h2 className="text-base font-semibold">Repeatability, latency and cost</h2>
+          <p className="text-sm text-muted mt-1">The matched column uses the {neon.n.toLocaleString()} Stanford and Step 3 repetitions in the completed Neon extra-high experiment.</p>
         </div>
         <div className="overflow-x-auto"><table className="tbl">
-          <thead><tr><th>Full configuration</th><th className="num">Step 3 tasks passing all 3</th><th className="num">Step 3 accuracy · 95% interval</th><th className="num">Passes on Neon’s {neon.n} runs</th><th className="num">Mean loop time</th><th className="num">Cost for 1,275 runs</th></tr></thead>
+          <thead><tr><th>Full configuration</th><th className="num">Step 3 tasks passing all 3</th><th className="num">Step 3 accuracy · 95% interval</th><th className="num">Passes on {neon.n.toLocaleString()} matched runs</th><th className="num">Mean loop time</th><th className="num">Cost for 1,275 runs</th></tr></thead>
           <tbody>{analysis.full.map(m => <tr key={m.key}>
             <th scope="row" className="text-left">{m.label}</th><td className="num">{m.step3_all_three}/{m.step3_tasks}</td>
             <td className="num">{percent(m.step3_lo)}–{percent(m.step3_hi)}</td><td className="num">{m.matched}/{neon.n}</td>
             <td className="num">{m.mean_s.toFixed(1)} s</td><td className="num">${m.cost_usd.toFixed(2)} {m.cost_basis.startsWith("estimated") ? "API est." : "billed"}</td>
           </tr>)}</tbody>
         </table></div>
-        <p className="px-4 py-3 text-xs text-muted">Intervals resample tasks with their repetitions together. Neon’s median end-to-end time was {neon.median_s} s, including startup and grading. Its scored runs used an estimated ${neon.estimated_api_usd.toFixed(2)} at API rates.</p>
+        <p className="px-4 py-3 text-xs text-muted">Intervals resample tasks with their repetitions together. Mean loop time measures the agent loop. End-to-end time includes startup and grading.</p>
       </section>
       <section className="card p-4">
         <h2 className="font-semibold">Clinical review · {reviewDate}</h2>
@@ -110,6 +126,7 @@ export default function Results() {
       </section>
       <details className="card p-4">
         <summary className="font-semibold cursor-pointer">How the answer format affects Codex scores</summary>
+        <p className="text-sm mt-2">On a controlled follow-up with {wording.cases} synthetic charts, the clarified prompt requested a single JSON number inside the FINISH list. Strict passes rose from {wording.models["gpt-6.2-astra"].original.strict}/{wording.cases} to {wording.models["gpt-6.2-astra"].clarified.strict}/{wording.cases} for Astra and from {wording.models["gpt-6.2-sol"].original.strict}/{wording.cases} to {wording.models["gpt-6.2-sol"].clarified.strict}/{wording.cases} for Sol. Both returned the right clinical value on all cases under both prompts.</p>
         <p className="text-sm mt-2">On the original glucose lookup, the grader requires a JSON list containing a number. These models returned the glucose value in text with units.</p>
         <div className="overflow-x-auto mt-2"><table className="tbl"><thead><tr><th>Configuration</th><th className="num">Strict passes</th><th className="num">Answers matching the value in mg/dL</th></tr></thead>
           <tbody>{analysis.glucose.map(r => <tr key={r.key}><th scope="row" className="text-left">{analysis.full.find(m => m.key === r.key)?.label}</th><td className="num">{r.strict}/{r.runs}</td><td className="num">{r.numeric_with_units}/{r.runs}</td></tr>)}</tbody>

@@ -1,0 +1,118 @@
+{
+  "sources": [
+    "outputs/metrics/unit_format_sensitivity.md",
+    "outputs/metrics/neon_xhigh.md",
+    "webapp/src/data/study-scores.json"
+  ],
+  "original_glucose": {
+    "fable-5.2-cc": {
+      "attempts": 90,
+      "with_units": 0,
+      "strict": 90
+    },
+    "opus-5.5-cc": {
+      "attempts": 90,
+      "with_units": 0,
+      "strict": 89
+    },
+    "gpt-6.2-sol-medium-codex": {
+      "attempts": 90,
+      "with_units": 90,
+      "strict": 0
+    },
+    "gpt-6.2-astra-medium-codex": {
+      "attempts": 90,
+      "with_units": 90,
+      "strict": 0
+    },
+    "haiku-5.5-cc": {
+      "attempts": 90,
+      "with_units": 80,
+      "strict": 3
+    },
+    "llama-3.3-70b": {
+      "attempts": 90,
+      "with_units": 78,
+      "strict": 0
+    },
+    "gemma-4-26b": {
+      "attempts": 90,
+      "with_units": 66,
+      "strict": 8
+    }
+  },
+  "wording_trial": {
+    "design_sha256": "fd1adda5c0bde1e7d5a3cd8bdda77e22907d42c727f4ff5de5718b01672cc77b",
+    "instruction": "In FINISH, return the glucose reading in mg/dL as a single JSON number inside the list, without units, a timestamp, or additional text.",
+    "synthetic_charts": 6,
+    "models": {
+      "gpt-6.2-sol": {
+        "original": {
+          "n": 6,
+          "strict": 5,
+          "units": 1,
+          "timestamp": 1,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        },
+        "clarified": {
+          "n": 6,
+          "strict": 6,
+          "units": 0,
+          "timestamp": 0,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        }
+      },
+      "gpt-6.2-astra": {
+        "original": {
+          "n": 6,
+          "strict": 0,
+          "units": 6,
+          "timestamp": 6,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        },
+        "clarified": {
+          "n": 6,
+          "strict": 6,
+          "units": 0,
+          "timestamp": 0,
+          "post": 0,
+          "no_finish": 0,
+          "right_value": 6
+        }
+      }
+    }
+  },
+  "weight_flagged_in_final_answer": 8,
+  "neon": {
+    "latest_finish": "2026-11-30T02:38:05+00:00",
+    "n": 199,
+    "passed": 184,
+    "planned": 1095,
+    "by_split": {
+      "original": {
+        "runs": 134,
+        "passes": 123
+      },
+      "novel": {
+        "runs": 65,
+        "passes": 61
+      }
+    },
+    "median_s": 77.5,
+    "matched": {
+      "fable-5.2-cc": 179,
+      "opus-5.5-cc": 175,
+      "gpt-6.2-sol-medium-codex": 140,
+      "gpt-6.2-astra-medium-codex": 140,
+      "haiku-5.5-cc": 134,
+      "llama-3.3-70b": 92,
+      "gemma-4-26b": 80
+    }
+  }
+}

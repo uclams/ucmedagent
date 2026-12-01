@@ -8,20 +8,20 @@ from psycopg.types.json import Jsonb
 
 from scripts.publish_runs import MODEL_SQL, SCHEMA, STANFORD_MRN, api, local_cursor, token
 from scripts.steps12_release import project
-from scripts.study_results import NEON_MEDIUM, ROOT, inputs, load_series
+from scripts.study_results import HAIKU_MEDIUM, NEON_EFFORTS, ROOT, inputs, load_series, reporting_models
 from scripts.synth_patients import ranges, resources
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
-    parser.add_argument("--model", help="Publish only this configuration from the score snapshot")
+    parser.add_argument("--model", action="append", help="Publish only the specified configuration; repeat for multiple")
     args = parser.parse_args()
     tasks, labels = inputs()
-    registry = json.loads((ROOT / "ucla/models.json").read_bytes())
+    registry = reporting_models()
     snapshot = json.loads((ROOT / "webapp/src/data/study-results.json").read_bytes())
-    models = [m for m in snapshot["models"] if not args.model or m["key"] == args.model]
-    if not models:
+    models = [m for m in snapshot["models"] if not args.model or m["key"] in args.model]
+    if not models or args.model and set(args.model) != {m["key"] for m in models}:
         parser.error("Model is absent from the study snapshot")
     manifest = defaultdict(dict)
     for key, tid, rep_split, rep, correct, status, _exception in json.loads((ROOT / "webapp/src/data/study-scores.json").read_bytes())[1:]:
@@ -57,8 +57,8 @@ def main():
             for rid in additions[start:start + 50]:
                 r = desired[rid]
                 mrn = hosted[r["task_id"]]
-                # The UCLA no-lesson runs also belong to the memory experiment, outside clinical review.
-                p = (dict(evidence="score_only", steps=[], result=None) if key == NEON_MEDIUM
+                # The effort experiments publish strict outcomes and leave replay review to the existing panel.
+                p = (dict(evidence="score_only", steps=[], result=None) if key in NEON_EFFORTS or key == HAIKU_MEDIUM
                      else project(r, mrn, charts[mrn]))
                 if STANFORD_MRN.search(json.dumps(p)):
                     p.update(evidence="score_only", steps=[], result=None)

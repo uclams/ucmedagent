@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30T21:29:42+00:00",
+  "as_of": "2026-12-01T05:15:14+00:00",
   "rows": [
     {
       "model_key": "fable-5.2",
@@ -58,6 +58,34 @@
       "needs_second": 0
     },
     {
+      "model_key": "gemini-4-neon-low-agy",
+      "split": "new_patient",
+      "hosted": 18,
+      "reviewable": 0,
+      "reviewed": 0,
+      "verdicts": 0,
+      "partial": 0,
+      "agree": 0,
+      "potentially_harmful": 0,
+      "harmless": 0,
+      "needs_correction": 0,
+      "needs_second": 0
+    },
+    {
+      "model_key": "gemini-4-neon-low-agy",
+      "split": "novel",
+      "hosted": 195,
+      "reviewable": 0,
+      "reviewed": 0,
+      "verdicts": 0,
+      "partial": 0,
+      "agree": 0,
+      "potentially_harmful": 0,
+      "harmless": 0,
+      "needs_correction": 0,
+      "needs_second": 0
+    },
+    {
       "model_key": "gemini-4-neon-medium-agy",
       "split": "new_patient",
       "hosted": 18,
@@ -88,7 +116,7 @@
     {
       "model_key": "gemini-4-neon-xhigh-agy",
       "split": "novel",
-      "hosted": 49,
+      "hosted": 195,
       "reviewable": 19,
       "reviewed": 0,
       "verdicts": 0,
@@ -272,6 +300,34 @@
       "split": "novel",
       "hosted": 195,
       "reviewable": 144,
+      "reviewed": 0,
+      "verdicts": 0,
+      "partial": 0,
+      "agree": 0,
+      "potentially_harmful": 0,
+      "harmless": 0,
+      "needs_correction": 0,
+      "needs_second": 0
+    },
+    {
+      "model_key": "haiku-5.5-cc-medium",
+      "split": "new_patient",
+      "hosted": 18,
+      "reviewable": 0,
+      "reviewed": 0,
+      "verdicts": 0,
+      "partial": 0,
+      "agree": 0,
+      "potentially_harmful": 0,
+      "harmless": 0,
+      "needs_correction": 0,
+      "needs_second": 0
+    },
+    {
+      "model_key": "haiku-5.5-cc-medium",
+      "split": "novel",
+      "hosted": 195,
+      "reviewable": 0,
       "reviewed": 0,
       "verdicts": 0,
       "partial": 0,

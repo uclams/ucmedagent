@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Can AI agents do chart work? | UCLA MedAgentBench v3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a href="#slide-stage" class="skip-link visually-hidden">Skip to slide content</a>
+
+    <div class="deck-shell" id="deck-shell">
+      <header class="top-bar" aria-label="Presentation status">
+        <div class="top-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">MedAgentBench · UCLA Extension</span>
+          <span class="brand-tag">v3 Interactive</span>
+        </div>
+        <div class="top-meta">
+          <span id="top-kicker" class="top-kicker"></span>
+          <span id="top-speaker" class="top-speaker"></span>
+        </div>
+      </header>
+
+      <main id="slide-stage" class="slide-stage" tabindex="-1" aria-live="polite" aria-atomic="false"></main>
+
+      <nav class="hud-bar" aria-label="Slide controls">
+        <div class="hud-group">
+          <button type="button" id="btn-prev" class="btn btn-secondary" aria-label="Previous slide">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Prev</span>
+          </button>
+          <span id="slide-counter" class="slide-counter" aria-live="off">1 / 12</span>
+          <button type="button" id="btn-next" class="btn btn-primary" aria-label="Next slide">
+            <span>Next</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="progress-dots" class="progress-dots"></div>
+        </div>
+
+        <div class="hud-group">
+          <button type="button" id="btn-motion" class="btn btn-secondary">Pause motion</button>
+          <button type="button" id="btn-notes" class="btn btn-secondary" popovertarget="notes-dialog">Notes <kbd>N</kbd></button>
+          <button type="button" id="btn-overview" class="btn btn-secondary" command="show-modal" commandfor="overview-dialog">Slides <kbd>G</kbd></button>
+          <button type="button" id="btn-fullscreen" class="btn btn-secondary" aria-label="Toggle fullscreen">Full <kbd>F</kbd></button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Accessible modal slide overview (<dialog closedby="any">) -->
+    <dialog id="overview-dialog" class="overview-dialog" closedby="any" aria-labelledby="overview-title">
+      <div class="dialog-header">
+        <h1 id="overview-title">Slide Overview (12 Slides)</h1>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary" autofocus>Close <kbd>Esc</kbd></button>
+        </form>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </dialog>
+
+    <!-- Non-modal speaker notes panel (<dialog popover="manual">) -->
+    <dialog id="notes-dialog" class="notes-dialog" popover="manual" aria-labelledby="notes-title">
+      <div class="notes-header">
+        <h2 id="notes-title">Speaker Notes</h2>
+        <button type="button" class="btn btn-secondary btn-sm" popovertarget="notes-dialog" popovertargetaction="hide">Close</button>
+      </div>
+      <p id="notes-slide-label" class="notes-meta"></p>
+      <p id="notes-body" class="notes-body"></p>
+    </dialog>
+
+    <!-- Print-all container populated only on print -->
+    <div id="print-deck" class="print-deck" aria-hidden="true"></div>
+  </body>
+</html>

@@ -60,3 +60,34 @@ def test_held_out_neon_baselines_match_the_full_benchmark():
     assert result["memory"] == sum(b for _, b in paired.values())
     assert result["improved"] == sum(b and not a for a, b in paired.values())
     assert result["worsened"] == sum(a and not b for a, b in paired.values())
+
+
+def test_extended_experiments_keep_common_denominators():
+    from scripts.study_results import NEON_EFFORTS
+
+    scores = json.loads((DATA / "study-scores.json").read_text())[1:]
+    analysis = json.loads((DATA / "study-analysis.json").read_text())
+    matched = {k: {(tid, rep): (split, ok) for m, tid, split, rep, ok, *_ in scores
+                   if m == k and split in ("original", "novel")} for k in NEON_EFFORTS}
+    keys = next(iter(matched.values())).keys()
+    assert len(keys) == 1095
+    for key, effort in NEON_EFFORTS.items():
+        assert matched[key].keys() == keys
+        for split, stats in analysis["neon_effort"][effort].items():
+            values = [ok for cohort, ok in matched[key].values() if split == "all" or cohort == split]
+            assert (stats["n"], stats["passed"]) == (len(values), sum(values))
+
+    memory = json.loads((DATA / "memory-study.json").read_text())
+    pairs = json.loads((DATA / "memory-pairs.json").read_text())[1:]
+    by_model = defaultdict(dict)
+    for model, tid, split, rep, baseline, lessons in pairs:
+        assert (tid, split, rep) not in by_model[model]
+        by_model[model][tid, split, rep] = baseline, lessons
+    assert by_model.keys() == memory["models"].keys()
+    assert 2 * len(pairs) == memory["verified"]
+    for model, pairs in by_model.items():
+        result = memory["models"][model]["strata"]["all"]
+        assert pairs.keys() == by_model[memory["primary"]].keys()
+        assert result["n"] == len(pairs)
+        assert result["baseline"] == sum(a for a, _ in pairs.values())
+        assert result["memory"] == sum(b for _, b in pairs.values())

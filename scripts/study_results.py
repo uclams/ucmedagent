@@ -12,12 +12,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPLITS = ("original", "new_patient", "reworded", "novel")
 NEON_MEDIUM = "gemini-4-neon-medium-agy"
+NEON_LOW = "gemini-4-neon-low-agy"
+NEON_XHIGH = "gemini-4-neon-xhigh-agy"
+NEON_EFFORTS = {NEON_LOW: "low", NEON_MEDIUM: "medium", NEON_XHIGH: "xhigh"}
 DIRECTORIES = {
     "gpt-6.2-astra-medium-codex": ("astra-medium", "GPT-6.2 Astra (Codex, medium)"),
     "gpt-6.2-sol-medium-codex": ("sol-medium", "GPT-6.2 Sol (Codex, medium)"),
-    "gemini-4-neon-xhigh-agy": ("neon-xhigh", "Gemini 4 Neon (Antigravity, extra high)"),
+    NEON_XHIGH: ("neon-xhigh", "Gemini 4 Neon (Antigravity, extra high)"),
     NEON_MEDIUM: ("neon-medium", "Gemini 4 Neon (Antigravity, medium)"),
+    NEON_LOW: ("neon-low", "Gemini 4 Neon (Antigravity, low)"),
 }
+HAIKU_MEDIUM = "haiku-5.5-cc-medium"
 
 
 @lru_cache(maxsize=1)
@@ -72,20 +77,29 @@ def load_series(model, tasks, source_file=None):
             continue  # Retired task wording can share a task ID with its successor.
         if r["model_key"] != model or r["split"] != task["split"] or not isinstance(r["correct"], bool):
             raise ValueError(f"Unexpected record for {model}, {task['id']}")
+        if model in NEON_EFFORTS:
+            effort = NEON_EFFORTS[model]
+            params = r["model_params"]
+            if params.get("effort") != effort or params.get("model_slug") != f"gemini-4-neon-{effort}":
+                raise ValueError(f"Unexpected Neon effort for {task['id']}")
+        if model == HAIKU_MEDIUM and r["model_params"].get("effort") != "medium":
+            raise ValueError(f"Unexpected Haiku effort for {task['id']}")
         pair = r["task_id"], r["run"]
-        if model == NEON_MEDIUM and pair in latest:
-            raise ValueError(f"Duplicate Neon medium baseline for {pair}")
+        if model in NEON_EFFORTS and pair in latest:
+            raise ValueError(f"Duplicate {model} baseline for {pair}")
         latest[pair] = r
     return latest
 
 
 def reporting_models():
     registry = json.loads((ROOT / "ucla/models.json").read_bytes())
+    registry[HAIKU_MEDIUM] = {**registry["haiku-5.5-cc"], "label": "Claude Haiku 5.5 medium (Claude Code)",
+                              "params": {**registry["haiku-5.5-cc"]["params"], "effort": "medium"}}
     for key, (_, label) in DIRECTORIES.items():
         codex = key.endswith("-codex")
         registry[key] = dict(label=label, group="frontier", openrouter_id=None,
                              backend="codex" if codex else "antigravity",
-                             params={"effort": "xhigh" if key == "gemini-4-neon-xhigh-agy" else "medium"})
+                             params={"effort": NEON_EFFORTS.get(key, "medium")})
     return registry
 
 
