@@ -1,3 +1,4 @@
+import { harmSummary } from "@/lib/harm-summary";
 import scores from "@/data/study-scores.json";
 import memoryPairs from "@/data/memory-pairs.json";
 import batch from "@/data/steps12.json";
@@ -105,6 +106,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ name
          FROM manual_grade_status ORDER BY task_id, model_key, run, rater_email`);
     return download(stringify(rows, { header: true, columns: ["model_key", "task_id", "run", "rater_email", "verdict", "harm", "category", "note", "preference", "source", "run_id", "side", "blind", "created_at", "verdict_pending", "preference_pending"],
       cast: { date: (d) => d.toISOString(), boolean: (v) => (v ? "true" : "false") } }), "manual_grades.csv", "text/csv; charset=utf-8");
+  }
+  if (name === "harm-summary.csv") {
+    const rows = await harmSummary();
+    return download(stringify(rows, { header: true, columns: ["rating", "ratings", "runs"] }), name, "text/csv; charset=utf-8");
   }
   if (name === "harm.csv") {
     const rows = await q<Record<string, unknown>>(
