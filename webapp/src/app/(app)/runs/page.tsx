@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { q } from "@/lib/db";
 import { sources, sourceLabel } from "@/lib/queries";
 import { Filters } from "@/components/Filters";
@@ -11,6 +12,7 @@ export default async function Runs({ searchParams }: { searchParams: Promise<Rec
   const where: string[] = [], params: unknown[] = [];
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replaceAll("$?", `$${params.length}`)); };
   if (sp.source) add("r.source = $?", sp.source);
+  if (sp.type) add("t.base_type = $?", sp.type);
   if (sp.split) add("t.split = $?", sp.split);
   if (sp.verdict) add("r.correct = $?", sp.verdict === "correct");
   where.push(...taskWhere({ step: sp.step, variant: sp.variant, role: sp.role, ptype: sp.ptype }, "t", params));
@@ -23,6 +25,7 @@ export default async function Runs({ searchParams }: { searchParams: Promise<Rec
   return (
     <div>
       <PageTitle title="Trajectories" sub="Every recorded run. Open one to step through what the agent did." />
+      {sp.type && <p className="mb-2 text-sm"><Link className="link" href={`/tasks?step=${encodeURIComponent(sp.step ?? "")}&type=${encodeURIComponent(sp.type)}`}>Open cases and charts for {sp.type}</Link></p>}
       <Filters values={sp} fields={[
         { name: "source", label: "Model", options: src.map((s) => ({ v: s.source, label: sourceLabel(s) })) },
         ...TASK_FILTER_FIELDS,

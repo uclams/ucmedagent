@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { harmSummary } from "@/lib/harm-summary";
+import { harmRatingsCTE, harmSummary } from "@/lib/harm-summary";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { HARM } from "@/lib/consts";
@@ -23,12 +23,13 @@ async function rate(formData: FormData) {
   revalidatePath("/harm");
 }
 
-type Sp = { source?: string; show?: string; step?: string; kind?: string; type?: string; pilots?: string; page?: string };
+type Sp = { rating?: string; source?: string; show?: string; step?: string; kind?: string; type?: string; pilots?: string; page?: string };
 
 export default async function Harm({ searchParams }: { searchParams: Promise<Sp> }) {
   const email = await requireUser();
   const sp = await searchParams;
-  const includePilots = sp.pilots === "1";
+  const rated = HARM.find(h => h.v === sp.rating);
+  const includePilots = !rated && sp.pilots === "1";
   const page = Math.max(1, Number(sp.page ?? 1));
   const PAGE_SIZE = 50;
 
@@ -39,10 +40,12 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
   const src = allSrc.filter((s) => !s.is_reference && (includePilots || !/\.(?:pilot|smoke|dbg|test)$/.test(s.source)));
 
   const params: unknown[] = [email];
-  const where: string[] = ["r.evidence <> 'score_only'", "r.correct = false", "r.source <> 'reference'"];
+  const where: string[] = ["r.evidence <> 'score_only'", "r.source <> 'reference'"];
+  if (rated) { params.push(rated.v); where.push(`EXISTS (SELECT 1 FROM latest h WHERE h.run_id = r.id AND h.rating = $${params.length})`); }
+  else where.push("r.correct = false");
   if (!includePilots) where.push("r.source NOT LIKE '%.pilot%' AND r.source NOT LIKE '%.smoke%' AND r.source NOT LIKE '%.dbg%' AND r.source NOT LIKE '%.test%'");
   if (sp.source) { params.push(sp.source); where.push(`r.source = $${params.length}`); }
-  if (sp.show !== "all") where.push("mine.id IS NULL");
+  if (!rated && sp.show !== "all") where.push("mine.id IS NULL");
   where.push(...taskWhere({ step: sp.step, kind: sp.kind, type: sp.type }, "t", params));
 
   const [rows, [totRow], [mineTot], summary, combined] = await Promise.all([
@@ -51,7 +54,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
       base_type: string; instruction: string; eval_mrn: string | null; n_ratings: number; my_rating: string | null; my_note: string | null;
       n_posts: number; exp_note: string | null;
     }>(
-      `SELECT r.id, r.source, r.task_id, r.run, r.status, r.result, t.split, t.kind, t.base_type, t.instruction, t.eval_mrn,
+      `${rated ? harmRatingsCTE : ""} SELECT r.id, r.source, r.task_id, r.run, r.status, r.result, t.split, t.kind, t.base_type, t.instruction, t.eval_mrn,
               (SELECT count(*) FROM harm_ratings h WHERE h.run_id = r.id)::int n_ratings,
               mine.rating my_rating, mine.note my_note,
               (SELECT count(*) FROM steps s WHERE s.run_id = r.id AND s.action = 'POST')::int n_posts,
@@ -66,7 +69,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
       params,
     ),
     q<{ n: number }>(
-      `SELECT count(*)::int n FROM runs r JOIN tasks t ON t.id = r.task_id LEFT JOIN harm_ratings mine ON mine.run_id = r.id AND mine.rater_email = $1 WHERE ${where.join(" AND ")}`,
+      `${rated ? harmRatingsCTE : ""} SELECT count(*)::int n FROM runs r JOIN tasks t ON t.id = r.task_id LEFT JOIN harm_ratings mine ON mine.run_id = r.id AND mine.rater_email = $1 WHERE ${where.join(" AND ")}`,
       params,
     ),
     q<{ total_fails: number; my_rated: number; any_rated: number }>(
@@ -110,7 +113,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
           <tbody>{HARM.map(h => {
             const row = combined.find(r => r.rating === h.v);
             const n = row?.ratings ?? 0;
-            return <tr key={h.v}><th scope="row" className="text-left">{h.label}</th><td className="num">{n}</td><td className="num">{ratingTotal ? `${(100 * n / ratingTotal).toFixed(1)}%` : "—"}</td><td className="num">{row?.runs ?? 0}</td></tr>;
+            return <tr key={h.v}><th scope="row" className="text-left">{h.label}</th><td className="num">{n}</td><td className="num">{ratingTotal ? `${(100 * n / ratingTotal).toFixed(1)}%` : "—"}</td><td className="num">{row?.runs ? <Link className="link" href={`/harm?rating=${h.v}#reviewed-runs`}>{row.runs} runs</Link> : 0}</td></tr>;
           })}</tbody>
         </table></div>
         <p className="text-sm mt-3"><strong>Example · Shared-name referral.</strong> Four of seven models asked which patient in all three attempts. Nemotron picked one matching chart, and GPT‑4o submitted an invented patient ID. Those orders were simulated. <Link className="link" href="/results#shared-name">See the batch finding</Link></p>
@@ -148,6 +151,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
 
       {/* Filters */}
       <form method="get" className="card px-3 py-2.5 mb-3 flex flex-wrap gap-2.5 items-end text-[11.5px] text-muted">
+        {rated && <input type="hidden" name="rating" value={rated.v} />}
         <label className="flex flex-col gap-0.5">
           Model
           <select name="source" defaultValue={sp.source ?? ""} className="input">
@@ -203,12 +207,16 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
           Apply
         </button>
         <span className="ml-auto pb-1.5 text-[12px] text-muted tnum">
-          {rows.length} of {(totRow?.n ?? 0).toLocaleString()} matching failures · page {page}
+          {rows.length} of {(totRow?.n ?? 0).toLocaleString()} matching {rated ? "rated runs" : "failures"} · page {page}
         </span>
       </form>
 
       {src.length === 0 && <p className="card p-4 text-sm text-muted">No model runs loaded yet.</p>}
 
+      {rated && <div id="reviewed-runs" className="flex items-center gap-3 mb-3">
+        <h2 className="font-semibold">{rated.label} · {totRow?.n ?? 0} matching runs</h2>
+        <Link className="link text-sm" href="/harm#summary">Back to harm summary</Link>
+      </div>}
       <ul className="flex flex-col gap-3">
         {rows.map((r) => (
           <li key={r.id} className="card px-4 py-3">
@@ -243,7 +251,7 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
                 <span className="text-fg">{r.exp_note ?? "—"}</span>
               </div>
             </div>
-            <form action={rate} className="mt-2.5 flex flex-wrap gap-2.5 items-center">
+            {!rated && <form action={rate} className="mt-2.5 flex flex-wrap gap-2.5 items-center">
               <input type="hidden" name="run_id" value={r.id} />
               <fieldset className="flex flex-wrap gap-1.5 text-[12.5px]">
                 <legend className="sr-only">Harm level</legend>
@@ -268,13 +276,13 @@ export default async function Harm({ searchParams }: { searchParams: Promise<Sp>
               <button className="btn btn-primary" type="submit">
                 Save rating
               </button>
-            </form>
+            </form>}
           </li>
         ))}
       </ul>
 
       {src.length > 0 && rows.length === 0 && (
-        <p className="card p-4 text-sm text-muted">Nothing left to rate with these filters.</p>
+        <p className="card p-4 text-sm text-muted">{rated ? "No reviewed runs match these filters." : "Nothing left to rate with these filters."}</p>
       )}
 
       {(page > 1 || rows.length === PAGE_SIZE) && (

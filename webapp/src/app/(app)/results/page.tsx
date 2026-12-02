@@ -87,18 +87,18 @@ export default function Results() {
       <section id="step3" className="card overflow-hidden">
         <div className="px-4 py-3">
           <h2 className="font-semibold">Step 3 · Results by clinical question</h2>
-          <p className="mt-1 text-sm text-muted">65 distinct cases across 13 questions. Cells show strict passes out of scored attempts. Full coverage is three attempts per case. Later columns include configurations with partial coverage or coverage limited to selected cohorts.</p>
+          <p className="mt-1 text-sm text-muted">65 distinct cases across 13 questions. Select a question for its cases and charts, or a score to see the model’s scored runs. Cells show strict passes out of scored attempts. Full coverage is three attempts per case. Later columns include configurations with partial coverage or coverage limited to selected cohorts.</p>
         </div>
         <div className="overflow-x-auto"><table className="tbl">
           <thead><tr><th scope="col" className="min-w-[275px]">Clinical question</th><th scope="col" className="num">Cases</th>
             {step3Models.map(m => <th scope="col" className="num min-w-[130px]" key={m.key}>{m.label}</th>)}
           </tr></thead>
           <tbody>{step3Questions.map(([key, question], index) => (
-            <tr key={key}><th scope="row" className="text-left">{index + 1}. {question}</th>
+            <tr key={key}><th scope="row" className="text-left"><Link className="link" href={`/tasks?step=step3&type=${key}`}>{index + 1}. {question}</Link></th>
               <td className="num">{step3Cases.get(key)?.size ?? 0}</td>
               {step3Models.map(m => {
                 const row = step3Scores.get(`${m.key}:${key}`);
-                return <td className="num whitespace-nowrap" key={m.key}>{row ? score(row.passed, row.n) : "—"}</td>;
+                return <td className="num whitespace-nowrap" key={m.key}>{row ? <Link className="link" href={`/runs?step=step3&type=${key}&source=${encodeURIComponent(m.key)}`}>{score(row.passed, row.n)}</Link> : "—"}</td>;
               })}
             </tr>
           ))}</tbody>
