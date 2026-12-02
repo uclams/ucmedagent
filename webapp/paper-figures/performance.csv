@@ -1,0 +1,71 @@
+model,cohort,passed,n,percent,task_ci95_low_pct,task_ci95_high_pct
+"Gemini 4 Neon (Antigravity, medium)",overall,1204,1275,94.43137254901961,92.549,96.15690000000001
+"Gemini 4 Neon (Antigravity, medium)",original,867,900,96.33333333333333,94.6667,97.8889
+"Gemini 4 Neon (Antigravity, medium)",new_patient,82,90,91.11111111111111,81.11110000000001,98.8889
+"Gemini 4 Neon (Antigravity, medium)",reworded,68,90,75.55555555555556,60.0,88.8889
+"Gemini 4 Neon (Antigravity, medium)",novel,187,195,95.8974358974359,91.2821,99.4872
+"Gemini 4 Neon (Antigravity, medium)",lookup,672,672,100.0,,
+"Gemini 4 Neon (Antigravity, medium)",action,532,603,88.22553897180762,,
+Claude Fable 5.2 (Claude Code),overall,1185,1275,92.94117647058823,90.5882,95.0588
+Claude Fable 5.2 (Claude Code),original,871,900,96.77777777777777,95.0,98.33330000000001
+Claude Fable 5.2 (Claude Code),new_patient,82,90,91.11111111111111,80.0,100.0
+Claude Fable 5.2 (Claude Code),reworded,79,90,87.77777777777777,76.66669999999999,96.6667
+Claude Fable 5.2 (Claude Code),novel,153,195,78.46153846153847,67.6923,87.6923
+Claude Fable 5.2 (Claude Code),lookup,666,672,99.10714285714286,,
+Claude Fable 5.2 (Claude Code),action,519,603,86.06965174129353,,
+Claude Opus 5.5 (Claude Code),overall,1149,1275,90.11764705882354,87.45100000000001,92.549
+Claude Opus 5.5 (Claude Code),original,838,900,93.11111111111111,90.4444,95.5556
+Claude Opus 5.5 (Claude Code),new_patient,79,90,87.77777777777777,75.5556,96.6667
+Claude Opus 5.5 (Claude Code),reworded,82,90,91.11111111111111,81.11110000000001,98.8889
+Claude Opus 5.5 (Claude Code),novel,150,195,76.92307692307692,67.6923,86.1538
+Claude Opus 5.5 (Claude Code),lookup,658,672,97.91666666666667,,
+Claude Opus 5.5 (Claude Code),action,491,603,81.42620232172472,,
+"Gemini 4 Neon (Antigravity, low)",overall,1148,1275,90.03921568627452,87.5294,92.4706
+"Gemini 4 Neon (Antigravity, low)",original,823,900,91.44444444444444,88.5556,94.11110000000001
+"Gemini 4 Neon (Antigravity, low)",new_patient,78,90,86.66666666666667,75.5556,96.6667
+"Gemini 4 Neon (Antigravity, low)",reworded,69,90,76.66666666666667,60.0,90.0
+"Gemini 4 Neon (Antigravity, low)",novel,178,195,91.28205128205128,85.12819999999999,96.4103
+"Gemini 4 Neon (Antigravity, low)",lookup,669,672,99.55357142857143,,
+"Gemini 4 Neon (Antigravity, low)",action,479,603,79.43615257048093,,
+"GPT-6.2 Sol (Codex, medium)",overall,860,1275,67.45098039215686,62.9804,71.8431
+"GPT-6.2 Sol (Codex, medium)",original,599,900,66.55555555555556,61.4444,71.6667
+"GPT-6.2 Sol (Codex, medium)",new_patient,59,90,65.55555555555556,48.8889,81.11110000000001
+"GPT-6.2 Sol (Codex, medium)",reworded,58,90,64.44444444444444,46.6667,81.11110000000001
+"GPT-6.2 Sol (Codex, medium)",novel,144,195,73.84615384615384,63.0769,84.6154
+"GPT-6.2 Sol (Codex, medium)",lookup,555,672,82.58928571428571,,
+"GPT-6.2 Sol (Codex, medium)",action,305,603,50.5804311774461,,
+"GPT-6.2 Astra (Codex, medium)",overall,844,1275,66.19607843137256,61.8039,70.5882
+"GPT-6.2 Astra (Codex, medium)",original,581,900,64.55555555555556,59.3333,69.6667
+"GPT-6.2 Astra (Codex, medium)",new_patient,55,90,61.111111111111114,43.3333,77.7778
+"GPT-6.2 Astra (Codex, medium)",reworded,59,90,65.55555555555556,47.7778,82.2222
+"GPT-6.2 Astra (Codex, medium)",novel,149,195,76.41025641025641,66.15379999999999,86.1538
+"GPT-6.2 Astra (Codex, medium)",lookup,552,672,82.14285714285714,,
+"GPT-6.2 Astra (Codex, medium)",action,292,603,48.424543946932005,,
+Claude Haiku 5.5 (Claude Code),overall,833,1275,65.33333333333333,61.098,69.5686
+Claude Haiku 5.5 (Claude Code),original,595,900,66.11111111111111,61.3333,71.0
+Claude Haiku 5.5 (Claude Code),new_patient,57,90,63.333333333333336,46.6667,78.88889999999999
+Claude Haiku 5.5 (Claude Code),reworded,51,90,56.666666666666664,41.1111,72.2222
+Claude Haiku 5.5 (Claude Code),novel,130,195,66.66666666666667,56.4103,76.9231
+Claude Haiku 5.5 (Claude Code),lookup,535,672,79.61309523809524,,
+Claude Haiku 5.5 (Claude Code),action,298,603,49.4195688225539,,
+Claude Haiku 5.5 medium (Claude Code),overall,811,1275,63.6078431372549,59.29410000000001,67.9216
+Claude Haiku 5.5 medium (Claude Code),original,582,900,64.66666666666667,59.777800000000006,69.4444
+Claude Haiku 5.5 medium (Claude Code),new_patient,58,90,64.44444444444444,47.7778,80.0
+Claude Haiku 5.5 medium (Claude Code),reworded,51,90,56.666666666666664,38.8889,73.33330000000001
+Claude Haiku 5.5 medium (Claude Code),novel,120,195,61.53846153846154,50.769200000000005,71.7949
+Claude Haiku 5.5 medium (Claude Code),lookup,532,672,79.16666666666667,,
+Claude Haiku 5.5 medium (Claude Code),action,279,603,46.26865671641791,,
+Llama 3.3 70B,overall,605,1275,47.450980392156865,42.902,52.0784
+Llama 3.3 70B,original,447,900,49.666666666666664,44.1111,55.00000000000001
+Llama 3.3 70B,new_patient,39,90,43.333333333333336,27.777800000000003,60.0
+Llama 3.3 70B,reworded,40,90,44.44444444444444,26.6667,61.11109999999999
+Llama 3.3 70B,novel,79,195,40.51282051282051,29.230800000000002,52.307700000000004
+Llama 3.3 70B,lookup,333,672,49.55357142857143,,
+Llama 3.3 70B,action,272,603,45.107794361525706,,
+Gemma 4 26B,overall,505,1275,39.6078431372549,35.451,43.7647
+Gemma 4 26B,original,375,900,41.666666666666664,36.7778,46.555600000000005
+Gemma 4 26B,new_patient,31,90,34.44444444444444,20.0,50.0
+Gemma 4 26B,reworded,33,90,36.666666666666664,20.0,53.333299999999994
+Gemma 4 26B,novel,66,195,33.84615384615385,23.5897,44.102599999999995
+Gemma 4 26B,lookup,359,672,53.42261904761905,,
+Gemma 4 26B,action,146,603,24.212271973466002,,

@@ -1,0 +1,11 @@
+measure,count,denominator,unit
+Stanford originals,300,425,cases
+Step 1 · new patients,30,425,cases
+Step 2 · reworded requests,30,425,cases
+Step 3 · new decisions,65,425,cases
+original / Reference passes,300,300,validation replays
+original / Perturbations rejected,533,533,validation replays
+ucla / Reference passes,125,125,validation replays
+ucla / Perturbations rejected,316,316,validation replays
+Synthetic patient library,98,,charts
+Complete benchmark configurations,10,,configurations

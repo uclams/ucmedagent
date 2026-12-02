@@ -34,6 +34,7 @@ analyze: ## Recompute metrics, figures, facts.json, methods_facts.md, and PowerP
 	$(PY) scripts/metrics.py
 	$(PY) scripts/robustness.py
 	$(PY) -m scripts.study_synthesis
+	$(PY) -m scripts.paper_visuals
 	$(PY) scripts/figures.py
 	$(PY) scripts/facts.py
 	$(PY) scripts/paper_results.py

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/api/figures/*": ["./paper-figures/*"] },
   async headers() {
     return [{
       source: "/:path*",

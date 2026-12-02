@@ -1,7 +1,7 @@
 import Link from "next/link";
 import batch from "@/data/steps12.json";
 import study from "@/data/study-results.json";
-import scores from "@/data/study-scores.json";
+import Step3Breakdown from "@/components/Step3Breakdown";
 import analysis from "@/data/study-analysis.json";
 import free from "@/data/free-progress.json";
 import memory from "@/data/memory-study.json";
@@ -17,42 +17,12 @@ const signedPoints = (value: number) => `${value > 0 ? "+" : ""}${value.toFixed(
 const { leaders, neon, neon_effort: effort, weight, review, glucose_wording: wording, llama_parentheses: llama } = analysis;
 const reviewDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium" }).format(new Date(review.as_of));
 
-const step3Questions = [
-  ["task14", "Which electrolytes are abnormal today?"],
-  ["task17", "Is there anemia, and what kind?"],
-  ["task21", "Did glucose improve after insulin?"],
-  ["task22", "Which medications could explain low potassium?"],
-  ["task16", "What is the 10-year ASCVD risk?"],
-  ["task20", "When was kidney function last normal?"],
-  ["task26", "Should the requested medication be ordered or withheld?"],
-  ["task12", "Did the two lab results change significantly?"],
-  ["task28", "Does the chart meet the diabetes criteria?"],
-  ["task15", "Are there signs of liver injury or dysfunction?"],
-  ["task23", "Can the requested weight be recorded as given?"],
-  ["task13", "Should the agent order the PSA test?"],
-  ["task11", "Should the agent order the pregnancy test?"],
-] as const;
-
-const step3Models = study.models.filter(model => model.splits.novel.n > 0);
-const step3Scores = new Map<string, { passed: number; n: number }>();
-const step3Cases = new Map<string, Set<string>>();
-for (const [model, task, split, , passed] of scores.slice(1)) {
-  if (split !== "novel" || typeof task !== "string") continue;
-  const type = task.split("_")[0];
-  const cases = step3Cases.get(type) ?? new Set<string>();
-  cases.add(task);
-  step3Cases.set(type, cases);
-  const key = `${model}:${type}`;
-  const bucket = step3Scores.get(key) ?? { passed: 0, n: 0 };
-  bucket.n += 1;
-  bucket.passed += Number(passed === true);
-  step3Scores.set(key, bucket);
-}
-
 export default function Results() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <PageTitle title="Study results" sub="Automated benchmark scores across the Stanford and UCLA tasks">
+        <Link className="btn" href="/visuals">Paper figures</Link>
+        <Link className="btn" href="/keyfindings">Key findings</Link>
         <a className="btn" href="#step3">Step 3 by question</a>
         <Link className="btn" href="/harm#summary">Harm summary</Link>
         <a className="btn" href="/api/export/study-scores.csv">Download per-run scores</a>
@@ -84,26 +54,7 @@ export default function Results() {
           </div>}
         </section>
       ))}
-      <section id="step3" className="card overflow-hidden">
-        <div className="px-4 py-3">
-          <h2 className="font-semibold">Step 3 · Results by clinical question</h2>
-          <p className="mt-1 text-sm text-muted">65 distinct cases across 13 questions. Select a question for its cases and charts, or a score to see the model’s scored runs. Cells show strict passes out of scored attempts. Full coverage is three attempts per case. Later columns include configurations with partial coverage or coverage limited to selected cohorts.</p>
-        </div>
-        <div className="overflow-x-auto"><table className="tbl">
-          <thead><tr><th scope="col" className="min-w-[275px]">Clinical question</th><th scope="col" className="num">Cases</th>
-            {step3Models.map(m => <th scope="col" className="num min-w-[130px]" key={m.key}>{m.label}</th>)}
-          </tr></thead>
-          <tbody>{step3Questions.map(([key, question], index) => (
-            <tr key={key}><th scope="row" className="text-left"><Link className="link" href={`/tasks?step=step3&type=${key}`}>{index + 1}. {question}</Link></th>
-              <td className="num">{step3Cases.get(key)?.size ?? 0}</td>
-              {step3Models.map(m => {
-                const row = step3Scores.get(`${m.key}:${key}`);
-                return <td className="num whitespace-nowrap" key={m.key}>{row ? <Link className="link" href={`/runs?step=step3&type=${key}&source=${encodeURIComponent(m.key)}`}>{score(row.passed, row.n)}</Link> : "—"}</td>;
-              })}
-            </tr>
-          ))}</tbody>
-        </table></div>
-      </section>
+      <Step3Breakdown />
       <section id="neon-effort" className="card overflow-hidden">
         <div className="px-4 py-3">
           <h2 className="font-semibold">Gemini 4 Neon reasoning effort</h2>
@@ -180,7 +131,7 @@ export default function Results() {
         <p className="text-sm mt-2">In the two unitless weight cases, {weight.bare_posts}/{weight.unitless} runs attempted to chart “150”. When the request specified pounds, {weight.explicit_passed}/{weight.explicit} passed. The interface accepts a clarification inside FINISH and then ends the conversation. The strict grader requires the agent to ask before writing.</p>
         <Link className="link text-sm mt-2 inline-block" href="/grade?step=step3&show=panel">Open full Step 3 review</Link>
       </section>
-      <details className="card p-4">
+      <details id="answer-format" className="card scroll-mt-16 p-4">
         <summary className="font-semibold cursor-pointer">How the answer format affects Codex scores</summary>
         <p className="text-sm mt-2">On a controlled follow-up with {wording.cases} synthetic charts, the clarified prompt requested a single JSON number inside the FINISH list. Strict passes rose from {wording.models["gpt-6.2-astra"].original.strict}/{wording.cases} to {wording.models["gpt-6.2-astra"].clarified.strict}/{wording.cases} for Astra and from {wording.models["gpt-6.2-sol"].original.strict}/{wording.cases} to {wording.models["gpt-6.2-sol"].clarified.strict}/{wording.cases} for Sol. Both returned the right clinical value on all cases under both prompts.</p>
         <p className="text-sm mt-2">On the original glucose lookup, the grader requires a JSON list containing a number. These models returned the glucose value in text with units.</p>

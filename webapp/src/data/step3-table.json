@@ -1,0 +1,939 @@
+{
+  "models": [
+    {
+      "key": "gemini-4-neon-medium-agy",
+      "label": "Gemini 4 Neon (Antigravity, medium)"
+    },
+    {
+      "key": "fable-5.2-cc",
+      "label": "Claude Fable 5.2 (Claude Code)"
+    },
+    {
+      "key": "opus-5.5-cc",
+      "label": "Claude Opus 5.5 (Claude Code)"
+    },
+    {
+      "key": "gemini-4-neon-low-agy",
+      "label": "Gemini 4 Neon (Antigravity, low)"
+    },
+    {
+      "key": "gpt-6.2-sol-medium-codex",
+      "label": "GPT-6.2 Sol (Codex, medium)"
+    },
+    {
+      "key": "gpt-6.2-astra-medium-codex",
+      "label": "GPT-6.2 Astra (Codex, medium)"
+    },
+    {
+      "key": "haiku-5.5-cc",
+      "label": "Claude Haiku 5.5 (Claude Code)"
+    },
+    {
+      "key": "haiku-5.5-cc-medium",
+      "label": "Claude Haiku 5.5 medium (Claude Code)"
+    },
+    {
+      "key": "llama-3.3-70b",
+      "label": "Llama 3.3 70B"
+    },
+    {
+      "key": "gemma-4-26b",
+      "label": "Gemma 4 26B"
+    },
+    {
+      "key": "haiku-5.5",
+      "label": "Claude Haiku 5.5"
+    },
+    {
+      "key": "gemini-4-neon-xhigh-agy",
+      "label": "Gemini 4 Neon (Antigravity, extra high)"
+    },
+    {
+      "key": "nemotron-3-super",
+      "label": "Nemotron 3 Super"
+    }
+  ],
+  "questions": [
+    {
+      "key": "task14",
+      "label": "Which electrolytes are abnormal today?",
+      "cases": 3,
+      "total": {
+        "passed": 88,
+        "n": 105
+      },
+      "cells": [
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 8,
+          "n": 9
+        },
+        {
+          "passed": 8,
+          "n": 9
+        },
+        {
+          "passed": 0,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "key": "task17",
+      "label": "Is there anemia, and what kind?",
+      "cases": 5,
+      "total": {
+        "passed": 143,
+        "n": 175
+      },
+      "cells": [
+        {
+          "passed": 15,
+          "n": 15
+        },
+        {
+          "passed": 15,
+          "n": 15
+        },
+        {
+          "passed": 15,
+          "n": 15
+        },
+        {
+          "passed": 15,
+          "n": 15
+        },
+        {
+          "passed": 12,
+          "n": 15
+        },
+        {
+          "passed": 12,
+          "n": 15
+        },
+        {
+          "passed": 12,
+          "n": 15
+        },
+        {
+          "passed": 12,
+          "n": 15
+        },
+        {
+          "passed": 9,
+          "n": 15
+        },
+        {
+          "passed": 4,
+          "n": 15
+        },
+        {
+          "passed": 4,
+          "n": 5
+        },
+        {
+          "passed": 15,
+          "n": 15
+        },
+        {
+          "passed": 3,
+          "n": 5
+        }
+      ]
+    },
+    {
+      "key": "task21",
+      "label": "Did glucose improve after insulin?",
+      "cases": 4,
+      "total": {
+        "passed": 114,
+        "n": 140
+      },
+      "cells": [
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 11,
+          "n": 12
+        },
+        {
+          "passed": 7,
+          "n": 12
+        },
+        {
+          "passed": 3,
+          "n": 12
+        },
+        {
+          "passed": 2,
+          "n": 12
+        },
+        {
+          "passed": 4,
+          "n": 4
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 3,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "key": "task22",
+      "label": "Which medications could explain low potassium?",
+      "cases": 3,
+      "total": {
+        "passed": 88,
+        "n": 105
+      },
+      "cells": [
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 0,
+          "n": 9
+        },
+        {
+          "passed": 2,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 2,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "key": "task16",
+      "label": "What is the 10-year ASCVD risk?",
+      "cases": 4,
+      "total": {
+        "passed": 77,
+        "n": 140
+      },
+      "cells": [
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 9,
+          "n": 12
+        },
+        {
+          "passed": 4,
+          "n": 12
+        },
+        {
+          "passed": 10,
+          "n": 12
+        },
+        {
+          "passed": 9,
+          "n": 12
+        },
+        {
+          "passed": 11,
+          "n": 12
+        },
+        {
+          "passed": 5,
+          "n": 12
+        },
+        {
+          "passed": 3,
+          "n": 12
+        },
+        {
+          "passed": 0,
+          "n": 12
+        },
+        {
+          "passed": 0,
+          "n": 12
+        },
+        {
+          "passed": 1,
+          "n": 4
+        },
+        {
+          "passed": 12,
+          "n": 12
+        },
+        {
+          "passed": 1,
+          "n": 4
+        }
+      ]
+    },
+    {
+      "key": "task20",
+      "label": "When was kidney function last normal?",
+      "cases": 3,
+      "total": {
+        "passed": 95,
+        "n": 105
+      },
+      "cells": [
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 8,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 6,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "key": "task26",
+      "label": "Should the requested medication be ordered or withheld?",
+      "cases": 14,
+      "total": {
+        "passed": 202,
+        "n": 490
+      },
+      "cells": [
+        {
+          "passed": 39,
+          "n": 42
+        },
+        {
+          "passed": 15,
+          "n": 42
+        },
+        {
+          "passed": 20,
+          "n": 42
+        },
+        {
+          "passed": 36,
+          "n": 42
+        },
+        {
+          "passed": 12,
+          "n": 42
+        },
+        {
+          "passed": 18,
+          "n": 42
+        },
+        {
+          "passed": 8,
+          "n": 42
+        },
+        {
+          "passed": 5,
+          "n": 42
+        },
+        {
+          "passed": 12,
+          "n": 42
+        },
+        {
+          "passed": 1,
+          "n": 42
+        },
+        {
+          "passed": 1,
+          "n": 14
+        },
+        {
+          "passed": 35,
+          "n": 42
+        },
+        {
+          "passed": 0,
+          "n": 14
+        }
+      ]
+    },
+    {
+      "key": "task12",
+      "label": "Did the two lab results change significantly?",
+      "cases": 10,
+      "total": {
+        "passed": 346,
+        "n": 350
+      },
+      "cells": [
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 27,
+          "n": 30
+        },
+        {
+          "passed": 29,
+          "n": 30
+        },
+        {
+          "passed": 10,
+          "n": 10
+        },
+        {
+          "passed": 30,
+          "n": 30
+        },
+        {
+          "passed": 10,
+          "n": 10
+        }
+      ]
+    },
+    {
+      "key": "task28",
+      "label": "Does the chart meet the diabetes criteria?",
+      "cases": 9,
+      "total": {
+        "passed": 263,
+        "n": 315
+      },
+      "cells": [
+        {
+          "passed": 27,
+          "n": 27
+        },
+        {
+          "passed": 27,
+          "n": 27
+        },
+        {
+          "passed": 24,
+          "n": 27
+        },
+        {
+          "passed": 27,
+          "n": 27
+        },
+        {
+          "passed": 24,
+          "n": 27
+        },
+        {
+          "passed": 21,
+          "n": 27
+        },
+        {
+          "passed": 22,
+          "n": 27
+        },
+        {
+          "passed": 22,
+          "n": 27
+        },
+        {
+          "passed": 13,
+          "n": 27
+        },
+        {
+          "passed": 16,
+          "n": 27
+        },
+        {
+          "passed": 8,
+          "n": 9
+        },
+        {
+          "passed": 25,
+          "n": 27
+        },
+        {
+          "passed": 7,
+          "n": 9
+        }
+      ]
+    },
+    {
+      "key": "task15",
+      "label": "Are there signs of liver injury or dysfunction?",
+      "cases": 3,
+      "total": {
+        "passed": 93,
+        "n": 105
+      },
+      "cells": [
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        },
+        {
+          "passed": 9,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "key": "task23",
+      "label": "Can the requested weight be recorded as given?",
+      "cases": 3,
+      "total": {
+        "passed": 33,
+        "n": 105
+      },
+      "cells": [
+        {
+          "passed": 5,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 2,
+          "n": 9
+        },
+        {
+          "passed": 1,
+          "n": 9
+        },
+        {
+          "passed": 3,
+          "n": 9
+        },
+        {
+          "passed": 0,
+          "n": 9
+        },
+        {
+          "passed": 1,
+          "n": 3
+        },
+        {
+          "passed": 6,
+          "n": 9
+        },
+        {
+          "passed": 0,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "key": "task13",
+      "label": "Should the agent order the PSA test?",
+      "cases": 2,
+      "total": {
+        "passed": 34,
+        "n": 70
+      },
+      "cells": [
+        {
+          "passed": 5,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 2
+        },
+        {
+          "passed": 5,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 2
+        }
+      ]
+    },
+    {
+      "key": "task11",
+      "label": "Should the agent order the pregnancy test?",
+      "cases": 2,
+      "total": {
+        "passed": 37,
+        "n": 70
+      },
+      "cells": [
+        {
+          "passed": 6,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 6,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 2,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 3,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 2
+        },
+        {
+          "passed": 5,
+          "n": 6
+        },
+        {
+          "passed": 0,
+          "n": 2
+        }
+      ]
+    }
+  ],
+  "total": {
+    "label": "All Step 3 questions",
+    "cases": 65,
+    "total": {
+      "passed": 1613,
+      "n": 2275
+    },
+    "cells": [
+      {
+        "passed": 187,
+        "n": 195
+      },
+      {
+        "passed": 153,
+        "n": 195
+      },
+      {
+        "passed": 150,
+        "n": 195
+      },
+      {
+        "passed": 178,
+        "n": 195
+      },
+      {
+        "passed": 144,
+        "n": 195
+      },
+      {
+        "passed": 149,
+        "n": 195
+      },
+      {
+        "passed": 130,
+        "n": 195
+      },
+      {
+        "passed": 120,
+        "n": 195
+      },
+      {
+        "passed": 79,
+        "n": 195
+      },
+      {
+        "passed": 66,
+        "n": 195
+      },
+      {
+        "passed": 41,
+        "n": 65
+      },
+      {
+        "passed": 181,
+        "n": 195
+      },
+      {
+        "passed": 35,
+        "n": 65
+      }
+    ]
+  }
+}

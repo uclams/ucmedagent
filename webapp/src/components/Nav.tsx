@@ -8,6 +8,8 @@ import HelpButton from "@/components/help/HelpButton";
 const items = [
   ["/", "Overview"],
   ["/results", "Study results"],
+  ["/visuals", "Paper figures"],
+  ["/keyfindings", "Key findings"],
   ["/tasks", "Tasks"],
   ["/runs", "Trajectories"],
   ["/ehr", "Patient Lists"],

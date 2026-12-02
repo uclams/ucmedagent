@@ -1,0 +1,7 @@
+model,panel,wording,cases,attempts,strict,correct_value
+Sol,Original Stanford,Original,30,90,0,90
+Sol,Synthetic follow-up,Original,6,6,5,6
+Sol,Synthetic follow-up,Clarified,6,6,6,6
+Astra,Original Stanford,Original,30,90,0,90
+Astra,Synthetic follow-up,Original,6,6,0,6
+Astra,Synthetic follow-up,Clarified,6,6,6,6
